@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { createClient, type Client, type InValue } from "@libsql/client/web";
@@ -33,8 +34,8 @@ function getLocalDbPath(): string {
 function getTursoClient(): Client {
   if (tursoClient) return tursoClient;
   tursoClient = createClient({
-    url: process.env.TURSO_DATABASE_URL!,
-    authToken: process.env.TURSO_AUTH_TOKEN,
+    url: process.env.TURSO_DATABASE_URL!.trim(),
+    authToken: process.env.TURSO_AUTH_TOKEN?.trim(),
   });
   return tursoClient;
 }
@@ -214,8 +215,6 @@ async function initSchemaOnce(): Promise<void> {
   // Optional env-driven admin bootstrap (great for Vercel + Turso first boot!)
   const envAdminPass = process.env.ADMIN_PASSWORD?.trim();
   if (envAdminPass && envAdminPass.length >= 8) {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const crypto = require("node:crypto") as typeof import("node:crypto");
     const adminEmail = (process.env.ADMIN_EMAIL || "admin@sakkmuhely.hu").trim().toLowerCase();
     const adminUser = (process.env.ADMIN_USERNAME || "admin").trim();
     const salt = crypto.randomBytes(16).toString("hex");

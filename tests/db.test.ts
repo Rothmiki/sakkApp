@@ -7,6 +7,9 @@ describe("Dual-Mode SQLite Persistence & Auth Security", () => {
     resetDbInstance();
     delete process.env.CHESSFORGE_DB_PATH;
     delete process.env.TURSO_DATABASE_URL;
+    delete process.env.ADMIN_PASSWORD;
+    delete process.env.ADMIN_USERNAME;
+    delete process.env.ADMIN_EMAIL;
   });
 
   it("initializes multi-user schema, default guest profile, and awards XP", async () => {
@@ -44,5 +47,22 @@ describe("Dual-Mode SQLite Persistence & Auth Security", () => {
       ["miki@example.com"]
     );
     expect(created?.username).toBe("Miki");
+  });
+
+  it("bootstraps admin-root automatically from ADMIN_PASSWORD env var", async () => {
+    process.env.CHESSFORGE_DB_PATH = ":memory:";
+    process.env.ADMIN_EMAIL = "boss@sakkmuhely.hu";
+    process.env.ADMIN_USERNAME = "bossadmin";
+    process.env.ADMIN_PASSWORD = "SuperStrongAdmin2026!";
+
+    await ensureDb();
+
+    const admin = await dbGet<{ id: string; email: string; username: string; role: string; password_hash: string }>(
+      "SELECT id, email, username, role, password_hash FROM users WHERE id = 'admin-root'"
+    );
+    expect(admin?.email).toBe("boss@sakkmuhely.hu");
+    expect(admin?.username).toBe("bossadmin");
+    expect(admin?.role).toBe("admin");
+    expect(verifyPassword("SuperStrongAdmin2026!", admin?.password_hash || "")).toBe(true);
   });
 });
