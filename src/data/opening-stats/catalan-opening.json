@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkb1r/ppp2ppp/4pn2/3p4/2PP4/6P1/PP2PPBP/RNBQK1NR b KQkq - 1 4",
+  "tabiyaLabel": {
+    "hu": "1.d4 Nf6 2.c4 e6 3.g3 d5 4.Bg2 után — Sötét 4. lépései",
+    "en": "After 1.d4 Nf6 2.c4 e6 3.g3 d5 4.Bg2 — Black's 4th moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:32:40.410Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "dxc4",
+        "uci": "d5c4",
+        "pct": 34,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 380000,
+        "note": {
+          "hu": "Nyílt Katalán — 5.Qa4+ vagy 5.Nf3! (b5? csapda!)",
+          "en": "Open Catalan — 5.Nf3! or 5.Qa4+!"
+        }
+      },
+      {
+        "san": "Be7",
+        "uci": "f8e7",
+        "pct": 28,
+        "whiteWinPct": 52,
+        "drawPct": 5,
+        "blackWinPct": 43,
+        "games": 312000,
+        "note": {
+          "hu": "Zárt Katalán — 5.Nf3 O-O 6.O-O!",
+          "en": "Closed Catalan — 5.Nf3 O-O 6.O-O!"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 16,
+        "whiteWinPct": 56,
+        "drawPct": 4,
+        "blackWinPct": 40,
+        "games": 178000,
+        "note": {
+          "hu": "Elzárja c7-et — 5.Nf3 + O-O + cxd5!",
+          "en": "Blocks c7 — 5.Nf3 + O-O!"
+        }
+      },
+      {
+        "san": "Bb4+",
+        "uci": "f8b4",
+        "pct": 11,
+        "whiteWinPct": 52,
+        "drawPct": 5,
+        "blackWinPct": 43,
+        "games": 122000,
+        "note": {
+          "hu": "Bogo-Katalán — 5.Bd2 Be7 6.Nf3!",
+          "en": "Bogo-Catalan — 5.Bd2 Be7 6.Nf3!"
+        }
+      },
+      {
+        "san": "c6",
+        "uci": "c7c6",
+        "pct": 8,
+        "whiteWinPct": 52,
+        "drawPct": 5,
+        "blackWinPct": 43,
+        "games": 89000,
+        "note": {
+          "hu": "Szláv Katalán — 5.Nf3 + 6.Qc2!",
+          "en": "Slav Catalan — 5.Nf3 + 6.Qc2!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "Be7",
+        "uci": "f8e7",
+        "pct": 35,
+        "whiteWinPct": 52,
+        "drawPct": 5,
+        "blackWinPct": 43,
+        "games": 1120000,
+        "note": {
+          "hu": "Zárt Katalán — 5.Nf3 O-O 6.O-O",
+          "en": "Closed Catalan — 5.Nf3 O-O 6.O-O"
+        }
+      },
+      {
+        "san": "dxc4",
+        "uci": "d5c4",
+        "pct": 27,
+        "whiteWinPct": 53,
+        "drawPct": 5,
+        "blackWinPct": 42,
+        "games": 864000,
+        "note": {
+          "hu": "Nyílt Katalán — 5.Nf3 + Qa4/Ne5!",
+          "en": "Open Catalan — 5.Nf3 + Qa4/Ne5!"
+        }
+      },
+      {
+        "san": "c6",
+        "uci": "c7c6",
+        "pct": 16,
+        "whiteWinPct": 52,
+        "drawPct": 5,
+        "blackWinPct": 43,
+        "games": 512000,
+        "note": {
+          "hu": "Szláv fal — 5.Nf3 + 6.Qc2 + e4!",
+          "en": "Slav wall — 5.Nf3 + 6.Qc2 + e4!"
+        }
+      },
+      {
+        "san": "Bb4+",
+        "uci": "f8b4",
+        "pct": 12,
+        "whiteWinPct": 52,
+        "drawPct": 6,
+        "blackWinPct": 42,
+        "games": 384000,
+        "note": {
+          "hu": "5.Bd2 Be7 6.Nf3 O-O 7.O-O!",
+          "en": "5.Bd2 Be7 6.Nf3 O-O 7.O-O!"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 7,
+        "whiteWinPct": 53,
+        "drawPct": 5,
+        "blackWinPct": 42,
+        "games": 224000,
+        "note": {
+          "hu": "Tarrasch-Katalán — 5.cxd5 exd5 6.Nf3!",
+          "en": "Tarrasch-Catalan — 5.cxd5 exd5 6.Nf3!"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "Be7",
+        "uci": "f8e7",
+        "pct": 40,
+        "whiteWinPct": 52,
+        "drawPct": 6,
+        "blackWinPct": 42,
+        "games": 2680000,
+        "note": {
+          "hu": "Zárt Katalán — 5.Nf3 O-O 6.O-O dxc4 7.Qc2!",
+          "en": "Closed Catalan — 5.Nf3 O-O 6.O-O!"
+        }
+      },
+      {
+        "san": "dxc4",
+        "uci": "d5c4",
+        "pct": 24,
+        "whiteWinPct": 52,
+        "drawPct": 6,
+        "blackWinPct": 42,
+        "games": 1610000,
+        "note": {
+          "hu": "Nyílt Katalán — 5.Nf3 a6/c5/Nc6",
+          "en": "Open Catalan — 5.Nf3!"
+        }
+      },
+      {
+        "san": "Bb4+",
+        "uci": "f8b4",
+        "pct": 16,
+        "whiteWinPct": 51,
+        "drawPct": 7,
+        "blackWinPct": 42,
+        "games": 1070000,
+        "note": {
+          "hu": "5.Bd2 Be7 6.Nf3 O-O 7.O-O",
+          "en": "5.Bd2 Be7 6.Nf3 O-O 7.O-O"
+        }
+      },
+      {
+        "san": "c6",
+        "uci": "c7c6",
+        "pct": 12,
+        "whiteWinPct": 52,
+        "drawPct": 6,
+        "blackWinPct": 42,
+        "games": 804000,
+        "note": {
+          "hu": "5.Nf3 Nbd7 6.Qc2",
+          "en": "5.Nf3 Nbd7 6.Qc2"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 6,
+        "whiteWinPct": 53,
+        "drawPct": 6,
+        "blackWinPct": 41,
+        "games": 402000,
+        "note": {
+          "hu": "5.cxd5 Nxd5 6.Nf3",
+          "en": "5.cxd5 Nxd5 6.Nf3"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "Be7",
+        "uci": "f8e7",
+        "pct": 41,
+        "whiteWinPct": 51,
+        "drawPct": 9,
+        "blackWinPct": 40,
+        "games": 2950000,
+        "note": {
+          "hu": "5.Nf3 O-O 6.O-O dxc4 7.Qc2 / 7.Ne5!",
+          "en": "5.Nf3 O-O 6.O-O dxc4 7.Qc2 / 7.Ne5!"
+        }
+      },
+      {
+        "san": "dxc4",
+        "uci": "d5c4",
+        "pct": 24,
+        "whiteWinPct": 51,
+        "drawPct": 9,
+        "blackWinPct": 40,
+        "games": 1730000,
+        "note": {
+          "hu": "Nyílt Katalán főelmélet",
+          "en": "Open Catalan main theory"
+        }
+      },
+      {
+        "san": "Bb4+",
+        "uci": "f8b4",
+        "pct": 20,
+        "whiteWinPct": 50,
+        "drawPct": 10,
+        "blackWinPct": 40,
+        "games": 1440000,
+        "note": {
+          "hu": "5.Bd2 Be7 / Bxd2+",
+          "en": "5.Bd2 Be7 / Bxd2+"
+        }
+      },
+      {
+        "san": "c6",
+        "uci": "c7c6",
+        "pct": 9,
+        "whiteWinPct": 51,
+        "drawPct": 9,
+        "blackWinPct": 40,
+        "games": 648000,
+        "note": {
+          "hu": "Zárt Szláv-Katalán",
+          "en": "Closed Slav-Catalan"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 4,
+        "whiteWinPct": 52,
+        "drawPct": 9,
+        "blackWinPct": 39,
+        "games": 288000,
+        "note": {
+          "hu": "5.cxd5 exd5 6.Nf3",
+          "en": "5.cxd5 exd5 6.Nf3"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "Be7",
+        "uci": "f8e7",
+        "pct": 42,
+        "whiteWinPct": 39,
+        "drawPct": 43,
+        "blackWinPct": 18,
+        "games": 52000,
+        "note": {
+          "hu": "Kramnyik / Carlsen főváltozat",
+          "en": "Kramnik / Carlsen mainline"
+        }
+      },
+      {
+        "san": "Bb4+",
+        "uci": "f8b4",
+        "pct": 26,
+        "whiteWinPct": 37,
+        "drawPct": 45,
+        "blackWinPct": 18,
+        "games": 32200,
+        "note": {
+          "hu": "5.Bd2 Be7 6.Nf3 O-O 7.O-O",
+          "en": "5.Bd2 Be7 6.Nf3 O-O 7.O-O"
+        }
+      },
+      {
+        "san": "dxc4",
+        "uci": "d5c4",
+        "pct": 24,
+        "whiteWinPct": 38,
+        "drawPct": 44,
+        "blackWinPct": 18,
+        "games": 29700,
+        "note": {
+          "hu": "Nyílt Katalán 5.Nf3",
+          "en": "Open Catalan 5.Nf3"
+        }
+      },
+      {
+        "san": "c6",
+        "uci": "c7c6",
+        "pct": 5,
+        "whiteWinPct": 39,
+        "drawPct": 42,
+        "blackWinPct": 19,
+        "games": 6200,
+        "note": {
+          "hu": "5.Nf3 + 6.Qc2",
+          "en": "5.Nf3 + 6.Qc2"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 2,
+        "whiteWinPct": 40,
+        "drawPct": 41,
+        "blackWinPct": 19,
+        "games": 2500,
+        "note": {
+          "hu": "5.cxd5 exd5 6.Nf3",
+          "en": "5.cxd5 exd5 6.Nf3"
+        }
+      }
+    ]
+  }
+}

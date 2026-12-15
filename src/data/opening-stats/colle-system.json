@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P4/4PN2/PPP2PPP/RNBQKB1R b KQkq - 0 3",
+  "tabiyaLabel": {
+    "hu": "1.d4 d5 2.Nf3 Nf6 3.e3 után — Sötét 3. lépései",
+    "en": "After 1.d4 d5 2.Nf3 Nf6 3.e3 — Black's 3rd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-14T22:10:19.203Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 34,
+        "whiteWinPct": 51,
+        "drawPct": 4,
+        "blackWinPct": 45,
+        "games": 920000,
+        "note": {
+          "hu": "Fővonal: Bd3 + c3 (Koltanowski) vagy b3 (Zukertort)",
+          "en": "Mainline: Bd3 + c3 (Koltanowski) or b3 (Zukertort)"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 24,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 650000,
+        "note": {
+          "hu": "Blokkolja a c-gyalogot — álom Koltanowski e4!",
+          "en": "Blocks c7 — dream Koltanowski e4! attack"
+        }
+      },
+      {
+        "san": "Bf5",
+        "uci": "c8f5",
+        "pct": 16,
+        "whiteWinPct": 49,
+        "drawPct": 4,
+        "blackWinPct": 47,
+        "games": 432000,
+        "note": {
+          "hu": "Azonnali 4.c4! + Qb3! vagy 4.Bd3!",
+          "en": "Immediate 4.c4! + Qb3! or 4.Bd3!"
+        }
+      },
+      {
+        "san": "Bg4",
+        "uci": "c8g4",
+        "pct": 13,
+        "whiteWinPct": 51,
+        "drawPct": 4,
+        "blackWinPct": 45,
+        "games": 350000,
+        "note": {
+          "hu": "4.c4! + Qb3! kihasználva a gyenge b7-et",
+          "en": "4.c4! + Qb3! punishing unguarded b7"
+        }
+      },
+      {
+        "san": "c6",
+        "uci": "c7c6",
+        "pct": 8,
+        "whiteWinPct": 52,
+        "drawPct": 4,
+        "blackWinPct": 44,
+        "games": 215000,
+        "note": {
+          "hu": "Szláv — Bd3, Nbd2, O-O, e4!",
+          "en": "Slav shell — Bd3, Nbd2, O-O, e4!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 38,
+        "whiteWinPct": 50,
+        "drawPct": 5,
+        "blackWinPct": 45,
+        "games": 1960000,
+        "note": {
+          "hu": "Koltanowski e4! és Zukertort b3+Bb2+Ne5!",
+          "en": "Koltanowski e4! and Zukertort b3+Bb2+Ne5!"
+        }
+      },
+      {
+        "san": "Bf5",
+        "uci": "c8f5",
+        "pct": 22,
+        "whiteWinPct": 49,
+        "drawPct": 5,
+        "blackWinPct": 46,
+        "games": 1135000,
+        "note": {
+          "hu": "4.c4! + Qb3! vagy 4.Bd3!",
+          "en": "4.c4! + Qb3! or 4.Bd3!"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 16,
+        "whiteWinPct": 50,
+        "drawPct": 5,
+        "blackWinPct": 45,
+        "games": 825000,
+        "note": {
+          "hu": "4.c3 (Koltanowski) vagy 4.b3 (Zukertort)",
+          "en": "4.c3 (Koltanowski) or 4.b3 (Zukertort)"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 11,
+        "whiteWinPct": 53,
+        "drawPct": 4,
+        "blackWinPct": 43,
+        "games": 568000,
+        "note": {
+          "hu": "4.Bd3 + c3 + Nbd2 + e4! fölény",
+          "en": "4.Bd3 + c3 + Nbd2 + e4! dominance"
+        }
+      },
+      {
+        "san": "Bg4",
+        "uci": "c8g4",
+        "pct": 8,
+        "whiteWinPct": 51,
+        "drawPct": 5,
+        "blackWinPct": 44,
+        "games": 412000,
+        "note": {
+          "hu": "4.c4! + Qb3! (vagy 4.h3 Bh5 5.c4!)",
+          "en": "4.c4! + Qb3! (or 4.h3 Bh5 5.c4!)"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 39,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 2450000,
+        "note": {
+          "hu": "Zukertort a3+Ne5+f4+Rf3-h3 / Koltanowski e4!",
+          "en": "Zukertort a3+Ne5+f4+Rf3-h3 / Koltanowski e4!"
+        }
+      },
+      {
+        "san": "Bf5",
+        "uci": "c8f5",
+        "pct": 24,
+        "whiteWinPct": 48,
+        "drawPct": 6,
+        "blackWinPct": 46,
+        "games": 1510000,
+        "note": {
+          "hu": "4.c4! vagy 4.Bd3! Bxd3 Qxd3",
+          "en": "4.c4! or 4.Bd3! Bxd3 Qxd3"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 19,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 1195000,
+        "note": {
+          "hu": "4.b3 / 4.c3 — ügyelj az a3! profilaxisra!",
+          "en": "4.b3 / 4.c3 — remember a3! prophylaxis!"
+        }
+      },
+      {
+        "san": "c6",
+        "uci": "c7c6",
+        "pct": 9,
+        "whiteWinPct": 50,
+        "drawPct": 6,
+        "blackWinPct": 44,
+        "games": 565000,
+        "note": {
+          "hu": "4.Bd3 + Nbd2 + O-O + e4!",
+          "en": "4.Bd3 + Nbd2 + O-O + e4!"
+        }
+      },
+      {
+        "san": "Bg4",
+        "uci": "c8g4",
+        "pct": 6,
+        "whiteWinPct": 50,
+        "drawPct": 6,
+        "blackWinPct": 44,
+        "games": 378000,
+        "note": {
+          "hu": "4.c4! e6 5.Qb3!",
+          "en": "4.c4! e6 5.Qb3!"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 37,
+        "whiteWinPct": 48,
+        "drawPct": 8,
+        "blackWinPct": 44,
+        "games": 1480000,
+        "note": {
+          "hu": "Zukertort (...b6/...Bb7 ellen) és Koltanowski",
+          "en": "Zukertort (vs ...b6/...Bb7) & Koltanowski"
+        }
+      },
+      {
+        "san": "Bf5",
+        "uci": "c8f5",
+        "pct": 26,
+        "whiteWinPct": 47,
+        "drawPct": 9,
+        "blackWinPct": 44,
+        "games": 1040000,
+        "note": {
+          "hu": "4.c4! vagy 4.Bd3! 5.Qxd3 Qb5+",
+          "en": "4.c4! or 4.Bd3! 5.Qxd3 Qb5+"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 21,
+        "whiteWinPct": 48,
+        "drawPct": 8,
+        "blackWinPct": 44,
+        "games": 840000,
+        "note": {
+          "hu": "4.b3 Nc6 5.Bb2 (a3! + Ne5 + f4)",
+          "en": "4.b3 Nc6 5.Bb2 (a3! + Ne5 + f4)"
+        }
+      },
+      {
+        "san": "c6",
+        "uci": "c7c6",
+        "pct": 9,
+        "whiteWinPct": 49,
+        "drawPct": 9,
+        "blackWinPct": 42,
+        "games": 360000,
+        "note": {
+          "hu": "4.Bd3 Bg4 5.h3 / 4.c4!",
+          "en": "4.Bd3 Bg4 5.h3 / 4.c4!"
+        }
+      },
+      {
+        "san": "Bg4",
+        "uci": "c8g4",
+        "pct": 5,
+        "whiteWinPct": 49,
+        "drawPct": 8,
+        "blackWinPct": 43,
+        "games": 200000,
+        "note": {
+          "hu": "4.c4! e6 5.Qb3!",
+          "en": "4.c4! e6 5.Qb3!"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 35,
+        "whiteWinPct": 35,
+        "drawPct": 40,
+        "blackWinPct": 25,
+        "games": 14200,
+        "note": {
+          "hu": "Klasszikus Colle–Zukertort és Koltanowski",
+          "en": "Classical Colle–Zukertort & Koltanowski"
+        }
+      },
+      {
+        "san": "Bf5",
+        "uci": "c8f5",
+        "pct": 27,
+        "whiteWinPct": 34,
+        "drawPct": 41,
+        "blackWinPct": 25,
+        "games": 10950,
+        "note": {
+          "hu": "4.c4! / 4.Bd3!",
+          "en": "4.c4! / 4.Bd3!"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 22,
+        "whiteWinPct": 36,
+        "drawPct": 39,
+        "blackWinPct": 25,
+        "games": 8920,
+        "note": {
+          "hu": "4.b3 / 4.c3",
+          "en": "4.b3 / 4.c3"
+        }
+      },
+      {
+        "san": "c6",
+        "uci": "c7c6",
+        "pct": 10,
+        "whiteWinPct": 35,
+        "drawPct": 42,
+        "blackWinPct": 23,
+        "games": 4050,
+        "note": {
+          "hu": "4.Bd3 / 4.c4",
+          "en": "4.Bd3 / 4.c4"
+        }
+      },
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 4,
+        "whiteWinPct": 37,
+        "drawPct": 39,
+        "blackWinPct": 24,
+        "games": 1620,
+        "note": {
+          "hu": "4.Bd3 + c3 + Nbd2 + e4!",
+          "en": "4.Bd3 + c3 + Nbd2 + e4!"
+        }
+      }
+    ]
+  }
+}

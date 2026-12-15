@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkbnr/pppp1ppp/8/4p3/4P3/2N5/PPPP1PPP/R1BQKBNR b KQkq - 1 2",
+  "tabiyaLabel": {
+    "hu": "1.e4 e5 2.Nc3 után — Sötét 2. lépései",
+    "en": "After 1.e4 e5 2.Nc3 — Black's 2nd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:25:30.644Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 38,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 2100000,
+        "note": {
+          "hu": "Max Lange: 3.Bc4, 4.d3, 5.f4!",
+          "en": "Max Lange: play 3.Bc4, 4.d3, 5.f4!"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 33,
+        "whiteWinPct": 57,
+        "drawPct": 3,
+        "blackWinPct": 40,
+        "games": 1820000,
+        "note": {
+          "hu": "Bécsi csel 3.f4! vagy Copycat 3.Bc4!",
+          "en": "Vienna Gambit 3.f4! or Copycat 3.Bc4!"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 13,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 720000,
+        "note": {
+          "hu": "Futóválasz — 3.Nf3 d6 4.Na4! futóvadászat",
+          "en": "Bishop reply — 3.Nf3 d6 4.Na4! bishop hunt"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 9,
+        "whiteWinPct": 56,
+        "drawPct": 4,
+        "blackWinPct": 40,
+        "games": 495000,
+        "note": {
+          "hu": "Passzív 2...d6 — 3.Bc4 és f4!",
+          "en": "Passive 2...d6 — 3.Bc4 and f4!"
+        }
+      },
+      {
+        "san": "Bb4",
+        "uci": "f8b4",
+        "pct": 3,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 165000,
+        "note": {
+          "hu": "Korai kötés — 3.Nd5 vagy 3.Qg4!",
+          "en": "Early pin — punish with 3.Nd5 or 3.Qg4!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 46,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 3900000,
+        "note": {
+          "hu": "Bécsi csel 3.f4! (3...exf4? 4.e5! / 3...d5!)",
+          "en": "Vienna Gambit 3.f4! (3...exf4? 4.e5! / 3...d5!)"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 37,
+        "whiteWinPct": 53,
+        "drawPct": 4,
+        "blackWinPct": 43,
+        "games": 3140000,
+        "note": {
+          "hu": "Max Lange 3.Bc4 Nf6 4.d3 Bc5 5.f4!",
+          "en": "Max Lange 3.Bc4 Nf6 4.d3 Bc5 5.f4!"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 10,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 850000,
+        "note": {
+          "hu": "3.Nf3 d6 4.Na4! a futópárért",
+          "en": "3.Nf3 d6 4.Na4! for the Bishop Pair"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 4,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 340000,
+        "note": {
+          "hu": "Passzív 2...d6 — 3.Bc4 + f4",
+          "en": "Passive 2...d6 — 3.Bc4 + f4"
+        }
+      },
+      {
+        "san": "Bb4",
+        "uci": "f8b4",
+        "pct": 2,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 170000,
+        "note": {
+          "hu": "Korai 2...Bb4 — 3.Nf3 / 3.Bc4",
+          "en": "Early 2...Bb4 — 3.Nf3 / 3.Bc4"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 55,
+        "whiteWinPct": 52,
+        "drawPct": 5,
+        "blackWinPct": 43,
+        "games": 5200000,
+        "note": {
+          "hu": "Bécsi csel 3.f4 d5 4.fxe5 Nxe4 5.Qf3!",
+          "en": "Vienna Gambit 3.f4 d5 4.fxe5 Nxe4 5.Qf3!"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 34,
+        "whiteWinPct": 51,
+        "drawPct": 5,
+        "blackWinPct": 44,
+        "games": 3200000,
+        "note": {
+          "hu": "Max Lange (3.Bc4) vagy Mieses (3.g3)",
+          "en": "Max Lange (3.Bc4) or Mieses (3.g3)"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 7,
+        "whiteWinPct": 53,
+        "drawPct": 5,
+        "blackWinPct": 42,
+        "games": 660000,
+        "note": {
+          "hu": "3.Nf3 d6 4.Na4! futópár",
+          "en": "3.Nf3 d6 4.Na4! Bishop Pair"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 2,
+        "whiteWinPct": 54,
+        "drawPct": 5,
+        "blackWinPct": 41,
+        "games": 190000,
+        "note": {
+          "hu": "Passzív 2...d6 — f4 roham",
+          "en": "Passive 2...d6 — f4 attack"
+        }
+      },
+      {
+        "san": "Bb4",
+        "uci": "f8b4",
+        "pct": 1,
+        "whiteWinPct": 53,
+        "drawPct": 6,
+        "blackWinPct": 41,
+        "games": 95000,
+        "note": {
+          "hu": "Ritka 2...Bb4 — 3.Nf3 d6 4.Bc4",
+          "en": "Rare 2...Bb4 — 3.Nf3 d6 4.Bc4"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 61,
+        "whiteWinPct": 50,
+        "drawPct": 7,
+        "blackWinPct": 43,
+        "games": 3100000,
+        "note": {
+          "hu": "3.f4 d5 4.fxe5 Nxe4 5.Qf3 f5! mély elmélet",
+          "en": "3.f4 d5 4.fxe5 Nxe4 5.Qf3 f5! deep theory"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 31,
+        "whiteWinPct": 50,
+        "drawPct": 7,
+        "blackWinPct": 43,
+        "games": 1580000,
+        "note": {
+          "hu": "3.Bc4 Nf6 4.d3 Bb4 / 3.g3 Mieses",
+          "en": "3.Bc4 Nf6 4.d3 Bb4 / 3.g3 Mieses"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 5,
+        "whiteWinPct": 52,
+        "drawPct": 7,
+        "blackWinPct": 41,
+        "games": 255000,
+        "note": {
+          "hu": "3.Nf3 d6 4.Na4!",
+          "en": "3.Nf3 d6 4.Na4!"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 1,
+        "whiteWinPct": 53,
+        "drawPct": 7,
+        "blackWinPct": 40,
+        "games": 51000,
+        "note": {
+          "hu": "Passzív 2...d6",
+          "en": "Passive 2...d6"
+        }
+      },
+      {
+        "san": "Bb4",
+        "uci": "f8b4",
+        "pct": 1,
+        "whiteWinPct": 52,
+        "drawPct": 8,
+        "blackWinPct": 40,
+        "games": 49000,
+        "note": {
+          "hu": "2...Bb4",
+          "en": "2...Bb4"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 64,
+        "whiteWinPct": 35,
+        "drawPct": 39,
+        "blackWinPct": 26,
+        "games": 19200,
+        "note": {
+          "hu": "3.f4 d5 / 3.Bc4 Nxe4 / 3.g3",
+          "en": "3.f4 d5 / 3.Bc4 Nxe4 / 3.g3"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 29,
+        "whiteWinPct": 36,
+        "drawPct": 40,
+        "blackWinPct": 24,
+        "games": 8700,
+        "note": {
+          "hu": "Mieses 3.g3 és Max Lange 3.Bc4",
+          "en": "Mieses 3.g3 and Max Lange 3.Bc4"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 5,
+        "whiteWinPct": 38,
+        "drawPct": 38,
+        "blackWinPct": 24,
+        "games": 1500,
+        "note": {
+          "hu": "3.Nf3 d6 4.Na4!",
+          "en": "3.Nf3 d6 4.Na4!"
+        }
+      },
+      {
+        "san": "Bb4",
+        "uci": "f8b4",
+        "pct": 1,
+        "whiteWinPct": 37,
+        "drawPct": 38,
+        "blackWinPct": 25,
+        "games": 310,
+        "note": {
+          "hu": "2...Bb4",
+          "en": "2...Bb4"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 1,
+        "whiteWinPct": 40,
+        "drawPct": 37,
+        "blackWinPct": 23,
+        "games": 290,
+        "note": {
+          "hu": "Passzív 2...d6",
+          "en": "Passive 2...d6"
+        }
+      }
+    ]
+  }
+}

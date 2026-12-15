@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2N2N2/PPPP1PPP/R1BQKB1R b KQkq - 3 3",
+  "tabiyaLabel": {
+    "hu": "1.e4 e5 2.Nf3 Nc6 3.Nc3 után — Sötét 3. lépései",
+    "en": "After 1.e4 e5 2.Nf3 Nc6 3.Nc3 — Black's 3rd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:23:27.020Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 46,
+        "whiteWinPct": 50,
+        "drawPct": 4,
+        "blackWinPct": 46,
+        "games": 3100000,
+        "note": {
+          "hu": "Négyhuszár fővonal — 4.d4! vagy 4.Bb5!",
+          "en": "Four Knights mainline — 4.d4! or 4.Bb5!"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 26,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 1750000,
+        "note": {
+          "hu": "Amatőr másolás — 4.Nxe5! Nxe5 5.d4! villa!",
+          "en": "Amateur copycat — 4.Nxe5! Nxe5 5.d4! fork!"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 12,
+        "whiteWinPct": 53,
+        "drawPct": 4,
+        "blackWinPct": 43,
+        "games": 810000,
+        "note": {
+          "hu": "Passzív védelem — 4.d4! vagy 4.Bb5!",
+          "en": "Passive defense — 4.d4! or 4.Bb5!"
+        }
+      },
+      {
+        "san": "Bb4",
+        "uci": "f8b4",
+        "pct": 8,
+        "whiteWinPct": 52,
+        "drawPct": 4,
+        "blackWinPct": 44,
+        "games": 540000,
+        "note": {
+          "hu": "Korai kötés — 4.Nd5! vagy 4.Bc4",
+          "en": "Early pin — 4.Nd5! or 4.Bc4"
+        }
+      },
+      {
+        "san": "Be7",
+        "uci": "f8e7",
+        "pct": 4,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 270000,
+        "note": {
+          "hu": "Túl óvatos — 4.d4! teljes centrum!",
+          "en": "Too passive — 4.d4! seizes the center!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 62,
+        "whiteWinPct": 51,
+        "drawPct": 5,
+        "blackWinPct": 44,
+        "games": 6900000,
+        "note": {
+          "hu": "Négyhuszár — 4.d4! Skót vagy 4.Bb5 Spanyol",
+          "en": "Four Knights — 4.d4! Scotch or 4.Bb5 Spanish"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 19,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 2100000,
+        "note": {
+          "hu": "Centrumvilla célpont — 4.Nxe5! Nxe5 5.d4!",
+          "en": "Center Fork target — 4.Nxe5! Nxe5 5.d4!"
+        }
+      },
+      {
+        "san": "Bb4",
+        "uci": "f8b4",
+        "pct": 7,
+        "whiteWinPct": 52,
+        "drawPct": 5,
+        "blackWinPct": 43,
+        "games": 780000,
+        "note": {
+          "hu": "Háromhuszár — 4.Nd5! vagy 4.Bb5",
+          "en": "Three Knights — 4.Nd5! or 4.Bb5"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 6,
+        "whiteWinPct": 54,
+        "drawPct": 5,
+        "blackWinPct": 41,
+        "games": 670000,
+        "note": {
+          "hu": "Passzív — 4.d4! azonnali térelőny",
+          "en": "Passive — 4.d4! instant space"
+        }
+      },
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 3,
+        "whiteWinPct": 53,
+        "drawPct": 5,
+        "blackWinPct": 42,
+        "games": 330000,
+        "note": {
+          "hu": "Steinitz fianchetto — 4.d4! exd4 5.Nd5!",
+          "en": "Steinitz fianchetto — 4.d4! exd4 5.Nd5!"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 74,
+        "whiteWinPct": 51,
+        "drawPct": 6,
+        "blackWinPct": 43,
+        "games": 8400000,
+        "note": {
+          "hu": "Skót (4.d4) / Spanyol (4.Bb5) főcsata",
+          "en": "Scotch (4.d4) / Spanish (4.Bb5) main battle"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 11,
+        "whiteWinPct": 55,
+        "drawPct": 5,
+        "blackWinPct": 40,
+        "games": 1250000,
+        "note": {
+          "hu": "4.Nxe5! centrumvilla továbbra is erős",
+          "en": "4.Nxe5! Center Fork still punishes"
+        }
+      },
+      {
+        "san": "Bb4",
+        "uci": "f8b4",
+        "pct": 6,
+        "whiteWinPct": 52,
+        "drawPct": 6,
+        "blackWinPct": 42,
+        "games": 680000,
+        "note": {
+          "hu": "Winawer/Háromhuszár — 4.Nd5!",
+          "en": "Three Knights — 4.Nd5!"
+        }
+      },
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 4,
+        "whiteWinPct": 53,
+        "drawPct": 6,
+        "blackWinPct": 41,
+        "games": 450000,
+        "note": {
+          "hu": "Steinitz-védelem — 4.d4! erős nyomás",
+          "en": "Steinitz Defense — 4.d4! strong pressure"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 3,
+        "whiteWinPct": 54,
+        "drawPct": 6,
+        "blackWinPct": 40,
+        "games": 340000,
+        "note": {
+          "hu": "4.d4! + 5.Bb5!",
+          "en": "4.d4! + 5.Bb5!"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 81,
+        "whiteWinPct": 50,
+        "drawPct": 9,
+        "blackWinPct": 41,
+        "games": 4900000,
+        "note": {
+          "hu": "4.d4 Bb4 5.Nxc6 és 4.Bb5 Bb4/Nd4 elmélet",
+          "en": "4.d4 Bb4 5.Nxc6 & 4.Bb5 Bb4/Nd4 theory"
+        }
+      },
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 6,
+        "whiteWinPct": 52,
+        "drawPct": 8,
+        "blackWinPct": 40,
+        "games": 360000,
+        "note": {
+          "hu": "Steinitz 3...g6 — 4.d4 exd4 5.Nd5!",
+          "en": "Steinitz 3...g6 — 4.d4 exd4 5.Nd5!"
+        }
+      },
+      {
+        "san": "Bb4",
+        "uci": "f8b4",
+        "pct": 5,
+        "whiteWinPct": 51,
+        "drawPct": 9,
+        "blackWinPct": 40,
+        "games": 300000,
+        "note": {
+          "hu": "4.Nd5! Nf6 5.Nxb4 Nxb4 6.Nxe5",
+          "en": "4.Nd5! Nf6 5.Nxb4 Nxb4 6.Nxe5"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 4,
+        "whiteWinPct": 55,
+        "drawPct": 7,
+        "blackWinPct": 38,
+        "games": 240000,
+        "note": {
+          "hu": "4.Nxe5! tiszta előny",
+          "en": "4.Nxe5! clean edge"
+        }
+      },
+      {
+        "san": "f5",
+        "uci": "f7f5",
+        "pct": 2,
+        "whiteWinPct": 54,
+        "drawPct": 7,
+        "blackWinPct": 39,
+        "games": 120000,
+        "note": {
+          "hu": "Éles ellencsel — 4.d4! fxe4 5.Nxe5!",
+          "en": "Sharp gambit — 4.d4! fxe4 5.Nxe5!"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 84,
+        "whiteWinPct": 34,
+        "drawPct": 44,
+        "blackWinPct": 22,
+        "games": 68000,
+        "note": {
+          "hu": "Skót Négyhuszár 4.d4 & Spanyol 4.Bb5",
+          "en": "Scotch Four Knights 4.d4 & Spanish 4.Bb5"
+        }
+      },
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 7,
+        "whiteWinPct": 38,
+        "drawPct": 39,
+        "blackWinPct": 23,
+        "games": 5600,
+        "note": {
+          "hu": "Steinitz-védelem — 4.d4!",
+          "en": "Steinitz Defense — 4.d4!"
+        }
+      },
+      {
+        "san": "Bb4",
+        "uci": "f8b4",
+        "pct": 4,
+        "whiteWinPct": 36,
+        "drawPct": 42,
+        "blackWinPct": 22,
+        "games": 3200,
+        "note": {
+          "hu": "Háromhuszár — 4.Nd5! vagy 4.Bb5",
+          "en": "Three Knights — 4.Nd5! or 4.Bb5"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 3,
+        "whiteWinPct": 41,
+        "drawPct": 38,
+        "blackWinPct": 21,
+        "games": 2400,
+        "note": {
+          "hu": "4.Nxe5! centrumvilla",
+          "en": "4.Nxe5! Center Fork Trick"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 1,
+        "whiteWinPct": 40,
+        "drawPct": 39,
+        "blackWinPct": 21,
+        "games": 820,
+        "note": {
+          "hu": "4.d4! erős központ",
+          "en": "4.d4! strong center"
+        }
+      }
+    ]
+  }
+}

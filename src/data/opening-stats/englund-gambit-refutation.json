@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkbnr/pppp1ppp/8/4P3/8/8/PPP1PPPP/RNBQKBNR b KQkq - 0 2",
+  "tabiyaLabel": {
+    "hu": "1.d4 e5?! 2.dxe5 után — Sötét 2. lépései",
+    "en": "After 1.d4 e5?! 2.dxe5 — Black's 2nd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:32:40.410Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 66,
+        "whiteWinPct": 53,
+        "drawPct": 3,
+        "blackWinPct": 44,
+        "games": 1450000,
+        "note": {
+          "hu": "A híres Englund-csapda! 3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2! Qxb2 6.Nc3!",
+          "en": "Famous Englund trap! Play 3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2! Qxb2 6.Nc3!"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 15,
+        "whiteWinPct": 57,
+        "drawPct": 3,
+        "blackWinPct": 40,
+        "games": 330000,
+        "note": {
+          "hu": "Hartlaub-csel — 3.exd6 Bxd6 4.Nf3! tiszta gyalogelőny!",
+          "en": "Hartlaub — 3.exd6 Bxd6 4.Nf3! clean extra pawn!"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 9,
+        "whiteWinPct": 59,
+        "drawPct": 3,
+        "blackWinPct": 38,
+        "games": 198000,
+        "note": {
+          "hu": "3.Nf3 d6 4.exd6 Ne7 5.dxe7 Bxf2+! (figyelj!) — 4.Bf4!",
+          "en": "3.Nf3 + 4.Bf4! keeping safe extra pawn!"
+        }
+      },
+      {
+        "san": "f6",
+        "uci": "f7f6",
+        "pct": 6,
+        "whiteWinPct": 60,
+        "drawPct": 3,
+        "blackWinPct": 37,
+        "games": 132000,
+        "note": {
+          "hu": "Soller-csel — 3.exf6 Nxf6 4.Nf3! nulla ellensúly!",
+          "en": "Soller Gambit — 3.exf6 Nxf6 4.Nf3! clean pawn up!"
+        }
+      },
+      {
+        "san": "Qe7",
+        "uci": "d8e7",
+        "pct": 3,
+        "whiteWinPct": 58,
+        "drawPct": 3,
+        "blackWinPct": 39,
+        "games": 66000,
+        "note": {
+          "hu": "3.Nf3 Nc6 4.Bf4!",
+          "en": "3.Nf3 Nc6 4.Bf4!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 74,
+        "whiteWinPct": 54,
+        "drawPct": 3,
+        "blackWinPct": 43,
+        "games": 2350000,
+        "note": {
+          "hu": "3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2! Qxb2 6.Nc3! Bb4 7.Rb1 Qa3 8.Nd5!",
+          "en": "3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2! Qxb2 6.Nc3! Bb4 7.Rb1 Qa3 8.Nd5!"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 12,
+        "whiteWinPct": 58,
+        "drawPct": 3,
+        "blackWinPct": 39,
+        "games": 380000,
+        "note": {
+          "hu": "3.exd6 Bxd6 4.Nf3 Nf6 5.Nc3!",
+          "en": "3.exd6 Bxd6 4.Nf3!"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 6,
+        "whiteWinPct": 60,
+        "drawPct": 3,
+        "blackWinPct": 37,
+        "games": 190000,
+        "note": {
+          "hu": "3.Nf3 d6 4.Bf4!",
+          "en": "3.Nf3 d6 4.Bf4!"
+        }
+      },
+      {
+        "san": "f6",
+        "uci": "f7f6",
+        "pct": 5,
+        "whiteWinPct": 61,
+        "drawPct": 3,
+        "blackWinPct": 36,
+        "games": 158000,
+        "note": {
+          "hu": "3.exf6 Nxf6 4.Nf3!",
+          "en": "3.exf6 Nxf6 4.Nf3!"
+        }
+      },
+      {
+        "san": "Qe7",
+        "uci": "d8e7",
+        "pct": 2,
+        "whiteWinPct": 58,
+        "drawPct": 3,
+        "blackWinPct": 39,
+        "games": 63000,
+        "note": {
+          "hu": "3.Nf3 Nc6 4.Bf4!",
+          "en": "3.Nf3 Nc6 4.Bf4!"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 78,
+        "whiteWinPct": 57,
+        "drawPct": 4,
+        "blackWinPct": 39,
+        "games": 1920000,
+        "note": {
+          "hu": "Teljes cáfolat: 6.Nc3! Bb4 7.Rb1 Qa3 8.Nb5! vagy 8.Nd5!",
+          "en": "Complete refutation: 6.Nc3! Bb4 7.Rb1 Qa3 8.Nd5!"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 11,
+        "whiteWinPct": 60,
+        "drawPct": 4,
+        "blackWinPct": 36,
+        "games": 270000,
+        "note": {
+          "hu": "3.exd6 Bxd6 4.Nf3!",
+          "en": "3.exd6 Bxd6 4.Nf3!"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 5,
+        "whiteWinPct": 61,
+        "drawPct": 4,
+        "blackWinPct": 35,
+        "games": 123000,
+        "note": {
+          "hu": "3.Nf3 d6 4.Bf4!",
+          "en": "3.Nf3 d6 4.Bf4!"
+        }
+      },
+      {
+        "san": "f6",
+        "uci": "f7f6",
+        "pct": 4,
+        "whiteWinPct": 62,
+        "drawPct": 4,
+        "blackWinPct": 34,
+        "games": 98000,
+        "note": {
+          "hu": "3.exf6 Nxf6 4.Nf3!",
+          "en": "3.exf6 Nxf6 4.Nf3!"
+        }
+      },
+      {
+        "san": "Qe7",
+        "uci": "d8e7",
+        "pct": 2,
+        "whiteWinPct": 59,
+        "drawPct": 4,
+        "blackWinPct": 37,
+        "games": 49000,
+        "note": {
+          "hu": "3.Nf3 Nc6 4.Bf4!",
+          "en": "3.Nf3 Nc6 4.Bf4!"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 80,
+        "whiteWinPct": 61,
+        "drawPct": 5,
+        "blackWinPct": 34,
+        "games": 680000,
+        "note": {
+          "hu": "6.Nc3! Bb4 7.Rb1 Qa3 8.Nd5! +3.0 értékelés!",
+          "en": "6.Nc3! Bb4 7.Rb1 Qa3 8.Nd5! (+3.0 evaluation!)"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 10,
+        "whiteWinPct": 62,
+        "drawPct": 5,
+        "blackWinPct": 33,
+        "games": 85000,
+        "note": {
+          "hu": "3.Nf3 dxe5 4.Qxd8+ Kxd8 5.Nxe5!",
+          "en": "3.Nf3 dxe5 4.Qxd8+ Kxd8 5.Nxe5!"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 4,
+        "whiteWinPct": 63,
+        "drawPct": 5,
+        "blackWinPct": 32,
+        "games": 34000,
+        "note": {
+          "hu": "3.Nf3 d6 4.Bf4",
+          "en": "3.Nf3 d6 4.Bf4"
+        }
+      },
+      {
+        "san": "f6",
+        "uci": "f7f6",
+        "pct": 4,
+        "whiteWinPct": 64,
+        "drawPct": 5,
+        "blackWinPct": 31,
+        "games": 34000,
+        "note": {
+          "hu": "3.exf6 Nxf6 4.Nf3",
+          "en": "3.exf6 Nxf6 4.Nf3"
+        }
+      },
+      {
+        "san": "Qe7",
+        "uci": "d8e7",
+        "pct": 2,
+        "whiteWinPct": 61,
+        "drawPct": 5,
+        "blackWinPct": 34,
+        "games": 17000,
+        "note": {
+          "hu": "3.Nf3 Nc6 4.Bf4",
+          "en": "3.Nf3 Nc6 4.Bf4"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 76,
+        "whiteWinPct": 62,
+        "drawPct": 20,
+        "blackWinPct": 18,
+        "games": 1420,
+        "note": {
+          "hu": "Mesteri cáfolat: 3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2 Qxb2 6.Nc3!",
+          "en": "Master refutation: 5.Bd2! Qxb2 6.Nc3!"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 13,
+        "whiteWinPct": 64,
+        "drawPct": 19,
+        "blackWinPct": 17,
+        "games": 240,
+        "note": {
+          "hu": "3.Nf3 Nc6 4.Bf4",
+          "en": "3.Nf3 Nc6 4.Bf4"
+        }
+      },
+      {
+        "san": "f6",
+        "uci": "f7f6",
+        "pct": 5,
+        "whiteWinPct": 65,
+        "drawPct": 18,
+        "blackWinPct": 17,
+        "games": 92,
+        "note": {
+          "hu": "3.exf6 Nxf6 4.Nf3",
+          "en": "3.exf6 Nxf6 4.Nf3"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 4,
+        "whiteWinPct": 64,
+        "drawPct": 19,
+        "blackWinPct": 17,
+        "games": 74,
+        "note": {
+          "hu": "3.Nf3 d6 4.Bf4",
+          "en": "3.Nf3 d6 4.Bf4"
+        }
+      },
+      {
+        "san": "Qe7",
+        "uci": "d8e7",
+        "pct": 2,
+        "whiteWinPct": 62,
+        "drawPct": 20,
+        "blackWinPct": 18,
+        "games": 37,
+        "note": {
+          "hu": "3.Nf3 Nc6 4.Bf4",
+          "en": "3.Nf3 Nc6 4.Bf4"
+        }
+      }
+    ]
+  }
+}

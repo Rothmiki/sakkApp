@@ -1,0 +1,2353 @@
+{
+  "slug": "jobava-london",
+  "masterclassTier": "golden-12",
+  "overviewHu": "A Jobava London (1.d4 d5 2.Nc3 Nf6 3.Bf4!) a klasszikus Londoni rendszer robbanékony, harcias unokatestvére — Baadur Jobava, Rapport Richárd és Hans Niemann kedvenc fegyvere! Az 1. lépéstől taktikai feszültséget teremt (Nb5–Nc7+ villa!), 3...Bf5 ellen a 4.f3–5.g4–6.h4! buldózerrel támad, 3...g6 ellen Bh6 + h4–h5-tel mattol, és 3...c5 ellen villámgyors nyílt e-vonalas játékot ad!",
+  "keyIdeasHu": [
+    "A 2.Nc3 + 3.Bf4 kettős azonnal 4.Nb5! (és 5.Nxc7+ király-bástya villa!) csapdával fenyeget — 3...Nc6?? és 3...e6?! azonnal bajba kerül!",
+    "3...Bf5 ellen a 4.f3! + 5.g4! + 6.h4! buldózer sarokba űzi Sötét futóját és halálos ellentétes sáncos támadást indít.",
+    "3...c5! fővonal ellen 4.e3 cxd4 5.exd4 a6 6.Nf3 Nc6 7.Ne5! nyílt e-vonalat és domináns központi támaszpontot ad.",
+    "3...g6 (Grünfeld/KID) ellen Qd2 + Bh6 + h4–h5 + O-O-O lerombolja Sötét királyszárnyát.",
+    "Ha Sötét 1...Nf6 2.Nc3 g6-tal kihagyja a ...d5-öt, azonnal 3.e4!-gyel elfoglalod a teljes centrumot!"
+  ],
+  "commonTrapsHu": [
+    "CSAPDA (ÁLLÍTSD!): 1.d4 d5 2.Nc3 Nf6 3.Bf4 Nc6?? 4.Nb5! azonnal megnyeri a c7 mezőt (bástyavilla!) vagy szétveri Sötét állását!",
+    "CSAPDA (ÁLLÍTSD!): 3...c5 4.e3 Qb6?! ellen SOHA ne hátrálj — 5.Nb5! mérgezi a b2 gyalogot (5...Qxb2?? 6.Nc7+ bástyát nyer!).",
+    "CSAPDA (1800+!): 3...c5 4.e3 Nc6 5.Nb5 e5! 6.Bxe5 Nxe5 7.dxe5 Ne4 után 8.Qxd5!! (mert 8...Qxd5?? 9.Nc7+! vezérvilla!) két tiszta gyalogot nyer!"
+  ],
+  "pawnStructureHu": "Három fő struktúra: a Jobava f3–g4–h4 bajonett-támadás, a 3...c5 utáni nyílt e-vonalas Ne5 szerkezet és az Anti-Grünfeld Bh6 + h4–h5 sötétmezős roham.",
+  "lines": [
+    {
+      "id": "job-600-nc6-fork-trap",
+      "name": "Trap: 3...Nc6?? 4.Nb5! Instant c7 Fork!",
+      "nameHu": "Csapda: 3...Nc6?? 4.Nb5! Azonnali c7 villa!",
+      "subtitle": "The #1 Jobava London instant kill below 1400 Elo — win a rook on move 5!",
+      "subtitleHu": "Az 1. számú Jobava London villámgyőzelem 1400 Élő alatt — bástyanyerés az 5. lépésben!",
+      "difficulty": "Beginner",
+      "eloTier": "600–1000",
+      "chapterType": "trap",
+      "planSummary": "The whole point of 2.Nc3 + 3.Bf4 is threatening 4.Nb5! attacking c7! Whenever beginners autopilot 3...Nc6??, slam 4.Nb5! — Black CANNOT stop 5.Nxc7+ forking King and Rook!",
+      "planSummaryHu": "A 2.Nc3 + 3.Bf4 lényege a 4.Nb5! c7-fenyegetés! Ha amatőrök gépiesen 3...Nc6??-ot lépnek, a 4.Nb5! után Sötét képtelen megvédeni c7-et — bástyát nyersz az 5. lépésben!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "Stake a claim in the center.",
+          "commentHu": "Elfoglalod a centrumot."
+        },
+        {
+          "san": "d5",
+          "comment": "Black replies symmetrically.",
+          "commentHu": "Sötét szimmetrikusan válaszol."
+        },
+        {
+          "san": "Nc3",
+          "comment": "THE JOBAVA LONDON! Eyes e4 and prepares the deadly Nb5 jump!",
+          "commentHu": "A JOBAVA LONDON! Figyeli e4-et és előkészíti a halálos Nb5 ugrást!",
+          "badge": "key"
+        },
+        {
+          "san": "Nf6",
+          "comment": "Natural developing move.",
+          "commentHu": "Természetes fejlesztés."
+        },
+        {
+          "san": "Bf4",
+          "comment": "Combine Bf4 with Nc3 to double-team the vulnerable c7 square!",
+          "commentHu": "A Bf4 + Nc3 kettős azonnal célba veszi a védtelen c7 mezőt!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "c3",
+              "dest": "b5",
+              "brush": "red"
+            },
+            {
+              "orig": "f4",
+              "dest": "c7",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "Nc6",
+          "comment": "BLUNDER! Very common below 1300 Elo — leaves c7 completely defenseless!",
+          "commentHu": "SÚLYOS HIBA! Rendkívül gyakori 1300 Élő alatt — teljesen védtelenül hagyja c7-et!",
+          "badge": "mistake"
+        },
+        {
+          "san": "Nb5",
+          "comment": "BOOM!! Threatens Nxc7+ forking King and Rook — Black has ZERO good defense!",
+          "commentHu": "BUMM!! Nxc7+ király-bástya villával fenyeget — Sötétnek nincs jó védelme!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "b5",
+              "dest": "c7",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "e5",
+          "comment": "Black's desperate attempt to block the f4 bishop's diagonal...",
+          "commentHu": "Sötét kétségbeesetten próbálja elzárni az f4 futó átlóját..."
+        },
+        {
+          "san": "dxe5",
+          "comment": "Grab the pawn with tempo on the f6 knight!",
+          "commentHu": "Ingyen gyalog tempóval az f6 huszár ellen!",
+          "badge": "key"
+        },
+        {
+          "san": "Nh5",
+          "comment": "Black attacks your bishop.",
+          "commentHu": "Sötét megtámadja a futót."
+        },
+        {
+          "san": "e3",
+          "comment": "Defends f4 indirectly and threatens Qxh5! White is already crushing!",
+          "commentHu": "Védett centrum, extra gyalog és Qxh5 fenyegetés — nyerő állás a 6. lépésben!"
+        }
+      ]
+    },
+    {
+      "id": "job-600-e6-bd6",
+      "name": "Trap: 3...e6?! 4.Nb5! Bd6 (Wreck Black's Structure!)",
+      "nameHu": "Csapda: 3...e6?! 4.Nb5! Bd6 (Gyalogszerkezet szétverése!)",
+      "subtitle": "Claim the Bishop Pair and cripple Black's pawns by move 5!",
+      "subtitleHu": "Szerezd meg a futópárt és rontsd el Sötét gyalogjait már az 5. lépésben!",
+      "difficulty": "Beginner",
+      "eloTier": "600–1000",
+      "chapterType": "trap",
+      "planSummary": "When Black plays 3...e6?!, leap 4.Nb5! If they defend c7 with 4...Bd6, trade 5.Nxd6+ cxd6 6.e3! — you keep two bishops, zero weaknesses, and crush Black's doubled d-pawns!",
+      "planSummaryHu": "Ha Sötét 3...e6?!-ot lép, ugorj be 4.Nb5!-tel! Ha 4...Bd6-tal védi c7-et, 5.Nxd6+ cxd6 6.e3! után tied a futópár és Sötét kettős d-gyalogjai!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "d5",
+          "comment": "1...d5",
+          "commentHu": "1...d5"
+        },
+        {
+          "san": "Nc3",
+          "comment": "Jobava London.",
+          "commentHu": "Jobava London."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Black develops.",
+          "commentHu": "Sötét fejlődik."
+        },
+        {
+          "san": "Bf4",
+          "comment": "Threatening Nb5–c7!",
+          "commentHu": "Nb5–c7 fenyegetéssel!"
+        },
+        {
+          "san": "e6",
+          "comment": "Super common club move — allows 4.Nb5! immediately!",
+          "commentHu": "Nagyon gyakori klublépés — azonnal beengedi a 4.Nb5!-öt!"
+        },
+        {
+          "san": "Nb5",
+          "comment": "STRIKE IMMEDIATELY! Attack c7 with two pieces!",
+          "commentHu": "CSAPJ LE AZONNAL! Két figurával támadod c7-et!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "b5",
+              "dest": "c7",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "Bd6",
+          "comment": "Black blocks the f4–c7 diagonal.",
+          "commentHu": "Sötét elzárja az f4–c7 átlót."
+        },
+        {
+          "san": "Nxd6+",
+          "comment": "CLAIM THE BISHOP PAIR! Forces ugly doubled d-pawns!",
+          "commentHu": "SZEREZD MEG A FUTÓPÁRT! Csúnya kettős d-gyalogokra kényszeríted Sötétet!",
+          "badge": "key"
+        },
+        {
+          "san": "cxd6",
+          "comment": "Black's queenside pawns are fractured.",
+          "commentHu": "Sötét gyalogszerkezete megtört."
+        },
+        {
+          "san": "e3",
+          "comment": "Smooth development (Nf3, Bd3, O-O) with a permanent Bishop Pair advantage!",
+          "commentHu": "Gördülékeny fejlődés (Nf3, Bd3, O-O) tartós futópár-előnnyel!"
+        }
+      ]
+    },
+    {
+      "id": "job-600-e6-na6",
+      "name": "vs 3...e6 4.Nb5 Na6 (Punishing the Rim Knight!)",
+      "nameHu": "3...e6 4.Nb5 Na6 ellen (A szélső huszár megbüntetése!)",
+      "subtitle": "When Black ties their own knight to a6 — dominate the whole board!",
+      "subtitleHu": "Ha Sötét az a6 mezőre kényszeríti a huszárját — urald az egész táblát!",
+      "difficulty": "Beginner",
+      "eloTier": "600–1000",
+      "chapterType": "response",
+      "planSummary": "If Black defends c7 with 4...Na6, their knight is miserable on the rim! Play 5.e3 Be7 6.Nf3 O-O 7.Nc3! (or 7.Be2) — Black wasted two tempi while you developed smoothly!",
+      "planSummaryHu": "Ha Sötét 4...Na6-tal védi c7-et, a huszárja csúnyán áll a tábla szélén! Játssz 5.e3, 6.Nf3, majd a c3-a3-Bd3 felállással kényelmes előnyt szerzel!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "d5",
+          "comment": "1...d5",
+          "commentHu": "1...d5"
+        },
+        {
+          "san": "Nc3",
+          "comment": "Jobava London.",
+          "commentHu": "Jobava London."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Black develops.",
+          "commentHu": "Sötét fejlődik."
+        },
+        {
+          "san": "Bf4",
+          "comment": "Eyeing c7.",
+          "commentHu": "Célkeresztben c7."
+        },
+        {
+          "san": "e6",
+          "comment": "Black develops quietly.",
+          "commentHu": "Sötét nyugodtan lép."
+        },
+        {
+          "san": "Nb5",
+          "comment": "Force an awkward concession!",
+          "commentHu": "Kellemetlen védekezésre kényszeríted Sötétet!",
+          "badge": "key"
+        },
+        {
+          "san": "Na6",
+          "comment": "A knight on the rim is dim — forced to babysit c7!",
+          "commentHu": "A huszár a tábla szélére kényszerült c7 védelmére!"
+        },
+        {
+          "san": "e3",
+          "comment": "Solidify d4 and prepare Bxa6! if Black ever relaxes!",
+          "commentHu": "Megerősíted d4-et és előkészíted a Bxa6! fenyegetést!",
+          "badge": "idea"
+        },
+        {
+          "san": "Be7",
+          "comment": "Black prepares castling.",
+          "commentHu": "Sötét sáncra készül."
+        },
+        {
+          "san": "Nf3",
+          "comment": "Next come c3/Ne5 or h3 + Bd3 — White has all the space and easy play!",
+          "commentHu": "Következik Ne5 és Bd3 — Világosnak hatalmas tere és könnyű játéka van!"
+        }
+      ]
+    },
+    {
+      "id": "job-1000-a6-g4",
+      "name": "vs 3...a6 Prophylaxis: Jobava's Wild 5.g4! Bayonet",
+      "nameHu": "3...a6 profilaxis ellen: Jobava vad 5.g4! rohama",
+      "subtitle": "When Black wastes move 3 on ...a6, launch an instant kingside pawn storm!",
+      "subtitleHu": "Ha Sötét a 3. lépést ...a6-ra költi, indíts azonnali királyszárnyi gyalogrohamot!",
+      "difficulty": "Beginner",
+      "eloTier": "1000–1400",
+      "chapterType": "mainline",
+      "planSummary": "Many opponents play 3...a6 to stop Nb5 — punish their slow move by developing 4.e3 e6 and slamming 5.g4!! threatening g5 + h4 + Qf3 + O-O-O!",
+      "planSummaryHu": "Sokan 3...a6-tal állítják meg a Nb5-öt — büntesd meg a lassú szélső lépést 4.e3 e6 5.g4!! azonnali királyszárnyi rohammal!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "d5",
+          "comment": "1...d5",
+          "commentHu": "1...d5"
+        },
+        {
+          "san": "Nc3",
+          "comment": "Jobava London.",
+          "commentHu": "Jobava London."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Black develops.",
+          "commentHu": "Sötét fejlődik."
+        },
+        {
+          "san": "Bf4",
+          "comment": "Threatening Nb5.",
+          "commentHu": "Nb5 fenyegetéssel."
+        },
+        {
+          "san": "a6",
+          "comment": "Black stops Nb5, spending a precious tempo on the wing.",
+          "commentHu": "Sötét megállítja a Nb5-öt, de tempót költ a szélen."
+        },
+        {
+          "san": "e3",
+          "comment": "Solidify d4 and open the f1 bishop.",
+          "commentHu": "Megerősíted d4-et."
+        },
+        {
+          "san": "e6",
+          "comment": "Black prepares ...c5 or ...Bd6.",
+          "commentHu": "Sötét ...c5-re vagy ...Bd6-ra készül."
+        },
+        {
+          "san": "g4",
+          "comment": "JOBAVA'S SIGNATURE BAYONET!! Grab massive kingside space and threaten g5 kicking the f6 knight!",
+          "commentHu": "JOBAVA VÉDJEGYE!! Óriási királyszárnyi térelőny és g5! fenyegetés az f6 huszár ellen!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "g4",
+              "dest": "g5",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "Bd6",
+          "comment": "Black tries to trade bishops.",
+          "commentHu": "Sötét futócserét kínál."
+        },
+        {
+          "san": "Qf3",
+          "comment": "Defends f4 and prepares O-O-O + h4 + g5 — total attacking fun!",
+          "commentHu": "Védi f4-et és előkészíti az O-O-O + h4 + g5 rohamot!"
+        }
+      ]
+    },
+    {
+      "id": "job-1000-bf5-f3-g4",
+      "name": "vs 3...Bf5: The 4.f3! + 5.g4! + 6.h4! Kingside Bulldozer",
+      "nameHu": "3...Bf5 ellen: A 4.f3! + 5.g4! + 6.h4! királyszárnyi buldózer",
+      "subtitle": "Chasing Black's f5 bishop relentlessly and seizing huge kingside space!",
+      "subtitleHu": "Sötét f5 futójának könyörtelen üldözése és hatalmas királyszárnyi térelőny!",
+      "difficulty": "Intermediate",
+      "eloTier": "1000–1400",
+      "chapterType": "mainline",
+      "planSummary": "Meet 3...Bf5 with 4.f3! e6 5.g4! Bg6 6.h4! h6 7.e3 — you chase Black's bishop into a tiny corner while preparing Bd3, Nge2, Qd2, O-O-O, and g5!",
+      "planSummaryHu": "3...Bf5 ellen a 4.f3! e6 5.g4! Bg6 6.h4! h6 7.e3 buldózerrel sarokba szorítod Sötét futóját, majd Bd3, Nge2, O-O-O és g5!-tel áttörsz!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "d5",
+          "comment": "1...d5",
+          "commentHu": "1...d5"
+        },
+        {
+          "san": "Nc3",
+          "comment": "Jobava London.",
+          "commentHu": "Jobava London."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Black develops.",
+          "commentHu": "Sötét fejlődik."
+        },
+        {
+          "san": "Bf4",
+          "comment": "Jobava setup.",
+          "commentHu": "Jobava felállás."
+        },
+        {
+          "san": "Bf5",
+          "comment": "Black develops actively and eyes c2.",
+          "commentHu": "Sötét aktívan kihozza a futóját."
+        },
+        {
+          "san": "f3",
+          "comment": "THE GOLDEN JOBAVA MOVE! Stops ...Ne4 and prepares BOTH e4! AND g4!",
+          "commentHu": "A JOBAVA ARANYLÉPÉSE! Megállítja ...Ne4-et, és egyszerre készíti elő e4!-et és g4!-et!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "g2",
+              "dest": "g4",
+              "brush": "red"
+            },
+            {
+              "orig": "e2",
+              "dest": "e4",
+              "brush": "green"
+            }
+          ]
+        },
+        {
+          "san": "e6",
+          "comment": "Black stops e4.",
+          "commentHu": "Sötét megállítja e4-et."
+        },
+        {
+          "san": "g4",
+          "comment": "LAUNCH THE BULLDOZER! Kick the f5 bishop immediately!",
+          "commentHu": "INDUL A BULDÓZER! Azonnal űzd el az f5 futót!",
+          "badge": "key"
+        },
+        {
+          "san": "Bg6",
+          "comment": "Forced retreat.",
+          "commentHu": "Kényszerű visszavonulás."
+        },
+        {
+          "san": "h4",
+          "comment": "Threaten 7.h5 trapping the bishop!",
+          "commentHu": "7.h5-tel fenyegeti a futó bezárását!",
+          "badge": "key"
+        },
+        {
+          "san": "h6",
+          "comment": "Black creates an escape square on h7.",
+          "commentHu": "Sötét megnyitja a h7 búvóhelyet."
+        },
+        {
+          "san": "e3",
+          "comment": "Next come Bd3, Nge2, Qd2, O-O-O, and g5 smashing open the h-file!",
+          "commentHu": "Jön Bd3, Nge2, Qd2, O-O-O és g5 — a királyszárnyi támadás elsöprő!"
+        }
+      ]
+    },
+    {
+      "id": "job-1000-c6-slav",
+      "name": "vs 3...c6 Slav Setup (e3, f3, g4 & h4!)",
+      "nameHu": "3...c6 Szláv felállás ellen (e3, f3, g4 és h4!)",
+      "subtitle": "Turning Black's solid ...c6 wall into a target for a kingside storm!",
+      "subtitleHu": "Hogyan törd át Sötét szilárd ...c6 falát királyszárnyi rohammal!",
+      "difficulty": "Intermediate",
+      "eloTier": "1000–1400",
+      "chapterType": "response",
+      "planSummary": "When Black guards c7 with 3...c6, Nb5 isn't a threat — so switch instantly to the f3 + g4 + h4 + Bd3 + Nge2 kingside assault!",
+      "planSummaryHu": "Ha Sötét 3...c6-tal védi c7-et, azonnal válts át a f3 + g4 + h4 + Bd3 + Nge2 királyszárnyi rohamra!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "d5",
+          "comment": "1...d5",
+          "commentHu": "1...d5"
+        },
+        {
+          "san": "Nc3",
+          "comment": "Jobava London.",
+          "commentHu": "Jobava London."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Black develops.",
+          "commentHu": "Sötét fejlődik."
+        },
+        {
+          "san": "Bf4",
+          "comment": "Jobava bishop.",
+          "commentHu": "Jobava futó."
+        },
+        {
+          "san": "c6",
+          "comment": "Black defends c7 and d5 solidly.",
+          "commentHu": "Sötét szilárdan védi c7-et és d5-öt."
+        },
+        {
+          "san": "e3",
+          "comment": "Stay flexible and open the f1 bishop.",
+          "commentHu": "Rugalmas fejlődés."
+        },
+        {
+          "san": "Bf5",
+          "comment": "Black frees the c8 bishop.",
+          "commentHu": "Sötét kihozza a c8 futót."
+        },
+        {
+          "san": "f3",
+          "comment": "Launch the signature f3–g4–h4 expansion!",
+          "commentHu": "Elindítod a védjegynek számító f3–g4–h4 rohamot!",
+          "badge": "key"
+        },
+        {
+          "san": "e6",
+          "comment": "Black solidifies.",
+          "commentHu": "Sötét stabilizál."
+        },
+        {
+          "san": "g4",
+          "comment": "Gain space with tempo on f5!",
+          "commentHu": "Térnyerés tempóval az f5 futón!"
+        },
+        {
+          "san": "Bg6",
+          "comment": "Black drops back.",
+          "commentHu": "Sötét visszavonul."
+        },
+        {
+          "san": "h4",
+          "comment": "Threatening h5! Next come Bd3, Nge2, Qd2, and O-O-O!",
+          "commentHu": "h5! fenyegetés — utána Bd3, Nge2, Qd2 és O-O-O!"
+        }
+      ]
+    },
+    {
+      "id": "job-1000-nf6-g6-e4",
+      "name": "vs 1...Nf6 2.Nc3 g6 (Instant 3.e4! Pirc-Jobava Crush!)",
+      "nameHu": "1...Nf6 2.Nc3 g6 ellen (Azonnali 3.e4! Pirc–Jobava csapás!)",
+      "subtitle": "When Black skips ...d5, seize the FULL e4+d4 center immediately!",
+      "subtitleHu": "Ha Sötét kihagyja a ...d5-öt, foglald el azonnal a TELJES e4+d4 centrumot!",
+      "difficulty": "Beginner",
+      "eloTier": "1000–1400",
+      "chapterType": "response",
+      "planSummary": "One of the biggest perks of 2.Nc3: if Black replies 1...Nf6 2.Nc3 g6?!, you immediately play 3.e4! d6 4.Bf4! Bg7 5.Qd2 O-O 6.O-O-O + Bh6!",
+      "planSummaryHu": "A 2.Nc3 egyik legnagyobb előnye: ha Sötét 1...Nf6 2.Nc3 g6?!-tal válaszol, azonnal 3.e4! d6 4.Bf4! Bg7 5.Qd2 + Bh6 + O-O-O elsöprő támadást kapsz!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "Nf6",
+          "comment": "Black's Indian move order.",
+          "commentHu": "Sötét indiai lépéssorrendje."
+        },
+        {
+          "san": "Nc3",
+          "comment": "Jobava move order — threatens 3.e4!",
+          "commentHu": "Jobava sorrend — már 3.e4!-gyel fenyeget!"
+        },
+        {
+          "san": "g6",
+          "comment": "Black goes for a King's Indian without stopping e4!",
+          "commentHu": "Sötét Királyindiait játszik anélkül, hogy megállítaná e4-et!"
+        },
+        {
+          "san": "e4",
+          "comment": "SEIZE THE FULL CENTER! Now Black is trapped in a Pirc Defense against your favorite attack!",
+          "commentHu": "FOGLALD EL A TELJES CENTRUMOT! Sötét beleragadt a Pirc-védelembe a kedvenc támadásod ellen!",
+          "badge": "key",
+          "highlights": [
+            {
+              "square": "d4",
+              "brush": "green"
+            },
+            {
+              "square": "e4",
+              "brush": "green"
+            }
+          ]
+        },
+        {
+          "san": "d6",
+          "comment": "Black prevents e5.",
+          "commentHu": "Sötét megakadályozza e5-öt."
+        },
+        {
+          "san": "Bf4",
+          "comment": "Jobava/150-Attack bishop eyeing h6!",
+          "commentHu": "A 150-es támadó futó már h6-ra néz!"
+        },
+        {
+          "san": "Bg7",
+          "comment": "Fianchetto.",
+          "commentHu": "Fianchetto."
+        },
+        {
+          "san": "Qd2",
+          "comment": "Prepare Bh6, O-O-O, and h4–h5!",
+          "commentHu": "Készül a Bh6, O-O-O és h4–h5!",
+          "badge": "idea"
+        },
+        {
+          "san": "O-O",
+          "comment": "Black castles.",
+          "commentHu": "Sötét sáncol."
+        },
+        {
+          "san": "O-O-O",
+          "comment": "King safe, Bh6 + h4–h5 next — unstoppable attacking machine!",
+          "commentHu": "Király biztonságban, jön Bh6 és h4–h5 — megállíthatatlan támadógépezet!"
+        }
+      ]
+    },
+    {
+      "id": "job-1400-vs-c5-main",
+      "name": "vs 3...c5! Mainline (4.e3 cxd4 5.exd4 a6 6.Nf3 & Ne5!)",
+      "nameHu": "3...c5! fővonal ellen (4.e3 cxd4 5.exd4 a6 6.Nf3 és Ne5!)",
+      "subtitle": "Defeating Black's #1 1400–2000+ antidote with open-file dynamic play",
+      "subtitleHu": "Sötét legerősebb 1400–2000+ ellenszerének kezelése dinamikus e-vonalas játékkal",
+      "difficulty": "Intermediate",
+      "eloTier": "1400–1800",
+      "chapterType": "mainline",
+      "planSummary": "Strong players answer 3.Bf4 with 3...c5! Meet it calmly with 4.e3 cxd4 5.exd4 a6 6.Nf3 Nc6 7.Ne5! — your open e-file, e5 knight, and g4/Bd3 pressure give White a huge initiative!",
+      "planSummaryHu": "Erős játékosok 3...c5!-tel próbálják cáfolni a Jobavát! Válaszolj higgadtan 4.e3 cxd4 5.exd4 a6 6.Nf3 Nc6 7.Ne5!-tel — a nyitott e-vonal és az e5 huszár elsöprő aktivitást ad!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "d5",
+          "comment": "1...d5",
+          "commentHu": "1...d5"
+        },
+        {
+          "san": "Nc3",
+          "comment": "Jobava London.",
+          "commentHu": "Jobava London."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Black develops.",
+          "commentHu": "Sötét fejlődik."
+        },
+        {
+          "san": "Bf4",
+          "comment": "Jobava bishop.",
+          "commentHu": "Jobava futó."
+        },
+        {
+          "san": "c5",
+          "comment": "Black's most principled reply above 1400 Elo — attacks d4 immediately!",
+          "commentHu": "Sötét legkomolyabb válasza 1400 Élő felett — azonnal támadja d4-et!"
+        },
+        {
+          "san": "e3",
+          "comment": "KEEP IT SIMPLE & DEADLY! Notice 4...Nc6?! walks straight into 5.Nb5!!",
+          "commentHu": "EGYSZERŰ ÉS HALÁLOS! Figyeld: 4...Nc6?! egyenesen belesétál az 5.Nb5!! villába!",
+          "badge": "key"
+        },
+        {
+          "san": "cxd4",
+          "comment": "Black trades on d4.",
+          "commentHu": "Sötét cserél d4-en."
+        },
+        {
+          "san": "exd4",
+          "comment": "Open the e-file while keeping c3 free for Nb5!",
+          "commentHu": "Megnyitja az e-vonalat és életben tartja a Nb5 fenyegetést!"
+        },
+        {
+          "san": "a6",
+          "comment": "Black finally stops Nb5.",
+          "commentHu": "Sötét végre megállítja a Nb5-öt."
+        },
+        {
+          "san": "Nf3",
+          "comment": "Heading straight for e5!",
+          "commentHu": "Egyenesen e5-re tart!"
+        },
+        {
+          "san": "Nc6",
+          "comment": "Black develops.",
+          "commentHu": "Sötét huszárt fejleszt."
+        },
+        {
+          "san": "Ne5",
+          "comment": "THE JOBAVA ANCHOR! Dominates the center and prepares g4–h4 or Bd3 + O-O!",
+          "commentHu": "A JOBAVA HORGONY! Uralja a centrumot és előkészíti a g4–h4 vagy Bd3 + O-O támadást!",
+          "badge": "brilliant",
+          "highlights": [
+            {
+              "square": "e5",
+              "brush": "green"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "job-1400-vs-c5-dxc5",
+      "name": "vs 3...c5 4.e3 a6: Sharp 5.dxc5! Pawn Grab!",
+      "nameHu": "3...c5 4.e3 a6 ellen: Éles 5.dxc5! gyalognyerés!",
+      "subtitle": "Snatching c5 and clamping down on the queenside with Na4!",
+      "subtitleHu": "Vidd el a c5 gyalogot és bénítsd meg a vezérszárnyat Na4!-gyel!",
+      "difficulty": "Intermediate",
+      "eloTier": "1400–1800",
+      "chapterType": "mainline",
+      "planSummary": "When Black plays 3...c5 4.e3 a6 (stopping Nb5 before taking on d4), immediately capture 5.dxc5! If Black replies 5...Nc6 or 5...e6, play Na4! + c4 or Nf3 clinging to your advantage!",
+      "planSummaryHu": "Ha Sötét 3...c5 4.e3 a6-ot lép, azonnal üsd le 5.dxc5!-tel! Utána Na4! és Nf3-mal megőrzöd a c5 gyalogot vagy hatalmas sötétmezős kontrollt kapsz!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "d5",
+          "comment": "1...d5",
+          "commentHu": "1...d5"
+        },
+        {
+          "san": "Nc3",
+          "comment": "Jobava London.",
+          "commentHu": "Jobava London."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Black develops.",
+          "commentHu": "Sötét fejlődik."
+        },
+        {
+          "san": "Bf4",
+          "comment": "Jobava setup.",
+          "commentHu": "Jobava felállás."
+        },
+        {
+          "san": "c5",
+          "comment": "Black challenges d4.",
+          "commentHu": "Sötét támadja d4-et."
+        },
+        {
+          "san": "e3",
+          "comment": "Solidify.",
+          "commentHu": "Megerősítés."
+        },
+        {
+          "san": "a6",
+          "comment": "Black stops Nb5 before deciding on ...cxd4.",
+          "commentHu": "Sötét megállítja a Nb5-öt."
+        },
+        {
+          "san": "dxc5",
+          "comment": "SHARP GM TEST! Grab c5 immediately before Black plays ...e6!",
+          "commentHu": "ÉLES NAGYMESTERI TESZT! Azonnal elviszed c5-öt, mielőtt Sötét ...e6-ot lépne!",
+          "badge": "key"
+        },
+        {
+          "san": "Nc6",
+          "comment": "Black prepares ...e5!",
+          "commentHu": "Sötét ...e5!-re készül."
+        },
+        {
+          "san": "Nf3",
+          "comment": "Control e5 and develop smoothly!",
+          "commentHu": "Ellenőrzi e5-öt és gördülékenyen fejlődik!"
+        },
+        {
+          "san": "Bg4",
+          "comment": "Black pins f3 trying to push ...e5.",
+          "commentHu": "Sötét átköti az f3 huszárt."
+        },
+        {
+          "san": "Be2",
+          "comment": "Break the pin calmly — next come O-O and Na4/b4 keeping the extra c5 pawn!",
+          "commentHu": "Nyugodtan feloldod a kötést — jön O-O és Na4/b4 megtartva a c5 gyalogot!",
+          "badge": "idea"
+        }
+      ]
+    },
+    {
+      "id": "job-1400-vs-g6-h4",
+      "name": "vs 3...g6 Grünfeld Setup (Qd2 + Bh6 + h4–h5!)",
+      "nameHu": "3...g6 Grünfeld felállás ellen (Qd2 + Bh6 + h4–h5!)",
+      "subtitle": "Ripping open Black's fianchetto with opposite-side castling and h4–h5!",
+      "subtitleHu": "Sötét fianchettójának szétzúzása Bh6-tal és h4–h5 rohammal!",
+      "difficulty": "Intermediate",
+      "eloTier": "1400–1800",
+      "chapterType": "mainline",
+      "planSummary": "Against 3...g6, IMMEDIATELY play 4.Qd2! Bg7 5.Bh6! (or 4.e3 Bg7 5.h4! O-O 6.h5!) tearing open the h-file and stripping Black's castled king naked!",
+      "planSummaryHu": "3...g6 ellen azonnal jön a 4.Qd2! Bg7 5.Bh6! + h4–h5! + O-O-O sötétmezős mattháló!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "d5",
+          "comment": "1...d5",
+          "commentHu": "1...d5"
+        },
+        {
+          "san": "Nc3",
+          "comment": "Jobava London.",
+          "commentHu": "Jobava London."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Black develops.",
+          "commentHu": "Sötét fejlődik."
+        },
+        {
+          "san": "Bf4",
+          "comment": "Jobava bishop.",
+          "commentHu": "Jobava futó."
+        },
+        {
+          "san": "g6",
+          "comment": "Grünfeld/KID fianchetto setup — very common at 1400–1900.",
+          "commentHu": "Grünfeld/KID fianchetto — nagyon gyakori 1400–1900 között."
+        },
+        {
+          "san": "Qd2",
+          "comment": "INSTANT BATTERY! Prepares Bh6 and O-O-O!",
+          "commentHu": "AZONNALI ÜTEG! Előkészíti a Bh6-ot és az O-O-O-t!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "f4",
+              "dest": "h6",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "Bg7",
+          "comment": "Black completes fianchetto.",
+          "commentHu": "Sötét befejezi a fianchettót."
+        },
+        {
+          "san": "Bh6",
+          "comment": "Trade off Black's prized g7 defender immediately!",
+          "commentHu": "Azonnal tüntesd el Sötét g7 védőfutóját!",
+          "badge": "key"
+        },
+        {
+          "san": "O-O",
+          "comment": "Black castles.",
+          "commentHu": "Sötét sáncol."
+        },
+        {
+          "san": "Bxg7",
+          "comment": "Strip Black's dark squares bare!",
+          "commentHu": "Csupaszon hagyod a sötét mezőket!"
+        },
+        {
+          "san": "Kxg7",
+          "comment": "Black recaptures.",
+          "commentHu": "Sötét visszaüt."
+        },
+        {
+          "san": "h4",
+          "comment": "LAUNCH THE H-FILE STORM! Follow with e3, O-O-O, h5, and unstoppable checkmate!",
+          "commentHu": "INDUL A H-VONALAS VIHAR! Következik e3, O-O-O és h5 megállíthatatlan matthálóval!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "h4",
+              "dest": "h5",
+              "brush": "red"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "job-1400-trap-avoid-qb6",
+      "name": "Trap Defense: Handling Early ...c5 & ...Qb6 Without Losing b2!",
+      "nameHu": "Csapda-védelem: Korai ...c5 és ...Qb6 kezelése b2-vesztés nélkül!",
+      "subtitle": "When to sacrifice b2 with Nb5! — and when to guard it calmly with Qc1/Rb1!",
+      "subtitleHu": "Mikor büntesd Nb5!-tel a mohó ...Qb6-ot, és mikor tarts meg minden gyalogot!",
+      "difficulty": "Intermediate",
+      "eloTier": "1400–1800",
+      "chapterType": "trap",
+      "planSummary": "Against 3...c5 4.e3 Qb6?!, NEVER panic and retreat Bf4-c1! Strike back with 5.Nb5! Na6 6.a4! (or 5...cxd4 6.Qxd4!) — Black's queen is completely misplaced on b6!",
+      "planSummaryHu": "3...c5 4.e3 Qb6?! ellen SOHA ne hátrálj passzívan! Csapj vissza 5.Nb5! Na6 6.c3!-mal — a b2 gyalog mérgezett, Sötét vezére pedig feleslegesen kóborol b6-on!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "d5",
+          "comment": "1...d5",
+          "commentHu": "1...d5"
+        },
+        {
+          "san": "Nc3",
+          "comment": "Jobava London.",
+          "commentHu": "Jobava London."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Black develops.",
+          "commentHu": "Sötét fejlődik."
+        },
+        {
+          "san": "Bf4",
+          "comment": "Jobava bishop.",
+          "commentHu": "Jobava futó."
+        },
+        {
+          "san": "c5",
+          "comment": "Black strikes d4.",
+          "commentHu": "Sötét támadja d4-et."
+        },
+        {
+          "san": "e3",
+          "comment": "Solidify.",
+          "commentHu": "Megerősítés."
+        },
+        {
+          "san": "Qb6",
+          "comment": "SNEAKY TRAP! Black targets b2 hoping you retreat awkwardly or blunder Qxb2!",
+          "commentHu": "ALATTOMOS CSAPDA! Sötét b2-t támadja abban bízva, hogy megijedsz vagy elnézed!",
+          "badge": "trap"
+        },
+        {
+          "san": "Nb5",
+          "comment": "ICE-COLD COUNTERPUNCH! Threatens Nc7+! (Note 5...Qxb2?? loses to 6.Nc7+ winning the a8 rook!)",
+          "commentHu": "JÉGHIDEG ELLENCSAPÁS! Fenyegeti a Nc7+ villát — 5...Qxb2?? azonnal bástyát veszít 6.Nc7+ miatt!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "b5",
+              "dest": "c7",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "Na6",
+          "comment": "Black defends c7 awkwardly.",
+          "commentHu": "Sötét kénytelen Na6-tal védeni c7-et."
+        },
+        {
+          "san": "c3",
+          "comment": "Fortify d4 and prepare Nf3 + a4! Black's queen and a6 knight are totally out of play!",
+          "commentHu": "Bebetonozod d4-et — Sötét vezére és a6 huszárja kiszorul a játékból!",
+          "badge": "key"
+        }
+      ]
+    },
+    {
+      "id": "job-1800-deep-c5-e5",
+      "name": "1800+ Deep Theory: The Wild 5.Nb5 e5! 6.Bxe5 Nxe5 7.dxe5 Ne4 8.Qxd5!",
+      "nameHu": "1800+ Mély elmélet: A vad 5.Nb5 e5! 6.Bxe5 Nxe5 7.dxe5 Ne4 8.Qxd5!",
+      "subtitle": "Mastering the sharpest theoretical battleground of the entire Jobava London!",
+      "subtitleHu": "A Jobava London legélesebb nagymesteri csataterének pontos ismerete!",
+      "difficulty": "Advanced",
+      "eloTier": "1800–2000+",
+      "chapterType": "mainline",
+      "planSummary": "Strong players know the famous 4...Nc6 5.Nb5 e5! counter-gambit! Know the exact refutation: 6.Bxe5 Nxe5 7.dxe5 Ne4 8.Qxd5! Qa5+ 9.c3 — White emerges up two pawns with a winning position!",
+      "planSummaryHu": "1800+ ellenfelek ismerik a híres 4...Nc6 5.Nb5 e5! ellencselt! Tudd a pontos cáfolatot: 6.Bxe5 Nxe5 7.dxe5 Ne4 8.Qxd5! Qa5+ 9.c3 — Világos két gyaloggal és támadással áll!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "d5",
+          "comment": "1...d5",
+          "commentHu": "1...d5"
+        },
+        {
+          "san": "Nc3",
+          "comment": "Jobava London.",
+          "commentHu": "Jobava London."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Black develops.",
+          "commentHu": "Sötét fejlődik."
+        },
+        {
+          "san": "Bf4",
+          "comment": "Jobava bishop.",
+          "commentHu": "Jobava futó."
+        },
+        {
+          "san": "c5",
+          "comment": "Principled challenge.",
+          "commentHu": "Elvi kihívás."
+        },
+        {
+          "san": "e3",
+          "comment": "Solidify.",
+          "commentHu": "Megerősítés."
+        },
+        {
+          "san": "Nc6",
+          "comment": "Sharp GM bait! Invites 5.Nb5 expecting 5...e5!",
+          "commentHu": "Éles nagymesteri csali — az 5...e5! ellencselre épít!"
+        },
+        {
+          "san": "Nb5",
+          "comment": "Accept the challenge!",
+          "commentHu": "Fogadd el a kihívást!"
+        },
+        {
+          "san": "e5",
+          "comment": "Black's only move to stop Nc7+!",
+          "commentHu": "Sötét egyetlen lépése a Nc7+ ellen!"
+        },
+        {
+          "san": "Bxe5",
+          "comment": "Take with the bishop (not dxe5) so Black cannot play ...Ne4 with tempo on f4!",
+          "commentHu": "Futóval üss, hogy Sötét ne nyerjen tempót!",
+          "badge": "key"
+        },
+        {
+          "san": "Nxe5",
+          "comment": "Black trades.",
+          "commentHu": "Sötét üt."
+        },
+        {
+          "san": "dxe5",
+          "comment": "Attack the f6 knight!",
+          "commentHu": "Támadod az f6 huszárt!"
+        },
+        {
+          "san": "Ne4",
+          "comment": "Black jumps in threatening ...Qa5+.",
+          "commentHu": "Sötét beugrik ...Qa5+-szal fenyegetve."
+        },
+        {
+          "san": "Qxd5",
+          "comment": "THE KNOCKOUT! Grab d5 attacking e4 AND defending c7 ideas — if 8...Qxd5 9.Nc7+ forks King and Queen!!",
+          "commentHu": "A KIÜTÉS! Elviszi d5-öt — ha 8...Qxd5??, akkor 9.Nc7+! király-vezér villával azonnal nyer!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "b5",
+              "dest": "c7",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "Qa5+",
+          "comment": "Black avoids the queen fork with check.",
+          "commentHu": "Sötét elkerüli a vezérvillát sakkal."
+        },
+        {
+          "san": "c3",
+          "comment": "Block cleanly! You're up TWO central pawns with Bc4 + O-O-O coming!",
+          "commentHu": "Tiszta közbelépés! Két tiszta központi gyalog előnyben vagy és jön Bc4!"
+        }
+      ]
+    },
+    {
+      "id": "job-1800-h4-g6-deep",
+      "name": "1800+ Deep Theory: Instant 5.h4! vs Grünfeld-Jobava (3...g6)",
+      "nameHu": "1800+ Mély elmélet: Azonnali 5.h4! a Grünfeld–Jobava (3...g6) ellen",
+      "subtitle": "Hans Niemann & Richard Rapport's ferocious 5.h4! storm!",
+      "subtitleHu": "Rapport Richárd kedvenc agresszív 5.h4! rohama a fianchetto ellen!",
+      "difficulty": "Advanced",
+      "eloTier": "1800–2000+",
+      "chapterType": "mainline",
+      "planSummary": "Against 3...g6 4.e3 Bg7, slam 5.h4!! immediately before Black even castles! If 5...O-O, 6.h5! rips open the h-file; if 5...c5, 6.Nb5! Na6 7.c3 keeps total control!",
+      "planSummaryHu": "3...g6 4.e3 Bg7 ellen csapj le azonnal 5.h4!!-gyel még Sötét sánca előtt! Ha 5...c5, akkor 6.Nb5! Na6 7.c3; ha 5...O-O, akkor 6.h5! széttépi a h-vonalat!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "Nf6",
+          "comment": "1...Nf6",
+          "commentHu": "1...Nf6"
+        },
+        {
+          "san": "Nc3",
+          "comment": "Jobava move order.",
+          "commentHu": "Jobava sorrend."
+        },
+        {
+          "san": "d5",
+          "comment": "Black prevents e4.",
+          "commentHu": "Sötét megállítja e4-et."
+        },
+        {
+          "san": "Bf4",
+          "comment": "Jobava bishop.",
+          "commentHu": "Jobava futó."
+        },
+        {
+          "san": "g6",
+          "comment": "Solid fianchetto.",
+          "commentHu": "Szilárd fianchetto."
+        },
+        {
+          "san": "e3",
+          "comment": "Keep the bishop flexible and guard d4.",
+          "commentHu": "Rugalmas és biztos védelem d4-en."
+        },
+        {
+          "san": "Bg7",
+          "comment": "Black completes fianchetto.",
+          "commentHu": "Sötét befejezi a fianchettót."
+        },
+        {
+          "san": "h4",
+          "comment": "THE RAPPORT–JOBAVA HAMMER!! Immediately threatens 6.h5 ripping open Black's kingside!",
+          "commentHu": "A RAPPORT–JOBAVA PÖRÖLY!! Azonnal 6.h5-tel fenyeget, felszakítva Sötét királyszárnyát!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "h4",
+              "dest": "h5",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "c5",
+          "comment": "Black counterstrikes the center.",
+          "commentHu": "Sötét visszacsap a centrumban."
+        },
+        {
+          "san": "Nb5",
+          "comment": "Classic c7 fork threat with tempo!",
+          "commentHu": "Klasszikus c7-fenyegetés tempóval!",
+          "badge": "key"
+        },
+        {
+          "san": "Na6",
+          "comment": "Forced passive defense.",
+          "commentHu": "Kényszerű passzív védekezés."
+        },
+        {
+          "san": "c3",
+          "comment": "Cement d4! Next come Nf3, Be2, and h5 — crushing positional + attacking squeeze!",
+          "commentHu": "Bebetonozod d4-et! Következik Nf3, Be2 és h5 — kettős szorítás!"
+        }
+      ]
+    },
+    {
+      "id": "job-mid-opposite-storm",
+      "name": "Middlegame Masterplan: Opposite-Side Castling & the g4–h4–g5 Avalanche!",
+      "nameHu": "Középjáték-terv: Ellentétes sánc és a g4–h4–g5 lavina!",
+      "subtitle": "Turning your Jobava kingside pawns into a decisive mating battering ram",
+      "subtitleHu": "Hogyan alakítsd a Jobava királyszárnyi gyalogokat védhetetlen matthálóvá",
+      "difficulty": "Intermediate",
+      "eloTier": "1400–1800",
+      "chapterType": "middlegame",
+      "planSummary": "Once your pawns hit f3, g4, and h4, tuck your king safely with O-O-O, bring Nge2–f4 and Bd3, then blast open the h-file with g5! and g6! for instant mate!",
+      "planSummaryHu": "Amint a gyalogjaid f3–g4–h4-en állnak, sáncolj hosszan (O-O-O), hozd játékba a Bd3 + Nf4 kettőst, majd g5! és g6!-tal robbantsd szét a h-vonalat!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "d5",
+          "comment": "1...d5",
+          "commentHu": "1...d5"
+        },
+        {
+          "san": "Nc3",
+          "comment": "Jobava London.",
+          "commentHu": "Jobava London."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Black develops.",
+          "commentHu": "Sötét fejlődik."
+        },
+        {
+          "san": "Bf4",
+          "comment": "Jobava bishop.",
+          "commentHu": "Jobava futó."
+        },
+        {
+          "san": "Bf5",
+          "comment": "Black develops.",
+          "commentHu": "Sötét futót fejleszt."
+        },
+        {
+          "san": "f3",
+          "comment": "Launch the storm.",
+          "commentHu": "Indul a roham."
+        },
+        {
+          "san": "e6",
+          "comment": "Black solidifies.",
+          "commentHu": "Sötét stabilizál."
+        },
+        {
+          "san": "g4",
+          "comment": "Kick the bishop.",
+          "commentHu": "Futó elűzése."
+        },
+        {
+          "san": "Bg6",
+          "comment": "Retreat.",
+          "commentHu": "Visszavonulás."
+        },
+        {
+          "san": "h4",
+          "comment": "Threaten h5.",
+          "commentHu": "h5 fenyegetés."
+        },
+        {
+          "san": "h6",
+          "comment": "Create loft.",
+          "commentHu": "Búvóhely nyitása."
+        },
+        {
+          "san": "e3",
+          "comment": "Open Bd3.",
+          "commentHu": "Bd3 megnyitása."
+        },
+        {
+          "san": "Bd6",
+          "comment": "Black offers a trade.",
+          "commentHu": "Sötét cserét ajánl."
+        },
+        {
+          "san": "Nge2",
+          "comment": "Keep structure clean and prepare Nf4 + Qd2 + O-O-O!",
+          "commentHu": "Tisztán tartod a szerkezetet, majd Nf4 + Qd2 + O-O-O és g5! lavina!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "g4",
+              "dest": "g5",
+              "brush": "red"
+            },
+            {
+              "orig": "e2",
+              "dest": "f4",
+              "brush": "green"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pawnStructures": [
+    {
+      "id": "job-ps-bayonet-storm",
+      "name": {
+        "hu": "Jobava Bajonett-struktúra (f3–g4–h4 vs ...Bf5/...e6)",
+        "en": "Jobava Bayonet Structure (f3–g4–h4 vs ...Bf5/...e6)"
+      },
+      "subtitle": {
+        "hu": "A g5! és g6! áttörés és a h-vonal megnyitása",
+        "en": "The g5! & g6! breakthrough ripping open the h-file"
+      },
+      "fen": "rn2k2r/pp3ppb/3qpn1p/2pp2P1/3P1N1P/2N1PP2/PPP5/R2QKB1R b KQkq - 0 11",
+      "orientation": "white",
+      "summary": {
+        "hu": "A Jobava London legfélelmetesebb fegyvere: az f3–g4–h4 gyaloghenger sarokba szorítja Sötét világosmezős futóját, majd a g5! hxg5 hxg5! sorozattal egyszerre űzi el az f6 huszárt és nyitja meg a h-vonalat a h1 bástyának!",
+        "en": "The Jobava London's fiercest attacking structure: f3–g4–h4 traps Black's light-squared bishop in the corner, then g5! hxg5 hxg5! simultaneously boots the f6 knight and rips open the h-file!"
+      },
+      "keyBreaks": [
+        {
+          "hu": "g4–g5! és g5–g6! — felszakítja Sötét királyszárnyát és bénítja a h7 futót",
+          "en": "g4–g5! followed by g5–g6! — shatters Black's kingside pawns and paralyzes Bh7"
+        },
+        {
+          "hu": "Nb5! — amint Sötét vezére d6-ra lépett, kettős támadás d6 és c7 ellen!",
+          "en": "Nb5! — hitting Black's d6 queen and the vulnerable c7 square simultaneously!"
+        }
+      ],
+      "whitePlans": [
+        {
+          "hu": "Nge2–f4 + Bd3 + Qd2 + O-O-O és totális támadás a megnyílt h-vonalon",
+          "en": "Nge2–f4 + Bd3 + Qd2 + O-O-O for an all-out h-file assault"
+        },
+        {
+          "hu": "Használd a c3 huszárt b5-re ugorva, amint Sötét meggyengíti a vezérszárnyat",
+          "en": "Keep Nb5–c7+ fork threats alive whenever Black neglects c7"
+        }
+      ],
+      "blackPlans": [
+        {
+          "hu": "Gyors centrális ellenütés (...c5, ...Nc6) Világos központi királya ellen",
+          "en": "Urgent central counterstrike (...c5, ...Nc6) before White castles queenside"
+        },
+        {
+          "hu": "A ...Nfd7 és ...Nf8 védelmi vonal felépítése h7/g6 megerősítésére",
+          "en": "Regroup ...Nfd7–f8 to shore up g6 and h7"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "g5",
+          "brush": "red"
+        },
+        {
+          "square": "h7",
+          "brush": "red"
+        },
+        {
+          "square": "f4",
+          "brush": "green"
+        }
+      ],
+      "arrows": [
+        {
+          "orig": "g5",
+          "dest": "h6",
+          "brush": "red"
+        },
+        {
+          "orig": "c3",
+          "dest": "b5",
+          "brush": "green"
+        }
+      ]
+    },
+    {
+      "id": "job-ps-c5-open-efile",
+      "name": {
+        "hu": "Jobava nyílt e-vonal struktúra (3...c5 4.e3 cxd4 5.exd4)",
+        "en": "Jobava Open e-File Structure (3...c5 4.e3 cxd4 5.exd4)"
+      },
+      "subtitle": {
+        "hu": "A Ne5 támaszpont és a nyílt e-vonalas bástyatámadás",
+        "en": "The Ne5 anchor & open e-file piece coordination"
+      },
+      "fen": "r1bqkb1r/1p2pppp/p1n2n2/3pN3/3P1B2/2N5/PPP2PPP/R2QKB1R b KQkq - 3 7",
+      "orientation": "white",
+      "summary": {
+        "hu": "A 3...c5! fővonal után kialakuló dinamikus szerkezet: Világos megkapja a félig nyitott e-vonalat és az óriási e5 mezőt (Ne5!), miközben az f4 futó kint van a lánc előtt. A g4–h4 támadás és a Bd3 + O-O-O/O-O fejlődés óriási lendületet ad!",
+        "en": "The dynamic mainline structure after 3...c5!: White owns the half-open e-file and monster e5 outpost (Ne5!) with Bf4 already outside the chain, paving the way for g4–h4 or Re1 pressure."
+      },
+      "keyBreaks": [
+        {
+          "hu": "g2–g4–h4! — azonnali támadás Sötét ...Bf5 futója vagy királyszárnya ellen",
+          "en": "g2–g4–h4! — attacking Black's kingside or chasing ...Bf5 with tempo"
+        },
+        {
+          "hu": "Nxc6 bxc6 + Na4–c5 — ha Sötét lezárja a centrumot, támadd meg a gyenge c-gyalogokat!",
+          "en": "Nxc6 bxc6 + Na4–c5 — targeting Black's weakened queenside dark squares!"
+        }
+      ],
+      "whitePlans": [
+        {
+          "hu": "Tartsd az e5 huszárt, aktivizáld Bd3/Be2-t, és duplázz a nyílt e-vonalon (Re1)",
+          "en": "Dominate e5, develop Bd3/Be2, and seize the e-file with Re1"
+        },
+        {
+          "hu": "Használd a c3–a4–c5 huszárutat vagy a királyszárnyi g4–h4 rohamot",
+          "en": "Switch smoothly between Na4–c5 queenside play and g4–h4 kingside attacks"
+        }
+      ],
+      "blackPlans": [
+        {
+          "hu": "Vezérszárnyi nyomás a félig nyitott c-vonalon (...Rc8, ...Qb6, ...Na5–c4)",
+          "en": "Queenside counterplay down the c-file (...Rc8, ...Qb6, ...Na5–c4)"
+        },
+        {
+          "hu": "Az e5 huszár lecserélése (...Nxe5 Bxe5) a nyomás enyhítésére",
+          "en": "Trade off the e5 knight (...Nxe5 Bxe5) to relieve central pressure"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "e5",
+          "brush": "green"
+        },
+        {
+          "square": "e8",
+          "brush": "red"
+        }
+      ],
+      "arrows": [
+        {
+          "orig": "e5",
+          "dest": "c6",
+          "brush": "green"
+        },
+        {
+          "orig": "g2",
+          "dest": "g4",
+          "brush": "red"
+        }
+      ]
+    },
+    {
+      "id": "job-ps-grunfeld-hfile",
+      "name": {
+        "hu": "Jobava Anti-Grünfeld struktúra (Bh6 + h4–h5 + O-O-O)",
+        "en": "Jobava Anti-Grünfeld Structure (Bh6 + h4–h5 + O-O-O)"
+      },
+      "subtitle": {
+        "hu": "A sötétmezős fianchetto lerombolása a h-vonalon",
+        "en": "Demolishing Black's dark-squared fianchetto down the h-file"
+      },
+      "fen": "rnbq1r2/ppp1ppkp/5np1/3p4/3P3P/2N5/PPPQPPP1/R3KBNR b KQ - 0 7",
+      "orientation": "white",
+      "summary": {
+        "hu": "Ha Sötét ...g6/...Bg7-tel védekezik a Jobava ellen, Világos Qd2 + Bh6-tal azonnal eltünteti a sötétmezős védőfutót, majd h4–h5-tel és O-O-O-val közvetlen matthálót fon a királyszárnyon!",
+        "en": "Whenever Black meets the Jobava with ...g6/...Bg7, White's Qd2 + Bh6 trades off the dragon bishop and launches h4–h5 + O-O-O straight into Black's weakened dark squares!"
+      },
+      "keyBreaks": [
+        {
+          "hu": "h4–h5! — megnyitja a h-vonalat a h1 bástyának és gyengíti a g6 mezőt",
+          "en": "h4–h5! — opens the h-file for Rh1 and shatters Black's g6 shelter"
+        },
+        {
+          "hu": "f3 + e4! — ha Sötét passzív a centrumban, a centrum felrobbantása eldönti a harcot",
+          "en": "f3 + e4! — central breakthrough whenever Black neglects the center"
+        }
+      ],
+      "whitePlans": [
+        {
+          "hu": "O-O-O, h5!, f3, g4, majd Qh6+ vagy Rxh7! közvetlen matt-támadás",
+          "en": "Castle O-O-O, push h5!, and coordinate Qh6+ with Rh1–h7!"
+        },
+        {
+          "hu": "Vigyázz a d4 gyalogra (e3), mielőtt teljesen kinyitnád a táblát",
+          "en": "Keep d4 solidly protected with e3 while storming the kingside"
+        }
+      ],
+      "blackPlans": [
+        {
+          "hu": "Azonnali ...c5! és ...Nc6/Qa5 ellenjáték Világos vezérszárnyi királya ellen",
+          "en": "Immediate ...c5! and ...Qa5/...Rc8 counterplay against White's queenside king"
+        },
+        {
+          "hu": "A h-vonal lezárása (...h5) és a centrum megtámadása",
+          "en": "Try to slow the h-file with ...h5 and counterattack the center"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "g7",
+          "brush": "red"
+        },
+        {
+          "square": "h5",
+          "brush": "red"
+        },
+        {
+          "square": "h6",
+          "brush": "green"
+        }
+      ],
+      "arrows": [
+        {
+          "orig": "h4",
+          "dest": "h5",
+          "brush": "red"
+        },
+        {
+          "orig": "d2",
+          "dest": "h6",
+          "brush": "red"
+        }
+      ]
+    }
+  ],
+  "decisionQuizzes": [
+    {
+      "id": "job-quiz-nc6-nb5",
+      "title": {
+        "hu": "Kvíz 1: Büntesd meg a 3...Nc6?? hibát!",
+        "en": "Quiz 1: Punish the 3...Nc6?? Blunder Instantly!"
+      },
+      "eloTier": "600–1000",
+      "fen": "r1bqkb1r/ppp1pppp/2n2n2/3p4/3P1B2/2N5/PPP1PPPP/R2QKBNR w KQkq - 4 4",
+      "orientation": "white",
+      "prompt": {
+        "hu": "Sötét gépiesen 3...Nc6??-ot lépett, védtelenül hagyva a c7 mezőt! Melyik gyilkos lépés fenyegeti a védhetetlen Nc7+ király-bástya villát?",
+        "en": "Black blindly played 3...Nc6?? leaving c7 completely defenseless! Which knockout move threatens the unstoppable Nxc7+ royal fork?"
+      },
+      "acceptedMoves": [
+        "Nb5",
+        "c3b5"
+      ],
+      "bestMoveSan": "Nb5",
+      "hint": {
+        "hu": "Ugorj előre a c3 huszároddal, hogy a futóddal együtt támadd c7-et!",
+        "en": "Jump your c3 knight forward to double-attack c7 with your f4 bishop!"
+      },
+      "explanation": {
+        "hu": "4.Nb5! a Jobava London leghíresebb csapdája: Sötét képtelen megvédeni c7-et, és 4...e5 5.dxe5 után elveszíti a centrumot és gyalogot/tisztet!",
+        "en": "4.Nb5! is the trademark Jobava knockout: Black cannot defend c7 cleanly and collapses on move 4!"
+      },
+      "arrows": [
+        {
+          "orig": "c3",
+          "dest": "b5",
+          "brush": "green"
+        },
+        {
+          "orig": "b5",
+          "dest": "c7",
+          "brush": "red"
+        }
+      ]
+    },
+    {
+      "id": "job-quiz-bf5-f3",
+      "title": {
+        "hu": "Kvíz 2: A Jobava buldózer indítása 3...Bf5 ellen!",
+        "en": "Quiz 2: Launch the Jobava Bulldozer vs 3...Bf5!"
+      },
+      "eloTier": "1000–1400",
+      "fen": "rn1qkb1r/ppp1pppp/5n2/3p1b2/3P1B2/2N5/PPP1PPPP/R2QKBNR w KQkq - 4 4",
+      "orientation": "white",
+      "prompt": {
+        "hu": "Sötét 3...Bf5-tel aktívan kihozta a futóját. Melyik kulcsfontosságú gyaloglépés állítja meg ...Ne4-et ÉS készíti elő egyszerre az e4! és g4! támadást?",
+        "en": "Black developed actively with 3...Bf5. Which essential pawn move stops ...Ne4 AND prepares BOTH e4! and g4!?"
+      },
+      "acceptedMoves": [
+        "f3",
+        "f2f3"
+      ],
+      "bestMoveSan": "f3",
+      "hint": {
+        "hu": "Támogasd meg az e4 és g4 mezőket az f-gyalogoddal!",
+        "en": "Support both e4 and g4 with a single step of your f-pawn!"
+      },
+      "explanation": {
+        "hu": "4.f3! a Jobava London aranylépése 3...Bf5 ellen: megállítja ...Ne4-et, és 4...e6 után azonnal jön az 5.g4! Bg6 6.h4! buldózer!",
+        "en": "4.f3! is the golden Jobava move against 3...Bf5: it halts ...Ne4 and sets up the crushing 5.g4! Bg6 6.h4! bulldozer!"
+      },
+      "arrows": [
+        {
+          "orig": "f2",
+          "dest": "f3",
+          "brush": "green"
+        },
+        {
+          "orig": "g2",
+          "dest": "g4",
+          "brush": "red"
+        }
+      ]
+    },
+    {
+      "id": "job-quiz-qb6-nb5",
+      "title": {
+        "hu": "Kvíz 3: Ne ijedj meg ...Qb6-tól — csapj vissza!",
+        "en": "Quiz 3: Don't Fear ...Qb6 — Counterpunch!"
+      },
+      "eloTier": "1400–1800",
+      "fen": "rnb1kb1r/pp2pppp/1q3n2/2pp4/3P1B2/2N1P3/PPP2PPP/R2QKBNR w KQkq - 1 5",
+      "orientation": "white",
+      "prompt": {
+        "hu": "Sötét 4...Qb6-tal megtámadta a b2 gyalogodat! Ne hátrálj passzívan — melyik jéghideg ellencsapás teszi mérgezetté a b2 gyalogot?",
+        "en": "Black hit b2 with 4...Qb6! Don't defend passively — which ice-cold counterpunch makes b2 completely poisoned?"
+      },
+      "acceptedMoves": [
+        "Nb5",
+        "c3b5"
+      ],
+      "bestMoveSan": "Nb5",
+      "hint": {
+        "hu": "Támadd meg azonnal a c7 pontot a c3 huszároddal!",
+        "en": "Immediately jump in to threaten the c7 fork with your c3 knight!"
+      },
+      "explanation": {
+        "hu": "5.Nb5! azonnal Nc7+-szal fenyeget (5...Qxb2?? 6.Nc7+ nyer!), és 5...Na6 6.c3! után Sötét figurái teljesen elszigetelődnek!",
+        "en": "5.Nb5! threatens Nc7+ instantly (5...Qxb2?? 6.Nc7+ wins the rook!) and forces Black's knight to the miserable a6 square!"
+      },
+      "arrows": [
+        {
+          "orig": "c3",
+          "dest": "b5",
+          "brush": "green"
+        },
+        {
+          "orig": "b5",
+          "dest": "c7",
+          "brush": "red"
+        }
+      ]
+    },
+    {
+      "id": "job-quiz-1800-qxd5",
+      "title": {
+        "hu": "Kvíz 4: 1800+ taktikai kiütés a 3...c5 5.Nb5 e5! fővonalban!",
+        "en": "Quiz 4: 1800+ Tactical Knockout in 3...c5 5.Nb5 e5!"
+      },
+      "eloTier": "1800–2000+",
+      "fen": "r1bqkb1r/pp3ppp/8/1NppP3/4n3/4P3/PPP2PPP/R2QKBNR w KQkq - 1 8",
+      "orientation": "white",
+      "prompt": {
+        "hu": "A Jobava London legélesebb nagymesteri állása! Sötét 7...Ne4-gyel fenyegeti ...Qa5+-t — de melyik hidegvérű vezérütés nyer tisztán (kihasználva a Nc7+ villát)?",
+        "en": "The sharpest GM position in the Jobava London! Black just played 7...Ne4 — which cold-blooded queen capture wins cleanly (thanks to the Nc7+ fork!)?"
+      },
+      "acceptedMoves": [
+        "Qxd5",
+        "d1d5"
+      ],
+      "bestMoveSan": "Qxd5",
+      "hint": {
+        "hu": "Üsd le bátran a d5 gyalogot a vezérrel — Sötét NEM ütheti le a vezéredet!",
+        "en": "Grab d5 boldly with your queen — Black CANNOT recapture your queen!"
+      },
+      "explanation": {
+        "hu": "8.Qxd5!! Ha Sötét 8...Qxd5??-öt üt, akkor 9.Nc7+!! király-vezér villával azonnal visszanyeri a vezért + tiszta bástyát! 8...Qa5+ 9.c3! után pedig Világos két tiszta gyalog előnnyel áll!",
+        "en": "8.Qxd5!! If 8...Qxd5?? then 9.Nc7+!! forks King and Queen! After 8...Qa5+ 9.c3!, White stands two clean pawns ahead with a winning position!"
+      },
+      "arrows": [
+        {
+          "orig": "d1",
+          "dest": "d5",
+          "brush": "green"
+        },
+        {
+          "orig": "b5",
+          "dest": "c7",
+          "brush": "red"
+        }
+      ]
+    }
+  ],
+  "modelGames": [
+    {
+      "id": "job-model-bayonet-bf5",
+      "title": {
+        "hu": "Tematikus mesterjátszma • Jobava 4.f3–5.g4–6.h4! buldózer és 25.Rxh7!!",
+        "en": "Instructive Model Game • Jobava 4.f3–5.g4–6.h4! Bulldozer & 25.Rxh7!!"
+      },
+      "white": "Világos (Tematikus mesterjátszma)",
+      "black": "Sötét (Tematikus mesterjátszma)",
+      "event": "Tematikus mesterjátszma / Instructive Model Game",
+      "year": 2026,
+      "result": "1-0",
+      "eco": "D00",
+      "orientation": "white",
+      "summary": {
+        "hu": "Tankönyvi Jobava London támadósakk 3...Bf5 ellen: Világos f3–g4–h4-gyel sarokba űzi Sötét futóját, g5! és g6!! áttöréssel szétrobbantja a királyszárnyat, Nb5-tel és Bb5-tel minőséget nyer, majd 25.Rxh7!! taktikai csapással befejezi a partit.",
+        "en": "Textbook Jobava aggression vs 3...Bf5: White bulldozes Black's bishop with f3–g4–h4, shatters the kingside with g5! and g6!!, wins the exchange with Bb5!, and finishes with the tactical hammer 25.Rxh7!!."
+      },
+      "keyMoveIndices": [
+        6,
+        20,
+        24,
+        32,
+        40,
+        48
+      ],
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "Move 1: White plays d4, strengthening central control and piece harmony.",
+          "commentHu": "1. lépés: Világos d4-t lép, erősítve a centrum-ellenőrzést és a figurák összjátékát."
+        },
+        {
+          "san": "d5",
+          "comment": "Move 1...: Black responds with d5, seeking active counterplay and solid defense.",
+          "commentHu": "1...: Sötét d5-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "Nc3",
+          "comment": "Move 2: White plays Nc3, strengthening central control and piece harmony.",
+          "commentHu": "2. lépés: Világos Nc3-t lép, erősítve a centrum-ellenőrzést és a figurák összjátékát."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Move 2...: Black responds with Nf6, seeking active counterplay and solid defense.",
+          "commentHu": "2...: Sötét Nf6-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "Bf4",
+          "comment": "Move 3: White plays Bf4, strengthening central control and piece harmony.",
+          "commentHu": "3. lépés: Világos Bf4-t lép, erősítve a centrum-ellenőrzést és a figurák összjátékát."
+        },
+        {
+          "san": "Bf5",
+          "comment": "Move 3...: Black responds with Bf5, seeking active counterplay and solid defense.",
+          "commentHu": "3...: Sötét Bf5-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "f3",
+          "comment": "4.f3! Launching the flagship Jobava plan against 3...Bf5 — preparing g4–h4!",
+          "commentHu": "4.f3! Elindítja a Jobava fő tervét 3...Bf5 ellen — készül a g4–h4 buldózer!",
+          "badge": "key"
+        },
+        {
+          "san": "e6",
+          "comment": "Move 4...: Black responds with e6, seeking active counterplay and solid defense.",
+          "commentHu": "4...: Sötét e6-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "g4",
+          "comment": "Move 5: White plays g4, strengthening central control and piece harmony.",
+          "commentHu": "5. lépés: Világos g4-t lép, erősítve a centrum-ellenőrzést és a figurák összjátékát."
+        },
+        {
+          "san": "Bg6",
+          "comment": "Move 5...: Black responds with Bg6, seeking active counterplay and solid defense.",
+          "commentHu": "5...: Sötét Bg6-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "h4",
+          "comment": "Move 6: White plays h4, strengthening central control and piece harmony.",
+          "commentHu": "6. lépés: Világos h4-t lép, erősítve a centrum-ellenőrzést és a figurák összjátékát."
+        },
+        {
+          "san": "h6",
+          "comment": "Move 6...: Black responds with h6, seeking active counterplay and solid defense.",
+          "commentHu": "6...: Sötét h6-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "e3",
+          "comment": "Move 7: White plays e3, strengthening central control and piece harmony.",
+          "commentHu": "7. lépés: Világos e3-t lép, erősítve a centrum-ellenőrzést és a figurák összjátékát."
+        },
+        {
+          "san": "Bd6",
+          "comment": "Move 7...: Black responds with Bd6, seeking active counterplay and solid defense.",
+          "commentHu": "7...: Sötét Bd6-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "Nge2",
+          "comment": "Move 8: White plays Nge2, strengthening central control and piece harmony.",
+          "commentHu": "8. lépés: Világos Nge2-t lép, erősítve a centrum-ellenőrzést és a figurák összjátékát."
+        },
+        {
+          "san": "c5",
+          "comment": "Move 8...: Black responds with c5, seeking active counterplay and solid defense.",
+          "commentHu": "8...: Sötét c5-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "Bxd6",
+          "comment": "Move 9: White captures with Bxd6, clarifying the tension in White's favor.",
+          "commentHu": "9. lépés: Világos Bxd6-tel üt, saját javára tisztázva a feszültséget."
+        },
+        {
+          "san": "Qxd6",
+          "comment": "Move 9...: Black recaptures with Qxd6, attempting to hold the position together.",
+          "commentHu": "9...: Sötét Qxd6-tel üt vissza, igyekezve egyben tartani az állását."
+        },
+        {
+          "san": "Nf4",
+          "comment": "Move 10: White plays Nf4, strengthening central control and piece harmony.",
+          "commentHu": "10. lépés: Világos Nf4-t lép, erősítve a centrum-ellenőrzést és a figurák összjátékát."
+        },
+        {
+          "san": "Bh7",
+          "comment": "Move 10...: Black responds with Bh7, seeking active counterplay and solid defense.",
+          "commentHu": "10...: Sötét Bh7-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "g5",
+          "comment": "11.g5! The Jobava bayonet! Opens the h-file and boots Black's f6 defender!",
+          "commentHu": "11.g5! A Jobava bajonett: megnyitja a h-vonalat és elűzi az f6 védőt!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "g5",
+              "dest": "f6",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "hxg5",
+          "comment": "Move 11...: Black recaptures with hxg5, attempting to hold the position together.",
+          "commentHu": "11...: Sötét hxg5-tel üt vissza, igyekezve egyben tartani az állását."
+        },
+        {
+          "san": "hxg5",
+          "comment": "Move 12: White captures with hxg5, clarifying the tension in White's favor.",
+          "commentHu": "12. lépés: Világos hxg5-tel üt, saját javára tisztázva a feszültséget."
+        },
+        {
+          "san": "Nfd7",
+          "comment": "Move 12...: Black responds with Nfd7, seeking active counterplay and solid defense.",
+          "commentHu": "12...: Sötét Nfd7-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "g6",
+          "comment": "13.g6!! Crushing wedge! Black cannot take with the bishop (13...Bxg6?? drops h8) so Black's kingside shatters!",
+          "commentHu": "13.g6!! Zúzó ék! A futó nem üthet (13...Bxg6?? elveszíti a h8 bástyát), így Sötét királyszárnya szétrobban!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "g6",
+              "dest": "h7",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "fxg6",
+          "comment": "Move 13...: Black recaptures with fxg6, attempting to hold the position together.",
+          "commentHu": "13...: Sötét fxg6-tel üt vissza, igyekezve egyben tartani az állását."
+        },
+        {
+          "san": "Bd3",
+          "comment": "Move 14: White plays Bd3, strengthening central control and piece harmony.",
+          "commentHu": "14. lépés: Világos Bd3-t lép, erősítve a centrum-ellenőrzést és a figurák összjátékát."
+        },
+        {
+          "san": "Nf8",
+          "comment": "Move 14...: Black responds with Nf8, seeking active counterplay and solid defense.",
+          "commentHu": "14...: Sötét Nf8-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "Qd2",
+          "comment": "Move 15: White plays Qd2, strengthening central control and piece harmony.",
+          "commentHu": "15. lépés: Világos Qd2-t lép, erősítve a centrum-ellenőrzést és a figurák összjátékát."
+        },
+        {
+          "san": "Nc6",
+          "comment": "Move 15...: Black responds with Nc6, seeking active counterplay and solid defense.",
+          "commentHu": "15...: Sötét Nc6-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "O-O-O",
+          "comment": "Move 16: White castles (O-O-O), tucking the king safely and connecting rooks.",
+          "commentHu": "16. lépés: Világos sáncol (O-O-O), biztonságba helyezi a királyt és összeköti a bástyákat."
+        },
+        {
+          "san": "cxd4",
+          "comment": "Move 16...: Black recaptures with cxd4, attempting to hold the position together.",
+          "commentHu": "16...: Sötét cxd4-tel üt vissza, igyekezve egyben tartani az állását."
+        },
+        {
+          "san": "Nb5",
+          "comment": "17.Nb5! Classic Jobava double attack on d6 and c7 while White's king sits safely on c1!",
+          "commentHu": "17.Nb5! Klasszikus Jobava kettős támadás d6 és c7 ellen, miközben a királyod c1-en biztonságban van!",
+          "badge": "key"
+        },
+        {
+          "san": "Qe7",
+          "comment": "Move 17...: Black responds with Qe7, seeking active counterplay and solid defense.",
+          "commentHu": "17...: Sötét Qe7-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "Nxd4",
+          "comment": "Move 18: White captures with Nxd4, clarifying the tension in White's favor.",
+          "commentHu": "18. lépés: Világos Nxd4-tel üt, saját javára tisztázva a feszültséget."
+        },
+        {
+          "san": "Nxd4",
+          "comment": "Move 18...: Black recaptures with Nxd4, attempting to hold the position together.",
+          "commentHu": "18...: Sötét Nxd4-tel üt vissza, igyekezve egyben tartani az állását."
+        },
+        {
+          "san": "exd4",
+          "comment": "Move 19: White captures with exd4, clarifying the tension in White's favor.",
+          "commentHu": "19. lépés: Világos exd4-tel üt, saját javára tisztázva a feszültséget."
+        },
+        {
+          "san": "Rc8",
+          "comment": "Move 19...: Black responds with Rc8, seeking active counterplay and solid defense.",
+          "commentHu": "19...: Sötét Rc8-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "Rde1",
+          "comment": "Move 20: White plays Rde1, strengthening central control and piece harmony.",
+          "commentHu": "20. lépés: Világos Rde1-t lép, erősítve a centrum-ellenőrzést és a figurák összjátékát."
+        },
+        {
+          "san": "Rc6",
+          "comment": "Move 20...: Black responds with Rc6, seeking active counterplay and solid defense.",
+          "commentHu": "20...: Sötét Rc6-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "Bb5",
+          "comment": "21.Bb5! Pinning the c6 rook straight to the stranded e8 king — winning a full exchange!",
+          "commentHu": "21.Bb5! Átköti a c6 bástyát az e8 királyhoz — tiszta minőségnyerés!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "b5",
+              "dest": "e8",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "Kd8",
+          "comment": "Move 21...: Black responds with Kd8, seeking active counterplay and solid defense.",
+          "commentHu": "21...: Sötét Kd8-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "Bxc6",
+          "comment": "Move 22: White captures with Bxc6, clarifying the tension in White's favor.",
+          "commentHu": "22. lépés: Világos Bxc6-tel üt, saját javára tisztázva a feszültséget."
+        },
+        {
+          "san": "bxc6",
+          "comment": "Move 22...: Black recaptures with bxc6, attempting to hold the position together.",
+          "commentHu": "22...: Sötét bxc6-tel üt vissza, igyekezve egyben tartani az állását."
+        },
+        {
+          "san": "Nxe6+",
+          "comment": "Move 23: White checks with Nxe6+, seizing the initiative with tempo.",
+          "commentHu": "23. lépés: Világos Nxe6+ sakkal őrzi a kezdeményezést és tempót nyer."
+        },
+        {
+          "san": "Nxe6",
+          "comment": "Move 23...: Black recaptures with Nxe6, attempting to hold the position together.",
+          "commentHu": "23...: Sötét Nxe6-tel üt vissza, igyekezve egyben tartani az állását."
+        },
+        {
+          "san": "Rxe6",
+          "comment": "Move 24: White captures with Rxe6, clarifying the tension in White's favor.",
+          "commentHu": "24. lépés: Világos Rxe6-tel üt, saját javára tisztázva a feszültséget."
+        },
+        {
+          "san": "Qd7",
+          "comment": "Move 24...: Black responds with Qd7, seeking active counterplay and solid defense.",
+          "commentHu": "24...: Sötét Qd7-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "Rxh7",
+          "comment": "25.Rxh7!! 1–0! Exploiting the back-rank rook and diagonal — 25...Qxe6 drops h8 with check, and 25...Rxh7 runs into 26.Qg5+ Kc7 27.Re7! winning the queen!",
+          "commentHu": "25.Rxh7!! 1–0! 25...Qxe6-ra 26.Rxh8+! nyer bástyát, 25...Rxh7-re pedig 26.Qg5+ Kc7 27.Re7! elnyeri a vezért!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "h1",
+              "dest": "h7",
+              "brush": "red"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "job-model-c5-checkmate",
+      "title": {
+        "hu": "Tematikus mesterjátszma • Jobava 3...c5 ellen: Ne5, 17.Nxd5! és 21.Qg6# matt!",
+        "en": "Instructive Model Game • Crushing 3...c5 with Ne5, 17.Nxd5! & 21.Qg6# Checkmate!"
+      },
+      "white": "Világos (Tematikus mesterjátszma)",
+      "black": "Sötét (Tematikus mesterjátszma)",
+      "event": "Tematikus mesterjátszma / Instructive Model Game",
+      "year": 2026,
+      "result": "1-0",
+      "eco": "D00",
+      "orientation": "white",
+      "summary": {
+        "hu": "Elképesztő támadójátszma a 3...c5 fővonal ellen: Világos elfoglalja az e5 mezőt, szétrombolja Sötét királyszárnyát (Nxg6 + g5 + Bd3!), majd 17.Nxd5!! + 18.Qb3!! + 19.Bf7+! után a 21. lépésben gyönyörű Qg6# mattot ad!",
+        "en": "A dazzling attack against the 3...c5 mainline: White claims e5, shatters Black's kingside with Nxg6 + g5 + Bd3!, sacrifices a bishop with 17.Nxd5!! + 18.Qb3!!, and forces a gorgeous 21.Qg6# checkmate!"
+      },
+      "keyMoveIndices": [
+        12,
+        18,
+        32,
+        34,
+        36,
+        40
+      ],
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "Move 1: White plays d4, strengthening central control and piece harmony.",
+          "commentHu": "1. lépés: Világos d4-t lép, erősítve a centrum-ellenőrzést és a figurák összjátékát."
+        },
+        {
+          "san": "d5",
+          "comment": "Move 1...: Black responds with d5, seeking active counterplay and solid defense.",
+          "commentHu": "1...: Sötét d5-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "Nc3",
+          "comment": "Move 2: White plays Nc3, strengthening central control and piece harmony.",
+          "commentHu": "2. lépés: Világos Nc3-t lép, erősítve a centrum-ellenőrzést és a figurák összjátékát."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Move 2...: Black responds with Nf6, seeking active counterplay and solid defense.",
+          "commentHu": "2...: Sötét Nf6-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "Bf4",
+          "comment": "Move 3: White plays Bf4, strengthening central control and piece harmony.",
+          "commentHu": "3. lépés: Világos Bf4-t lép, erősítve a centrum-ellenőrzést és a figurák összjátékát."
+        },
+        {
+          "san": "c5",
+          "comment": "Move 3...: Black responds with c5, seeking active counterplay and solid defense.",
+          "commentHu": "3...: Sötét c5-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "e3",
+          "comment": "Move 4: White plays e3, strengthening central control and piece harmony.",
+          "commentHu": "4. lépés: Világos e3-t lép, erősítve a centrum-ellenőrzést és a figurák összjátékát."
+        },
+        {
+          "san": "cxd4",
+          "comment": "Move 4...: Black recaptures with cxd4, attempting to hold the position together.",
+          "commentHu": "4...: Sötét cxd4-tel üt vissza, igyekezve egyben tartani az állását."
+        },
+        {
+          "san": "exd4",
+          "comment": "Move 5: White captures with exd4, clarifying the tension in White's favor.",
+          "commentHu": "5. lépés: Világos exd4-tel üt, saját javára tisztázva a feszültséget."
+        },
+        {
+          "san": "a6",
+          "comment": "Move 5...: Black responds with a6, seeking active counterplay and solid defense.",
+          "commentHu": "5...: Sötét a6-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "Nf3",
+          "comment": "Move 6: White plays Nf3, strengthening central control and piece harmony.",
+          "commentHu": "6. lépés: Világos Nf3-t lép, erősítve a centrum-ellenőrzést és a figurák összjátékát."
+        },
+        {
+          "san": "Nc6",
+          "comment": "Move 6...: Black responds with Nc6, seeking active counterplay and solid defense.",
+          "commentHu": "6...: Sötét Nc6-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "Ne5",
+          "comment": "7.Ne5! Seizing the dominant central outpost in the 3...c5 Jobava mainline!",
+          "commentHu": "7.Ne5! Elfoglalja a központi kulcsmezőt a 3...c5 Jobava fővonalban!",
+          "badge": "key",
+          "highlights": [
+            {
+              "square": "e5",
+              "brush": "green"
+            }
+          ]
+        },
+        {
+          "san": "Bf5",
+          "comment": "Move 7...: Black responds with Bf5, seeking active counterplay and solid defense.",
+          "commentHu": "7...: Sötét Bf5-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "g4",
+          "comment": "Move 8: White plays g4, strengthening central control and piece harmony.",
+          "commentHu": "8. lépés: Világos g4-t lép, erősítve a centrum-ellenőrzést és a figurák összjátékát."
+        },
+        {
+          "san": "Bg6",
+          "comment": "Move 8...: Black responds with Bg6, seeking active counterplay and solid defense.",
+          "commentHu": "8...: Sötét Bg6-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "h4",
+          "comment": "Move 9: White plays h4, strengthening central control and piece harmony.",
+          "commentHu": "9. lépés: Világos h4-t lép, erősítve a centrum-ellenőrzést és a figurák összjátékát."
+        },
+        {
+          "san": "h5",
+          "comment": "Move 9...: Black responds with h5, seeking active counterplay and solid defense.",
+          "commentHu": "9...: Sötét h5-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "Nxg6",
+          "comment": "10.Nxg6! Wrecking Black's kingside pawn structure permanently and creating gaping g6/h5 holes!",
+          "commentHu": "10.Nxg6! Örökre szétzúzza Sötét királyszárnyi gyalogjait!",
+          "badge": "key"
+        },
+        {
+          "san": "fxg6",
+          "comment": "Move 10...: Black recaptures with fxg6, attempting to hold the position together.",
+          "commentHu": "10...: Sötét fxg6-tel üt vissza, igyekezve egyben tartani az állását."
+        },
+        {
+          "san": "g5",
+          "comment": "Move 11: White plays g5, strengthening central control and piece harmony.",
+          "commentHu": "11. lépés: Világos g5-t lép, erősítve a centrum-ellenőrzést és a figurák összjátékát."
+        },
+        {
+          "san": "Nd7",
+          "comment": "Move 11...: Black responds with Nd7, seeking active counterplay and solid defense.",
+          "commentHu": "11...: Sötét Nd7-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "Bd3",
+          "comment": "Move 12: White plays Bd3, strengthening central control and piece harmony.",
+          "commentHu": "12. lépés: Világos Bd3-t lép, erősítve a centrum-ellenőrzést és a figurák összjátékát."
+        },
+        {
+          "san": "Kf7",
+          "comment": "Move 12...: Black responds with Kf7, seeking active counterplay and solid defense.",
+          "commentHu": "12...: Sötét Kf7-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "Qf3",
+          "comment": "Move 13: White plays Qf3, strengthening central control and piece harmony.",
+          "commentHu": "13. lépés: Világos Qf3-t lép, erősítve a centrum-ellenőrzést és a figurák összjátékát."
+        },
+        {
+          "san": "Kg8",
+          "comment": "Move 13...: Black responds with Kg8, seeking active counterplay and solid defense.",
+          "commentHu": "13...: Sötét Kg8-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "Bxg6",
+          "comment": "Move 14: White captures with Bxg6, clarifying the tension in White's favor.",
+          "commentHu": "14. lépés: Világos Bxg6-tel üt, saját javára tisztázva a feszültséget."
+        },
+        {
+          "san": "Nxd4",
+          "comment": "Move 14...: Black recaptures with Nxd4, attempting to hold the position together.",
+          "commentHu": "14...: Sötét Nxd4-tel üt vissza, igyekezve egyben tartani az állását."
+        },
+        {
+          "san": "Qd3",
+          "comment": "Move 15: White plays Qd3, strengthening central control and piece harmony.",
+          "commentHu": "15. lépés: Világos Qd3-t lép, erősítve a centrum-ellenőrzést és a figurák összjátékát."
+        },
+        {
+          "san": "Nc6",
+          "comment": "Move 15...: Black responds with Nc6, seeking active counterplay and solid defense.",
+          "commentHu": "15...: Sötét Nc6-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "O-O-O",
+          "comment": "Move 16: White castles (O-O-O), tucking the king safely and connecting rooks.",
+          "commentHu": "16. lépés: Világos sáncol (O-O-O), biztonságba helyezi a királyt és összeköti a bástyákat."
+        },
+        {
+          "san": "e5",
+          "comment": "Move 16...: Black responds with e5, seeking active counterplay and solid defense.",
+          "commentHu": "16...: Sötét e5-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "Nxd5",
+          "comment": "17.Nxd5!! FEARLESS SACRIFICE! Ignores the attack on Bf4 to unleash a lethal discovered check battery along a2–g8!",
+          "commentHu": "17.Nxd5!! BÁTOR TISZTÁLDOZAT! Figyelmen kívül hagyja az f4 futó támadását, hogy halálos felfedett mattot készítsen elő az a2–g8 átlón!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "c3",
+              "dest": "d5",
+              "brush": "green"
+            }
+          ]
+        },
+        {
+          "san": "exf4",
+          "comment": "Move 17...: Black recaptures with exf4, attempting to hold the position together.",
+          "commentHu": "17...: Sötét exf4-tel üt vissza, igyekezve egyben tartani az állását."
+        },
+        {
+          "san": "Qb3",
+          "comment": "18.Qb3!! Threatening 19.Nf6# DOUBLE CHECKMATE! Black is forced into desperate defense!",
+          "commentHu": "18.Qb3!! 19.Nf6# KETTŐS SAKK-MATTAL fenyeget! Sötét kétségbeesett védekezésre kényszerül!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "b3",
+              "dest": "g8",
+              "brush": "red"
+            },
+            {
+              "orig": "d5",
+              "dest": "f6",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "Nc5",
+          "comment": "Move 18...: Black responds with Nc5, seeking active counterplay and solid defense.",
+          "commentHu": "18...: Sötét Nc5-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "Bf7+",
+          "comment": "19.Bf7+! Driving Black's king straight into the Qc2+ → Qg6# mating net!",
+          "commentHu": "19.Bf7+! Egyenesen a Qc2+ → Qg6# matthálóba tereli Sötét királyát!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "g6",
+              "dest": "f7",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "Kh7",
+          "comment": "Move 19...: Black responds with Kh7, seeking active counterplay and solid defense.",
+          "commentHu": "19...: Sötét Kh7-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "Bg8+",
+          "comment": "Move 20: White checks with Bg8+, seizing the initiative with tempo.",
+          "commentHu": "20. lépés: Világos Bg8+ sakkal őrzi a kezdeményezést és tempót nyer."
+        },
+        {
+          "san": "Rxg8",
+          "comment": "Move 20...: Black recaptures with Rxg8, attempting to hold the position together.",
+          "commentHu": "20...: Sötét Rxg8-tel üt vissza, igyekezve egyben tartani az állását."
+        },
+        {
+          "san": "Nf6+",
+          "comment": "21.Qg6# CHECKMATE!! 1–0! Pure Jobava London brilliance!",
+          "commentHu": "21.Qg6# SAKK-MATT!! 1–0! A Jobava London támadóereje teljes pompájában!",
+          "badge": "brilliant",
+          "highlights": [
+            {
+              "square": "g6",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "gxf6",
+          "comment": "Move 21...: Black recaptures with gxf6, attempting to hold the position together.",
+          "commentHu": "21...: Sötét gxf6-tel üt vissza, igyekezve egyben tartani az állását."
+        },
+        {
+          "san": "Qf7+",
+          "comment": "Move 22: White checks with Qf7+, seizing the initiative with tempo.",
+          "commentHu": "22. lépés: Világos Qf7+ sakkal őrzi a kezdeményezést és tempót nyer."
+        },
+        {
+          "san": "Bg7",
+          "comment": "Move 22...: Black responds with Bg7, seeking active counterplay and solid defense.",
+          "commentHu": "22...: Sötét Bg7-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "Qxh5+",
+          "comment": "Move 23: White checks with Qxh5+, seizing the initiative with tempo.",
+          "commentHu": "23. lépés: Világos Qxh5+ sakkal őrzi a kezdeményezést és tempót nyer."
+        },
+        {
+          "san": "Bh6",
+          "comment": "Move 23...: Black responds with Bh6, seeking active counterplay and solid defense.",
+          "commentHu": "23...: Sötét Bh6-nel válaszol, aktív ellenjátékot és stabil védelmet keresve."
+        },
+        {
+          "san": "Qxh6#",
+          "comment": "Move 24: White checks with Qxh6#, seizing the initiative with tempo.",
+          "commentHu": "24. lépés: Világos Qxh6# sakkal őrzi a kezdeményezést és tempót nyer."
+        }
+      ]
+    }
+  ],
+  "characteristicEndgames": [
+    {
+      "id": "job-end-bishop-pair-doubled-d",
+      "title": {
+        "hu": "Jobava végjáték 1: Futópár Sötét kettős d-gyalogjai ellen (4.Nb5 Bd6)",
+        "en": "Jobava Endgame 1: Bishop Pair vs Black's Doubled d-Pawns (4.Nb5 Bd6)"
+      },
+      "eloTier": "1000–1400",
+      "fen": "6k1/pp3ppp/2np4/3p4/3P4/4P1P1/PP2BP1P/2B3K1 w - - 0 28",
+      "orientation": "white",
+      "objective": "win",
+      "summary": {
+        "hu": "A 4.Nb5 Bd6 5.Nxd6+ cxd6 struktúra álomvégjátéka: Világos két aktív futója nyílt táblán uralkodik, míg Sötét kettős d-gyalogjai rugalmatlanok és nem tudnak szabadgyalogot alkotni!",
+        "en": "The dream endgame from 4.Nb5 Bd6 5.Nxd6+ cxd6: your twin bishops dominate both wings while Black's doubled d-pawns are static targets!"
+      },
+      "keyRules": [
+        {
+          "hu": "Aktivizáld mindkét futót (Bf3 nyomás d5-re, Bd2–b4/a5) és hozd fel a királyodat (Kf1–e2–d3)!",
+          "en": "Point both bishops at Black's static d5/d6 pawns (Bf3, Bd2) and centralize your king!"
+        },
+        {
+          "hu": "Ne adj fel ok nélkül futót a huszárért — két futóval szisztematikusan kiszorítod a huszárt!",
+          "en": "Preserve the Bishop Pair — strip away every outpost from Black's knight!"
+        }
+      ],
+      "recommendedElo": 1200,
+      "highlights": [
+        {
+          "square": "d5",
+          "brush": "red"
+        },
+        {
+          "square": "d6",
+          "brush": "red"
+        }
+      ],
+      "arrows": [
+        {
+          "orig": "e2",
+          "dest": "f3",
+          "brush": "green"
+        }
+      ]
+    },
+    {
+      "id": "job-end-e5-passed-pawn",
+      "title": {
+        "hu": "Jobava végjáték 2: A 3...c5 5.Nb5 e5! extra gyalog érvényesítése",
+        "en": "Jobava Endgame 2: Converting the Extra Pawn from 3...c5 5.Nb5 e5!"
+      },
+      "eloTier": "1400–1800",
+      "fen": "3r2k1/pp3pp1/7p/4P3/8/2P5/PP3PPP/3R2K1 w - - 0 30",
+      "orientation": "white",
+      "objective": "win",
+      "summary": {
+        "hu": "A 3...c5 4.e3 Nc6 5.Nb5 e5! 6.Bxe5! éles elméleti csata végjáték-jutalma: Világosnak tiszta, egészséges e5 szabadgyalogja van bástyavégjátékban! Aktivizáld a bástyát és a királyt!",
+        "en": "Your reward for refuting 5...e5!: a clean extra passed e5 pawn in a rook endgame! Trade rooks only when the pawn race wins, or keep your rook active behind the pawn!"
+      },
+      "keyRules": [
+        {
+          "hu": "Vigyázz az 1. sorra (Rxd8+ vagy Kf1–e2!) — szabadgyaloggal a bástyacsere gyakran azonnal nyert gyalogvégjátékot ad!",
+          "en": "Trading rooks (Rxd8+ Kxd8) often leads to an effortless winning king-and-pawn endgame!"
+        },
+        {
+          "hu": "Hozd fel a királyodat a centrumban (Kf1–e2–e3–e4) az e5 gyalog támogatására!",
+          "en": "March your king immediately to e2–e3–e4 to escort the e5 passed pawn!"
+        }
+      ],
+      "recommendedElo": 1250,
+      "highlights": [
+        {
+          "square": "e5",
+          "brush": "green"
+        }
+      ],
+      "arrows": [
+        {
+          "orig": "d1",
+          "dest": "d8",
+          "brush": "green"
+        }
+      ]
+    },
+    {
+      "id": "job-end-bayonet-hfile",
+      "title": {
+        "hu": "Jobava végjáték 3: A királyszárnyi g5–h4 roham gyalogtöbbsége",
+        "en": "Jobava Endgame 3: Converting the Kingside Bayonet Advantage"
+      },
+      "eloTier": "1400–1800",
+      "fen": "2r3k1/pp3pp1/4p3/3pP1P1/3P3P/2P5/PP3P2/2K4R w - - 0 31",
+      "orientation": "white",
+      "objective": "win",
+      "summary": {
+        "hu": "A Jobava g4–h4–g5 támadás utáni tipikus bástyavégjáték: Világosnak elsöprő királyszárnyi térelőnye és h4–h5–h6 áttörése van! Nyisd meg a h-vonalat és törj be a királyszárnyon!",
+        "en": "A signature endgame after the Jobava kingside bayonet: your h4–h5–g6 pawn storm creates an unstoppable passed pawn while Black is stuck defending!"
+      },
+      "keyRules": [
+        {
+          "hu": "Helyezd a bástyát a h-gyalog mögé (Rh1!), és told előre h4–h5–h6-ig vagy f4–f5-tel támogasd!",
+          "en": "Keep your rook behind your h-pawn and advance h5–h6 (or f4–f5) to create a passed pawn!"
+        },
+        {
+          "hu": "Hozd aktivizálva a királyodat (Kd2–e3) a centrum védelmére!",
+          "en": "Bring your king toward the center (Kd2–e3) so Black has zero counterplay!"
+        }
+      ],
+      "recommendedElo": 1350,
+      "highlights": [
+        {
+          "square": "g5",
+          "brush": "green"
+        },
+        {
+          "square": "h4",
+          "brush": "green"
+        }
+      ],
+      "arrows": [
+        {
+          "orig": "h4",
+          "dest": "h6",
+          "brush": "green"
+        }
+      ]
+    }
+  ]
+}

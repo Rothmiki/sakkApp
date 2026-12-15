@@ -1,0 +1,2516 @@
+{
+  "slug": "slav-defense",
+  "masterclassTier": "golden-12",
+  "overviewHu": "A Szláv védelem (1.d4 d5 2.c4 c6) a Caro-Kann ikertestvére 1.d4 ellen: a 2...c6 lépéssel gyaloggal véded d5-öt anélkül, hogy bezárnád a világosmezős c8 futódat! A 4...dxc4 5.a4 Bf5! Klasszikus főváltozat sziklaszilárd bástyát ad, a Chebanenko (4...a6!) rugalmas fegyver, a Félszláv Merán (4...e6 ...b5!) pedig robbanékony nyerőesélyt kínál.",
+  "keyIdeasHu": [
+    "A 2...c6 támogatja d5-öt, miközben a c8 futó szabadon kijöhet az f5 vagy g4 mezőre még ...e6 előtt.",
+    "A Klasszikus főváltozatban 4...dxc4! kikényszeríti az 5.a4-et (gyengítve b4-et!), majd 5...Bf5! és ...Bb4 tökéletes összhangot teremt.",
+    "Ha Világos elfelejti az 5.a4-et (pl. 5.e3?!), azonnali 5...b5!! megtartja a plusz gyalogot!",
+    "A rugalmas Chebanenko (4...a6!) és az éles Félszláv Merán (4...e6 + ...dxc4 + ...b5!) bármilyen stílusú játékosnak tökéletes opciót ad.",
+    "A Krause 6.Ne5 ellen 6...Nbd7 7.Nxc4 Qc7! készíti elő a felszabadító ...e5! áttörést."
+  ],
+  "commonTrapsHu": [
+    "SOHA ne lépj 3...Bf5?!-öt még 3...Nf6 előtt — mert 4.cxd5 cxd5 5.Qb3! egyszerre támadja b7-et és d5-öt!",
+    "Ha Világos 5.e3?!-at lép 4...dxc4 után, azonnal csapj le 5...b5!-tel (te állítod a csapdát és tartod a plusz gyalogot!).",
+    "A Geller-csel (5.e4) ellen ne ijedj meg: 5...b5! 6.e5 Nd5! hidegvérrel semlegesíti Világos támadását!"
+  ],
+  "pawnStructureHu": "Három fő struktúra: Klasszikus Szláv (b4 gyengeség + ...c5/...e5 törés), Szláv Csereváltozat (nyílt c-vonal + c4/e4 támaszpont) és Félszláv Merán (...b5–...a6–...c5! vezérszárnyi többség).",
+  "lines": [
+    {
+      "id": "slav-600-exchange",
+      "name": "vs Exchange Slav (3.cxd5 cxd5)",
+      "nameHu": "Szláv Csereváltozat ellen (3.cxd5 cxd5)",
+      "subtitle": "How to beat the #1 600–1300 symmetry move actively with ...Bf5 & ...Nc6!",
+      "subtitleHu": "Hogyan törd meg a szimmetriát aktívan ...Nc6-tal és ...Bf5-tel!",
+      "difficulty": "Beginner",
+      "eloTier": "600–1000",
+      "chapterType": "response",
+      "planSummary": "White plays 3.cxd5 hoping for a boring symmetrical draw. Develop cleanly (...Nc6, ...Nf6, ...Bf5!), put a rook on c8, and outplay White on the c-file!",
+      "planSummaryHu": "Világos 3.cxd5-tel leegyszerűsítést keres, de Sötét c8 futója teljesen szabad! ...Nc6, ...Nf6, ...Bf5! és ...Rc8 aktív játékot ad.",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "White opens 1.d4.",
+          "commentHu": "Világos 1.d4-et lép."
+        },
+        {
+          "san": "d5",
+          "comment": "Claim your share of the center.",
+          "commentHu": "Elfoglalod a centrumot."
+        },
+        {
+          "san": "c4",
+          "comment": "Queen's Gambit.",
+          "commentHu": "Vezércsel."
+        },
+        {
+          "san": "c6",
+          "comment": "The Slav Defense! Supports d5 WITHOUT blocking your c8 bishop!",
+          "commentHu": "Szláv védelem! Megtámasztja d5-öt anélkül, hogy bezárná a c8 futót!",
+          "badge": "key"
+        },
+        {
+          "san": "cxd5",
+          "comment": "The Exchange Slav — super common between 600 and 1500 Elo.",
+          "commentHu": "A Szláv Csereváltozat — rendkívül gyakori 600–1500 között."
+        },
+        {
+          "san": "cxd5",
+          "comment": "Clean symmetrical recapture — notice your c8 bishop is wide open!",
+          "commentHu": "Tiszta visszaütés — a c8 futód teljesen szabad!"
+        },
+        {
+          "san": "Nc3",
+          "comment": "White develops.",
+          "commentHu": "Világos huszárt fejleszt."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Control e4 and prepare ...Nc6 and ...Bf5.",
+          "commentHu": "Kontrollálod e4-et és előkészíted a gyors fejlődést."
+        },
+        {
+          "san": "Nf3",
+          "comment": "White develops.",
+          "commentHu": "Világos fejlődik."
+        },
+        {
+          "san": "Nc6",
+          "comment": "Develop toward the center.",
+          "commentHu": "Fejlődés a centrum felé."
+        },
+        {
+          "san": "Bf4",
+          "comment": "White brings the bishop out.",
+          "commentHu": "Világos is kihozza a futóját."
+        },
+        {
+          "san": "Bf5",
+          "comment": "Active development BEFORE ...e6! Follow with ...e6, ...Bb4/Be7, ...O-O, and ...Rc8!",
+          "commentHu": "Aktív futó még ...e6 előtt! Következik ...e6, ...Bb4, ...O-O és ...Rc8!",
+          "badge": "idea",
+          "arrows": [
+            {
+              "orig": "c8",
+              "dest": "f5",
+              "brush": "green"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slav-600-early-e3",
+      "name": "vs Passive 3.e3 (Freeing ...Bf5 Immediately!)",
+      "nameHu": "Passzív 3.e3 ellen (Azonnali ...Bf5!)",
+      "subtitle": "Punishing White for locking in their own c1 bishop!",
+      "subtitleHu": "Világos saját c1 futóját zárja be — te kihozod a tiédet!",
+      "difficulty": "Beginner",
+      "eloTier": "600–1000",
+      "chapterType": "response",
+      "planSummary": "When White plays 3.e3 passively, bring your c8 bishop out to f5 right away! You get an upgraded Queen's Gambit where your bishop is active and White's is trapped!",
+      "planSummaryHu": "Amikor Világos 3.e3-mal bezárja a saját futóját, te ...Nf6 és ...Bf5! után egy tökéletes, aktív állást kapsz!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "d5",
+          "comment": "1...d5",
+          "commentHu": "1...d5"
+        },
+        {
+          "san": "c4",
+          "comment": "2.c4",
+          "commentHu": "2.c4"
+        },
+        {
+          "san": "c6",
+          "comment": "Slav Defense.",
+          "commentHu": "Szláv védelem."
+        },
+        {
+          "san": "e3",
+          "comment": "Common beginner move — locks White's own c1 bishop inside!",
+          "commentHu": "Tipikus kezdő lépés — bezárja Világos c1 futóját!"
+        },
+        {
+          "san": "Nf6",
+          "comment": "Always develop ...Nf6 BEFORE ...Bf5 so you never drop b7!",
+          "commentHu": "Mindig ...Nf6-tal kezdd a ...Bf5 előtt, hogy elkerüld a Qb3 trükköt!",
+          "badge": "key"
+        },
+        {
+          "san": "Nc3",
+          "comment": "White develops.",
+          "commentHu": "Világos fejlődik."
+        },
+        {
+          "san": "Bf5",
+          "comment": "FREE BISHOP! Already better than White's trapped c1 bishop!",
+          "commentHu": "SZABAD FUTÓ! Máris aktívabb, mint Világos bezárt c1 futója!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "c8",
+              "dest": "f5",
+              "brush": "green"
+            }
+          ]
+        },
+        {
+          "san": "Nf3",
+          "comment": "White develops.",
+          "commentHu": "Világos huszárt fejleszt."
+        },
+        {
+          "san": "e6",
+          "comment": "Rock-solid triangle! Next ...Nbd7, ...Bd6, ...O-O — effortless play!",
+          "commentHu": "Sziklaszilárd háromszög! Következik ...Nbd7, ...Bd6, ...O-O!"
+        }
+      ]
+    },
+    {
+      "id": "slav-600-london-anti",
+      "name": "vs 2.Bf4 London System (Slav Move Order)",
+      "nameHu": "2.Bf4 London-rendszer ellen (Szláv válasz)",
+      "subtitle": "Hitting b2 immediately with ...c5! and ...Qb6!",
+      "subtitleHu": "Azonnali támadás a b2 ellen ...c5!-tel és ...Qb6!-tal",
+      "difficulty": "Beginner",
+      "eloTier": "600–1000",
+      "chapterType": "response",
+      "planSummary": "If White plays 2.Bf4 instead of 2.c4, switch straight into active counterplay with ...Nf6, ...c5!, ...Nc6, and ...Qb6!",
+      "planSummaryHu": "Ha Világos 2.c4 helyett 2.Bf4-et (London) játszik, ne ...c6-ot lépj passzívan — vágj vissza 2...Nf6 és 3...c5!-tel + ...Qb6!-tal!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "d5",
+          "comment": "1...d5",
+          "commentHu": "1...d5"
+        },
+        {
+          "san": "Bf4",
+          "comment": "London System.",
+          "commentHu": "London-rendszer."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Develop cleanly.",
+          "commentHu": "Tiszta fejlesztés."
+        },
+        {
+          "san": "e3",
+          "comment": "White builds the pyramid.",
+          "commentHu": "Világos felépíti a piramist."
+        },
+        {
+          "san": "c5",
+          "comment": "Attack d4 immediately — no reason to be shy with ...c6 against the London!",
+          "commentHu": "Azonnali csapás d4-re — a London ellen a ...c5! sokkal erősebb!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "c5",
+              "dest": "d4",
+              "brush": "green"
+            }
+          ]
+        },
+        {
+          "san": "Nf3",
+          "comment": "White develops.",
+          "commentHu": "Világos fejlődik."
+        },
+        {
+          "san": "Nc6",
+          "comment": "Pile onto d4.",
+          "commentHu": "További nyomás d4-re."
+        },
+        {
+          "san": "c3",
+          "comment": "White guards d4.",
+          "commentHu": "Világos megerősíti d4-et."
+        },
+        {
+          "san": "Qb6",
+          "comment": "Targets b2 immediately! Black seizes the initiative right away.",
+          "commentHu": "Azonnali támadás b2 ellen! Sötét máris átvette a kezdeményezést.",
+          "badge": "idea",
+          "arrows": [
+            {
+              "orig": "b6",
+              "dest": "b2",
+              "brush": "red"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slav-1000-mainline-bf5",
+      "name": "Classical Slav Mainline (4...dxc4 5.a4 Bf5!)",
+      "nameHu": "Klasszikus Szláv főváltozat (4...dxc4 5.a4 Bf5!)",
+      "subtitle": "The golden Slav blueprint: grab c4, force a4, unleash 5...Bf5!",
+      "subtitleHu": "A Szláv aranyreceptje: 4...dxc4, kikényszeríted a 5.a4-et, majd 5...Bf5!",
+      "difficulty": "Beginner",
+      "eloTier": "1000–1400",
+      "chapterType": "mainline",
+      "planSummary": "Once White plays both Nf3 and Nc3, capture 4...dxc4! White must play 5.a4 (to stop ...b5), weakening b4 — then 5...Bf5! develops outside the chain!",
+      "planSummaryHu": "Amint Világos mindkét huszárját kihozta, 4...dxc4! kikényszeríti a 5.a4-et (ami meggyengíti b4-et!), majd 5...Bf5! tökéletesen kihozza a futót!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "d5",
+          "comment": "1...d5",
+          "commentHu": "1...d5"
+        },
+        {
+          "san": "c4",
+          "comment": "Queen's Gambit.",
+          "commentHu": "Vezércsel."
+        },
+        {
+          "san": "c6",
+          "comment": "Slav Defense.",
+          "commentHu": "Szláv védelem."
+        },
+        {
+          "san": "Nf3",
+          "comment": "Mainline move 3.",
+          "commentHu": "Főváltozat 3. lépés."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Develop solidly.",
+          "commentHu": "Szilárd fejlesztés."
+        },
+        {
+          "san": "Nc3",
+          "comment": "White challenges d5.",
+          "commentHu": "Világos nyomást tesz d5-re."
+        },
+        {
+          "san": "dxc4",
+          "comment": "EXACT TIMING! Now White cannot regain c4 immediately without letting you play ...b5!",
+          "commentHu": "PONTOS IDŐZÍTÉS! Most már megfenyegeted a ...b5-öt, rákényszerítve Világost az 5.a4-re!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "d5",
+              "dest": "c4",
+              "brush": "green"
+            }
+          ]
+        },
+        {
+          "san": "a4",
+          "comment": "Stops ...b5, but weakens the b4 square permanently!",
+          "commentHu": "Megállítja a ...b5-öt, de örökre meggyengíti a b4 mezőt!"
+        },
+        {
+          "san": "Bf5",
+          "comment": "THE GOLDEN SLAV MOVE! Your bishop escapes outside before ...e6!",
+          "commentHu": "A SZLÁV ARANYLÉPÉSE! A futód szabadon kijön még az ...e6 előtt!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "c8",
+              "dest": "f5",
+              "brush": "green"
+            }
+          ]
+        },
+        {
+          "san": "e3",
+          "comment": "White prepares Bxc4.",
+          "commentHu": "Világos vissza akarja nyerni a c4-et."
+        },
+        {
+          "san": "e6",
+          "comment": "Cement your center — next comes ...Bb4! pinning c3 on the weakened square!",
+          "commentHu": "Stabilizálod a centrumot — jön ...Bb4! az 5.a4 által meggyengített mezőre!"
+        },
+        {
+          "san": "Bxc4",
+          "comment": "White regains the pawn.",
+          "commentHu": "Világos visszaszerzi a gyalogot."
+        },
+        {
+          "san": "Bb4",
+          "comment": "Claim b4! Next ...O-O, ...Nbd7, and ...c5/e5!",
+          "commentHu": "Elfoglalod a b4 mezőt! Következik ...O-O, ...Nbd7 és ...c5 vagy ...e5!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "b4",
+              "dest": "e1",
+              "brush": "green"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slav-1000-slow-slav",
+      "name": "vs Slow Slav (3.Nf3 Nf6 4.e3 Bf5!)",
+      "nameHu": "Lassú Szláv ellen (3.Nf3 Nf6 4.e3 Bf5!)",
+      "subtitle": "How to handle 4.e3 effortlessly without any theoretical stress",
+      "subtitleHu": "A 4.e3 nyugodt kezelése 4...Bf5!-tel és aktív bábujátékkal",
+      "difficulty": "Beginner",
+      "eloTier": "1000–1400",
+      "chapterType": "response",
+      "planSummary": "White avoids 4...dxc4 by playing 4.e3 first. Punish the delay by immediately bringing out 4...Bf5!, then ...e6, ...Nbd7, ...Bd6, and ...O-O!",
+      "planSummaryHu": "Világos 4.e3-mal kerüli a 4...dxc4-et — cserébe azonnal kijöhetsz 4...Bf5!-tel! Utána ...e6, ...Nbd7, ...Bd6 és ...O-O tökéletes harmonikus állást ad!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "d5",
+          "comment": "1...d5",
+          "commentHu": "1...d5"
+        },
+        {
+          "san": "c4",
+          "comment": "2.c4",
+          "commentHu": "2.c4"
+        },
+        {
+          "san": "c6",
+          "comment": "2...c6",
+          "commentHu": "2...c6"
+        },
+        {
+          "san": "Nf3",
+          "comment": "3.Nf3",
+          "commentHu": "3.Nf3"
+        },
+        {
+          "san": "Nf6",
+          "comment": "3...Nf6",
+          "commentHu": "3...Nf6"
+        },
+        {
+          "san": "e3",
+          "comment": "The Slow Slav — solid club favorite.",
+          "commentHu": "A Lassú Szláv — szilárd klubváltozat."
+        },
+        {
+          "san": "Bf5",
+          "comment": "Immediate liberation! Notice White's c1 bishop is trapped behind e3 while yours shines!",
+          "commentHu": "Azonnali futófejlesztés! A te futód kint ragyog, Világosé bezárva maradt!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "c8",
+              "dest": "f5",
+              "brush": "green"
+            }
+          ]
+        },
+        {
+          "san": "Nc3",
+          "comment": "White develops.",
+          "commentHu": "Világos fejlődik."
+        },
+        {
+          "san": "e6",
+          "comment": "Solidify d5 and open the f8 bishop.",
+          "commentHu": "Stabilizálod d5-öt."
+        },
+        {
+          "san": "Nh4",
+          "comment": "White tries to grab the bishop pair.",
+          "commentHu": "Világos megpróbálja elcsípni a futópárt."
+        },
+        {
+          "san": "Bg6",
+          "comment": "Retreat calmly — if Nxg6 hxg6, Black gets an open h-file and rock-solid center!",
+          "commentHu": "Nyugodt visszavonulás — ha Nxg6 hxg6, megnyílik a h-vonal Sötét bástyájának!",
+          "badge": "idea"
+        }
+      ]
+    },
+    {
+      "id": "slav-1000-trap-set-b5",
+      "name": "Trap Set: Hanging Onto c4 Against 5.e3?! or 5.e4?!",
+      "nameHu": "Csapdaállítás: A c4 gyalog megtartása 5.e3?! vagy 5.e4?! ellen",
+      "subtitle": "Why White MUST play 5.a4 — punishing anyone who forgets with 5...b5!",
+      "subtitleHu": "Miért kötelező Világosnak az 5.a4 — és hogyan büntesd 5...b5!-tel, ha elfelejti!",
+      "difficulty": "Beginner",
+      "eloTier": "1000–1400",
+      "chapterType": "trap",
+      "planSummary": "If White forgets 5.a4 and plays 5.e3?! hoping to capture c4 next, immediately slam 5...b5!! defending c4 permanently with a clean extra pawn!",
+      "planSummaryHu": "Ha Világos elfelejti az 5.a4-et és 5.e3?!-at lép, azonnal üss le 5...b5!!-tel: megtartod a plusz gyalogot és még a vezérszárnyat is elfoglalod!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "d5",
+          "comment": "1...d5",
+          "commentHu": "1...d5"
+        },
+        {
+          "san": "c4",
+          "comment": "2.c4",
+          "commentHu": "2.c4"
+        },
+        {
+          "san": "c6",
+          "comment": "2...c6",
+          "commentHu": "2...c6"
+        },
+        {
+          "san": "Nf3",
+          "comment": "3.Nf3",
+          "commentHu": "3.Nf3"
+        },
+        {
+          "san": "Nf6",
+          "comment": "3...Nf6",
+          "commentHu": "3...Nf6"
+        },
+        {
+          "san": "Nc3",
+          "comment": "4.Nc3",
+          "commentHu": "4.Nc3"
+        },
+        {
+          "san": "dxc4",
+          "comment": "Grab c4 — testing whether White knows 5.a4!",
+          "commentHu": "Üsd le c4-et — teszteld, ismeri-e Világos a kötelező 5.a4-et!"
+        },
+        {
+          "san": "e3",
+          "comment": "COMMON CLUB MISTAKE! White assumes Bxc4 is free next move...",
+          "commentHu": "GYAKORI KLUBHIBA! Világos azt hiszi, ingyen visszaveszi a c4-et...",
+          "badge": "mistake"
+        },
+        {
+          "san": "b5",
+          "comment": "GOTCHA!! Defends c4 permanently! If 6.a4 b4! kicks the c3 knight and keeps the extra pawn!",
+          "commentHu": "CSAPDA!! Megtartod a plusz c4 gyalogot! 6.a4-re 6...b4! elűzi a huszárt és tartja az anyagi előnyt!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "b7",
+              "dest": "b5",
+              "brush": "green"
+            },
+            {
+              "orig": "b5",
+              "dest": "c4",
+              "brush": "blue"
+            }
+          ]
+        },
+        {
+          "san": "a4",
+          "comment": "White panics trying to break up the chain.",
+          "commentHu": "Világos megpróbálja megbontani a láncot."
+        },
+        {
+          "san": "b4",
+          "comment": "Attack the c3 knight with tempo! Next ...e6, ...Ba6, ...Be7 — Black is a full pawn up!",
+          "commentHu": "Tempó a c3 huszárra! Utána ...e6 és ...Ba6 — Sötét tiszta pluszgyaloggal nyer!",
+          "badge": "key"
+        }
+      ]
+    },
+    {
+      "id": "slav-1000-trap-avoid-qb3",
+      "name": "Trap Defense: Never Play 3...Bf5?! Before ...Nf6!",
+      "nameHu": "Csapda-védelem: Soha ne lépj 3...Bf5?!-öt a ...Nf6 előtt!",
+      "subtitle": "Avoiding the famous 4.cxd5 cxd5 5.Qb3! double attack on b7 and d5",
+      "subtitleHu": "A híres 4.cxd5 cxd5 5.Qb3! kettős támadás elkerülése",
+      "difficulty": "Beginner",
+      "eloTier": "1000–1400",
+      "chapterType": "trap",
+      "planSummary": "If you rush 3...Bf5?! on move 3 before ...Nf6, White plays 4.cxd5 cxd5 5.Qb3! hitting b7 AND d5 simultaneously! Always play 3...Nf6! first!",
+      "planSummaryHu": "Ha elhamarkodottan 3...Bf5?!-öt lépsz, 4.cxd5 cxd5 5.Qb3! egyszerre támadja b7-et és d5-öt! Mindig 3...Nf6!-tal kezdd!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "d5",
+          "comment": "1...d5",
+          "commentHu": "1...d5"
+        },
+        {
+          "san": "c4",
+          "comment": "2.c4",
+          "commentHu": "2.c4"
+        },
+        {
+          "san": "c6",
+          "comment": "Slav Defense.",
+          "commentHu": "Szláv védelem."
+        },
+        {
+          "san": "Nc3",
+          "comment": "White waits to punish premature ...Bf5?! with cxd5 + Qb3!",
+          "commentHu": "Világos lesben áll: ha most 3...Bf5?!-öt lépnél, 4.cxd5 cxd5 5.Qb3! azonnal gyalogot nyer!",
+          "badge": "trap"
+        },
+        {
+          "san": "Nf6",
+          "comment": "THE DISCIPLINED RULE! Always play 3...Nf6 BEFORE developing c8 — defends d5 firmly!",
+          "commentHu": "A FEGYELMEZETT SZABÁLY! Mindig 3...Nf6 előbb — így 4.cxd5 cxd5 5.Qb3-ra ...Nc6 védi d5-öt!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "g8",
+              "dest": "f6",
+              "brush": "green"
+            }
+          ]
+        },
+        {
+          "san": "Nf3",
+          "comment": "Now White enters standard Slav territory.",
+          "commentHu": "Világos visszatér a fővonalba."
+        },
+        {
+          "san": "dxc4",
+          "comment": "NOW take on c4 cleanly — after 5.a4, 5...Bf5! is 100% immune to Qb3!",
+          "commentHu": "MOST jöhet a 4...dxc4! — 5.a4 után az 5...Bf5! teljesen biztonságos!",
+          "badge": "idea"
+        }
+      ]
+    },
+    {
+      "id": "slav-1400-chebanenko",
+      "name": "Chebanenko Slav (4...a6!)",
+      "nameHu": "Chebanenko-Szláv (4...a6!)",
+      "subtitle": "The ultra-flexible 4...a6! threatening ...b5 and keeping ...Bf5 ready!",
+      "subtitleHu": "A szuper-rugalmas 4...a6! fegyver: ...b5 fenyegetés + szabad c8 futó",
+      "difficulty": "Intermediate",
+      "eloTier": "1400–1800",
+      "chapterType": "mainline",
+      "planSummary": "4...a6! stops Nb5, threatens ...dxc4 + ...b5, and meets 5.c5 with ...Nbd7 + ...e5! Favored by top GMs like Anand, Carlsen, and Shirov!",
+      "planSummaryHu": "A 4...a6! egyszerre fenyegeti a ...dxc4 + ...b5-öt és megállítja az Nb5-öt. Ha 5.c5, jön ...Nbd7 és ...e5! — Anand és Shirov kedvence!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "d5",
+          "comment": "1...d5",
+          "commentHu": "1...d5"
+        },
+        {
+          "san": "c4",
+          "comment": "2.c4",
+          "commentHu": "2.c4"
+        },
+        {
+          "san": "c6",
+          "comment": "2...c6",
+          "commentHu": "2...c6"
+        },
+        {
+          "san": "Nf3",
+          "comment": "3.Nf3",
+          "commentHu": "3.Nf3"
+        },
+        {
+          "san": "Nf6",
+          "comment": "3...Nf6",
+          "commentHu": "3...Nf6"
+        },
+        {
+          "san": "Nc3",
+          "comment": "4.Nc3",
+          "commentHu": "4.Nc3"
+        },
+        {
+          "san": "a6",
+          "comment": "THE CHEBANENKO SLAV! Flexible, venomous, and threatens ...dxc4 + ...b5!",
+          "commentHu": "A CHEBANENKO-SZLÁV! Rugalmas és veszélyes: máris fenyeget a ...dxc4 + ...b5!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "a7",
+              "dest": "a6",
+              "brush": "green"
+            },
+            {
+              "orig": "b7",
+              "dest": "b5",
+              "brush": "blue"
+            }
+          ]
+        },
+        {
+          "san": "e3",
+          "comment": "White reinforces c4.",
+          "commentHu": "Világos megerősíti c4-et."
+        },
+        {
+          "san": "b5",
+          "comment": "SEIZE QUEENSIDE SPACE! Challenges c4 immediately!",
+          "commentHu": "VEZÉRSZÁRNYI TÉRNYERÉS! Azonnal megtámadod c4-et!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "b5",
+              "dest": "c4",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "b3",
+          "comment": "White maintains tension.",
+          "commentHu": "Világos tartja a feszültséget."
+        },
+        {
+          "san": "Bg4",
+          "comment": "Develop your light-squared bishop actively! Next ...e6, ...Nbd7, ...Bd6 — total comfort!",
+          "commentHu": "Aktív futófejlesztés! Következik ...e6, ...Nbd7, ...Bd6 — tökéletes kényelem!"
+        }
+      ]
+    },
+    {
+      "id": "slav-1400-semi-slav-meran",
+      "name": "Semi-Slav Meran Explosion (4...e6 5.e3 Nbd7 6.Bd3 dxc4 7.Bxc4 b5!)",
+      "nameHu": "Félszláv Merán-változat (4...e6 6...dxc4 7.Bxc4 b5!)",
+      "subtitle": "Dynamic fighting chess: turning a solid triangle into a queenside tsunami!",
+      "subtitleHu": "Dinamikus harci fegyver: a szilárd háromszögből kirobbanó ...b5–...a6–...c5! roham",
+      "difficulty": "Intermediate",
+      "eloTier": "1400–1800",
+      "chapterType": "mainline",
+      "planSummary": "If you want maximum winning chances against 1.d4, play the Semi-Slav 4...e6! Wait for Bd3, then take 6...dxc4! and explode with 7...b5!, 8...a6!, and ...c5!",
+      "planSummaryHu": "Ha harcias győzelemre játszol, válaszd a Félszláv 4...e6-ot! Megvárod a Bd3-at, majd 6...dxc4! 7.Bxc4 b5! 8...a6! 9...c5! szétrobbantja a vezérszárnyat!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "d5",
+          "comment": "1...d5",
+          "commentHu": "1...d5"
+        },
+        {
+          "san": "c4",
+          "comment": "2.c4",
+          "commentHu": "2.c4"
+        },
+        {
+          "san": "c6",
+          "comment": "2...c6",
+          "commentHu": "2...c6"
+        },
+        {
+          "san": "Nf3",
+          "comment": "3.Nf3",
+          "commentHu": "3.Nf3"
+        },
+        {
+          "san": "Nf6",
+          "comment": "3...Nf6",
+          "commentHu": "3...Nf6"
+        },
+        {
+          "san": "Nc3",
+          "comment": "4.Nc3",
+          "commentHu": "4.Nc3"
+        },
+        {
+          "san": "e6",
+          "comment": "The Semi-Slav Triangle — rock solid yet explosive!",
+          "commentHu": "A Félszláv háromszög — kőkemény, mégis robbanékony!"
+        },
+        {
+          "san": "e3",
+          "comment": "White prepares Bd3.",
+          "commentHu": "Világos Bd3-ra készül."
+        },
+        {
+          "san": "Nbd7",
+          "comment": "Classic Meran move — preparing ...dxc4 and ...b5!",
+          "commentHu": "Klasszikus Merán-lépés: előkészíti a ...dxc4 + ...b5! akciót."
+        },
+        {
+          "san": "Bd3",
+          "comment": "White commits the bishop.",
+          "commentHu": "Világos elkötelezi a futót."
+        },
+        {
+          "san": "dxc4",
+          "comment": "EXACT MOMENT! Costs White a tempo on the bishop!",
+          "commentHu": "PONTOS PILLANAT! Tempót nyersz a d3 futón!",
+          "badge": "key"
+        },
+        {
+          "san": "Bxc4",
+          "comment": "White recaptures.",
+          "commentHu": "Világos visszaüt."
+        },
+        {
+          "san": "b5",
+          "comment": "THE MERAN STORM! Gains instant tempo, expands queenside, and prepares ...Bb7 + ...c5!",
+          "commentHu": "A MERÁN-ROHAM! Azonnali tempó a futóra, majd ...a6, ...Bb7 és ...c5!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "b5",
+              "dest": "c4",
+              "brush": "red"
+            },
+            {
+              "orig": "c8",
+              "dest": "b7",
+              "brush": "green"
+            }
+          ]
+        },
+        {
+          "san": "Bd3",
+          "comment": "White retreats.",
+          "commentHu": "Világos visszavonul."
+        },
+        {
+          "san": "Bb7",
+          "comment": "Your bishop awakens like a cannon on the long diagonal — next ...a6 and ...c5!",
+          "commentHu": "A c8 futó ágyúként ébred fel a hosszú átlón — jön ...a6 és ...c5!",
+          "badge": "idea"
+        }
+      ]
+    },
+    {
+      "id": "slav-1400-dutch-bb4",
+      "name": "Dutch Slav Mainline (6.e3 e6 7.Bxc4 Bb4 8.O-O O-O)",
+      "nameHu": "Holland Szláv fővonal (6.e3 e6 7.Bxc4 Bb4 8.O-O O-O)",
+      "subtitle": "Preparing ...Nbd7, ...Bg6, and the liberating ...c5! or ...e5! break",
+      "subtitleHu": "A ...Nbd7, ...Bg6 és a felszabadító ...c5! / ...e5! előkészítése",
+      "difficulty": "Intermediate",
+      "eloTier": "1400–1800",
+      "chapterType": "mainline",
+      "planSummary": "The classic tabiya of the Slav! After 8...O-O 9.Qe2, play 9...Nbd7 (or 9...Bg6). When White pushes 10.e4, tuck the bishop to g6 and counterattack d4 with ...c5!",
+      "planSummaryHu": "A Szláv klasszikus tabijája! 8...O-O 9.Qe2 után ...Nbd7 és ...Bg6! Amikor Világos 10.e4-gyel teret nyer, ...Bh5 vagy ...c5! azonnal ellenjátékot ad!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "d5",
+          "comment": "1...d5",
+          "commentHu": "1...d5"
+        },
+        {
+          "san": "c4",
+          "comment": "2.c4",
+          "commentHu": "2.c4"
+        },
+        {
+          "san": "c6",
+          "comment": "2...c6",
+          "commentHu": "2...c6"
+        },
+        {
+          "san": "Nf3",
+          "comment": "3.Nf3",
+          "commentHu": "3.Nf3"
+        },
+        {
+          "san": "Nf6",
+          "comment": "3...Nf6",
+          "commentHu": "3...Nf6"
+        },
+        {
+          "san": "Nc3",
+          "comment": "4.Nc3",
+          "commentHu": "4.Nc3"
+        },
+        {
+          "san": "dxc4",
+          "comment": "4...dxc4",
+          "commentHu": "4...dxc4"
+        },
+        {
+          "san": "a4",
+          "comment": "5.a4",
+          "commentHu": "5.a4"
+        },
+        {
+          "san": "Bf5",
+          "comment": "5...Bf5",
+          "commentHu": "5...Bf5"
+        },
+        {
+          "san": "e3",
+          "comment": "6.e3",
+          "commentHu": "6.e3"
+        },
+        {
+          "san": "e6",
+          "comment": "6...e6",
+          "commentHu": "6...e6"
+        },
+        {
+          "san": "Bxc4",
+          "comment": "7.Bxc4",
+          "commentHu": "7.Bxc4"
+        },
+        {
+          "san": "Bb4",
+          "comment": "Pin c3 and prepare fast castling.",
+          "commentHu": "Átkötöd c3-at és gyors sáncra készülsz."
+        },
+        {
+          "san": "O-O",
+          "comment": "8.O-O",
+          "commentHu": "8.O-O"
+        },
+        {
+          "san": "O-O",
+          "comment": "Both kings are safe! Next ...Nbd7, ...Bg6, and ...c5! — Kramnik's favorite fortress!",
+          "commentHu": "Mindkét király biztonságban! Jön ...Nbd7, ...Bg6 és ...c5! — Kramnik kedvenc erődje!",
+          "badge": "key"
+        }
+      ]
+    },
+    {
+      "id": "slav-1400-krause-ne5",
+      "name": "vs Krause Attack (6.Ne5 Nbd7 7.Nxc4 Qc7!)",
+      "nameHu": "Krause-támadás ellen (6.Ne5 Nbd7 7.Nxc4 Qc7!)",
+      "subtitle": "Striking back with the thematic ...e5! central break",
+      "subtitleHu": "Ellentámadás a tematikus ...e5! centrum-áttöréssel",
+      "difficulty": "Intermediate",
+      "eloTier": "1400–1800",
+      "chapterType": "response",
+      "planSummary": "White plays 6.Ne5 hoping to win c4 with tempo and roll e4. Answer 6...Nbd7 7.Nxc4 Qc7! immediately preparing 8...e5! to equalize dynamically!",
+      "planSummaryHu": "Világos 6.Ne5-tel tempót akar nyerni és e4-et készít elő. A 6...Nbd7 7.Nxc4 Qc7! azonnal előkészíti a ...e5! ellencsapást!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "d5",
+          "comment": "1...d5",
+          "commentHu": "1...d5"
+        },
+        {
+          "san": "c4",
+          "comment": "2.c4",
+          "commentHu": "2.c4"
+        },
+        {
+          "san": "c6",
+          "comment": "2...c6",
+          "commentHu": "2...c6"
+        },
+        {
+          "san": "Nf3",
+          "comment": "3.Nf3",
+          "commentHu": "3.Nf3"
+        },
+        {
+          "san": "Nf6",
+          "comment": "3...Nf6",
+          "commentHu": "3...Nf6"
+        },
+        {
+          "san": "Nc3",
+          "comment": "4.Nc3",
+          "commentHu": "4.Nc3"
+        },
+        {
+          "san": "dxc4",
+          "comment": "4...dxc4",
+          "commentHu": "4...dxc4"
+        },
+        {
+          "san": "a4",
+          "comment": "5.a4",
+          "commentHu": "5.a4"
+        },
+        {
+          "san": "Bf5",
+          "comment": "5...Bf5",
+          "commentHu": "5...Bf5"
+        },
+        {
+          "san": "Ne5",
+          "comment": "The Krause Attack — sharp 1500–2200 weapon!",
+          "commentHu": "A Krause-támadás — éles klub- és mesterfegyver!"
+        },
+        {
+          "san": "Nbd7",
+          "comment": "Challenge the e5 knight right away!",
+          "commentHu": "Azonnal kihívod az e5 huszárt!",
+          "badge": "key"
+        },
+        {
+          "san": "Nxc4",
+          "comment": "White regains c4.",
+          "commentHu": "Világos visszaszerzi c4-et."
+        },
+        {
+          "san": "Qc7",
+          "comment": "THE GOLDEN IDEA! Prepares ...e5! fighting for the center before White plays e4!",
+          "commentHu": "AZ ARANYGONDOLAT! Előkészíti a ...e5! áttörést, megelőzve Világos terveit!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "e7",
+              "dest": "e5",
+              "brush": "green"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slav-1800-deep-dutch",
+      "name": "Deep Dutch Slav Theory (9.Qe2 Nbd7 10.e4 Bg6! 11.Bd3 Bh5!)",
+      "nameHu": "Mély Holland Szláv elmélet (9.Qe2 Nbd7 10.e4 Bg6! 11.Bd3 Bh5!)",
+      "subtitle": "World Championship 2000+ nuance: pinning Nf3 and dominating d5!",
+      "subtitleHu": "Világbajnoki 2000+ finomság: az f3 huszár átkötése és d5 uralma",
+      "difficulty": "Advanced",
+      "eloTier": "1800–2000+",
+      "chapterType": "mainline",
+      "planSummary": "When White achieves e4 with 9.Qe2 and 10.e4, calmly drop ...Bg6! and ...Bh5! pinning f3, then answer e5 with ...Nd5! trading into a dream c-file middlegame.",
+      "planSummaryHu": "Amikor Világos 10.e4-gyel teret nyer, ...Bg6! és ...Bh5! átköti az f3 huszárt — e5-re ...Nd5! és ...Rc8 fölényes játékot ad!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "d5",
+          "comment": "1...d5",
+          "commentHu": "1...d5"
+        },
+        {
+          "san": "c4",
+          "comment": "2.c4",
+          "commentHu": "2.c4"
+        },
+        {
+          "san": "c6",
+          "comment": "2...c6",
+          "commentHu": "2...c6"
+        },
+        {
+          "san": "Nf3",
+          "comment": "3.Nf3",
+          "commentHu": "3.Nf3"
+        },
+        {
+          "san": "Nf6",
+          "comment": "3...Nf6",
+          "commentHu": "3...Nf6"
+        },
+        {
+          "san": "Nc3",
+          "comment": "4.Nc3",
+          "commentHu": "4.Nc3"
+        },
+        {
+          "san": "dxc4",
+          "comment": "4...dxc4",
+          "commentHu": "4...dxc4"
+        },
+        {
+          "san": "a4",
+          "comment": "5.a4",
+          "commentHu": "5.a4"
+        },
+        {
+          "san": "Bf5",
+          "comment": "5...Bf5",
+          "commentHu": "5...Bf5"
+        },
+        {
+          "san": "e3",
+          "comment": "6.e3",
+          "commentHu": "6.e3"
+        },
+        {
+          "san": "e6",
+          "comment": "6...e6",
+          "commentHu": "6...e6"
+        },
+        {
+          "san": "Bxc4",
+          "comment": "7.Bxc4",
+          "commentHu": "7.Bxc4"
+        },
+        {
+          "san": "Bb4",
+          "comment": "7...Bb4",
+          "commentHu": "7...Bb4"
+        },
+        {
+          "san": "O-O",
+          "comment": "8.O-O",
+          "commentHu": "8.O-O"
+        },
+        {
+          "san": "O-O",
+          "comment": "8...O-O",
+          "commentHu": "8...O-O"
+        },
+        {
+          "san": "Qe2",
+          "comment": "White prepares e4.",
+          "commentHu": "Világos e4-re készül."
+        },
+        {
+          "san": "Nbd7",
+          "comment": "Develop and cover e5.",
+          "commentHu": "Fejlődés és e5 kontrollja."
+        },
+        {
+          "san": "e4",
+          "comment": "White claims the center.",
+          "commentHu": "Világos elfoglalja a centrumot."
+        },
+        {
+          "san": "Bg6",
+          "comment": "Step back calmly — if 11.Bd3 Bh5! pins f3 and prepares ...e5 or ...c5!",
+          "commentHu": "Nyugodt visszavonulás — 11.Bd3-ra 11...Bh5! átköti f3-at, utána ...e5 vagy ...c5!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "g6",
+              "dest": "h5",
+              "brush": "green"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "slav-1800-geller-gambit",
+      "name": "vs Geller Gambit (5.e4 b5 6.e5 Nd5!)",
+      "nameHu": "Geller-csel ellen (5.e4 b5 6.e5 Nd5!)",
+      "subtitle": "Cold-blooded refutation of White's sharpest Slav pawn sacrifice!",
+      "subtitleHu": "Világos legélesebb Szláv gyalogáldozatának hidegvérű semlegesítése",
+      "difficulty": "Advanced",
+      "eloTier": "1800–2000+",
+      "chapterType": "response",
+      "planSummary": "5.e4 sacrifices the c4 pawn for a huge center. Accept fearlessly with 5...b5!, anchor your knight on d5 (6...Nd5!), play ...e6, ...Bb4, and win a full pawn up!",
+      "planSummaryHu": "Az 5.e4 Geller-csel gyalogot áldoz a centrumért. Fogadd el bátran 5...b5!-tel, vesd meg a huszárodat d5-ön (6...Nd5!), majd ...e6 és ...Bb4 után pluszgyaloggal nyersz!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "d5",
+          "comment": "1...d5",
+          "commentHu": "1...d5"
+        },
+        {
+          "san": "c4",
+          "comment": "2.c4",
+          "commentHu": "2.c4"
+        },
+        {
+          "san": "c6",
+          "comment": "2...c6",
+          "commentHu": "2...c6"
+        },
+        {
+          "san": "Nf3",
+          "comment": "3.Nf3",
+          "commentHu": "3.Nf3"
+        },
+        {
+          "san": "Nf6",
+          "comment": "3...Nf6",
+          "commentHu": "3...Nf6"
+        },
+        {
+          "san": "Nc3",
+          "comment": "4.Nc3",
+          "commentHu": "4.Nc3"
+        },
+        {
+          "san": "dxc4",
+          "comment": "4...dxc4",
+          "commentHu": "4...dxc4"
+        },
+        {
+          "san": "e4",
+          "comment": "THE GELLER GAMBIT! Dangerous if Black panics!",
+          "commentHu": "A GELLER-CSEL! Veszélyes, ha Sötét megijed!"
+        },
+        {
+          "san": "b5",
+          "comment": "ACCEPT THE CHALLENGE! Keep your extra pawn boldly!",
+          "commentHu": "FOGADD EL A KIHÍVÁST! Tartsd meg bátran a c4 gyalogot!",
+          "badge": "key"
+        },
+        {
+          "san": "e5",
+          "comment": "White chases the f6 knight.",
+          "commentHu": "Világos elűzi az f6 huszárt."
+        },
+        {
+          "san": "Nd5",
+          "comment": "ETERNAL OUTPOST! Blocks the d-file and attacks c3!",
+          "commentHu": "ÖRÖK TÁMASZPONT! Blokádozza a d-vonalat és támadja c3-at!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "f6",
+              "dest": "d5",
+              "brush": "green"
+            }
+          ]
+        },
+        {
+          "san": "a4",
+          "comment": "White tries to undermine b5.",
+          "commentHu": "Világos megpróbálja aláásni b5-öt."
+        },
+        {
+          "san": "e6",
+          "comment": "Rock solid! Follow with ...Bb4 and ...O-O — White's attack stalls while Black stays a pawn up!",
+          "commentHu": "Sziklaszilárd! Jön ...Bb4 és ...O-O — Világos támadása elakad, Sötét gyalogelőnyben marad!"
+        }
+      ]
+    },
+    {
+      "id": "slav-mid-c5-liberation",
+      "name": "Middlegame Masterplan: The ...c5 Liberation & c-File Takeover",
+      "nameHu": "Középjáték-terv: A ...c5 felszabadító áttörés és a c-vonal uralma",
+      "subtitle": "Converting your rock-solid Slav fortress into active endgame domination",
+      "subtitleHu": "Hogyan váltsd át a stabil Szláv erődöt nyerő c-vonalas nyomásra",
+      "difficulty": "Intermediate",
+      "eloTier": "1400–1800",
+      "chapterType": "middlegame",
+      "planSummary": "Once developed (...Bf5, ...e6, ...Bb4, ...O-O, ...Nbd7), strike with ...c5! (or ...Nd5 + ...cxd5) to seize the open c-file with ...Rc8 and invade on c2!",
+      "planSummaryHu": "A harmonikus fejlődés után (...Bf5, ...e6, ...Bb4, ...O-O) mindig keresd a ...c5! áttörést vagy a c-vonal elfoglalását (...Rc8–c2)!",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "1.d4",
+          "commentHu": "1.d4"
+        },
+        {
+          "san": "d5",
+          "comment": "1...d5",
+          "commentHu": "1...d5"
+        },
+        {
+          "san": "c4",
+          "comment": "2.c4",
+          "commentHu": "2.c4"
+        },
+        {
+          "san": "c6",
+          "comment": "2...c6",
+          "commentHu": "2...c6"
+        },
+        {
+          "san": "Nf3",
+          "comment": "3.Nf3",
+          "commentHu": "3.Nf3"
+        },
+        {
+          "san": "Nf6",
+          "comment": "3...Nf6",
+          "commentHu": "3...Nf6"
+        },
+        {
+          "san": "Nc3",
+          "comment": "4.Nc3",
+          "commentHu": "4.Nc3"
+        },
+        {
+          "san": "dxc4",
+          "comment": "4...dxc4",
+          "commentHu": "4...dxc4"
+        },
+        {
+          "san": "a4",
+          "comment": "5.a4",
+          "commentHu": "5.a4"
+        },
+        {
+          "san": "Bf5",
+          "comment": "5...Bf5",
+          "commentHu": "5...Bf5"
+        },
+        {
+          "san": "e3",
+          "comment": "6.e3",
+          "commentHu": "6.e3"
+        },
+        {
+          "san": "e6",
+          "comment": "6...e6",
+          "commentHu": "6...e6"
+        },
+        {
+          "san": "Bxc4",
+          "comment": "7.Bxc4",
+          "commentHu": "7.Bxc4"
+        },
+        {
+          "san": "Bb4",
+          "comment": "7...Bb4",
+          "commentHu": "7...Bb4"
+        },
+        {
+          "san": "O-O",
+          "comment": "8.O-O",
+          "commentHu": "8.O-O"
+        },
+        {
+          "san": "Nbd7",
+          "comment": "Complete development and prepare ...O-O, ...Qe7, ...c5! and ...Rc8!",
+          "commentHu": "Fejezd be a fejlődést — jön ...O-O, ...Qe7, ...c5! és ...Rc8 a c-vonal teljes átvételével!",
+          "badge": "idea",
+          "arrows": [
+            {
+              "orig": "c6",
+              "dest": "c5",
+              "brush": "green"
+            },
+            {
+              "orig": "a8",
+              "dest": "c8",
+              "brush": "blue"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pawnStructures": [
+    {
+      "id": "slav-ps-classical",
+      "name": {
+        "hu": "Klasszikus Szláv struktúra (c6–e6 vs d4–e4)",
+        "en": "Classical Slav Structure (c6–e6 vs d4–e4)"
+      },
+      "subtitle": {
+        "hu": "A ...c5 és ...e5 áttörések, valamint a b4 mező uralma",
+        "en": "The ...c5 & ...e5 breaks + controlling White's weakened b4 square"
+      },
+      "fen": "r2q1rk1/pp1n1ppp/2p1pnb1/8/PbBPP3/2N2N2/1P2QPPP/R1B2RK1 w - - 1 11",
+      "orientation": "black",
+      "summary": {
+        "hu": "A Klasszikus Szlávban Sötét feladta a d5 pontot a c8 futó teljes szabadságáért és a b4 mező meggyengítéséért (5.a4!). Amint befejezted a fejlődést, ...c5! vagy ...e5! bontja meg Világos centrumát, miközben a bástyáid elfoglalják a c-vonalat.",
+        "en": "In the Classical Slav, Black trades d5 for total freedom of the c8 bishop and permanent control of b4 (weakened by 5.a4!). Once developed, ...c5! or ...e5! undermines White's center cleanly."
+      },
+      "keyBreaks": [
+        {
+          "hu": "...c5! — az 1. számú áttörés d4 ellen és a c-vonal megnyitására",
+          "en": "...c5! — primary strike against d4 opening the c-file"
+        },
+        {
+          "hu": "...e5! — ha Világos elhanyagolja az e5 kontrollját, azonnal kiegyenlít",
+          "en": "...e5! — immediate central counterstrike whenever White leaves e5 loose"
+        }
+      ],
+      "whitePlans": [
+        {
+          "hu": "Centrális térelőny növelése e4–e5-tel és királyszárnyi támadás",
+          "en": "Expand centrally with e4–e5 and build kingside pressure"
+        },
+        {
+          "hu": "b4 mező visszaszerzése Bd3 és Rd1 után",
+          "en": "Challenge Black's b4 bishop and centralize rooks"
+        }
+      ],
+      "blackPlans": [
+        {
+          "hu": "Nyomás a gyenge b4 és d4 mezőkre (...Bb4, ...Nd5, ...Rc8)",
+          "en": "Dominate the weakened b4 and d5/d4 squares (...Bb4, ...Nd5, ...Rc8)"
+        },
+        {
+          "hu": "Időzített ...c5! vagy ...e5! áttörés és a c-vonal átvétele",
+          "en": "Time the ...c5! or ...e5! liberation and seize the open c-file"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "b4",
+          "brush": "green"
+        },
+        {
+          "square": "d5",
+          "brush": "blue"
+        },
+        {
+          "square": "d4",
+          "brush": "red"
+        }
+      ],
+      "arrows": [
+        {
+          "orig": "c6",
+          "dest": "c5",
+          "brush": "green"
+        },
+        {
+          "orig": "f6",
+          "dest": "d5",
+          "brush": "blue"
+        }
+      ]
+    },
+    {
+      "id": "slav-ps-exchange",
+      "name": {
+        "hu": "Szláv Csere-szerkezet (szimmetrikus d5 vs d4, nyílt c-vonal)",
+        "en": "Exchange Slav Structure (Symmetrical d5 vs d4, Open c-File)"
+      },
+      "subtitle": {
+        "hu": "Aktív harc a nyílt c-vonalért és az e4 támaszpontért",
+        "en": "Active fight for the open c-file & the e4 outpost"
+      },
+      "fen": "r2qkb1r/pp1n1ppp/2n1p3/1B1p1b2/3P1B2/2N1PN2/PP3PPP/R2QK2R w KQkq - 2 9",
+      "orientation": "black",
+      "summary": {
+        "hu": "A Szláv Csereváltozatot sokan unalmasnak hiszik, pedig a nyílt c-vonal és a két központi támaszpont (e4 és e5) finom stratégiai harcot rejt! Törd meg a szimmetriát ...Rc8, ...Na5–c4 vagy ...Ne4 manőverekkel!",
+        "en": "Many players underestimate the Exchange Slav as 'drawish', yet the open c-file and e4/e5 outposts hide rich strategy! Break symmetry with ...Rc8, ...Na5–c4, or ...Ne4!"
+      },
+      "keyBreaks": [
+        {
+          "hu": "...Na5–c4! — a c4 támaszpont elfoglalása, ami megbénítja Világos vezérszárnyát",
+          "en": "...Na5–c4! — planting a knight on c4 to paralyze White's queenside"
+        },
+        {
+          "hu": "...f6 és ...e5 — bátor centrális áttörés zártabb c-vonal esetén",
+          "en": "...f6 & ...e5 — ambitious central push when play shifts kingside"
+        }
+      ],
+      "whitePlans": [
+        {
+          "hu": "c-vonal elfoglalása Rc1-gyel és Ne5 támaszpont keresése",
+          "en": "Contest the c-file (Rc1) and seek the e5 outpost"
+        },
+        {
+          "hu": "Királyszárnyi térelőny vagy Qa4-es nyomás a7/c6 ellen",
+          "en": "Pressure a7/c6 with Qa4 and Bb5"
+        }
+      ],
+      "blackPlans": [
+        {
+          "hu": "c-vonal átvétele (...Rc8) és ...Na5–c4! huszárbetörés",
+          "en": "Dominate the c-file (...Rc8) and jump ...Na5–c4!"
+        },
+        {
+          "hu": "Aktív ...Bf5/Bb4 fejlődés és ...Ne4 az e4 kulcsmezőre",
+          "en": "Keep bishops active (...Bf5, ...Bb4) and contest e4"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "c4",
+          "brush": "green"
+        },
+        {
+          "square": "e4",
+          "brush": "green"
+        },
+        {
+          "square": "c8",
+          "brush": "blue"
+        }
+      ],
+      "arrows": [
+        {
+          "orig": "a8",
+          "dest": "c8",
+          "brush": "green"
+        },
+        {
+          "orig": "c6",
+          "dest": "a5",
+          "brush": "blue"
+        }
+      ]
+    },
+    {
+      "id": "slav-ps-meran",
+      "name": {
+        "hu": "Félszláv Merán-struktúra (...b5–...a6–...c5! vezérszárnyi roham)",
+        "en": "Semi-Slav Meran Structure (...b5–...a6–...c5! Queenside Storm)"
+      },
+      "subtitle": {
+        "hu": "Aszimmetrikus csatatér: Sötét vezérszárnyi többsége vs Világos e4–d4 centruma",
+        "en": "Asymmetrical battlefield: Black's queenside majority vs White's center"
+      },
+      "fen": "r1bqkb1r/3n1ppp/p3pn2/1pp5/3PP3/2NB1N2/PP3PPP/R1BQK2R w KQkq - 0 10",
+      "orientation": "black",
+      "summary": {
+        "hu": "A Félszláv Merán a modern nagymesteri sakk egyik legélesebb szerkezete: Sötét a ...b5–...a6–...c5! gyaloglökettel térelőnyt és szuperaktív b7 futót szerez a vezérszárnyon, miközben Világos a centrumban (e4–e5 vagy d5) próbál támadni.",
+        "en": "The Semi-Slav Meran is one of modern chess's sharpest structures: Black grabs massive queenside space (...b5–...a6–...c5!) and unleashes the b7 sniper while White fights in the center."
+      },
+      "keyBreaks": [
+        {
+          "hu": "...c5! — azonnali csapás d4 ellen, megnyitva a b7 futót és a c-vonalat",
+          "en": "...c5! — immediate strike on d4 unleashing Bb7 and the c-file"
+        },
+        {
+          "hu": "...b4! — elűzi a c3 huszárt az e4 gyalog védelméből",
+          "en": "...b4! — kicks the c3 knight away from defending e4"
+        }
+      ],
+      "whitePlans": [
+        {
+          "hu": "e4–e5 vagy d4–d5 előretörés királyszárnyi támadással",
+          "en": "Push e4–e5 or d4–d5 aiming for a kingside attack"
+        },
+        {
+          "hu": "Gyors fejlődés O-O és Re1 az e-vonalon",
+          "en": "Rapid O-O and Re1 to punish Black's king in the center"
+        }
+      ],
+      "blackPlans": [
+        {
+          "hu": "Vezérszárnyi terjeszkedés (...c4, ...b4, ...Bb7) és e4 támadása",
+          "en": "Queenside expansion (...c4, ...b4, ...Bb7) targeting e4"
+        },
+        {
+          "hu": "Rugalmas királyhelyezés (...O-O vagy akár ...O-O-O!) és ellenjáték a g/c-vonalon",
+          "en": "Flexible king safety (...O-O or ...O-O-O) and sharp counterattack"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "c5",
+          "brush": "green"
+        },
+        {
+          "square": "b5",
+          "brush": "green"
+        },
+        {
+          "square": "d4",
+          "brush": "red"
+        }
+      ],
+      "arrows": [
+        {
+          "orig": "c5",
+          "dest": "d4",
+          "brush": "red"
+        },
+        {
+          "orig": "c8",
+          "dest": "b7",
+          "brush": "green"
+        }
+      ]
+    }
+  ],
+  "decisionQuizzes": [
+    {
+      "id": "slav-quiz-bf5-golden",
+      "title": {
+        "hu": "Kvíz 1: A Szláv aranylépése!",
+        "en": "Quiz 1: The Golden Slav Move!"
+      },
+      "eloTier": "600–1000",
+      "fen": "rnbqkb1r/pp2pppp/2p2n2/8/P1pP4/2N2N2/1P2PPPP/R1BQKB1R b KQkq - 0 5",
+      "orientation": "black",
+      "prompt": {
+        "hu": "Kikényszerítetted az 5.a4-et. Melyik kulcslépéssel szabadítod fel a c8 futódat még az ...e6 lépés előtt?",
+        "en": "You forced 5.a4. Which defining Slav move frees your light-squared bishop BEFORE playing ...e6?"
+      },
+      "acceptedMoves": [
+        "Bf5",
+        "c8f5"
+      ],
+      "bestMoveSan": "Bf5",
+      "hint": {
+        "hu": "Hozd ki a c8 futót a gyaloglánc elé az aktív h7–b1 átlóra!",
+        "en": "Develop your c8 bishop outside the pawn chain onto the active h7–b1 diagonal!"
+      },
+      "explanation": {
+        "hu": "5...Bf5! a Klasszikus Szláv szíve: a futód aktívan kint van, ezután nyugodtan jöhet ...e6, ...Bb4 és ...O-O!",
+        "en": "5...Bf5! is the heart of the Classical Slav — your bishop shines outside before ...e6 and ...Bb4!"
+      },
+      "arrows": [
+        {
+          "orig": "c8",
+          "dest": "f5",
+          "brush": "green"
+        }
+      ]
+    },
+    {
+      "id": "slav-quiz-punish-e3-b5",
+      "title": {
+        "hu": "Kvíz 2: Büntesd meg az 5.a4 elmulasztását!",
+        "en": "Quiz 2: Punish White for Forgetting 5.a4!"
+      },
+      "eloTier": "1000–1400",
+      "fen": "rnbqkb1r/pp2pppp/2p2n2/8/2pP4/2N1PN2/PP3PPP/R1BQKB1R b KQkq - 0 5",
+      "orientation": "black",
+      "prompt": {
+        "hu": "Világos elfelejtette az 5.a4-et és 5.e3?!-at lépett. Hogyan tartod meg azonnal és véglegesen a plusz c4 gyalogodat?",
+        "en": "White forgot 5.a4 and played 5.e3?! How do you immediately lock in your extra c4 pawn?"
+      },
+      "acceptedMoves": [
+        "b5",
+        "b7b5"
+      ],
+      "bestMoveSan": "b5",
+      "hint": {
+        "hu": "Támaszd meg a c4 gyalogot a b-gyalogoddal!",
+        "en": "Reinforce your c4 pawn with your b-pawn!"
+      },
+      "explanation": {
+        "hu": "5...b5! azonnal megtartja a c4 gyalogot — 6.a4-re 6...b4! elűzi a huszárt, és Sötét tiszta gyalogelőnyben marad!",
+        "en": "5...b5! hangs onto the c4 pawn — against 6.a4, 6...b4! kicks the knight with a clean extra pawn!"
+      },
+      "arrows": [
+        {
+          "orig": "b7",
+          "dest": "b5",
+          "brush": "green"
+        },
+        {
+          "orig": "b5",
+          "dest": "c4",
+          "brush": "blue"
+        }
+      ]
+    },
+    {
+      "id": "slav-quiz-krause-qc7",
+      "title": {
+        "hu": "Kvíz 3: A Krause-támadás (6.Ne5) pontos ellenszere!",
+        "en": "Quiz 3: The Exact Counter to the Krause Attack!"
+      },
+      "eloTier": "1400–1800",
+      "fen": "r2qkb1r/pp1npppp/2p2n2/5b2/P1NP4/2N5/1P2PPPP/R1BQKB1R b KQkq - 0 7",
+      "orientation": "black",
+      "prompt": {
+        "hu": "Világos visszaszerezte c4-et a Krause-támadásban. Melyik kulcs-vezérlépés készíti elő azonnal a felszabadító ...e5! áttörést?",
+        "en": "White regained c4 in the Krause Attack. Which thematic queen move immediately prepares the liberating ...e5! central strike?"
+      },
+      "acceptedMoves": [
+        "Qc7",
+        "d8c7"
+      ],
+      "bestMoveSan": "Qc7",
+      "hint": {
+        "hu": "Állítsd a vezért a c7 mezőre, hogy támogassa az ...e5 áttörést és figyelje az f4/h2 átlót!",
+        "en": "Place your queen on c7 supporting the ...e5 push!"
+      },
+      "explanation": {
+        "hu": "7...Qc7! megelőzi Világos e4 tervét és előkészíti a dinamikus ...e5! ellenlökést — Sötét tökéletesen kiegyenlít!",
+        "en": "7...Qc7! prepares an immediate ...e5! central break — classic GM recipe against the Krause!"
+      },
+      "arrows": [
+        {
+          "orig": "d8",
+          "dest": "c7",
+          "brush": "green"
+        },
+        {
+          "orig": "e7",
+          "dest": "e5",
+          "brush": "blue"
+        }
+      ]
+    },
+    {
+      "id": "slav-quiz-meran-b5",
+      "title": {
+        "hu": "Kvíz 4: A Félszláv Merán-robbanás!",
+        "en": "Quiz 4: Trigger the Semi-Slav Meran Explosion!"
+      },
+      "eloTier": "1400–1800",
+      "fen": "r1bqkb1r/pp1n1ppp/2p1pn2/8/2BP4/2N1PN2/PP3PPP/R1BQK2R b KQkq - 0 7",
+      "orientation": "black",
+      "prompt": {
+        "hu": "Megvártad a Bd3-at, majd 6...dxc4!-gyel tempót nyertél. Melyik robbanékony vezérszárnyi lépés űzi el újra a c4 futót és nyit utat a ...Bb7-nek?",
+        "en": "You waited for Bd3 and took 6...dxc4! Which explosive queenside move chases the c4 bishop AGAIN and prepares ...Bb7?"
+      },
+      "acceptedMoves": [
+        "b5",
+        "b7b5"
+      ],
+      "bestMoveSan": "b5",
+      "hint": {
+        "hu": "Támadd meg a c4 futót tempóval a b-gyalogoddal!",
+        "en": "Hit the c4 bishop with tempo using your b-pawn!"
+      },
+      "explanation": {
+        "hu": "7...b5! elindítja a Merán-rohamot: tempót nyersz a futón, megnyitod a b7 mezőt a c8 futónak, és máris jön az ...a6 és ...c5!",
+        "en": "7...b5! launches the Meran storm: tempo on c4, opens b7 for your bishop, and prepares ...a6 & ...c5!"
+      },
+      "arrows": [
+        {
+          "orig": "b7",
+          "dest": "b5",
+          "brush": "green"
+        },
+        {
+          "orig": "b5",
+          "dest": "c4",
+          "brush": "red"
+        }
+      ]
+    }
+  ],
+  "modelGames": [
+    {
+      "id": "slav-model-classical-cfile",
+      "title": {
+        "hu": "Tematikus mesterjátszma • Klasszikus Szláv: c-vonalas betörés és ...Ne7–c6! stratégia",
+        "en": "Instructive Model Game • Classical Slav: c-File Invasion & ...Ne7–c6! Squeeze"
+      },
+      "white": "Tematikus ellenfél (Holland Szláv)",
+      "black": "Tematikus mesterjátszma (Szláv)",
+      "event": "Instructive Model Game — SakkMűhely",
+      "year": 2026,
+      "result": "0-1",
+      "eco": "D19",
+      "orientation": "black",
+      "summary": {
+        "hu": "Kramnik-stílusú klasszikus Szláv mesterlecke: Sötét 5...Bf5!-tel felszabadítja a futóját, ...Bh5!-tel megbontja Világos centrumát, majd a vezércsere után kettős bástyával (...Rc2, ...R8c3) és ...Nc8–e7–c6! manőverrel felmorzsolja Világos d4 és b3 gyalogjait.",
+        "en": "A Kramnik-style Classical Slav positional clinic: Black frees the bishop with 5...Bf5!, counters e4 with ...Bg6–h5, dominates the open c-file (...Rc2, ...R8c3), and harvests d4 and b3 via the textbook ...Nc8–e7–c6! knight reroute."
+      },
+      "keyMoveIndices": [
+        9,
+        21,
+        37,
+        45,
+        51
+      ],
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "Move 1: White plays d4, continuing development and contesting key central squares.",
+          "commentHu": "1. lépés: Világos d4-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "d5",
+          "comment": "Move 1...: Black responds with d5, keeping active piece coordination and counterplay.",
+          "commentHu": "1...: Sötét d5-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "c4",
+          "comment": "Move 2: White plays c4, continuing development and contesting key central squares.",
+          "commentHu": "2. lépés: Világos c4-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "c6",
+          "comment": "Move 2...: Black responds with c6, keeping active piece coordination and counterplay.",
+          "commentHu": "2...: Sötét c6-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Nf3",
+          "comment": "Move 3: White plays Nf3, continuing development and contesting key central squares.",
+          "commentHu": "3. lépés: Világos Nf3-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Move 3...: Black responds with Nf6, keeping active piece coordination and counterplay.",
+          "commentHu": "3...: Sötét Nf6-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Nc3",
+          "comment": "Move 4: White plays Nc3, continuing development and contesting key central squares.",
+          "commentHu": "4. lépés: Világos Nc3-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "dxc4",
+          "comment": "Move 4...: Black responds with dxc4, keeping active piece coordination and counterplay.",
+          "commentHu": "4...: Sötét dxc4-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "a4",
+          "comment": "Move 5: White plays a4, continuing development and contesting key central squares.",
+          "commentHu": "5. lépés: Világos a4-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Bf5",
+          "comment": "5...Bf5! The defining Classical Slav move — developing outside the pawn chain!",
+          "commentHu": "5...Bf5! A Klasszikus Szláv alapgondolata — a futó kijön a gyaloglánc elé!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "c8",
+              "dest": "f5",
+              "brush": "green"
+            }
+          ]
+        },
+        {
+          "san": "e3",
+          "comment": "Move 6: White plays e3, continuing development and contesting key central squares.",
+          "commentHu": "6. lépés: Világos e3-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "e6",
+          "comment": "Move 6...: Black responds with e6, keeping active piece coordination and counterplay.",
+          "commentHu": "6...: Sötét e6-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Bxc4",
+          "comment": "Move 7: White plays Bxc4, continuing development and contesting key central squares.",
+          "commentHu": "7. lépés: Világos Bxc4-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Bb4",
+          "comment": "Move 7...: Black responds with Bb4, keeping active piece coordination and counterplay.",
+          "commentHu": "7...: Sötét Bb4-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "O-O",
+          "comment": "Move 8: White plays O-O, continuing development and contesting key central squares.",
+          "commentHu": "8. lépés: Világos O-O-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "O-O",
+          "comment": "Move 8...: Black responds with O-O, keeping active piece coordination and counterplay.",
+          "commentHu": "8...: Sötét O-O-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Qe2",
+          "comment": "Move 9: White plays Qe2, continuing development and contesting key central squares.",
+          "commentHu": "9. lépés: Világos Qe2-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Nbd7",
+          "comment": "Move 9...: Black responds with Nbd7, keeping active piece coordination and counterplay.",
+          "commentHu": "9...: Sötét Nbd7-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "e4",
+          "comment": "Move 10: White plays e4, continuing development and contesting key central squares.",
+          "commentHu": "10. lépés: Világos e4-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Bg6",
+          "comment": "Move 10...: Black responds with Bg6, keeping active piece coordination and counterplay.",
+          "commentHu": "10...: Sötét Bg6-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Bd3",
+          "comment": "Move 11: White plays Bd3, continuing development and contesting key central squares.",
+          "commentHu": "11. lépés: Világos Bd3-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Bh5",
+          "comment": "11...Bh5! Pinning Nf3 and provoking e5 so Black can anchor a rock-solid knight on d5.",
+          "commentHu": "11...Bh5! Átköti az f3 huszárt és provokálja az e5-öt, amivel Sötét megszerzi a d5 mezőt!",
+          "badge": "idea"
+        },
+        {
+          "san": "e5",
+          "comment": "Move 12: White plays e5, continuing development and contesting key central squares.",
+          "commentHu": "12. lépés: Világos e5-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Nd5",
+          "comment": "Move 12...: Black responds with Nd5, keeping active piece coordination and counterplay.",
+          "commentHu": "12...: Sötét Nd5-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Nxd5",
+          "comment": "Move 13: White plays Nxd5, continuing development and contesting key central squares.",
+          "commentHu": "13. lépés: Világos Nxd5-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "cxd5",
+          "comment": "Move 13...: Black responds with cxd5, keeping active piece coordination and counterplay.",
+          "commentHu": "13...: Sötét cxd5-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Qe3",
+          "comment": "Move 14: White plays Qe3, continuing development and contesting key central squares.",
+          "commentHu": "14. lépés: Világos Qe3-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Bg6",
+          "comment": "Move 14...: Black responds with Bg6, keeping active piece coordination and counterplay.",
+          "commentHu": "14...: Sötét Bg6-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Bxg6",
+          "comment": "Move 15: White plays Bxg6, continuing development and contesting key central squares.",
+          "commentHu": "15. lépés: Világos Bxg6-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "hxg6",
+          "comment": "Move 15...: Black responds with hxg6, keeping active piece coordination and counterplay.",
+          "commentHu": "15...: Sötét hxg6-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Qb3",
+          "comment": "Move 16: White plays Qb3, continuing development and contesting key central squares.",
+          "commentHu": "16. lépés: Világos Qb3-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Qb6",
+          "comment": "Move 16...: Black responds with Qb6, keeping active piece coordination and counterplay.",
+          "commentHu": "16...: Sötét Qb6-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Bd2",
+          "comment": "Move 17: White plays Bd2, continuing development and contesting key central squares.",
+          "commentHu": "17. lépés: Világos Bd2-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Bxd2",
+          "comment": "Move 17...: Black responds with Bxd2, keeping active piece coordination and counterplay.",
+          "commentHu": "17...: Sötét Bxd2-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Qxb6",
+          "comment": "Move 18: White plays Qxb6, continuing development and contesting key central squares.",
+          "commentHu": "18. lépés: Világos Qxb6-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Nxb6",
+          "comment": "Move 18...: Black responds with Nxb6, keeping active piece coordination and counterplay.",
+          "commentHu": "18...: Sötét Nxb6-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Nxd2",
+          "comment": "Move 19: White plays Nxd2, continuing development and contesting key central squares.",
+          "commentHu": "19. lépés: Világos Nxd2-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Rfc8",
+          "comment": "19...Rfc8! Seizing the open c-file immediately — the highway straight into White's 2nd rank!",
+          "commentHu": "19...Rfc8! Azonnal elfoglalja a nyílt c-vonalat — az autópályát Világos 2. sora felé!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "f8",
+              "dest": "c8",
+              "brush": "green"
+            },
+            {
+              "orig": "c8",
+              "dest": "c2",
+              "brush": "blue"
+            }
+          ]
+        },
+        {
+          "san": "b3",
+          "comment": "Move 20: White plays b3, continuing development and contesting key central squares.",
+          "commentHu": "20. lépés: Világos b3-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Rc2",
+          "comment": "Move 20...: Black responds with Rc2, keeping active piece coordination and counterplay.",
+          "commentHu": "20...: Sötét Rc2-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Rfd1",
+          "comment": "Move 21: White plays Rfd1, continuing development and contesting key central squares.",
+          "commentHu": "21. lépés: Világos Rfd1-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Rac8",
+          "comment": "Move 21...: Black responds with Rac8, keeping active piece coordination and counterplay.",
+          "commentHu": "21...: Sötét Rac8-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Kf1",
+          "comment": "Move 22: White plays Kf1, continuing development and contesting key central squares.",
+          "commentHu": "22. lépés: Világos Kf1-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "R8c3",
+          "comment": "Move 22...: Black responds with R8c3, keeping active piece coordination and counterplay.",
+          "commentHu": "22...: Sötét R8c3-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Ke2",
+          "comment": "Move 23: White plays Ke2, continuing development and contesting key central squares.",
+          "commentHu": "23. lépés: Világos Ke2-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Nc8",
+          "comment": "23...Nc8! Grandmaster endgame reroute: the knight travels c8–e7–c6 to destroy White's d4 pawn!",
+          "commentHu": "23...Nc8! Nagymesteri végjáték-átcsoportosítás: a huszár c8–e7–c6 úton megsemmisíti a d4 gyalogot!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "b6",
+              "dest": "c8",
+              "brush": "green"
+            },
+            {
+              "orig": "c8",
+              "dest": "e7",
+              "brush": "blue"
+            }
+          ]
+        },
+        {
+          "san": "Rab1",
+          "comment": "Move 24: White plays Rab1, continuing development and contesting key central squares.",
+          "commentHu": "24. lépés: Világos Rab1-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Ne7",
+          "comment": "Move 24...: Black responds with Ne7, keeping active piece coordination and counterplay.",
+          "commentHu": "24...: Sötét Ne7-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "g4",
+          "comment": "Move 25: White plays g4, continuing development and contesting key central squares.",
+          "commentHu": "25. lépés: Világos g4-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Nc6",
+          "comment": "Move 25...: Black responds with Nc6, keeping active piece coordination and counterplay.",
+          "commentHu": "25...: Sötét Nc6-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Ke1",
+          "comment": "Move 26: White plays Ke1, continuing development and contesting key central squares.",
+          "commentHu": "26. lépés: Világos Ke1-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Nxd4",
+          "comment": "26...Nxd4! Winning d4 cleanly — after 27.Kf1 Nxb3 28.Nxb3 Rxb3 Black is two clean pawns up with crushing rooks! 0–1.",
+          "commentHu": "26...Nxd4! Tiszta gyalognyerés — 27.Kf1 Nxb3 28.Nxb3 Rxb3 után Sötét két pluszgyaloggal és megállíthatatlan bástyákkal nyer! 0–1.",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "c6",
+              "dest": "d4",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "Kf1",
+          "comment": "Move 27: White plays Kf1, continuing development and contesting key central squares.",
+          "commentHu": "27. lépés: Világos Kf1-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Nxb3",
+          "comment": "Move 27...: Black responds with Nxb3, keeping active piece coordination and counterplay.",
+          "commentHu": "27...: Sötét Nxb3-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Nxb3",
+          "comment": "Move 28: White plays Nxb3, continuing development and contesting key central squares.",
+          "commentHu": "28. lépés: Világos Nxb3-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Rxb3",
+          "comment": "Move 28...: Black responds with Rxb3, keeping active piece coordination and counterplay.",
+          "commentHu": "28...: Sötét Rxb3-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        }
+      ]
+    },
+    {
+      "id": "slav-model-meran-explosion",
+      "title": {
+        "hu": "Tematikus mesterjátszma • Félszláv Merán: ...O-O-O! és a 24...Rxg2!! bástyaáldozat",
+        "en": "Instructive Model Game • Semi-Slav Meran: ...O-O-O! & the 24...Rxg2!! Rook Sacrifice"
+      },
+      "white": "Tematikus ellenfél (Merán-főváltozat)",
+      "black": "Tematikus mesterjátszma (Félszláv)",
+      "event": "Instructive Model Game — SakkMűhely",
+      "year": 2026,
+      "result": "0-1",
+      "eco": "D48",
+      "orientation": "black",
+      "summary": {
+        "hu": "A Félszláv Merán támadó ereje teljes pompájában: Sötét 7...b5! és 9...c5!-tel szétrobbantja a vezérszárnyat, bátor 22...O-O-O!-val megnyitja a g-vonalat Világos királya ellen, majd a 24...Rxg2!! bástyaáldozattal szétzúzza a királyállást!",
+        "en": "The Semi-Slav Meran at full tactical fury: Black surges with 7...b5! and 9...c5!, castles queenside (22...O-O-O!) to unleash the rook down the g-file, and detonates 24...Rxg2!! for a decisive king hunt!"
+      },
+      "keyMoveIndices": [
+        13,
+        17,
+        43,
+        47,
+        53
+      ],
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "Move 1: White plays d4, continuing development and contesting key central squares.",
+          "commentHu": "1. lépés: Világos d4-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "d5",
+          "comment": "Move 1...: Black responds with d5, keeping active piece coordination and counterplay.",
+          "commentHu": "1...: Sötét d5-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "c4",
+          "comment": "Move 2: White plays c4, continuing development and contesting key central squares.",
+          "commentHu": "2. lépés: Világos c4-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "c6",
+          "comment": "Move 2...: Black responds with c6, keeping active piece coordination and counterplay.",
+          "commentHu": "2...: Sötét c6-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Nf3",
+          "comment": "Move 3: White plays Nf3, continuing development and contesting key central squares.",
+          "commentHu": "3. lépés: Világos Nf3-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Move 3...: Black responds with Nf6, keeping active piece coordination and counterplay.",
+          "commentHu": "3...: Sötét Nf6-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Nc3",
+          "comment": "Move 4: White plays Nc3, continuing development and contesting key central squares.",
+          "commentHu": "4. lépés: Világos Nc3-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "e6",
+          "comment": "Move 4...: Black responds with e6, keeping active piece coordination and counterplay.",
+          "commentHu": "4...: Sötét e6-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "e3",
+          "comment": "Move 5: White plays e3, continuing development and contesting key central squares.",
+          "commentHu": "5. lépés: Világos e3-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Nbd7",
+          "comment": "Move 5...: Black responds with Nbd7, keeping active piece coordination and counterplay.",
+          "commentHu": "5...: Sötét Nbd7-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Bd3",
+          "comment": "Move 6: White plays Bd3, continuing development and contesting key central squares.",
+          "commentHu": "6. lépés: Világos Bd3-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "dxc4",
+          "comment": "Move 6...: Black responds with dxc4, keeping active piece coordination and counterplay.",
+          "commentHu": "6...: Sötét dxc4-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Bxc4",
+          "comment": "Move 7: White plays Bxc4, continuing development and contesting key central squares.",
+          "commentHu": "7. lépés: Világos Bxc4-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "b5",
+          "comment": "7...b5! The Meran trademark — chasing the bishop and launching a massive queenside expansion!",
+          "commentHu": "7...b5! A Merán névjegye: tempóval űzi a futót és elindítja a vezérszárnyi vihart!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "b7",
+              "dest": "b5",
+              "brush": "green"
+            }
+          ]
+        },
+        {
+          "san": "Bd3",
+          "comment": "Move 8: White plays Bd3, continuing development and contesting key central squares.",
+          "commentHu": "8. lépés: Világos Bd3-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "a6",
+          "comment": "Move 8...: Black responds with a6, keeping active piece coordination and counterplay.",
+          "commentHu": "8...: Sötét a6-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "e4",
+          "comment": "Move 9: White plays e4, continuing development and contesting key central squares.",
+          "commentHu": "9. lépés: Világos e4-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "c5",
+          "comment": "9...c5! Undermining White's d4 center immediately and opening lines for Black's pieces!",
+          "commentHu": "9...c5! Azonnal megtámadja a d4 centrumot és vonalakat nyit Sötét figuráinak!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "c6",
+              "dest": "c5",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "d5",
+          "comment": "Move 10: White plays d5, continuing development and contesting key central squares.",
+          "commentHu": "10. lépés: Világos d5-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "c4",
+          "comment": "Move 10...: Black responds with c4, keeping active piece coordination and counterplay.",
+          "commentHu": "10...: Sötét c4-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Bc2",
+          "comment": "Move 11: White plays Bc2, continuing development and contesting key central squares.",
+          "commentHu": "11. lépés: Világos Bc2-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Qc7",
+          "comment": "Move 11...: Black responds with Qc7, keeping active piece coordination and counterplay.",
+          "commentHu": "11...: Sötét Qc7-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "O-O",
+          "comment": "Move 12: White plays O-O, continuing development and contesting key central squares.",
+          "commentHu": "12. lépés: Világos O-O-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Bb7",
+          "comment": "Move 12...: Black responds with Bb7, keeping active piece coordination and counterplay.",
+          "commentHu": "12...: Sötét Bb7-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "dxe6",
+          "comment": "Move 13: White plays dxe6, continuing development and contesting key central squares.",
+          "commentHu": "13. lépés: Világos dxe6-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "fxe6",
+          "comment": "Move 13...: Black responds with fxe6, keeping active piece coordination and counterplay.",
+          "commentHu": "13...: Sötét fxe6-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Ng5",
+          "comment": "Move 14: White plays Ng5, continuing development and contesting key central squares.",
+          "commentHu": "14. lépés: Világos Ng5-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Nc5",
+          "comment": "Move 14...: Black responds with Nc5, keeping active piece coordination and counterplay.",
+          "commentHu": "14...: Sötét Nc5-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Be3",
+          "comment": "Move 15: White plays Be3, continuing development and contesting key central squares.",
+          "commentHu": "15. lépés: Világos Be3-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "h6",
+          "comment": "Move 15...: Black responds with h6, keeping active piece coordination and counterplay.",
+          "commentHu": "15...: Sötét h6-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Nf3",
+          "comment": "Move 16: White plays Nf3, continuing development and contesting key central squares.",
+          "commentHu": "16. lépés: Világos Nf3-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "b4",
+          "comment": "Move 16...: Black responds with b4, keeping active piece coordination and counterplay.",
+          "commentHu": "16...: Sötét b4-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Na4",
+          "comment": "Move 17: White plays Na4, continuing development and contesting key central squares.",
+          "commentHu": "17. lépés: Világos Na4-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Nxa4",
+          "comment": "Move 17...: Black responds with Nxa4, keeping active piece coordination and counterplay.",
+          "commentHu": "17...: Sötét Nxa4-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Bxa4+",
+          "comment": "Move 18: White plays Bxa4+, continuing development and contesting key central squares.",
+          "commentHu": "18. lépés: Világos Bxa4+-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Nd7",
+          "comment": "Move 18...: Black responds with Nd7, keeping active piece coordination and counterplay.",
+          "commentHu": "18...: Sötét Nd7-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Rc1",
+          "comment": "Move 19: White plays Rc1, continuing development and contesting key central squares.",
+          "commentHu": "19. lépés: Világos Rc1-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Bxe4",
+          "comment": "Move 19...: Black responds with Bxe4, keeping active piece coordination and counterplay.",
+          "commentHu": "19...: Sötét Bxe4-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Qd4",
+          "comment": "Move 20: White plays Qd4, continuing development and contesting key central squares.",
+          "commentHu": "20. lépés: Világos Qd4-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Bd5",
+          "comment": "Move 20...: Black responds with Bd5, keeping active piece coordination and counterplay.",
+          "commentHu": "20...: Sötét Bd5-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Rfd1",
+          "comment": "Move 21: White plays Rfd1, continuing development and contesting key central squares.",
+          "commentHu": "21. lépés: Világos Rfd1-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Bd6",
+          "comment": "Move 21...: Black responds with Bd6, keeping active piece coordination and counterplay.",
+          "commentHu": "21...: Sötét Bd6-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Qxg7",
+          "comment": "Move 22: White plays Qxg7, continuing development and contesting key central squares.",
+          "commentHu": "22. lépés: Világos Qxg7-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "O-O-O",
+          "comment": "22...O-O-O!! FEARLESS COUNTERATTACK! Tucks Black's king safely away while unleashing BOTH rooks down the g-file!",
+          "commentHu": "22...O-O-O!! FÉLELMETLEN ELLENTÁMADÁS! A fekete király biztonságba kerül, és MINDKÉT bástya rázúdul a g-vonalra!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "h8",
+              "dest": "g8",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "Qd4",
+          "comment": "Move 23: White plays Qd4, continuing development and contesting key central squares.",
+          "commentHu": "23. lépés: Világos Qd4-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Rhg8",
+          "comment": "Move 23...: Black responds with Rhg8, keeping active piece coordination and counterplay.",
+          "commentHu": "23...: Sötét Rhg8-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Kf1",
+          "comment": "Move 24: White plays Kf1, continuing development and contesting key central squares.",
+          "commentHu": "24. lépés: Világos Kf1-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Rxg2",
+          "comment": "24...Rxg2!! CRUSHING ROOK SACRIFICE! After 25.Kxg2 Rg8+! White cannot play 26.Kh1 because 26...Bxf3# is checkmate!",
+          "commentHu": "24...Rxg2!! SZÉTROMBOLÓ BÁSTYAÁLDOZAT! 25.Kxg2 Rg8+! után 26.Kh1-re 26...Bxf3# azonnali matt!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "g8",
+              "dest": "g2",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "Kxg2",
+          "comment": "Move 25: White plays Kxg2, continuing development and contesting key central squares.",
+          "commentHu": "25. lépés: Világos Kxg2-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Rg8+",
+          "comment": "Move 25...: Black responds with Rg8+, keeping active piece coordination and counterplay.",
+          "commentHu": "25...: Sötét Rg8+-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Kf1",
+          "comment": "Move 26: White plays Kf1, continuing development and contesting key central squares.",
+          "commentHu": "26. lépés: Világos Kf1-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Bxf3",
+          "comment": "Move 26...: Black responds with Bxf3, keeping active piece coordination and counterplay.",
+          "commentHu": "26...: Sötét Bxf3-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Qxc4",
+          "comment": "Move 27: White plays Qxc4, continuing development and contesting key central squares.",
+          "commentHu": "27. lépés: Világos Qxc4-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Rg1+",
+          "comment": "27...Rg1+!! SECOND ROOK SACRIFICE! Deflects the king so 28...Bxh2+! 29.Kf1 Qxc4+ wins White's Queen! 0–1.",
+          "commentHu": "27...Rg1+!! MÁSODIK BÁSTYAÁLDOZAT! Eltereli a királyt, így 28...Bxh2+! 29.Kf1 Qxc4+ megnyeri Világos vezérét! 0–1.",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "g8",
+              "dest": "g1",
+              "brush": "red"
+            },
+            {
+              "orig": "d6",
+              "dest": "h2",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "Kxg1",
+          "comment": "Move 28: White plays Kxg1, continuing development and contesting key central squares.",
+          "commentHu": "28. lépés: Világos Kxg1-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Bxh2+",
+          "comment": "Move 28...: Black responds with Bxh2+, keeping active piece coordination and counterplay.",
+          "commentHu": "28...: Sötét Bxh2+-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        },
+        {
+          "san": "Kf1",
+          "comment": "Move 29: White plays Kf1, continuing development and contesting key central squares.",
+          "commentHu": "29. lépés: Világos Kf1-t lép, folytatva a harcot a központi mezőkért és a térelőnyért."
+        },
+        {
+          "san": "Qxc4+",
+          "comment": "Move 29...: Black responds with Qxc4+, keeping active piece coordination and counterplay.",
+          "commentHu": "29...: Sötét Qxc4+-nel válaszol, fenntartva az aktív figurajátékot és a biztos szerkezetet."
+        }
+      ]
+    }
+  ],
+  "characteristicEndgames": [
+    {
+      "id": "slav-end-cfile-invasion",
+      "title": {
+        "hu": "Szláv végjáték 1: A c-vonal uralma és betörés a 2. sorra",
+        "en": "Slav Endgame 1: c-File Control & 2nd-Rank Rook Invasion"
+      },
+      "eloTier": "1000–1400",
+      "fen": "6k1/pp3ppp/4p3/3p4/P2P4/1P2P2P/2r2PP1/2R3K1 b - - 0 28",
+      "orientation": "black",
+      "objective": "win",
+      "summary": {
+        "hu": "Klasszikus Szláv bástyavégjáték: Sötét bástyája már betört a 2. sorra (c2), miközben a c1 bástya cserét ajánl! Ha leütöd (...Rxc1+), a b3/a4 gyengeségek és gyorsabb királyod megnyerik a gyalogvégjátékot — vagy tartsd aktívan a bástyát (...Rb2!)!",
+        "en": "Classic Slav rook endgame: your rook already dominates the 2nd rank! Notice White's weak b3 pawn — grab ...Rb2! attacking b3 while keeping your rook maximally active!"
+      },
+      "keyRules": [
+        {
+          "hu": "Ne cseréld le az aktív c2 bástyádat egy passzívra — inkább 1...Rb2! támadja azonnal a gyenge b3 gyalogot!",
+          "en": "Don't trade your active 2nd-rank rook unnecessarily — play ...Rb2! targeting b3!"
+        },
+        {
+          "hu": "Miután elnyerted b3-at, aktivizáld a királyodat (...Kf8–e7) és vidd be a gyalogodat!",
+          "en": "Once b3 falls, activate your king and push your queenside majority!"
+        }
+      ],
+      "recommendedElo": 1200,
+      "arrows": [
+        {
+          "orig": "c2",
+          "dest": "b2",
+          "brush": "green"
+        },
+        {
+          "orig": "b2",
+          "dest": "b3",
+          "brush": "red"
+        }
+      ]
+    },
+    {
+      "id": "slav-end-exchange-e4-knight",
+      "title": {
+        "hu": "Szláv végjáték 2: Csereváltozat — Huszár a c4/e4 támaszponton",
+        "en": "Slav Endgame 2: Exchange Slav — Monster Knight on c4/e4"
+      },
+      "eloTier": "1400–1800",
+      "fen": "6k1/pp3ppp/4p3/3p4/2nP4/1P2P3/P4PPP/2B3K1 b - - 0 32",
+      "orientation": "black",
+      "objective": "win",
+      "summary": {
+        "hu": "A Szláv Csereváltozat álma: Világos gyalogjai sötét mezőkön (d4, e3, b3) ragadtak, így a c1 futója rossz! A huszárod egy ...Nd6–e4! ugrással és aktív királlyal szétbontja Világos állását!",
+        "en": "The Exchange Slav dream: White's pawns sit on dark squares, turning their c1 bishop into a spectator. Maneuver your knight (...Nd6–e4!) and march your king in to win!"
+      },
+      "keyRules": [
+        {
+          "hu": "Vidd át a huszárodat az e4 támaszpontra (...Nd6–e4), ahol a futó nem érheti el!",
+          "en": "Reroute your knight to the untouchable e4 square (...Nd6–e4)!"
+        },
+        {
+          "hu": "Aktivizáld a királyodat (...Kf8–e7–d6) és célozd meg a gyenge a2/b3 vezérszárnyat!",
+          "en": "March your king to d6–c6 and target White's queenside pawns!"
+        }
+      ],
+      "recommendedElo": 1300,
+      "highlights": [
+        {
+          "square": "e4",
+          "brush": "green"
+        },
+        {
+          "square": "c1",
+          "brush": "red"
+        }
+      ]
+    },
+    {
+      "id": "slav-end-meran-queenside-majority",
+      "title": {
+        "hu": "Szláv végjáték 3: A Merán vezérszárnyi többség érvényesítése",
+        "en": "Slav Endgame 3: Converting the Meran Queenside Majority"
+      },
+      "eloTier": "1400–1800",
+      "fen": "2r3k1/5ppp/p3p3/1p6/2p1P3/5P2/PP4PP/2R3K1 b - - 0 29",
+      "orientation": "black",
+      "objective": "win",
+      "summary": {
+        "hu": "A Félszláv Merán-áttörés jutalma: Sötét 3-2 elleni vezérszárnyi többsége (a6, b5, c4) megállíthatatlan szabadgyalogot készít elő! Hozd be a királyt (...Kf8–e7) és told előre ...a5–...b4–...c3!",
+        "en": "The reward of the Semi-Slav Meran: Black's mobile 3-vs-2 queenside majority (a6, b5, c4) rolls straight to promotion! Activate your king and push ...a5, ...b4, ...c3!"
+      },
+      "keyRules": [
+        {
+          "hu": "Hozd előre a királyodat (...Kf8–e7–d6) és támogatottan told a vezérszárnyi többséget (...b4, ...a5, ...c3)!",
+          "en": "Centralize your king (...Kf8–e7–d6) and roll the queenside majority (...b4, ...a5, ...c3)!"
+        },
+        {
+          "hu": "Helyezd a bástyát a szabadgyalog mögé (Tarrasch-szabály)!",
+          "en": "Place your rook behind your passed pawn (Tarrasch Rule)!"
+        }
+      ],
+      "recommendedElo": 1350,
+      "arrows": [
+        {
+          "orig": "b5",
+          "dest": "b4",
+          "brush": "green"
+        },
+        {
+          "orig": "c4",
+          "dest": "c3",
+          "brush": "blue"
+        }
+      ]
+    }
+  ]
+}

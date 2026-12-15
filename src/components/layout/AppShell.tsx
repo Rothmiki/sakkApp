@@ -1,0 +1,335 @@
+"use client";
+
+import React, { createContext, useContext, useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, Moon, Shield, Sun, User, Volume2, VolumeX, X } from "lucide-react";
+import type { UserProfile } from "@/types/chess";
+import { setSoundEnabled } from "@/lib/sound";
+import { DICTIONARY, type Locale } from "@/lib/i18n/dictionary";
+
+export type BoardTheme = "emerald" | "brown" | "slate" | "blue";
+export type UiTheme = "dark" | "light";
+
+interface AppContextValue {
+  profile: UserProfile | null;
+  boardTheme: BoardTheme;
+  uiTheme: UiTheme;
+  locale: Locale;
+  t: (typeof DICTIONARY)[Locale];
+  soundOn: boolean;
+  setBoardTheme: (theme: BoardTheme) => void;
+  toggleUiTheme: () => void;
+  setLocale: (loc: Locale) => void;
+  toggleSound: () => void;
+  refreshProfile: () => Promise<void>;
+}
+
+const AppContext = createContext<AppContextValue>({
+  profile: null,
+  boardTheme: "emerald",
+  uiTheme: "dark",
+  locale: "hu",
+  t: DICTIONARY.hu,
+  soundOn: true,
+  setBoardTheme: () => {},
+  toggleUiTheme: () => {},
+  setLocale: () => {},
+  toggleSound: () => {},
+  refreshProfile: async () => {},
+});
+
+export function useAppContext() {
+  return useContext(AppContext);
+}
+
+/** Custom geometric Knight emblem — handcrafted, not a stock Lucide sparkle! */
+function KnightEmblem() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true">
+      <path d="M5 20h14v-2H5v2zm1.5-3.5h11l-.8-3.8c-.4-2 .4-4.2 1.8-5.7-.9-.3-1.9-.2-2.7.2-.4-1.3-1.3-2.4-2.6-3L12.5 3 11 4.4c-2.5.4-4.7 2.2-5.5 4.8L5 10.6l2.3.8 1.9-1.2c.6.8.5 1.9-.2 2.7l-2.5 3.6z" />
+    </svg>
+  );
+}
+
+export function AppShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const [profile, setProfile] = useState<UserProfile | null>(null);
+  const [boardTheme, setBoardThemeState] = useState<BoardTheme>("emerald");
+  const [uiTheme, setUiThemeState] = useState<UiTheme>("dark");
+  const [locale, setLocaleState] = useState<Locale>("hu");
+  const [soundOn, setSoundOn] = useState(true);
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const applyTheme = (theme: UiTheme) => {
+    setUiThemeState(theme);
+    if (typeof document !== "undefined") {
+      document.documentElement.setAttribute("data-theme", theme);
+    }
+  };
+
+  const refreshProfile = async () => {
+    try {
+      const res = await fetch("/api/profile", { cache: "no-store" });
+      if (res.ok) {
+        const data = (await res.json()) as UserProfile;
+        setProfile(data);
+        setBoardThemeState((data.board_theme as BoardTheme) || "emerald");
+        applyTheme(data.ui_theme === "light" ? "light" : "dark");
+        setLocaleState(data.locale === "en" ? "en" : "hu");
+        const enabled = Boolean(data.sound_enabled);
+        setSoundOn(enabled);
+        setSoundEnabled(enabled);
+      }
+    } catch {
+      // fallback
+    }
+  };
+
+  useEffect(() => {
+    refreshProfile();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const setBoardTheme = async (theme: BoardTheme) => {
+    setBoardThemeState(theme);
+    fetch("/api/profile", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ board_theme: theme }),
+    }).catch(() => {});
+  };
+
+  const toggleUiTheme = async () => {
+    const next: UiTheme = uiTheme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    fetch("/api/profile", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ ui_theme: next }),
+    }).catch(() => {});
+  };
+
+  const setLocale = async (loc: Locale) => {
+    setLocaleState(loc);
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = loc;
+    }
+    fetch("/api/profile", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ locale: loc }),
+    }).catch(() => {});
+  };
+
+  const toggleSound = async () => {
+    const next = !soundOn;
+    setSoundOn(next);
+    setSoundEnabled(next);
+    fetch("/api/profile", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sound_enabled: next ? 1 : 0 }),
+    }).catch(() => {});
+  };
+
+  const t = DICTIONARY[locale];
+
+  const navItems = [
+    { href: "/", label: t.nav.dashboard },
+    { href: "/openings", label: t.nav.masterclasses },
+    { href: "/tactics", label: t.nav.tactics },
+    { href: "/chesscom", label: t.nav.chesscom },
+    { href: "/vision", label: t.nav.vision },
+    { href: "/play", label: t.nav.bots },
+    { href: "/analysis", label: t.nav.analysis },
+  ];
+
+  return (
+    <AppContext.Provider
+      value={{
+        profile,
+        boardTheme,
+        uiTheme,
+        locale,
+        t,
+        soundOn,
+        setBoardTheme,
+        toggleUiTheme,
+        setLocale,
+        toggleSound,
+        refreshProfile,
+      }}
+    >
+      <div className="flex min-h-dvh flex-col bg-[var(--bg)] text-[var(--ink)]">
+        {/* HANDCRAFTED EDITORIAL MASTHEAD (Top Bar — Maximum Board Width!) */}
+        <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--surface)]">
+          <div className="mx-auto flex h-14 max-w-[1580px] items-center justify-between gap-4 px-4 sm:px-6">
+            {/* Brand Left */}
+            <div className="flex items-center gap-6">
+              <Link href="/" className="flex items-center gap-2.5 text-[var(--ink)]">
+                <span className="flex h-7 w-7 items-center justify-center rounded-[3px] bg-[var(--accent)] text-[var(--accent-ink)]">
+                  <KnightEmblem />
+                </span>
+                <span className="font-editorial text-xl font-semibold tracking-tight">
+                  {t.brand}
+                </span>
+              </Link>
+
+              {/* Desktop Horizontal Nav — Crisp Underline Active Indicator */}
+              <nav className="hidden items-center gap-1 lg:flex">
+                {navItems.map((item) => {
+                  const active =
+                    item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={`relative px-3 py-4 text-sm font-medium transition ${
+                        active
+                          ? "text-[var(--ink)] after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:bg-[var(--accent)]"
+                          : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </nav>
+            </div>
+
+            {/* Right Controls: HU/EN, Theme, Board Swatches, Sound, Account */}
+            <div className="flex items-center gap-2">
+              {/* Board Swatches */}
+              <div className="hidden items-center gap-1.5 border-r border-[var(--line)] pr-3 xl:flex">
+                {(
+                  [
+                    { id: "emerald", color: "#739552" },
+                    { id: "brown", color: "#b58863" },
+                    { id: "slate", color: "#8c8273" },
+                    { id: "blue", color: "#5b7b99" },
+                  ] as const
+                ).map((b) => (
+                  <button
+                    key={b.id}
+                    type="button"
+                    onClick={() => setBoardTheme(b.id)}
+                    title={`${t.theme.board}: ${b.id}`}
+                    style={{ backgroundColor: b.color }}
+                    className={`h-3.5 w-3.5 rounded-[2px] transition ${
+                      boardTheme === b.id
+                        ? "ring-2 ring-[var(--ink)] ring-offset-1 ring-offset-[var(--surface)]"
+                        : "opacity-60 hover:opacity-100"
+                    }`}
+                  />
+                ))}
+              </div>
+
+              {/* Language HU / EN */}
+              <div className="flex overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--surface-2)] font-mono text-xs font-bold">
+                {(["hu", "en"] as const).map((loc) => (
+                  <button
+                    key={loc}
+                    type="button"
+                    onClick={() => setLocale(loc)}
+                    className={`px-2 py-1 uppercase transition ${
+                      locale === loc
+                        ? "bg-[var(--accent)] text-[var(--accent-ink)]"
+                        : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    }`}
+                  >
+                    {loc}
+                  </button>
+                ))}
+              </div>
+
+              {/* Light / Dark Editorial Theme Toggle */}
+              <button
+                type="button"
+                onClick={toggleUiTheme}
+                title={uiTheme === "dark" ? t.theme.light : t.theme.dark}
+                className="flex h-8 w-8 items-center justify-center rounded-[4px] border border-[var(--line)] bg-[var(--surface-2)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+              >
+                {uiTheme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              </button>
+
+              {/* Sound Toggle */}
+              <button
+                type="button"
+                onClick={toggleSound}
+                title={soundOn ? t.theme.soundOn : t.theme.soundOff}
+                className="hidden h-8 w-8 items-center justify-center rounded-[4px] border border-[var(--line)] bg-[var(--surface-2)] text-[var(--ink-muted)] hover:text-[var(--ink)] sm:flex"
+              >
+                {soundOn ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+              </button>
+
+              {/* Admin Console shortcut for Admin role */}
+              {profile?.isAuthenticated && profile.role === "admin" && (
+                <Link
+                  href="/admin"
+                  className="inline-flex items-center gap-1.5 rounded-[4px] border border-[var(--brass)] bg-[var(--brass-soft)] px-2.5 py-1.5 font-mono text-xs font-bold text-[var(--brass)] transition hover:opacity-90"
+                >
+                  <Shield className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Admin</span>
+                </Link>
+              )}
+
+              {/* Account / Sign In Link */}
+              <Link
+                href={profile?.isAuthenticated ? "/account" : "/auth"}
+                className={`inline-flex items-center gap-2 rounded-[4px] border px-3 py-1.5 text-xs font-bold transition ${
+                  profile?.isAuthenticated
+                    ? "border-[var(--line-strong)] bg-[var(--surface-2)] text-[var(--ink)] hover:bg-[var(--surface-3)]"
+                    : "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
+                }`}
+              >
+                <User className="h-3.5 w-3.5" />
+                <span className="max-w-[96px] truncate">
+                  {profile?.isAuthenticated ? profile.username : t.nav.signIn}
+                </span>
+              </Link>
+
+              {/* Mobile menu button */}
+              <button
+                type="button"
+                onClick={() => setMobileOpen((o) => !o)}
+                className="flex h-8 w-8 items-center justify-center rounded-[4px] border border-[var(--line)] text-[var(--ink)] lg:hidden"
+              >
+                {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              </button>
+            </div>
+          </div>
+
+          {/* Mobile Nav Strip */}
+          {mobileOpen && (
+            <nav className="flex flex-wrap gap-1 border-t border-[var(--line)] bg-[var(--surface)] px-4 py-2.5 lg:hidden">
+              {navItems.map((item) => {
+                const active =
+                  item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className={`rounded-[4px] px-3 py-1.5 text-sm font-medium ${
+                      active
+                        ? "bg-[var(--accent)] text-[var(--accent-ink)]"
+                        : "text-[var(--ink-muted)]"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
+          )}
+        </header>
+
+        {/* Main Content Canvas */}
+        <main className="mx-auto w-full max-w-[1580px] flex-1 px-4 py-5 sm:px-6">
+          {children}
+        </main>
+      </div>
+    </AppContext.Provider>
+  );
+}

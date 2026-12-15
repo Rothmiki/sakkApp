@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkbnr/pp1ppppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+  "tabiyaLabel": {
+    "hu": "1.e4 c5 2.d4 cxd4 3.c3 után — Sötét 3. lépései",
+    "en": "After 1.e4 c5 2.d4 cxd4 3.c3 — Black's 3rd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:23:27.144Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "dxc3",
+        "uci": "d4c3",
+        "pct": 55,
+        "whiteWinPct": 56,
+        "drawPct": 3,
+        "blackWinPct": 41,
+        "games": 2150000,
+        "note": {
+          "hu": "Elfogadott Smith-Morra — 4.Nxc3 + arany felállás!",
+          "en": "Morra Accepted — 4.Nxc3 + golden setup!"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d4d3",
+        "pct": 14,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 545000,
+        "note": {
+          "hu": "Elutasított — 4.Bxd3 + c4! ingyen Maróczy!",
+          "en": "Declined — 4.Bxd3 + c4! free Maroczy!"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 12,
+        "whiteWinPct": 57,
+        "drawPct": 3,
+        "blackWinPct": 40,
+        "games": 470000,
+        "note": {
+          "hu": "4.cxd4! óriási centrum ingyen!",
+          "en": "4.cxd4! huge center for free!"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 9,
+        "whiteWinPct": 53,
+        "drawPct": 4,
+        "blackWinPct": 43,
+        "games": 350000,
+        "note": {
+          "hu": "Elutasított — 4.exd5 Qxd5 5.cxd4 IQP!",
+          "en": "Declined — 4.exd5 Qxd5 5.cxd4 IQP!"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 6,
+        "whiteWinPct": 52,
+        "drawPct": 4,
+        "blackWinPct": 44,
+        "games": 235000,
+        "note": {
+          "hu": "Alapin átmenet — 4.e5! Nd5",
+          "en": "Alapin transpose — 4.e5! Nd5"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "dxc3",
+        "uci": "d4c3",
+        "pct": 61,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 4350000,
+        "note": {
+          "hu": "Elfogadott — figyelj a Szibériai csapdára!",
+          "en": "Accepted — watch for the Siberian Trap!"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 13,
+        "whiteWinPct": 52,
+        "drawPct": 5,
+        "blackWinPct": 43,
+        "games": 925000,
+        "note": {
+          "hu": "Alapin — 4.e5! Nd5 5.Nf3",
+          "en": "Alapin — 4.e5! Nd5 5.Nf3"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 10,
+        "whiteWinPct": 52,
+        "drawPct": 5,
+        "blackWinPct": 43,
+        "games": 715000,
+        "note": {
+          "hu": "4.exd5 Qxd5 5.cxd4",
+          "en": "4.exd5 Qxd5 5.cxd4"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d4d3",
+        "pct": 8,
+        "whiteWinPct": 54,
+        "drawPct": 5,
+        "blackWinPct": 41,
+        "games": 570000,
+        "note": {
+          "hu": "4.Bxd3 + c4! Maróczy",
+          "en": "4.Bxd3 + c4! Maroczy"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 5,
+        "whiteWinPct": 56,
+        "drawPct": 4,
+        "blackWinPct": 40,
+        "games": 355000,
+        "note": {
+          "hu": "4.cxd4! teljes centrum",
+          "en": "4.cxd4! full center"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "dxc3",
+        "uci": "d4c3",
+        "pct": 63,
+        "whiteWinPct": 53,
+        "drawPct": 5,
+        "blackWinPct": 42,
+        "games": 5100000,
+        "note": {
+          "hu": "Elfogadott — e5! és Nd5!! támadások!",
+          "en": "Accepted — e5! & Nd5!! attacks!"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 19,
+        "whiteWinPct": 51,
+        "drawPct": 6,
+        "blackWinPct": 43,
+        "games": 1540000,
+        "note": {
+          "hu": "Alapin átmenet — 4.e5!",
+          "en": "Alapin transpose — 4.e5!"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 10,
+        "whiteWinPct": 51,
+        "drawPct": 6,
+        "blackWinPct": 43,
+        "games": 810000,
+        "note": {
+          "hu": "4.exd5 Qxd5 5.cxd4 IQP",
+          "en": "4.exd5 Qxd5 5.cxd4 IQP"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d4d3",
+        "pct": 4,
+        "whiteWinPct": 53,
+        "drawPct": 6,
+        "blackWinPct": 41,
+        "games": 325000,
+        "note": {
+          "hu": "4.Bxd3 + c4! Maróczy",
+          "en": "4.Bxd3 + c4! Maroczy"
+        }
+      },
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 2,
+        "whiteWinPct": 55,
+        "drawPct": 5,
+        "blackWinPct": 40,
+        "games": 160000,
+        "note": {
+          "hu": "4.cxd4 Bg7 5.Nc3 d6",
+          "en": "4.cxd4 Bg7 5.Nc3 d6"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "dxc3",
+        "uci": "d4c3",
+        "pct": 57,
+        "whiteWinPct": 50,
+        "drawPct": 7,
+        "blackWinPct": 43,
+        "games": 2850000,
+        "note": {
+          "hu": "Elfogadott — 9...e5! / ...Ra7! / Nd5!!",
+          "en": "Accepted — 9...e5! / ...Ra7! / Nd5!!"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 26,
+        "whiteWinPct": 49,
+        "drawPct": 9,
+        "blackWinPct": 42,
+        "games": 1300000,
+        "note": {
+          "hu": "Alapin — 4.e5! Nd5",
+          "en": "Alapin — 4.e5! Nd5"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 12,
+        "whiteWinPct": 49,
+        "drawPct": 9,
+        "blackWinPct": 42,
+        "games": 600000,
+        "note": {
+          "hu": "4.exd5 Qxd5 5.cxd4",
+          "en": "4.exd5 Qxd5 5.cxd4"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d4d3",
+        "pct": 3,
+        "whiteWinPct": 52,
+        "drawPct": 8,
+        "blackWinPct": 40,
+        "games": 150000,
+        "note": {
+          "hu": "4.Bxd3 + c4! Maróczy",
+          "en": "4.Bxd3 + c4! Maroczy"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 1,
+        "whiteWinPct": 53,
+        "drawPct": 8,
+        "blackWinPct": 39,
+        "games": 50000,
+        "note": {
+          "hu": "4.cxd4 d5 5.e5! Francia",
+          "en": "4.cxd4 d5 5.e5! French"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "dxc3",
+        "uci": "d4c3",
+        "pct": 52,
+        "whiteWinPct": 36,
+        "drawPct": 30,
+        "blackWinPct": 34,
+        "games": 11200,
+        "note": {
+          "hu": "Esserman főcsata — 9...e5! & ...Ra7!",
+          "en": "Esserman main battle — 9...e5! & ...Ra7!"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 32,
+        "whiteWinPct": 35,
+        "drawPct": 39,
+        "blackWinPct": 26,
+        "games": 6900,
+        "note": {
+          "hu": "Alapin fővonal — 4.e5! Nd5",
+          "en": "Alapin mainline — 4.e5! Nd5"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 11,
+        "whiteWinPct": 36,
+        "drawPct": 39,
+        "blackWinPct": 25,
+        "games": 2350,
+        "note": {
+          "hu": "4.exd5 Qxd5 5.cxd4",
+          "en": "4.exd5 Qxd5 5.cxd4"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d4d3",
+        "pct": 3,
+        "whiteWinPct": 40,
+        "drawPct": 37,
+        "blackWinPct": 23,
+        "games": 640,
+        "note": {
+          "hu": "4.Bxd3 + c4! Maróczy",
+          "en": "4.Bxd3 + c4! Maroczy"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 1,
+        "whiteWinPct": 41,
+        "drawPct": 36,
+        "blackWinPct": 23,
+        "games": 220,
+        "note": {
+          "hu": "4.cxd4 d5 5.e5!",
+          "en": "4.cxd4 d5 5.e5!"
+        }
+      }
+    ]
+  }
+}

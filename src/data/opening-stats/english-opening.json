@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq - 0 1",
+  "tabiyaLabel": {
+    "hu": "1.c4 után — Sötét 1. lépései",
+    "en": "After 1.c4 — Black's 1st moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-14T22:10:19.204Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "e5",
+        "uci": "e7e5",
+        "pct": 36,
+        "whiteWinPct": 50,
+        "drawPct": 4,
+        "blackWinPct": 46,
+        "games": 2150000,
+        "note": {
+          "hu": "Fordított Szicíliai — 2.Nc3 + g3 + Bg2!",
+          "en": "Reversed Sicilian — 2.Nc3 + g3 + Bg2!"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 21,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 1255000,
+        "note": {
+          "hu": "Amatőr hiba! 2.cxd5! Qxd5 3.Nc3! tempóval",
+          "en": "Amateur blunder! 2.cxd5! Qxd5 3.Nc3! with tempo"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 15,
+        "whiteWinPct": 51,
+        "drawPct": 4,
+        "blackWinPct": 45,
+        "games": 895000,
+        "note": {
+          "hu": "Angol–Indiai — 2.Nc3 + g3 / 3.e4!",
+          "en": "Anglo-Indian — 2.Nc3 + g3 / 3.e4!"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 12,
+        "whiteWinPct": 51,
+        "drawPct": 4,
+        "blackWinPct": 45,
+        "games": 718000,
+        "note": {
+          "hu": "Szimmetrikus Angol — 2.Nc3 + g3 + d4!",
+          "en": "Symmetrical English — 2.Nc3 + g3 + d4!"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 10,
+        "whiteWinPct": 52,
+        "drawPct": 4,
+        "blackWinPct": 44,
+        "games": 598000,
+        "note": {
+          "hu": "2.Nc3 / 2.Nf3 + g3 (Katalán-átmenet)",
+          "en": "2.Nc3 / 2.Nf3 + g3 (Catalan flexibility)"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "e5",
+        "uci": "e7e5",
+        "pct": 38,
+        "whiteWinPct": 50,
+        "drawPct": 5,
+        "blackWinPct": 45,
+        "games": 4680000,
+        "note": {
+          "hu": "Fordított Sárkány / Botvinnik (c4-d3-e4)",
+          "en": "Reversed Dragon / Botvinnik (c4-d3-e4)"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 19,
+        "whiteWinPct": 50,
+        "drawPct": 5,
+        "blackWinPct": 45,
+        "games": 2340000,
+        "note": {
+          "hu": "2.Nc3 e6 3.e4! (Mikenas–Carls) vagy 2.Nf3",
+          "en": "2.Nc3 e6 3.e4! (Mikenas) or 2.Nf3"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 16,
+        "whiteWinPct": 50,
+        "drawPct": 5,
+        "blackWinPct": 45,
+        "games": 1970000,
+        "note": {
+          "hu": "Szimmetrikus Angol — törj át d4!-gyel először",
+          "en": "Symmetrical English — break with d4! first"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 12,
+        "whiteWinPct": 51,
+        "drawPct": 5,
+        "blackWinPct": 44,
+        "games": 1480000,
+        "note": {
+          "hu": "2.Nf3 d5 3.g3 vagy 3.d4",
+          "en": "2.Nf3 d5 3.g3 or 3.d4"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 9,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 1110000,
+        "note": {
+          "hu": "2.cxd5! Qxd5 3.Nc3! nyerő centrumfölény",
+          "en": "2.cxd5! Qxd5 3.Nc3! huge central edge"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "e5",
+        "uci": "e7e5",
+        "pct": 36,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 7420000,
+        "note": {
+          "hu": "Négyhuszáros, Botvinnik, Rb1–b4 roham",
+          "en": "Four Knights, Botvinnik, Rb1–b4 surge"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 24,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 4950000,
+        "note": {
+          "hu": "2.Nc3 e6 3.e4! Mikenas vagy 2.Nf3 + g3",
+          "en": "2.Nc3 e6 3.e4! Mikenas or 2.Nf3 + g3"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 18,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 3710000,
+        "note": {
+          "hu": "Szimmetrikus & Maróczy-gyűrű (d4 + e4!)",
+          "en": "Symmetrical & Maróczy Bind (d4 + e4!)"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 11,
+        "whiteWinPct": 50,
+        "drawPct": 6,
+        "blackWinPct": 44,
+        "games": 2270000,
+        "note": {
+          "hu": "2.Nf3 / 2.Nc3 d5 3.d4",
+          "en": "2.Nf3 / 2.Nc3 d5 3.d4"
+        }
+      },
+      {
+        "san": "c6",
+        "uci": "c7c6",
+        "pct": 5,
+        "whiteWinPct": 50,
+        "drawPct": 6,
+        "blackWinPct": 44,
+        "games": 1030000,
+        "note": {
+          "hu": "Szláv/Caro-Kann átmenet — 2.Nf3 d5 3.e3",
+          "en": "Slav/Caro transpose — 2.Nf3 d5 3.e3"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "e5",
+        "uci": "e7e5",
+        "pct": 33,
+        "whiteWinPct": 48,
+        "drawPct": 8,
+        "blackWinPct": 44,
+        "games": 5280000,
+        "note": {
+          "hu": "Négyhuszáros 4...Bb4 5.Nd5! (Carlsen)",
+          "en": "Four Knights 4...Bb4 5.Nd5! (Carlsen)"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 28,
+        "whiteWinPct": 49,
+        "drawPct": 8,
+        "blackWinPct": 43,
+        "games": 4480000,
+        "note": {
+          "hu": "2.Nc3 e6 3.e4! / 2.Nf3 + g3",
+          "en": "2.Nc3 e6 3.e4! / 2.Nf3 + g3"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 19,
+        "whiteWinPct": 49,
+        "drawPct": 9,
+        "blackWinPct": 42,
+        "games": 3040000,
+        "note": {
+          "hu": "Szimmetrikus / Sün elleni Maróczy-gyűrű",
+          "en": "Symmetrical / Anti-Hedgehog Maróczy Bind"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 11,
+        "whiteWinPct": 49,
+        "drawPct": 8,
+        "blackWinPct": 43,
+        "games": 1760000,
+        "note": {
+          "hu": "2.Nf3 d5 3.g3 Neo-Katalán",
+          "en": "2.Nf3 d5 3.g3 Neo-Catalan"
+        }
+      },
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 5,
+        "whiteWinPct": 50,
+        "drawPct": 8,
+        "blackWinPct": 42,
+        "games": 800000,
+        "note": {
+          "hu": "2.Nc3 Bg7 3.d4 / 3.g3",
+          "en": "2.Nc3 Bg7 3.d4 / 3.g3"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 33,
+        "whiteWinPct": 36,
+        "drawPct": 40,
+        "blackWinPct": 24,
+        "games": 118000,
+        "note": {
+          "hu": "Angol–Indiai / Mikenas–Carls",
+          "en": "Anglo-Indian / Mikenas–Carls"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e7e5",
+        "pct": 28,
+        "whiteWinPct": 35,
+        "drawPct": 41,
+        "blackWinPct": 24,
+        "games": 100500,
+        "note": {
+          "hu": "Négyhuszáros, Fordított Sárkány, Botvinnik",
+          "en": "Four Knights, Reversed Dragon, Botvinnik"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 18,
+        "whiteWinPct": 34,
+        "drawPct": 43,
+        "blackWinPct": 23,
+        "games": 64500,
+        "note": {
+          "hu": "Szimmetrikus / Maróczy-gyűrű",
+          "en": "Symmetrical / Maróczy Bind"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 12,
+        "whiteWinPct": 36,
+        "drawPct": 41,
+        "blackWinPct": 23,
+        "games": 43000,
+        "note": {
+          "hu": "Katalán / Vezércsel átmenet",
+          "en": "Catalan / QGD flexibility"
+        }
+      },
+      {
+        "san": "c6",
+        "uci": "c7c6",
+        "pct": 5,
+        "whiteWinPct": 35,
+        "drawPct": 42,
+        "blackWinPct": 23,
+        "games": 17900,
+        "note": {
+          "hu": "Szláv-Angol",
+          "en": "Slav-English"
+        }
+      }
+    ]
+  }
+}

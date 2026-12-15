@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkbnr/pppp1ppp/8/4p3/2B1P3/8/PPPP1PPP/RNBQK1NR b KQkq - 1 2",
+  "tabiyaLabel": {
+    "hu": "1.e4 e5 2.Bc4 után — Sötét 2. lépései",
+    "en": "After 1.e4 e5 2.Bc4 — Black's 2nd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:23:27.083Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 32,
+        "whiteWinPct": 53,
+        "drawPct": 4,
+        "blackWinPct": 43,
+        "games": 2900000,
+        "note": {
+          "hu": "Berlini védelem — 3.d4! Uruszov vagy 3.Nc3 csapda!",
+          "en": "Berlin Defense — 3.d4! Urusov or 3.Nc3 trap!"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 29,
+        "whiteWinPct": 52,
+        "drawPct": 4,
+        "blackWinPct": 44,
+        "games": 2630000,
+        "note": {
+          "hu": "Klasszikus — 3.c3! és 4.d4!",
+          "en": "Classical — 3.c3! and 4.d4!"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 21,
+        "whiteWinPct": 53,
+        "drawPct": 4,
+        "blackWinPct": 43,
+        "games": 1900000,
+        "note": {
+          "hu": "Bécsi hibrid — 3.Nc3! + f4!",
+          "en": "Vienna Hybrid — 3.Nc3! + f4!"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 9,
+        "whiteWinPct": 56,
+        "drawPct": 4,
+        "blackWinPct": 40,
+        "games": 815000,
+        "note": {
+          "hu": "Passzív — 3.Nc3 + 4.d3 + 5.f4!",
+          "en": "Passive — 3.Nc3 + 4.d3 + 5.f4!"
+        }
+      },
+      {
+        "san": "c6",
+        "uci": "c7c6",
+        "pct": 4,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 360000,
+        "note": {
+          "hu": "Lassú — 3.d4! azonnali ellenütés!",
+          "en": "Slow — 3.d4! immediate counterstrike!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 42,
+        "whiteWinPct": 52,
+        "drawPct": 5,
+        "blackWinPct": 43,
+        "games": 5200000,
+        "note": {
+          "hu": "3.d4! Uruszov-csel / 3.Nc3 / 3.d3",
+          "en": "3.d4! Urusov Gambit / 3.Nc3 / 3.d3"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 26,
+        "whiteWinPct": 52,
+        "drawPct": 5,
+        "blackWinPct": 43,
+        "games": 3220000,
+        "note": {
+          "hu": "Klasszikus — 3.c3! + 4.d4!",
+          "en": "Classical — 3.c3! + 4.d4!"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 20,
+        "whiteWinPct": 53,
+        "drawPct": 5,
+        "blackWinPct": 42,
+        "games": 2480000,
+        "note": {
+          "hu": "3.Nc3! Bécsi hibrid",
+          "en": "3.Nc3! Vienna Hybrid"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 6,
+        "whiteWinPct": 55,
+        "drawPct": 5,
+        "blackWinPct": 40,
+        "games": 740000,
+        "note": {
+          "hu": "3.Nc3 + f4!",
+          "en": "3.Nc3 + f4!"
+        }
+      },
+      {
+        "san": "c6",
+        "uci": "c7c6",
+        "pct": 3,
+        "whiteWinPct": 54,
+        "drawPct": 5,
+        "blackWinPct": 41,
+        "games": 370000,
+        "note": {
+          "hu": "3.d4! d5 4.exd5 cxd5 5.Bb5+!",
+          "en": "3.d4! d5 4.exd5 cxd5 5.Bb5+!"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 52,
+        "whiteWinPct": 51,
+        "drawPct": 6,
+        "blackWinPct": 43,
+        "games": 6400000,
+        "note": {
+          "hu": "3.d4! Uruszov vagy 3.d3! Anand-rendszer",
+          "en": "3.d4! Urusov or 3.d3! Anand System"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 23,
+        "whiteWinPct": 51,
+        "drawPct": 6,
+        "blackWinPct": 43,
+        "games": 2830000,
+        "note": {
+          "hu": "3.c3! Nf6 4.d4! IQP támadás",
+          "en": "3.c3! Nf6 4.d4! IQP attack"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 17,
+        "whiteWinPct": 52,
+        "drawPct": 6,
+        "blackWinPct": 42,
+        "games": 2090000,
+        "note": {
+          "hu": "3.Nc3! + f4! + Na4!",
+          "en": "3.Nc3! + f4! + Na4!"
+        }
+      },
+      {
+        "san": "c6",
+        "uci": "c7c6",
+        "pct": 3,
+        "whiteWinPct": 53,
+        "drawPct": 6,
+        "blackWinPct": 41,
+        "games": 370000,
+        "note": {
+          "hu": "3.d4! d5 4.exd5",
+          "en": "3.d4! d5 4.exd5"
+        }
+      },
+      {
+        "san": "f5",
+        "uci": "f7f5",
+        "pct": 2,
+        "whiteWinPct": 54,
+        "drawPct": 5,
+        "blackWinPct": 41,
+        "games": 245000,
+        "note": {
+          "hu": "Calabrese-ellencsel — 3.d3! Nf6 4.f4!",
+          "en": "Calabrese Countergambit — 3.d3! Nf6 4.f4!"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 61,
+        "whiteWinPct": 49,
+        "drawPct": 9,
+        "blackWinPct": 42,
+        "games": 3900000,
+        "note": {
+          "hu": "3.d3! (Anand/Adams) vagy 3.d4! Uruszov",
+          "en": "3.d3! (Anand/Adams) or 3.d4! Urusov"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 21,
+        "whiteWinPct": 50,
+        "drawPct": 8,
+        "blackWinPct": 42,
+        "games": 1340000,
+        "note": {
+          "hu": "3.c3! Nf6 4.d4! exd4 5.cxd4 Bb4+ 6.Bd2",
+          "en": "3.c3! Nf6 4.d4! exd4 5.cxd4 Bb4+ 6.Bd2"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 12,
+        "whiteWinPct": 51,
+        "drawPct": 8,
+        "blackWinPct": 41,
+        "games": 765000,
+        "note": {
+          "hu": "3.Nc3! Bécsi hibrid",
+          "en": "3.Nc3! Vienna Hybrid"
+        }
+      },
+      {
+        "san": "c6",
+        "uci": "c7c6",
+        "pct": 3,
+        "whiteWinPct": 51,
+        "drawPct": 9,
+        "blackWinPct": 40,
+        "games": 190000,
+        "note": {
+          "hu": "3.d4! d5 4.exd5",
+          "en": "3.d4! d5 4.exd5"
+        }
+      },
+      {
+        "san": "f5",
+        "uci": "f7f5",
+        "pct": 1,
+        "whiteWinPct": 53,
+        "drawPct": 7,
+        "blackWinPct": 40,
+        "games": 64000,
+        "note": {
+          "hu": "3.d3! Nf6 4.f4! tiszta cáfolat",
+          "en": "3.d3! Nf6 4.f4! clean refutation"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 68,
+        "whiteWinPct": 33,
+        "drawPct": 42,
+        "blackWinPct": 25,
+        "games": 29500,
+        "note": {
+          "hu": "3.d3! (Anand / Adams) & 3.Nc3",
+          "en": "3.d3! (Anand / Adams) & 3.Nc3"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 18,
+        "whiteWinPct": 35,
+        "drawPct": 40,
+        "blackWinPct": 25,
+        "games": 7800,
+        "note": {
+          "hu": "3.c3! Nf6 4.d4! (9.Qb3!)",
+          "en": "3.c3! Nf6 4.d4! (9.Qb3!)"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 9,
+        "whiteWinPct": 36,
+        "drawPct": 39,
+        "blackWinPct": 25,
+        "games": 3900,
+        "note": {
+          "hu": "3.Nc3! Bécsi átmenet",
+          "en": "3.Nc3! Vienna transposition"
+        }
+      },
+      {
+        "san": "c6",
+        "uci": "c7c6",
+        "pct": 2,
+        "whiteWinPct": 38,
+        "drawPct": 39,
+        "blackWinPct": 23,
+        "games": 860,
+        "note": {
+          "hu": "3.d4! d5",
+          "en": "3.d4! d5"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 1,
+        "whiteWinPct": 39,
+        "drawPct": 38,
+        "blackWinPct": 23,
+        "games": 430,
+        "note": {
+          "hu": "3.Nf3 / 3.Nc3",
+          "en": "3.Nf3 / 3.Nc3"
+        }
+      }
+    ]
+  }
+}

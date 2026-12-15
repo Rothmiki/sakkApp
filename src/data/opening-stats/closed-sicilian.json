@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "r1bqkbnr/pp1ppppp/2n5/2p5/4P3/2N3P1/PPPP1P1P/R1BQKBNR b KQkq - 0 3",
+  "tabiyaLabel": {
+    "hu": "1.e4 c5 2.Nc3 Nc6 3.g3 után — Sötét 3. lépései",
+    "en": "After 1.e4 c5 2.Nc3 Nc6 3.g3 — Black's 3rd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:23:27.200Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 28,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 1420000,
+        "note": {
+          "hu": "4.Bg2 + 5.f4! + e5! térelőny!",
+          "en": "4.Bg2 + 5.f4! + e5! space!"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 23,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 1160000,
+        "note": {
+          "hu": "Figyelj a 4.Bg2 d5?? 6.Nxd5! csapdára!",
+          "en": "Watch for the 4.Bg2 d5?? 6.Nxd5! trap!"
+        }
+      },
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 22,
+        "whiteWinPct": 53,
+        "drawPct": 4,
+        "blackWinPct": 43,
+        "games": 1110000,
+        "note": {
+          "hu": "Főváltozat — 4.Bg2 Bg7 5.d3 d6 6.f4/Be3",
+          "en": "Mainline — 4.Bg2 Bg7 5.d3 d6 6.f4/Be3"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 16,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 810000,
+        "note": {
+          "hu": "4.Bg2 + 5.d3 + 6.f4! nyugodt roham",
+          "en": "4.Bg2 + 5.d3 + 6.f4! smooth storm"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e7e5",
+        "pct": 6,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 305000,
+        "note": {
+          "hu": "Botvinnik — 4.Bg2 + Nh3 + f4–f5!",
+          "en": "Botvinnik — 4.Bg2 + Nh3 + f4–f5!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 39,
+        "whiteWinPct": 52,
+        "drawPct": 5,
+        "blackWinPct": 43,
+        "games": 3150000,
+        "note": {
+          "hu": "Fővonal — Szpasszkij 6.f4 vagy 6.Be3+Bh6!",
+          "en": "Mainline — Spassky 6.f4 or 6.Be3+Bh6!"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 22,
+        "whiteWinPct": 52,
+        "drawPct": 5,
+        "blackWinPct": 43,
+        "games": 1780000,
+        "note": {
+          "hu": "4.Bg2 Nge7 5.d3 d5 — Fordított KID!",
+          "en": "4.Bg2 Nge7 5.d3 d5 — Reversed KID!"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 18,
+        "whiteWinPct": 53,
+        "drawPct": 5,
+        "blackWinPct": 42,
+        "games": 1450000,
+        "note": {
+          "hu": "4.Bg2 + f4! + e5!",
+          "en": "4.Bg2 + f4! + e5!"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 13,
+        "whiteWinPct": 53,
+        "drawPct": 5,
+        "blackWinPct": 42,
+        "games": 1050000,
+        "note": {
+          "hu": "4.Bg2 g6 5.d3",
+          "en": "4.Bg2 g6 5.d3"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e7e5",
+        "pct": 5,
+        "whiteWinPct": 54,
+        "drawPct": 5,
+        "blackWinPct": 41,
+        "games": 405000,
+        "note": {
+          "hu": "4.Bg2 + Nh3 + f5!",
+          "en": "4.Bg2 + Nh3 + f5!"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 57,
+        "whiteWinPct": 51,
+        "drawPct": 6,
+        "blackWinPct": 43,
+        "games": 4850000,
+        "note": {
+          "hu": "Szpasszkij 6.f4 / Botvinnik 7.Nh3 / 6.Be3",
+          "en": "Spassky 6.f4 / Botvinnik 7.Nh3 / 6.Be3"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 18,
+        "whiteWinPct": 50,
+        "drawPct": 6,
+        "blackWinPct": 44,
+        "games": 1530000,
+        "note": {
+          "hu": "4.Bg2 Nge7 5.d3 d5 — Fordított KID",
+          "en": "4.Bg2 Nge7 5.d3 d5 — Reversed KID"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 11,
+        "whiteWinPct": 52,
+        "drawPct": 6,
+        "blackWinPct": 42,
+        "games": 935000,
+        "note": {
+          "hu": "4.Bg2 + d3 + f4!",
+          "en": "4.Bg2 + d3 + f4!"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 8,
+        "whiteWinPct": 52,
+        "drawPct": 6,
+        "blackWinPct": 42,
+        "games": 680000,
+        "note": {
+          "hu": "4.Bg2 g6 5.d3 Bg7",
+          "en": "4.Bg2 g6 5.d3 Bg7"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e7e5",
+        "pct": 4,
+        "whiteWinPct": 53,
+        "drawPct": 6,
+        "blackWinPct": 41,
+        "games": 340000,
+        "note": {
+          "hu": "4.Bg2 + Nh3 + f5!",
+          "en": "4.Bg2 + Nh3 + f5!"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 70,
+        "whiteWinPct": 49,
+        "drawPct": 9,
+        "blackWinPct": 42,
+        "games": 3450000,
+        "note": {
+          "hu": "Szpasszkij 11.Nd1!+12.c3! / Kaméleon d4!",
+          "en": "Spassky 11.Nd1!+12.c3! / Chameleon d4!"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 13,
+        "whiteWinPct": 49,
+        "drawPct": 9,
+        "blackWinPct": 42,
+        "games": 640000,
+        "note": {
+          "hu": "4.Bg2 Nge7 5.d3 d5",
+          "en": "4.Bg2 Nge7 5.d3 d5"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 7,
+        "whiteWinPct": 51,
+        "drawPct": 8,
+        "blackWinPct": 41,
+        "games": 345000,
+        "note": {
+          "hu": "4.Bg2 g6 / Nf6",
+          "en": "4.Bg2 g6 / Nf6"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 6,
+        "whiteWinPct": 51,
+        "drawPct": 9,
+        "blackWinPct": 40,
+        "games": 295000,
+        "note": {
+          "hu": "4.Bg2 e6 5.d3 d5",
+          "en": "4.Bg2 e6 5.d3 d5"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e7e5",
+        "pct": 3,
+        "whiteWinPct": 52,
+        "drawPct": 8,
+        "blackWinPct": 40,
+        "games": 148000,
+        "note": {
+          "hu": "Botvinnik 4.Bg2 + Nh3 + f5!",
+          "en": "Botvinnik 4.Bg2 + Nh3 + f5!"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 76,
+        "whiteWinPct": 35,
+        "drawPct": 38,
+        "blackWinPct": 27,
+        "games": 34200,
+        "note": {
+          "hu": "Szpasszkij 6.f4 / 6.Be3 / Kaméleon 6.Nge2",
+          "en": "Spassky 6.f4 / 6.Be3 / Chameleon 6.Nge2"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 10,
+        "whiteWinPct": 35,
+        "drawPct": 39,
+        "blackWinPct": 26,
+        "games": 4500,
+        "note": {
+          "hu": "4.Bg2 Nge7 5.d3 d5",
+          "en": "4.Bg2 Nge7 5.d3 d5"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 6,
+        "whiteWinPct": 37,
+        "drawPct": 38,
+        "blackWinPct": 25,
+        "games": 2700,
+        "note": {
+          "hu": "4.Bg2 g6 / e5",
+          "en": "4.Bg2 g6 / e5"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 4,
+        "whiteWinPct": 37,
+        "drawPct": 39,
+        "blackWinPct": 24,
+        "games": 1800,
+        "note": {
+          "hu": "4.Bg2 e6 5.Nge2",
+          "en": "4.Bg2 e6 5.Nge2"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e7e5",
+        "pct": 3,
+        "whiteWinPct": 38,
+        "drawPct": 37,
+        "blackWinPct": 25,
+        "games": 1350,
+        "note": {
+          "hu": "Botvinnik f4–f5!",
+          "en": "Botvinnik f4–f5!"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkbnr/pp1ppppp/2p5/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "tabiyaLabel": {
+    "hu": "1.e4 c6 után — Világos 2. lépései",
+    "en": "After 1.e4 c6 — White's 2nd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-14T20:14:13.792Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "d4",
+        "uci": "d2d4",
+        "pct": 41,
+        "whiteWinPct": 46,
+        "drawPct": 4,
+        "blackWinPct": 50,
+        "games": 2450000,
+        "note": {
+          "hu": "Főváltozat (2...d5!)",
+          "en": "Mainline (2...d5!)"
+        }
+      },
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 21,
+        "whiteWinPct": 43,
+        "drawPct": 4,
+        "blackWinPct": 53,
+        "games": 1260000,
+        "note": {
+          "hu": "Hillbilly / Futó támadás — 2...d5! tempóval",
+          "en": "Hillbilly Attack — hit it with 2...d5!"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 15,
+        "whiteWinPct": 47,
+        "drawPct": 4,
+        "blackWinPct": 49,
+        "games": 900000,
+        "note": {
+          "hu": "Két huszár / fejlődés — 2...d5!",
+          "en": "Two Knights setup — 2...d5!"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 12,
+        "whiteWinPct": 48,
+        "drawPct": 4,
+        "blackWinPct": 48,
+        "games": 720000,
+        "note": {
+          "hu": "Klasszikus — 2...d5!",
+          "en": "Classical — 2...d5!"
+        }
+      },
+      {
+        "san": "Qh5",
+        "uci": "d1h5",
+        "pct": 4,
+        "whiteWinPct": 40,
+        "drawPct": 3,
+        "blackWinPct": 57,
+        "games": 240000,
+        "note": {
+          "hu": "Korai vezérkaland — 2...d5 vagy 2...Nf6!",
+          "en": "Early Queen raid — punish with 2...d5 or 2...Nf6!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "d4",
+        "uci": "d2d4",
+        "pct": 62,
+        "whiteWinPct": 47,
+        "drawPct": 4,
+        "blackWinPct": 49,
+        "games": 6100000,
+        "note": {
+          "hu": "Fővonal: Előretörés / Csere / Klasszikus",
+          "en": "Mainline: Advance / Exchange / Classical"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 14,
+        "whiteWinPct": 47,
+        "drawPct": 5,
+        "blackWinPct": 48,
+        "games": 1380000,
+        "note": {
+          "hu": "Két huszár támadás (2...d5 3.Nc3)",
+          "en": "Two Knights Attack (2...d5 3.Nc3)"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 11,
+        "whiteWinPct": 48,
+        "drawPct": 5,
+        "blackWinPct": 47,
+        "games": 1090000,
+        "note": {
+          "hu": "Klasszikus vagy Két huszár",
+          "en": "Classical or Two Knights"
+        }
+      },
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 7,
+        "whiteWinPct": 44,
+        "drawPct": 4,
+        "blackWinPct": 52,
+        "games": 690000,
+        "note": {
+          "hu": "Hillbilly támadás — 2...d5! nyerő tempó",
+          "en": "Hillbilly Attack — 2...d5! instant tempo"
+        }
+      },
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 3,
+        "whiteWinPct": 46,
+        "drawPct": 5,
+        "blackWinPct": 49,
+        "games": 290000,
+        "note": {
+          "hu": "Gyorsított Panov — 2...d5!",
+          "en": "Accelerated Panov — strike 2...d5!"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "d4",
+        "uci": "d2d4",
+        "pct": 74,
+        "whiteWinPct": 48,
+        "drawPct": 5,
+        "blackWinPct": 47,
+        "games": 11200000,
+        "note": {
+          "hu": "Előretörés (3.e5), Csere, Panov, Fantasy (3.f3)",
+          "en": "Advance (3.e5), Exchange, Panov, Fantasy (3.f3)"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 11,
+        "whiteWinPct": 49,
+        "drawPct": 5,
+        "blackWinPct": 46,
+        "games": 1650000,
+        "note": {
+          "hu": "Klasszikus / Tartakower teszt",
+          "en": "Classical / Tartakower test"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 9,
+        "whiteWinPct": 48,
+        "drawPct": 6,
+        "blackWinPct": 46,
+        "games": 1350000,
+        "note": {
+          "hu": "Két huszár (3.Nc3 Bg4 / dxe4)",
+          "en": "Two Knights (3.Nc3 Bg4 / dxe4)"
+        }
+      },
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 3,
+        "whiteWinPct": 47,
+        "drawPct": 6,
+        "blackWinPct": 47,
+        "games": 450000,
+        "note": {
+          "hu": "Anti-Caro c4 / Panov átmenet",
+          "en": "Anti-Caro c4 / Panov transpose"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d2d3",
+        "pct": 2,
+        "whiteWinPct": 46,
+        "drawPct": 6,
+        "blackWinPct": 48,
+        "games": 300000,
+        "note": {
+          "hu": "Királyindiai támadás (KIA)",
+          "en": "King's Indian Attack (KIA)"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "d4",
+        "uci": "d2d4",
+        "pct": 78,
+        "whiteWinPct": 49,
+        "drawPct": 7,
+        "blackWinPct": 44,
+        "games": 8900000,
+        "note": {
+          "hu": "Előretörés Short/Tal, Fantasy 3.f3, Panov 4.c4",
+          "en": "Advance Short/Tal, Fantasy 3.f3, Panov 4.c4"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 10,
+        "whiteWinPct": 49,
+        "drawPct": 7,
+        "blackWinPct": 44,
+        "games": 1140000,
+        "note": {
+          "hu": "Két huszár & Klasszikus",
+          "en": "Two Knights & Classical"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 7,
+        "whiteWinPct": 48,
+        "drawPct": 8,
+        "blackWinPct": 44,
+        "games": 810000,
+        "note": {
+          "hu": "Két huszár támadás",
+          "en": "Two Knights Attack"
+        }
+      },
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 3,
+        "whiteWinPct": 48,
+        "drawPct": 8,
+        "blackWinPct": 44,
+        "games": 340000,
+        "note": {
+          "hu": "Gyorsított Panov",
+          "en": "Accelerated Panov"
+        }
+      },
+      {
+        "san": "Ne2",
+        "uci": "g1e2",
+        "pct": 1,
+        "whiteWinPct": 47,
+        "drawPct": 8,
+        "blackWinPct": 45,
+        "games": 115000,
+        "note": {
+          "hu": "Modern Ne2-Ng3 teszt",
+          "en": "Modern Ne2-Ng3 system"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "d4",
+        "uci": "d2d4",
+        "pct": 81,
+        "whiteWinPct": 36,
+        "drawPct": 39,
+        "blackWinPct": 25,
+        "games": 162000,
+        "note": {
+          "hu": "Előretörés, Klasszikus, Panov, Csere",
+          "en": "Advance, Classical, Panov, Exchange"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 11,
+        "whiteWinPct": 34,
+        "drawPct": 41,
+        "blackWinPct": 25,
+        "games": 22000,
+        "note": {
+          "hu": "Két huszár & Klasszikus",
+          "en": "Two Knights & Classical"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 4,
+        "whiteWinPct": 33,
+        "drawPct": 42,
+        "blackWinPct": 25,
+        "games": 8100,
+        "note": {
+          "hu": "Két huszár",
+          "en": "Two Knights"
+        }
+      },
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 2,
+        "whiteWinPct": 34,
+        "drawPct": 40,
+        "blackWinPct": 26,
+        "games": 4100,
+        "note": {
+          "hu": "Gyorsított Panov",
+          "en": "Accelerated Panov"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d2d3",
+        "pct": 1,
+        "whiteWinPct": 31,
+        "drawPct": 41,
+        "blackWinPct": 28,
+        "games": 2100,
+        "note": {
+          "hu": "KIA / Breyer felállás",
+          "en": "KIA / Breyer setup"
+        }
+      }
+    ]
+  }
+}

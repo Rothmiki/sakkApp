@@ -1,0 +1,10 @@
+node_modules/
+.next/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+public/stockfish/
+.env
+.env*.local
+tsconfig.tsbuildinfo
+next-env.d.ts

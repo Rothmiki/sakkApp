@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkbnr/pppppppp/8/8/5P2/8/PPPPP1PP/RNBQKBNR b KQkq - 0 1",
+  "tabiyaLabel": {
+    "hu": "1.f4 után — Sötét 1. lépései",
+    "en": "After 1.f4 — Black's 1st moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-14T22:10:19.207Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 38,
+        "whiteWinPct": 50,
+        "drawPct": 4,
+        "blackWinPct": 46,
+        "games": 960000,
+        "note": {
+          "hu": "Klasszikus Bird (Nf3, e3, b3, Bb2) vagy Kőfal",
+          "en": "Classical Bird (Nf3, e3, b3, Bb2) or Stonewall"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e7e5",
+        "pct": 22,
+        "whiteWinPct": 48,
+        "drawPct": 3,
+        "blackWinPct": 49,
+        "games": 556000,
+        "note": {
+          "hu": "From-csel! MINDIG 2.fxe5 d6 3.exd6 Bxd6 4.Nf3!!",
+          "en": "From's Gambit! ALWAYS 2.fxe5 d6 3.exd6 Bxd6 4.Nf3!!"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 14,
+        "whiteWinPct": 53,
+        "drawPct": 4,
+        "blackWinPct": 43,
+        "games": 354000,
+        "note": {
+          "hu": "2.Nf3 d5 3.e3 + Bb5! teljes e5 kontroll",
+          "en": "2.Nf3 d5 3.e3 + Bb5! total e5 control"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 12,
+        "whiteWinPct": 50,
+        "drawPct": 4,
+        "blackWinPct": 46,
+        "games": 303000,
+        "note": {
+          "hu": "2.Nf3 + e3 + b3 + Bb2",
+          "en": "2.Nf3 + e3 + b3 + Bb2"
+        }
+      },
+      {
+        "san": "f5",
+        "uci": "f7f5",
+        "pct": 8,
+        "whiteWinPct": 52,
+        "drawPct": 4,
+        "blackWinPct": 44,
+        "games": 202000,
+        "note": {
+          "hu": "Szimmetrikus Bird — 2.Nf3 + 3.b3! Bb2!",
+          "en": "Symmetrical Bird — 2.Nf3 + 3.b3! Bb2!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 46,
+        "whiteWinPct": 49,
+        "drawPct": 5,
+        "blackWinPct": 46,
+        "games": 1980000,
+        "note": {
+          "hu": "Klasszikus, Leningrádi (g3-Bg2-e4!) vagy Kőfal",
+          "en": "Classical, Leningrad (g3-Bg2-e4!) or Stonewall"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e7e5",
+        "pct": 20,
+        "whiteWinPct": 50,
+        "drawPct": 4,
+        "blackWinPct": 46,
+        "games": 860000,
+        "note": {
+          "hu": "From-csel — 4.Nf3! és 5.d4! tiszta cáfolat",
+          "en": "From's Gambit — 4.Nf3! & 5.d4! clean refutation"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 15,
+        "whiteWinPct": 49,
+        "drawPct": 5,
+        "blackWinPct": 46,
+        "games": 645000,
+        "note": {
+          "hu": "2.Nf3 + e3 / g3",
+          "en": "2.Nf3 + e3 / g3"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 9,
+        "whiteWinPct": 50,
+        "drawPct": 5,
+        "blackWinPct": 45,
+        "games": 387000,
+        "note": {
+          "hu": "2.Nf3 Nc6 3.e3 + Bb5!",
+          "en": "2.Nf3 Nc6 3.e3 + Bb5!"
+        }
+      },
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 5,
+        "whiteWinPct": 50,
+        "drawPct": 5,
+        "blackWinPct": 45,
+        "games": 215000,
+        "note": {
+          "hu": "2.Nf3 Bg7 3.e3 + Qe1–Qh4!",
+          "en": "2.Nf3 Bg7 3.e3 + Qe1–Qh4!"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 50,
+        "whiteWinPct": 48,
+        "drawPct": 6,
+        "blackWinPct": 46,
+        "games": 2840000,
+        "note": {
+          "hu": "Klasszikus Bb2, Leningrádi e4! és Qe1–Qh4!",
+          "en": "Classical Bb2, Leningrad e4! & Qe1–Qh4!"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 18,
+        "whiteWinPct": 48,
+        "drawPct": 6,
+        "blackWinPct": 46,
+        "games": 1020000,
+        "note": {
+          "hu": "2.Nf3 g6 3.e3 / 3.g3",
+          "en": "2.Nf3 g6 3.e3 / 3.g3"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e7e5",
+        "pct": 14,
+        "whiteWinPct": 51,
+        "drawPct": 5,
+        "blackWinPct": 44,
+        "games": 795000,
+        "note": {
+          "hu": "From-csel: 4.Nf3! g5 5.d4! g4 6.Ng5!",
+          "en": "From's Gambit: 4.Nf3! g5 5.d4! g4 6.Ng5!"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 9,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 510000,
+        "note": {
+          "hu": "2.Nf3 Nc6 3.e3 Nf6 4.Bb5!",
+          "en": "2.Nf3 Nc6 3.e3 Nf6 4.Bb5!"
+        }
+      },
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 6,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 340000,
+        "note": {
+          "hu": "2.Nf3 Bg7 3.e3 + Be2 + Qe1–Qh4!",
+          "en": "2.Nf3 Bg7 3.e3 + Be2 + Qe1–Qh4!"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 52,
+        "whiteWinPct": 47,
+        "drawPct": 8,
+        "blackWinPct": 45,
+        "games": 1860000,
+        "note": {
+          "hu": "Leningrádi (c3+Qc2+e4!) / Klasszikus 2...Bg4 3.Ne5!",
+          "en": "Leningrad (c3+Qc2+e4!) / Classical 2...Bg4 3.Ne5!"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 20,
+        "whiteWinPct": 47,
+        "drawPct": 8,
+        "blackWinPct": 45,
+        "games": 715000,
+        "note": {
+          "hu": "2.Nf3 g6 3.g3 / 3.e3",
+          "en": "2.Nf3 g6 3.g3 / 3.e3"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 10,
+        "whiteWinPct": 48,
+        "drawPct": 8,
+        "blackWinPct": 44,
+        "games": 358000,
+        "note": {
+          "hu": "2.Nf3 Nc6 3.e3 + Bb5!",
+          "en": "2.Nf3 Nc6 3.e3 + Bb5!"
+        }
+      },
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 8,
+        "whiteWinPct": 48,
+        "drawPct": 8,
+        "blackWinPct": 44,
+        "games": 286000,
+        "note": {
+          "hu": "2.Nf3 Bg7 3.e3 + Qe1–Qh4!",
+          "en": "2.Nf3 Bg7 3.e3 + Qe1–Qh4!"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e7e5",
+        "pct": 7,
+        "whiteWinPct": 50,
+        "drawPct": 7,
+        "blackWinPct": 43,
+        "games": 250000,
+        "note": {
+          "hu": "From-csel 4.Nf3! g5 5.d4! g4 6.Ng5!",
+          "en": "From's Gambit 4.Nf3! g5 5.d4! g4 6.Ng5!"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 55,
+        "whiteWinPct": 34,
+        "drawPct": 37,
+        "blackWinPct": 29,
+        "games": 14800,
+        "note": {
+          "hu": "Klasszikus Bird, Leningrádi és Kőfal",
+          "en": "Classical Bird, Leningrad & Stonewall"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 22,
+        "whiteWinPct": 35,
+        "drawPct": 38,
+        "blackWinPct": 27,
+        "games": 5920,
+        "note": {
+          "hu": "2.Nf3 g6 3.g3 / 3.e3",
+          "en": "2.Nf3 g6 3.g3 / 3.e3"
+        }
+      },
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 9,
+        "whiteWinPct": 36,
+        "drawPct": 36,
+        "blackWinPct": 28,
+        "games": 2420,
+        "note": {
+          "hu": "2.Nf3 Bg7 3.e3 + Qe1–Qh4!",
+          "en": "2.Nf3 Bg7 3.e3 + Qe1–Qh4!"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 7,
+        "whiteWinPct": 34,
+        "drawPct": 38,
+        "blackWinPct": 28,
+        "games": 1880,
+        "note": {
+          "hu": "2.Nf3 Nc6 3.e3 + Bb5!",
+          "en": "2.Nf3 Nc6 3.e3 + Bb5!"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e7e5",
+        "pct": 5,
+        "whiteWinPct": 39,
+        "drawPct": 32,
+        "blackWinPct": 29,
+        "games": 1345,
+        "note": {
+          "hu": "From-csel — 4.Nf3! + 5.d4! előny Világosnak",
+          "en": "From's Gambit — 4.Nf3! + 5.d4! favors White"
+        }
+      }
+    ]
+  }
+}

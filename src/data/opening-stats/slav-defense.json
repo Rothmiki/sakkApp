@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkbnr/pp2pppp/2p5/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+  "tabiyaLabel": {
+    "hu": "1.d4 d5 2.c4 c6 után — Világos 3. lépései",
+    "en": "After 1.d4 d5 2.c4 c6 — White's 3rd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:22:58.545Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 34,
+        "whiteWinPct": 47,
+        "drawPct": 4,
+        "blackWinPct": 49,
+        "games": 1580000,
+        "note": {
+          "hu": "Fővonal — MINDIG 3...Nf6! (ne 3...Bf5?!)",
+          "en": "Mainline — ALWAYS 3...Nf6! (not 3...Bf5?!)"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 26,
+        "whiteWinPct": 48,
+        "drawPct": 4,
+        "blackWinPct": 48,
+        "games": 1210000,
+        "note": {
+          "hu": "Klasszikus Szláv (3...Nf6!)",
+          "en": "Classical Slav (3...Nf6!)"
+        }
+      },
+      {
+        "san": "cxd5",
+        "uci": "c4d5",
+        "pct": 21,
+        "whiteWinPct": 46,
+        "drawPct": 5,
+        "blackWinPct": 49,
+        "games": 975000,
+        "note": {
+          "hu": "Csereváltozat (3...cxd5, ...Nc6, ...Bf5!)",
+          "en": "Exchange Slav (3...cxd5, ...Nc6, ...Bf5!)"
+        }
+      },
+      {
+        "san": "e3",
+        "uci": "e2e3",
+        "pct": 11,
+        "whiteWinPct": 45,
+        "drawPct": 4,
+        "blackWinPct": 51,
+        "games": 510000,
+        "note": {
+          "hu": "Passzív 3.e3 — 3...Nf6 és 4...Bf5!",
+          "en": "Passive 3.e3 — 3...Nf6 & 4...Bf5!"
+        }
+      },
+      {
+        "san": "Bf4",
+        "uci": "c1f4",
+        "pct": 4,
+        "whiteWinPct": 46,
+        "drawPct": 4,
+        "blackWinPct": 50,
+        "games": 185000,
+        "note": {
+          "hu": "London-Szláv — 3...Nf6 és ...Bf5/...Qb6",
+          "en": "London-Slav — 3...Nf6 & ...Bf5/...Qb6"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 41,
+        "whiteWinPct": 48,
+        "drawPct": 5,
+        "blackWinPct": 47,
+        "games": 3450000,
+        "note": {
+          "hu": "Klasszikus 4...dxc4 5.a4 Bf5! vagy Lassú Szláv",
+          "en": "Classical 4...dxc4 5.a4 Bf5! or Slow Slav"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 29,
+        "whiteWinPct": 48,
+        "drawPct": 5,
+        "blackWinPct": 47,
+        "games": 2440000,
+        "note": {
+          "hu": "3...Nf6! (átmenet a fővonalba)",
+          "en": "3...Nf6! (transposes to mainline)"
+        }
+      },
+      {
+        "san": "cxd5",
+        "uci": "c4d5",
+        "pct": 18,
+        "whiteWinPct": 47,
+        "drawPct": 6,
+        "blackWinPct": 47,
+        "games": 1510000,
+        "note": {
+          "hu": "Csereváltozat (...Bf5, ...Rc8)",
+          "en": "Exchange Slav (...Bf5, ...Rc8)"
+        }
+      },
+      {
+        "san": "e3",
+        "uci": "e2e3",
+        "pct": 7,
+        "whiteWinPct": 46,
+        "drawPct": 5,
+        "blackWinPct": 49,
+        "games": 590000,
+        "note": {
+          "hu": "Lassú Szláv — 3...Nf6 4...Bf5!",
+          "en": "Slow Slav — 3...Nf6 4...Bf5!"
+        }
+      },
+      {
+        "san": "Bf4",
+        "uci": "c1f4",
+        "pct": 3,
+        "whiteWinPct": 47,
+        "drawPct": 5,
+        "blackWinPct": 48,
+        "games": 250000,
+        "note": {
+          "hu": "3.Bf4 — 3...Nf6 és ...Bf5/...dxc4",
+          "en": "3.Bf4 — 3...Nf6 & ...Bf5/...dxc4"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 52,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 5600000,
+        "note": {
+          "hu": "Klasszikus 5.a4 Bf5, Chebanenko 4...a6, Merán",
+          "en": "Classical 5.a4 Bf5, Chebanenko 4...a6, Meran"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 25,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 2690000,
+        "note": {
+          "hu": "3...Nf6 4.Nf3 (vagy 4.e3 Bf5!)",
+          "en": "3...Nf6 4.Nf3 (or 4.e3 Bf5!)"
+        }
+      },
+      {
+        "san": "cxd5",
+        "uci": "c4d5",
+        "pct": 15,
+        "whiteWinPct": 48,
+        "drawPct": 7,
+        "blackWinPct": 45,
+        "games": 1615000,
+        "note": {
+          "hu": "Csereváltozat (aktív c-vonal)",
+          "en": "Exchange Slav (active c-file)"
+        }
+      },
+      {
+        "san": "e3",
+        "uci": "e2e3",
+        "pct": 5,
+        "whiteWinPct": 47,
+        "drawPct": 6,
+        "blackWinPct": 47,
+        "games": 540000,
+        "note": {
+          "hu": "Lassú Szláv (3...Nf6 4...Bf5!)",
+          "en": "Slow Slav (3...Nf6 4...Bf5!)"
+        }
+      },
+      {
+        "san": "Qb3",
+        "uci": "d1b3",
+        "pct": 1,
+        "whiteWinPct": 47,
+        "drawPct": 6,
+        "blackWinPct": 47,
+        "games": 110000,
+        "note": {
+          "hu": "Korai Qb3 — 3...Nf6 és ...e6",
+          "en": "Early Qb3 — 3...Nf6 & ...e6"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 59,
+        "whiteWinPct": 50,
+        "drawPct": 8,
+        "blackWinPct": 42,
+        "games": 4900000,
+        "note": {
+          "hu": "Holland Szláv, Krause 6.Ne5, Geller 5.e4, Merán",
+          "en": "Dutch Slav, Krause 6.Ne5, Geller 5.e4, Meran"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 24,
+        "whiteWinPct": 50,
+        "drawPct": 8,
+        "blackWinPct": 42,
+        "games": 1995000,
+        "note": {
+          "hu": "3...Nf6 — Klasszikus / Félszláv",
+          "en": "3...Nf6 — Classical / Semi-Slav"
+        }
+      },
+      {
+        "san": "cxd5",
+        "uci": "c4d5",
+        "pct": 11,
+        "whiteWinPct": 48,
+        "drawPct": 10,
+        "blackWinPct": 42,
+        "games": 915000,
+        "note": {
+          "hu": "Csereváltozat",
+          "en": "Exchange Slav"
+        }
+      },
+      {
+        "san": "e3",
+        "uci": "e2e3",
+        "pct": 4,
+        "whiteWinPct": 48,
+        "drawPct": 9,
+        "blackWinPct": 43,
+        "games": 330000,
+        "note": {
+          "hu": "Lassú Szláv",
+          "en": "Slow Slav"
+        }
+      },
+      {
+        "san": "g3",
+        "uci": "g2g3",
+        "pct": 1,
+        "whiteWinPct": 49,
+        "drawPct": 9,
+        "blackWinPct": 42,
+        "games": 85000,
+        "note": {
+          "hu": "Katalán-Szláv hibrid",
+          "en": "Catalan-Slav hybrid"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 62,
+        "whiteWinPct": 35,
+        "drawPct": 42,
+        "blackWinPct": 23,
+        "games": 142000,
+        "note": {
+          "hu": "Holland Szláv, Chebanenko, Félszláv Merán",
+          "en": "Dutch Slav, Chebanenko, Semi-Slav Meran"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 26,
+        "whiteWinPct": 36,
+        "drawPct": 41,
+        "blackWinPct": 23,
+        "games": 59500,
+        "note": {
+          "hu": "Fővonal / Félszláv átmenet",
+          "en": "Mainline / Semi-Slav transpose"
+        }
+      },
+      {
+        "san": "cxd5",
+        "uci": "c4d5",
+        "pct": 8,
+        "whiteWinPct": 31,
+        "drawPct": 49,
+        "blackWinPct": 20,
+        "games": 18300,
+        "note": {
+          "hu": "Csereváltozat",
+          "en": "Exchange Slav"
+        }
+      },
+      {
+        "san": "e3",
+        "uci": "e2e3",
+        "pct": 3,
+        "whiteWinPct": 33,
+        "drawPct": 44,
+        "blackWinPct": 23,
+        "games": 6900,
+        "note": {
+          "hu": "Lassú Szláv",
+          "en": "Slow Slav"
+        }
+      },
+      {
+        "san": "g3",
+        "uci": "g2g3",
+        "pct": 1,
+        "whiteWinPct": 34,
+        "drawPct": 44,
+        "blackWinPct": 22,
+        "games": 2300,
+        "note": {
+          "hu": "Katalán-hibrid",
+          "en": "Catalan hybrid"
+        }
+      }
+    ]
+  }
+}

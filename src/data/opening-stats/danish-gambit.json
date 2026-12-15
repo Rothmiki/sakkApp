@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkbnr/pppp1ppp/8/8/3pP3/2P5/PP3PPP/RNBQKBNR b KQkq - 0 3",
+  "tabiyaLabel": {
+    "hu": "1.e4 e5 2.d4 exd4 3.c3 után — Sötét 3. lépései",
+    "en": "After 1.e4 e5 2.d4 exd4 3.c3 — Black's 3rd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:25:30.798Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "dxc3",
+        "uci": "d4c3",
+        "pct": 58,
+        "whiteWinPct": 58,
+        "drawPct": 3,
+        "blackWinPct": 39,
+        "games": 720000,
+        "note": {
+          "hu": "Elfogadott — 4.Bc4! ikerfutók!",
+          "en": "Accepted — unleash 4.Bc4! twin bishops!"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 15,
+        "whiteWinPct": 57,
+        "drawPct": 4,
+        "blackWinPct": 39,
+        "games": 186000,
+        "note": {
+          "hu": "Amatőr elutasítás — 4.cxd4! ingyen centrum",
+          "en": "Amateur decline — 4.cxd4! free center"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 10,
+        "whiteWinPct": 52,
+        "drawPct": 4,
+        "blackWinPct": 44,
+        "games": 124000,
+        "note": {
+          "hu": "Sørensen — 4.exd5 Qxd5 5.cxd4",
+          "en": "Sørensen — 4.exd5 Qxd5 5.cxd4"
+        }
+      },
+      {
+        "san": "Qe7",
+        "uci": "d8e7",
+        "pct": 8,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 99000,
+        "note": {
+          "hu": "Elutasítás — 4.cxd4 Qxe4+ 5.Be3!",
+          "en": "Declined — 4.cxd4 Qxe4+ 5.Be3!"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 5,
+        "whiteWinPct": 56,
+        "drawPct": 4,
+        "blackWinPct": 40,
+        "games": 62000,
+        "note": {
+          "hu": "4.e5! elűzi a huszárt",
+          "en": "4.e5! kicks the knight"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "dxc3",
+        "uci": "d4c3",
+        "pct": 61,
+        "whiteWinPct": 56,
+        "drawPct": 4,
+        "blackWinPct": 40,
+        "games": 1280000,
+        "note": {
+          "hu": "Elfogadott (4.Bc4 cxb2 5.Bxb2 / Fél-Dán)",
+          "en": "Accepted (4.Bc4 cxb2 5.Bxb2 / Half-Danish)"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 18,
+        "whiteWinPct": 51,
+        "drawPct": 4,
+        "blackWinPct": 45,
+        "games": 378000,
+        "note": {
+          "hu": "Sørensen-védelem — 4.exd5 Qxd5 5.cxd4",
+          "en": "Sørensen Defense — 4.exd5 Qxd5 5.cxd4"
+        }
+      },
+      {
+        "san": "Qe7",
+        "uci": "d8e7",
+        "pct": 9,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 189000,
+        "note": {
+          "hu": "4.cxd4 Qxe4+ 5.Be3!",
+          "en": "4.cxd4 Qxe4+ 5.Be3!"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 6,
+        "whiteWinPct": 56,
+        "drawPct": 4,
+        "blackWinPct": 40,
+        "games": 126000,
+        "note": {
+          "hu": "4.cxd4! teljes centrum",
+          "en": "4.cxd4! full center"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 3,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 63000,
+        "note": {
+          "hu": "4.e5 Nd5 5.cxd4",
+          "en": "4.e5 Nd5 5.cxd4"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "dxc3",
+        "uci": "d4c3",
+        "pct": 57,
+        "whiteWinPct": 53,
+        "drawPct": 4,
+        "blackWinPct": 43,
+        "games": 1140000,
+        "note": {
+          "hu": "4.Bc4 (5...d5! Schlechter / 5...Bb4+)",
+          "en": "4.Bc4 (5...d5! Schlechter / 5...Bb4+)"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 26,
+        "whiteWinPct": 50,
+        "drawPct": 5,
+        "blackWinPct": 45,
+        "games": 520000,
+        "note": {
+          "hu": "Sørensen-védelem — aktív IQP!",
+          "en": "Sørensen Defense — active IQP!"
+        }
+      },
+      {
+        "san": "Qe7",
+        "uci": "d8e7",
+        "pct": 9,
+        "whiteWinPct": 52,
+        "drawPct": 5,
+        "blackWinPct": 43,
+        "games": 180000,
+        "note": {
+          "hu": "4.cxd4 Qxe4+ 5.Be3!",
+          "en": "4.cxd4 Qxe4+ 5.Be3!"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d4d3",
+        "pct": 3,
+        "whiteWinPct": 53,
+        "drawPct": 5,
+        "blackWinPct": 42,
+        "games": 60000,
+        "note": {
+          "hu": "4.Bxd3 — ingyen fejlesztés",
+          "en": "4.Bxd3 — free development"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 2,
+        "whiteWinPct": 55,
+        "drawPct": 5,
+        "blackWinPct": 40,
+        "games": 40000,
+        "note": {
+          "hu": "4.cxd4!",
+          "en": "4.cxd4!"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "dxc3",
+        "uci": "d4c3",
+        "pct": 54,
+        "whiteWinPct": 50,
+        "drawPct": 6,
+        "blackWinPct": 44,
+        "games": 485000,
+        "note": {
+          "hu": "4.Bc4 cxb2 5.Bxb2 d5! Schlechter",
+          "en": "4.Bc4 cxb2 5.Bxb2 d5! Schlechter"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 32,
+        "whiteWinPct": 49,
+        "drawPct": 7,
+        "blackWinPct": 44,
+        "games": 288000,
+        "note": {
+          "hu": "Sørensen-védelem (IQP harc)",
+          "en": "Sørensen Defense (IQP battle)"
+        }
+      },
+      {
+        "san": "Qe7",
+        "uci": "d8e7",
+        "pct": 8,
+        "whiteWinPct": 51,
+        "drawPct": 6,
+        "blackWinPct": 43,
+        "games": 72000,
+        "note": {
+          "hu": "4.cxd4 Qxe4+ 5.Be3!",
+          "en": "4.cxd4 Qxe4+ 5.Be3!"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d4d3",
+        "pct": 3,
+        "whiteWinPct": 52,
+        "drawPct": 7,
+        "blackWinPct": 41,
+        "games": 27000,
+        "note": {
+          "hu": "4.Bxd3",
+          "en": "4.Bxd3"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 2,
+        "whiteWinPct": 52,
+        "drawPct": 7,
+        "blackWinPct": 41,
+        "games": 18000,
+        "note": {
+          "hu": "4.e5 Ne4 5.Qxd4",
+          "en": "4.e5 Ne4 5.Qxd4"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "dxc3",
+        "uci": "d4c3",
+        "pct": 52,
+        "whiteWinPct": 36,
+        "drawPct": 31,
+        "blackWinPct": 33,
+        "games": 2650,
+        "note": {
+          "hu": "4.Bc4 cxb2 5.Bxb2 d5! Schlechter",
+          "en": "4.Bc4 cxb2 5.Bxb2 d5! Schlechter"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 35,
+        "whiteWinPct": 35,
+        "drawPct": 35,
+        "blackWinPct": 30,
+        "games": 1780,
+        "note": {
+          "hu": "Sørensen / Capablanca-védelem",
+          "en": "Sørensen / Capablanca Defense"
+        }
+      },
+      {
+        "san": "Qe7",
+        "uci": "d8e7",
+        "pct": 8,
+        "whiteWinPct": 38,
+        "drawPct": 32,
+        "blackWinPct": 30,
+        "games": 410,
+        "note": {
+          "hu": "4.cxd4 Qxe4+ 5.Be3",
+          "en": "4.cxd4 Qxe4+ 5.Be3"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d4d3",
+        "pct": 3,
+        "whiteWinPct": 40,
+        "drawPct": 33,
+        "blackWinPct": 27,
+        "games": 155,
+        "note": {
+          "hu": "4.Bxd3",
+          "en": "4.Bxd3"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 2,
+        "whiteWinPct": 42,
+        "drawPct": 31,
+        "blackWinPct": 27,
+        "games": 105,
+        "note": {
+          "hu": "4.e5",
+          "en": "4.e5"
+        }
+      }
+    ]
+  }
+}

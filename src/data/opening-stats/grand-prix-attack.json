@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "r1bqkbnr/pp1ppppp/2n5/2p5/4PP2/2N5/PPPP2PP/R1BQKBNR b KQkq - 0 3",
+  "tabiyaLabel": {
+    "hu": "1.e4 c5 2.Nc3 Nc6 3.f4 után — Sötét 3. lépései",
+    "en": "After 1.e4 c5 2.Nc3 Nc6 3.f4 — Black's 3rd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:23:27.173Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 27,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 1550000,
+        "note": {
+          "hu": "4.Nf3 — figyelj a ...d5 ellentörésre!",
+          "en": "4.Nf3 — ready for ...d5!"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 24,
+        "whiteWinPct": 56,
+        "drawPct": 4,
+        "blackWinPct": 40,
+        "games": 1380000,
+        "note": {
+          "hu": "4.Nf3 + Bb5/Bc4 + Qe1–h4!",
+          "en": "4.Nf3 + Bb5/Bc4 + Qe1–h4!"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 20,
+        "whiteWinPct": 59,
+        "drawPct": 3,
+        "blackWinPct": 38,
+        "games": 1150000,
+        "note": {
+          "hu": "Amatőr hiba — 4.e5! Ng8 hatalmas tér!",
+          "en": "Amateur slip — 4.e5! Ng8 huge space!"
+        }
+      },
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 18,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 1030000,
+        "note": {
+          "hu": "Fővonal — 4.Nf3 Bg7 5.Bb5/Bc4!",
+          "en": "Mainline — 4.Nf3 Bg7 5.Bb5/Bc4!"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e7e5",
+        "pct": 5,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 285000,
+        "note": {
+          "hu": "4.Nf3 d6 5.Bb5! + d4!",
+          "en": "4.Nf3 d6 5.Bb5! + d4!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 34,
+        "whiteWinPct": 53,
+        "drawPct": 4,
+        "blackWinPct": 43,
+        "games": 3100000,
+        "note": {
+          "hu": "Főváltozat — 4.Nf3 Bg7 5.Bb5! vagy 5.Bc4",
+          "en": "Mainline — 4.Nf3 Bg7 5.Bb5! or 5.Bc4"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 26,
+        "whiteWinPct": 52,
+        "drawPct": 5,
+        "blackWinPct": 43,
+        "games": 2370000,
+        "note": {
+          "hu": "4.Nf3 d5 — 5.Bb5! aktív játék",
+          "en": "4.Nf3 d5 — 5.Bb5! active play"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 21,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 1910000,
+        "note": {
+          "hu": "4.Nf3 + Qe1–h4 + f5!",
+          "en": "4.Nf3 + Qe1–h4 + f5!"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 11,
+        "whiteWinPct": 58,
+        "drawPct": 4,
+        "blackWinPct": 38,
+        "games": 1000000,
+        "note": {
+          "hu": "4.e5! Ng8 azonnali előny",
+          "en": "4.e5! Ng8 instant advantage"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e7e5",
+        "pct": 4,
+        "whiteWinPct": 54,
+        "drawPct": 5,
+        "blackWinPct": 41,
+        "games": 365000,
+        "note": {
+          "hu": "4.Nf3 d6 5.Bb5!",
+          "en": "4.Nf3 d6 5.Bb5!"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 49,
+        "whiteWinPct": 52,
+        "drawPct": 5,
+        "blackWinPct": 43,
+        "games": 4950000,
+        "note": {
+          "hu": "4.Nf3 Bg7 5.Bb5! Nd4 főcsata",
+          "en": "4.Nf3 Bg7 5.Bb5! Nd4 main battle"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 24,
+        "whiteWinPct": 50,
+        "drawPct": 6,
+        "blackWinPct": 44,
+        "games": 2420000,
+        "note": {
+          "hu": "4.Nf3 d5 — Bb5 + b3 + Bb2 + Ne5",
+          "en": "4.Nf3 d5 — Bb5 + b3 + Bb2 + Ne5"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 16,
+        "whiteWinPct": 54,
+        "drawPct": 5,
+        "blackWinPct": 41,
+        "games": 1610000,
+        "note": {
+          "hu": "4.Nf3 g6 5.Bb5 Bd7",
+          "en": "4.Nf3 g6 5.Bb5 Bd7"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 5,
+        "whiteWinPct": 57,
+        "drawPct": 5,
+        "blackWinPct": 38,
+        "games": 505000,
+        "note": {
+          "hu": "4.e5! Ng8",
+          "en": "4.e5! Ng8"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e7e5",
+        "pct": 3,
+        "whiteWinPct": 53,
+        "drawPct": 6,
+        "blackWinPct": 41,
+        "games": 300000,
+        "note": {
+          "hu": "4.Nf3 d6 5.Bb5!",
+          "en": "4.Nf3 d6 5.Bb5!"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 58,
+        "whiteWinPct": 50,
+        "drawPct": 8,
+        "blackWinPct": 42,
+        "games": 3250000,
+        "note": {
+          "hu": "5.Bb5! Nd4 6.O-O a6 7.Bd3! (Jones)",
+          "en": "5.Bb5! Nd4 6.O-O a6 7.Bd3! (Jones)"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 25,
+        "whiteWinPct": 48,
+        "drawPct": 9,
+        "blackWinPct": 43,
+        "games": 1400000,
+        "note": {
+          "hu": "4.Nf3 d5 5.Bb5! elméleti csata",
+          "en": "4.Nf3 d5 5.Bb5! theoretical battle"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 11,
+        "whiteWinPct": 52,
+        "drawPct": 8,
+        "blackWinPct": 40,
+        "games": 615000,
+        "note": {
+          "hu": "4.Nf3 g6 5.Bb5!",
+          "en": "4.Nf3 g6 5.Bb5!"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e7e5",
+        "pct": 3,
+        "whiteWinPct": 51,
+        "drawPct": 8,
+        "blackWinPct": 41,
+        "games": 168000,
+        "note": {
+          "hu": "4.Nf3 d6 5.Bb5! + d4!",
+          "en": "4.Nf3 d6 5.Bb5! + d4!"
+        }
+      },
+      {
+        "san": "a6",
+        "uci": "a7a6",
+        "pct": 2,
+        "whiteWinPct": 52,
+        "drawPct": 8,
+        "blackWinPct": 40,
+        "games": 112000,
+        "note": {
+          "hu": "4.Nf3 g6 5.d4 / 5.Bc4",
+          "en": "4.Nf3 g6 5.d4 / 5.Bc4"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 64,
+        "whiteWinPct": 36,
+        "drawPct": 34,
+        "blackWinPct": 30,
+        "games": 19800,
+        "note": {
+          "hu": "5.Bb5! Nd4 6.O-O a6 7.Bd3!",
+          "en": "5.Bb5! Nd4 6.O-O a6 7.Bd3!"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 22,
+        "whiteWinPct": 34,
+        "drawPct": 38,
+        "blackWinPct": 28,
+        "games": 6800,
+        "note": {
+          "hu": "4.Nf3 d5 5.Bb5! fő teszt",
+          "en": "4.Nf3 d5 5.Bb5! main test"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 9,
+        "whiteWinPct": 38,
+        "drawPct": 36,
+        "blackWinPct": 26,
+        "games": 2780,
+        "note": {
+          "hu": "4.Nf3 g6 5.Bb5!",
+          "en": "4.Nf3 g6 5.Bb5!"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e7e5",
+        "pct": 3,
+        "whiteWinPct": 39,
+        "drawPct": 36,
+        "blackWinPct": 25,
+        "games": 920,
+        "note": {
+          "hu": "4.Nf3 d6 5.Bb5!",
+          "en": "4.Nf3 d6 5.Bb5!"
+        }
+      },
+      {
+        "san": "a6",
+        "uci": "a7a6",
+        "pct": 1,
+        "whiteWinPct": 39,
+        "drawPct": 35,
+        "blackWinPct": 26,
+        "games": 310,
+        "note": {
+          "hu": "4.Nf3 + Qe1–h4",
+          "en": "4.Nf3 + Qe1–h4"
+        }
+      }
+    ]
+  }
+}

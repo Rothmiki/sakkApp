@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkb1r/ppp1pp1p/3p1np1/8/3PP3/2N5/PPP2PPP/R1BQKBNR w KQkq - 0 4",
+  "tabiyaLabel": {
+    "hu": "3...g6 után (Pirc-védelem) — Világos 4. lépései",
+    "en": "After 3...g6 (Pirc Defense) — White's 4th moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:34:52.685Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 40,
+        "whiteWinPct": 48,
+        "drawPct": 4,
+        "blackWinPct": 48,
+        "games": 780000,
+        "note": {
+          "hu": "Klasszikus — 4...Bg7 5.Be2 O-O",
+          "en": "Classical — 4...Bg7 5.Be2 O-O"
+        }
+      },
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 22,
+        "whiteWinPct": 45,
+        "drawPct": 4,
+        "blackWinPct": 51,
+        "games": 430000,
+        "note": {
+          "hu": "4...Bg7 + 6...Nxe4! középvilla!",
+          "en": "4...Bg7 + 6...Nxe4! center fork!"
+        }
+      },
+      {
+        "san": "Be3",
+        "uci": "c1e3",
+        "pct": 15,
+        "whiteWinPct": 48,
+        "drawPct": 4,
+        "blackWinPct": 48,
+        "games": 295000,
+        "note": {
+          "hu": "150-es támadás — 4...c6! 5...b5!",
+          "en": "150 Attack — 4...c6! 5...b5!"
+        }
+      },
+      {
+        "san": "f4",
+        "uci": "f2f4",
+        "pct": 11,
+        "whiteWinPct": 48,
+        "drawPct": 4,
+        "blackWinPct": 48,
+        "games": 215000,
+        "note": {
+          "hu": "Osztrák támadás — 4...Bg7 5...c5!",
+          "en": "Austrian Attack — 4...Bg7 5...c5!"
+        }
+      },
+      {
+        "san": "Bg5",
+        "uci": "c1g5",
+        "pct": 7,
+        "whiteWinPct": 46,
+        "drawPct": 4,
+        "blackWinPct": 50,
+        "games": 135000,
+        "note": {
+          "hu": "Byrne-rendszer — 4...Bg7 5...c6!",
+          "en": "Byrne System — 4...Bg7 5...c6!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 37,
+        "whiteWinPct": 48,
+        "drawPct": 5,
+        "blackWinPct": 47,
+        "games": 1850000,
+        "note": {
+          "hu": "Klasszikus — 4...Bg7 & ...Bg4 / ...e5!",
+          "en": "Classical — 4...Bg7 & ...Bg4 / ...e5!"
+        }
+      },
+      {
+        "san": "Be3",
+        "uci": "c1e3",
+        "pct": 22,
+        "whiteWinPct": 49,
+        "drawPct": 4,
+        "blackWinPct": 47,
+        "games": 1100000,
+        "note": {
+          "hu": "150-es támadás — 4...c6! 5...b5!",
+          "en": "150 Attack — 4...c6! 5...b5!"
+        }
+      },
+      {
+        "san": "f4",
+        "uci": "f2f4",
+        "pct": 19,
+        "whiteWinPct": 49,
+        "drawPct": 4,
+        "blackWinPct": 47,
+        "games": 950000,
+        "note": {
+          "hu": "Osztrák támadás — 5...c5! vagy 6...Na6!",
+          "en": "Austrian Attack — 5...c5! or 6...Na6!"
+        }
+      },
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 11,
+        "whiteWinPct": 46,
+        "drawPct": 4,
+        "blackWinPct": 50,
+        "games": 550000,
+        "note": {
+          "hu": "4...Bg7 + ...Nxe4! trükk",
+          "en": "4...Bg7 + ...Nxe4! trick"
+        }
+      },
+      {
+        "san": "Bg5",
+        "uci": "c1g5",
+        "pct": 6,
+        "whiteWinPct": 47,
+        "drawPct": 5,
+        "blackWinPct": 48,
+        "games": 300000,
+        "note": {
+          "hu": "Byrne — 4...Bg7 5...c6!",
+          "en": "Byrne — 4...Bg7 5...c6!"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "f4",
+        "uci": "f2f4",
+        "pct": 31,
+        "whiteWinPct": 50,
+        "drawPct": 5,
+        "blackWinPct": 45,
+        "games": 2480000,
+        "note": {
+          "hu": "Osztrák fővonal — 5...c5! / 6...Na6!",
+          "en": "Austrian mainline — 5...c5! / 6...Na6!"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 29,
+        "whiteWinPct": 48,
+        "drawPct": 6,
+        "blackWinPct": 46,
+        "games": 2320000,
+        "note": {
+          "hu": "Klasszikus — 4...Bg7 & ...e5!",
+          "en": "Classical — 4...Bg7 & ...e5!"
+        }
+      },
+      {
+        "san": "Be3",
+        "uci": "c1e3",
+        "pct": 24,
+        "whiteWinPct": 49,
+        "drawPct": 5,
+        "blackWinPct": 46,
+        "games": 1920000,
+        "note": {
+          "hu": "150-es támadás — 4...c6! 5...b5!",
+          "en": "150 Attack — 4...c6! 5...b5!"
+        }
+      },
+      {
+        "san": "Bg5",
+        "uci": "c1g5",
+        "pct": 6,
+        "whiteWinPct": 48,
+        "drawPct": 5,
+        "blackWinPct": 47,
+        "games": 480000,
+        "note": {
+          "hu": "Byrne 4.Bg5",
+          "en": "Byrne 4.Bg5"
+        }
+      },
+      {
+        "san": "f3",
+        "uci": "f2f3",
+        "pct": 5,
+        "whiteWinPct": 49,
+        "drawPct": 5,
+        "blackWinPct": 46,
+        "games": 400000,
+        "note": {
+          "hu": "Átmenet 150-be (4...c6!)",
+          "en": "Transposes to 150 (4...c6!)"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "f4",
+        "uci": "f2f4",
+        "pct": 36,
+        "whiteWinPct": 50,
+        "drawPct": 7,
+        "blackWinPct": 43,
+        "games": 2150000,
+        "note": {
+          "hu": "Osztrák — 5...c5! 6.Bb5+ Bd7 7.e5 Ng4!",
+          "en": "Austrian — 5...c5! 6.Bb5+ Bd7 7.e5 Ng4!"
+        }
+      },
+      {
+        "san": "Be3",
+        "uci": "c1e3",
+        "pct": 26,
+        "whiteWinPct": 49,
+        "drawPct": 7,
+        "blackWinPct": 44,
+        "games": 1550000,
+        "note": {
+          "hu": "150-es támadás — 4...c6! 5...b5!",
+          "en": "150 Attack — 4...c6! 5...b5!"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 24,
+        "whiteWinPct": 48,
+        "drawPct": 8,
+        "blackWinPct": 44,
+        "games": 1430000,
+        "note": {
+          "hu": "Klasszikus 4...Bg7",
+          "en": "Classical 4...Bg7"
+        }
+      },
+      {
+        "san": "Be2",
+        "uci": "f1e2",
+        "pct": 5,
+        "whiteWinPct": 48,
+        "drawPct": 8,
+        "blackWinPct": 44,
+        "games": 300000,
+        "note": {
+          "hu": "4...Bg7 5.g4 / 5.h4 teszt",
+          "en": "4...Bg7 5.g4 / 5.h4 test"
+        }
+      },
+      {
+        "san": "Bg5",
+        "uci": "c1g5",
+        "pct": 5,
+        "whiteWinPct": 48,
+        "drawPct": 7,
+        "blackWinPct": 45,
+        "games": 300000,
+        "note": {
+          "hu": "Byrne 4.Bg5",
+          "en": "Byrne 4.Bg5"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "f4",
+        "uci": "f2f4",
+        "pct": 34,
+        "whiteWinPct": 39,
+        "drawPct": 35,
+        "blackWinPct": 26,
+        "games": 34000,
+        "note": {
+          "hu": "Osztrák támadás — 5...c5! / 6...Na6!",
+          "en": "Austrian Attack — 5...c5! / 6...Na6!"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 31,
+        "whiteWinPct": 36,
+        "drawPct": 39,
+        "blackWinPct": 25,
+        "games": 31000,
+        "note": {
+          "hu": "Klasszikus — 4...Bg7",
+          "en": "Classical — 4...Bg7"
+        }
+      },
+      {
+        "san": "Be3",
+        "uci": "c1e3",
+        "pct": 20,
+        "whiteWinPct": 38,
+        "drawPct": 36,
+        "blackWinPct": 26,
+        "games": 20000,
+        "note": {
+          "hu": "150-es támadás — 4...c6! 5...b5!",
+          "en": "150 Attack — 4...c6! 5...b5!"
+        }
+      },
+      {
+        "san": "Be2",
+        "uci": "f1e2",
+        "pct": 7,
+        "whiteWinPct": 37,
+        "drawPct": 38,
+        "blackWinPct": 25,
+        "games": 7000,
+        "note": {
+          "hu": "Pozíciós / g4 rendszer",
+          "en": "Positional / g4 system"
+        }
+      },
+      {
+        "san": "Bg5",
+        "uci": "c1g5",
+        "pct": 5,
+        "whiteWinPct": 37,
+        "drawPct": 37,
+        "blackWinPct": 26,
+        "games": 5000,
+        "note": {
+          "hu": "Byrne-rendszer",
+          "en": "Byrne System"
+        }
+      }
+    ]
+  }
+}

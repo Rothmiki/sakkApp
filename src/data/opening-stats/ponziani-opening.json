@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/2P2N2/PP1P1PPP/RNBQKB1R b KQkq - 0 3",
+  "tabiyaLabel": {
+    "hu": "1.e4 e5 2.Nf3 Nc6 3.c3 után — Sötét 3. lépései",
+    "en": "After 1.e4 e5 2.Nf3 Nc6 3.c3 — Black's 3rd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:23:27.055Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 33,
+        "whiteWinPct": 56,
+        "drawPct": 4,
+        "blackWinPct": 40,
+        "games": 1950000,
+        "note": {
+          "hu": "Főváltozat — 4.d4! Nxe4 5.d5!",
+          "en": "Mainline — 4.d4! Nxe4 5.d5!"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 28,
+        "whiteWinPct": 59,
+        "drawPct": 3,
+        "blackWinPct": 38,
+        "games": 1650000,
+        "note": {
+          "hu": "Amatőr hiba — 4.d4! exd4 5.cxd4 óriási centrum!",
+          "en": "Amateur error — 4.d4! exd4 5.cxd4 huge center!"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 18,
+        "whiteWinPct": 57,
+        "drawPct": 4,
+        "blackWinPct": 39,
+        "games": 1060000,
+        "note": {
+          "hu": "Passzív — 4.d4! + 5.Bb5!",
+          "en": "Passive — 4.d4! + 5.Bb5!"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 9,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 530000,
+        "note": {
+          "hu": "Éles ellentörés — 4.Qa4!",
+          "en": "Sharp counterstrike — 4.Qa4!"
+        }
+      },
+      {
+        "san": "Be7",
+        "uci": "f8e7",
+        "pct": 5,
+        "whiteWinPct": 57,
+        "drawPct": 4,
+        "blackWinPct": 39,
+        "games": 295000,
+        "note": {
+          "hu": "Óvatos — 4.d4! teljes centrum!",
+          "en": "Cautious — 4.d4! full center!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 45,
+        "whiteWinPct": 56,
+        "drawPct": 4,
+        "blackWinPct": 40,
+        "games": 3900000,
+        "note": {
+          "hu": "4.d4! Nxe4 5.d5! — figyelj a 6...d6?? 7.Bb5+! csapdára!",
+          "en": "4.d4! Nxe4 5.d5! — watch for the 6...d6?? 7.Bb5+! trap!"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 21,
+        "whiteWinPct": 58,
+        "drawPct": 4,
+        "blackWinPct": 38,
+        "games": 1820000,
+        "note": {
+          "hu": "4.d4! exd4 5.cxd4 gyaloghenger",
+          "en": "4.d4! exd4 5.cxd4 pawn roller"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 15,
+        "whiteWinPct": 53,
+        "drawPct": 4,
+        "blackWinPct": 43,
+        "games": 1300000,
+        "note": {
+          "hu": "Fő teszt — 4.Qa4!",
+          "en": "Main test — 4.Qa4!"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 10,
+        "whiteWinPct": 56,
+        "drawPct": 5,
+        "blackWinPct": 39,
+        "games": 860000,
+        "note": {
+          "hu": "4.d4! + 5.Bb5!",
+          "en": "4.d4! + 5.Bb5!"
+        }
+      },
+      {
+        "san": "f5",
+        "uci": "f7f5",
+        "pct": 4,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 345000,
+        "note": {
+          "hu": "Ponziani-ellencsel — 4.d4! fxe4 5.Nxe5!",
+          "en": "Countergambit — 4.d4! fxe4 5.Nxe5!"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 49,
+        "whiteWinPct": 54,
+        "drawPct": 5,
+        "blackWinPct": 41,
+        "games": 4100000,
+        "note": {
+          "hu": "4.d4! Nxe4 5.d5! / 4...exd4 5.e5!",
+          "en": "4.d4! Nxe4 5.d5! / 4...exd4 5.e5!"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 27,
+        "whiteWinPct": 51,
+        "drawPct": 5,
+        "blackWinPct": 44,
+        "games": 2260000,
+        "note": {
+          "hu": "Elvi válasz — 4.Qa4! f6 / Bd7",
+          "en": "Principled reply — 4.Qa4! f6 / Bd7"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 10,
+        "whiteWinPct": 56,
+        "drawPct": 5,
+        "blackWinPct": 39,
+        "games": 840000,
+        "note": {
+          "hu": "4.d4! exd4 5.cxd4",
+          "en": "4.d4! exd4 5.cxd4"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 6,
+        "whiteWinPct": 55,
+        "drawPct": 6,
+        "blackWinPct": 39,
+        "games": 500000,
+        "note": {
+          "hu": "4.d4! Bb5",
+          "en": "4.d4! Bb5"
+        }
+      },
+      {
+        "san": "f5",
+        "uci": "f7f5",
+        "pct": 4,
+        "whiteWinPct": 54,
+        "drawPct": 5,
+        "blackWinPct": 41,
+        "games": 335000,
+        "note": {
+          "hu": "4.d4! fxe4 5.Nxe5!",
+          "en": "4.d4! fxe4 5.Nxe5!"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 47,
+        "whiteWinPct": 51,
+        "drawPct": 8,
+        "blackWinPct": 41,
+        "games": 1950000,
+        "note": {
+          "hu": "4.d4! Nxe4 5.d5 Nb8/Ne7 elmélet",
+          "en": "4.d4! Nxe4 5.d5 Nb8/Ne7 theory"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 39,
+        "whiteWinPct": 48,
+        "drawPct": 8,
+        "blackWinPct": 44,
+        "games": 1620000,
+        "note": {
+          "hu": "4.Qa4! f6 / Bd7 mély csata",
+          "en": "4.Qa4! f6 / Bd7 deep battle"
+        }
+      },
+      {
+        "san": "f5",
+        "uci": "f7f5",
+        "pct": 5,
+        "whiteWinPct": 53,
+        "drawPct": 7,
+        "blackWinPct": 40,
+        "games": 210000,
+        "note": {
+          "hu": "4.d4! fxe4 5.Nxe5!",
+          "en": "4.d4! fxe4 5.Nxe5!"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 4,
+        "whiteWinPct": 55,
+        "drawPct": 7,
+        "blackWinPct": 38,
+        "games": 165000,
+        "note": {
+          "hu": "4.d4! exd4 5.cxd4",
+          "en": "4.d4! exd4 5.cxd4"
+        }
+      },
+      {
+        "san": "Be7",
+        "uci": "f8e7",
+        "pct": 3,
+        "whiteWinPct": 53,
+        "drawPct": 8,
+        "blackWinPct": 39,
+        "games": 125000,
+        "note": {
+          "hu": "4.d4! d6 5.Bb5!",
+          "en": "4.d4! d6 5.Bb5!"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 48,
+        "whiteWinPct": 35,
+        "drawPct": 38,
+        "blackWinPct": 27,
+        "games": 5400,
+        "note": {
+          "hu": "Carlsen-stílusú 4.d4! Nxe4 5.d5!",
+          "en": "Carlsen-style 4.d4! Nxe4 5.d5!"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 42,
+        "whiteWinPct": 32,
+        "drawPct": 40,
+        "blackWinPct": 28,
+        "games": 4700,
+        "note": {
+          "hu": "4.Qa4! f6 / Bd7 nagymesteri teszt",
+          "en": "4.Qa4! f6 / Bd7 GM test"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 4,
+        "whiteWinPct": 40,
+        "drawPct": 38,
+        "blackWinPct": 22,
+        "games": 450,
+        "note": {
+          "hu": "4.d4! erős központ",
+          "en": "4.d4! strong center"
+        }
+      },
+      {
+        "san": "f5",
+        "uci": "f7f5",
+        "pct": 3,
+        "whiteWinPct": 39,
+        "drawPct": 35,
+        "blackWinPct": 26,
+        "games": 340,
+        "note": {
+          "hu": "4.d4! fxe4 5.Nxe5!",
+          "en": "4.d4! fxe4 5.Nxe5!"
+        }
+      },
+      {
+        "san": "Be7",
+        "uci": "f8e7",
+        "pct": 2,
+        "whiteWinPct": 38,
+        "drawPct": 40,
+        "blackWinPct": 22,
+        "games": 230,
+        "note": {
+          "hu": "4.d4! térelőny",
+          "en": "4.d4! space advantage"
+        }
+      }
+    ]
+  }
+}

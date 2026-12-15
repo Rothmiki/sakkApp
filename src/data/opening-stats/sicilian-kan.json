@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkbnr/1p1p1ppp/p3p3/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+  "tabiyaLabel": {
+    "hu": "4...a6 után (Szicíliai Kan) — Világos 5. lépései",
+    "en": "After 4...a6 (Sicilian Kan) — White's 5th moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:34:52.622Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 44,
+        "whiteWinPct": 46,
+        "drawPct": 4,
+        "blackWinPct": 50,
+        "games": 480000,
+        "note": {
+          "hu": "Klasszikus — 5...Qc7!",
+          "en": "Classical — 5...Qc7!"
+        }
+      },
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 20,
+        "whiteWinPct": 43,
+        "drawPct": 4,
+        "blackWinPct": 53,
+        "games": 220000,
+        "note": {
+          "hu": "5...Nf6 & ...b5! tempóval",
+          "en": "5...Nf6 & ...b5! with tempo"
+        }
+      },
+      {
+        "san": "Bd3",
+        "uci": "f1d3",
+        "pct": 16,
+        "whiteWinPct": 46,
+        "drawPct": 4,
+        "blackWinPct": 50,
+        "games": 175000,
+        "note": {
+          "hu": "5...Bc5! (+ 6.Be3? Qb6! csapda)",
+          "en": "5...Bc5! (+ 6.Be3? Qb6! trap)"
+        }
+      },
+      {
+        "san": "Be3",
+        "uci": "c1e3",
+        "pct": 9,
+        "whiteWinPct": 45,
+        "drawPct": 4,
+        "blackWinPct": 51,
+        "games": 98000,
+        "note": {
+          "hu": "5...Nf6 6.Nc3 Qc7",
+          "en": "5...Nf6 6.Nc3 Qc7"
+        }
+      },
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 7,
+        "whiteWinPct": 47,
+        "drawPct": 4,
+        "blackWinPct": 49,
+        "games": 76000,
+        "note": {
+          "hu": "Maróczy-kötés — 5...Nf6!",
+          "en": "Maróczy Bind — 5...Nf6!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 43,
+        "whiteWinPct": 47,
+        "drawPct": 5,
+        "blackWinPct": 48,
+        "games": 1250000,
+        "note": {
+          "hu": "5...Qc7 6.Bd3 Nf6",
+          "en": "5...Qc7 6.Bd3 Nf6"
+        }
+      },
+      {
+        "san": "Bd3",
+        "uci": "f1d3",
+        "pct": 27,
+        "whiteWinPct": 47,
+        "drawPct": 5,
+        "blackWinPct": 48,
+        "games": 785000,
+        "note": {
+          "hu": "5...Bc5! aktív ellentámadás",
+          "en": "5...Bc5! active counterplay"
+        }
+      },
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 13,
+        "whiteWinPct": 48,
+        "drawPct": 5,
+        "blackWinPct": 47,
+        "games": 380000,
+        "note": {
+          "hu": "Maróczy Sündisznó / 6...Bb4!",
+          "en": "Maróczy Hedgehog / 6...Bb4!"
+        }
+      },
+      {
+        "san": "Be2",
+        "uci": "f1e2",
+        "pct": 7,
+        "whiteWinPct": 46,
+        "drawPct": 5,
+        "blackWinPct": 49,
+        "games": 205000,
+        "note": {
+          "hu": "5...Nf6 6.Nc3 Qc7 7...Bb4!",
+          "en": "5...Nf6 6.Nc3 Qc7 7...Bb4!"
+        }
+      },
+      {
+        "san": "Be3",
+        "uci": "c1e3",
+        "pct": 6,
+        "whiteWinPct": 46,
+        "drawPct": 5,
+        "blackWinPct": 49,
+        "games": 175000,
+        "note": {
+          "hu": "5...Nf6! nyomás e4-re",
+          "en": "5...Nf6! pressure on e4"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "Bd3",
+        "uci": "f1d3",
+        "pct": 39,
+        "whiteWinPct": 48,
+        "drawPct": 5,
+        "blackWinPct": 47,
+        "games": 2100000,
+        "note": {
+          "hu": "Fővonal — 5...Bc5! vagy 5...Nf6",
+          "en": "Mainline — 5...Bc5! or 5...Nf6"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 30,
+        "whiteWinPct": 48,
+        "drawPct": 6,
+        "blackWinPct": 46,
+        "games": 1620000,
+        "note": {
+          "hu": "5...Qc7 + ...b5 + ...Bb7",
+          "en": "5...Qc7 + ...b5 + ...Bb7"
+        }
+      },
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 20,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 1080000,
+        "note": {
+          "hu": "Maróczy Sündisznó / 6...Bb4!",
+          "en": "Maróczy Hedgehog / 6...Bb4!"
+        }
+      },
+      {
+        "san": "Be2",
+        "uci": "f1e2",
+        "pct": 5,
+        "whiteWinPct": 47,
+        "drawPct": 6,
+        "blackWinPct": 47,
+        "games": 270000,
+        "note": {
+          "hu": "5...Nf6 6.Nc3 Qc7 7...Bb4!",
+          "en": "5...Nf6 6.Nc3 Qc7 7...Bb4!"
+        }
+      },
+      {
+        "san": "Be3",
+        "uci": "c1e3",
+        "pct": 4,
+        "whiteWinPct": 47,
+        "drawPct": 6,
+        "blackWinPct": 47,
+        "games": 215000,
+        "note": {
+          "hu": "5...Nf6 6.Bd3 Qc7",
+          "en": "5...Nf6 6.Bd3 Qc7"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "Bd3",
+        "uci": "f1d3",
+        "pct": 45,
+        "whiteWinPct": 49,
+        "drawPct": 7,
+        "blackWinPct": 44,
+        "games": 2350000,
+        "note": {
+          "hu": "Főteszt — 5...Bc5! / 5...Nf6",
+          "en": "Main test — 5...Bc5! / 5...Nf6"
+        }
+      },
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 27,
+        "whiteWinPct": 49,
+        "drawPct": 7,
+        "blackWinPct": 44,
+        "games": 1410000,
+        "note": {
+          "hu": "Maróczy — Sündisznó vagy 6...Bb4!",
+          "en": "Maróczy — Hedgehog or 6...Bb4!"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 19,
+        "whiteWinPct": 48,
+        "drawPct": 7,
+        "blackWinPct": 45,
+        "games": 990000,
+        "note": {
+          "hu": "5...Qc7 6.Be3 Nf6 / b5",
+          "en": "5...Qc7 6.Be3 Nf6 / b5"
+        }
+      },
+      {
+        "san": "Be2",
+        "uci": "f1e2",
+        "pct": 4,
+        "whiteWinPct": 47,
+        "drawPct": 8,
+        "blackWinPct": 45,
+        "games": 210000,
+        "note": {
+          "hu": "5...Nf6 6.Nc3 Qc7",
+          "en": "5...Nf6 6.Nc3 Qc7"
+        }
+      },
+      {
+        "san": "Be3",
+        "uci": "c1e3",
+        "pct": 3,
+        "whiteWinPct": 48,
+        "drawPct": 7,
+        "blackWinPct": 45,
+        "games": 155000,
+        "note": {
+          "hu": "5...Nf6!",
+          "en": "5...Nf6!"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "Bd3",
+        "uci": "f1d3",
+        "pct": 49,
+        "whiteWinPct": 36,
+        "drawPct": 39,
+        "blackWinPct": 25,
+        "games": 39200,
+        "note": {
+          "hu": "Főváltozat — 5...Nf6 / 5...Bc5!",
+          "en": "Mainline — 5...Nf6 / 5...Bc5!"
+        }
+      },
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 26,
+        "whiteWinPct": 37,
+        "drawPct": 39,
+        "blackWinPct": 24,
+        "games": 20800,
+        "note": {
+          "hu": "Maróczy — Sündisznó / 6...Bb4!",
+          "en": "Maróczy — Hedgehog / 6...Bb4!"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 17,
+        "whiteWinPct": 35,
+        "drawPct": 40,
+        "blackWinPct": 25,
+        "games": 13600,
+        "note": {
+          "hu": "5...Qc7 6.Bd3 / 6.Be3",
+          "en": "5...Qc7 6.Bd3 / 6.Be3"
+        }
+      },
+      {
+        "san": "Be2",
+        "uci": "f1e2",
+        "pct": 4,
+        "whiteWinPct": 34,
+        "drawPct": 41,
+        "blackWinPct": 25,
+        "games": 3200,
+        "note": {
+          "hu": "5...Nf6 6.Nc3 Qc7",
+          "en": "5...Nf6 6.Nc3 Qc7"
+        }
+      },
+      {
+        "san": "Be3",
+        "uci": "c1e3",
+        "pct": 2,
+        "whiteWinPct": 34,
+        "drawPct": 40,
+        "blackWinPct": 26,
+        "games": 1600,
+        "note": {
+          "hu": "5...Nf6",
+          "en": "5...Nf6"
+        }
+      }
+    ]
+  }
+}

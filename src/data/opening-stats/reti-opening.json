@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1",
+  "tabiyaLabel": {
+    "hu": "1.Nf3 után — Sötét 1. lépései",
+    "en": "After 1.Nf3 — Black's 1st moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-14T22:10:19.205Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 35,
+        "whiteWinPct": 51,
+        "drawPct": 4,
+        "blackWinPct": 45,
+        "games": 1920000,
+        "note": {
+          "hu": "Klasszikus Réti 2.c4! vagy 2.g3 KIA",
+          "en": "Classic Réti 2.c4! or 2.g3 KIA"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 24,
+        "whiteWinPct": 50,
+        "drawPct": 4,
+        "blackWinPct": 46,
+        "games": 1320000,
+        "note": {
+          "hu": "2.c4 + g3 Dupla Fianchetto / Neo-Katalán",
+          "en": "2.c4 + g3 Double Fianchetto / Neo-Catalan"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 18,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 990000,
+        "note": {
+          "hu": "Elzárja a c-gyalogot — azonnal 2.d4!",
+          "en": "Blocks c7 — claim the center with 2.d4!"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 10,
+        "whiteWinPct": 51,
+        "drawPct": 4,
+        "blackWinPct": 45,
+        "games": 550000,
+        "note": {
+          "hu": "2.g3 / 2.c4 rugalmas felépítés",
+          "en": "2.g3 / 2.c4 flexible setup"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 8,
+        "whiteWinPct": 50,
+        "drawPct": 4,
+        "blackWinPct": 46,
+        "games": 440000,
+        "note": {
+          "hu": "2.c4! + d4! lépéselőnnyel",
+          "en": "2.c4! + d4! with an extra tempo"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 40,
+        "whiteWinPct": 50,
+        "drawPct": 5,
+        "blackWinPct": 45,
+        "games": 4120000,
+        "note": {
+          "hu": "2.c4! (dxc4/d4/e6/c6) vagy 2.g3 KIA",
+          "en": "2.c4! (dxc4/d4/e6/c6) or 2.g3 KIA"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 26,
+        "whiteWinPct": 50,
+        "drawPct": 5,
+        "blackWinPct": 45,
+        "games": 2680000,
+        "note": {
+          "hu": "2.c4 / 2.g3 — zökkenőmentes hipermodern játék",
+          "en": "2.c4 / 2.g3 — effortless hypermodern play"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 12,
+        "whiteWinPct": 50,
+        "drawPct": 5,
+        "blackWinPct": 45,
+        "games": 1235000,
+        "note": {
+          "hu": "2.c4! (Angol) vagy 2.g3 (KIA)",
+          "en": "2.c4! (English) or 2.g3 (KIA)"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 10,
+        "whiteWinPct": 53,
+        "drawPct": 4,
+        "blackWinPct": 43,
+        "games": 1030000,
+        "note": {
+          "hu": "2.d4! azonnal átveszi a centrumot",
+          "en": "2.d4! seizes the center immediately"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 7,
+        "whiteWinPct": 51,
+        "drawPct": 5,
+        "blackWinPct": 44,
+        "games": 720000,
+        "note": {
+          "hu": "2.g3 d5 3.Bg2 + O-O",
+          "en": "2.g3 d5 3.Bg2 + O-O"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 42,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 6850000,
+        "note": {
+          "hu": "2.c4! (3.b4! vs 2...d4 / Dupla Fianchetto) és KIA",
+          "en": "2.c4! (3.b4! vs 2...d4 / Double Fianchetto) & KIA"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 29,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 4730000,
+        "note": {
+          "hu": "2.c4 e6 3.g3 Neo-Katalán",
+          "en": "2.c4 e6 3.g3 Neo-Catalan"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 13,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 2120000,
+        "note": {
+          "hu": "2.c4 Nf6 3.Nc3 Nc6 4.d4!",
+          "en": "2.c4 Nf6 3.Nc3 Nc6 4.d4!"
+        }
+      },
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 7,
+        "whiteWinPct": 50,
+        "drawPct": 6,
+        "blackWinPct": 44,
+        "games": 1140000,
+        "note": {
+          "hu": "2.d4 / 2.c4 + Nc3",
+          "en": "2.d4 / 2.c4 + Nc3"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 5,
+        "whiteWinPct": 50,
+        "drawPct": 6,
+        "blackWinPct": 44,
+        "games": 815000,
+        "note": {
+          "hu": "2.g3 d5 3.Bg2",
+          "en": "2.g3 d5 3.Bg2"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 41,
+        "whiteWinPct": 48,
+        "drawPct": 8,
+        "blackWinPct": 44,
+        "games": 4920000,
+        "note": {
+          "hu": "2.c4 d4 3.b4! f6 4.e3! / Dupla Fianchetto",
+          "en": "2.c4 d4 3.b4! f6 4.e3! / Double Fianchetto"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 32,
+        "whiteWinPct": 49,
+        "drawPct": 8,
+        "blackWinPct": 43,
+        "games": 3840000,
+        "note": {
+          "hu": "2.c4 e6 3.g3 d5 4.Bg2 b3!",
+          "en": "2.c4 e6 3.g3 d5 4.Bg2 b3!"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 13,
+        "whiteWinPct": 49,
+        "drawPct": 8,
+        "blackWinPct": 43,
+        "games": 1560000,
+        "note": {
+          "hu": "2.c4 / 2.g3 KIA",
+          "en": "2.c4 / 2.g3 KIA"
+        }
+      },
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 6,
+        "whiteWinPct": 50,
+        "drawPct": 8,
+        "blackWinPct": 42,
+        "games": 720000,
+        "note": {
+          "hu": "2.c4 Bg7 3.d4 / 3.Nc3",
+          "en": "2.c4 Bg7 3.d4 / 3.Nc3"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 4,
+        "whiteWinPct": 50,
+        "drawPct": 8,
+        "blackWinPct": 42,
+        "games": 480000,
+        "note": {
+          "hu": "2.d4 Nf6 3.c4",
+          "en": "2.d4 Nf6 3.c4"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 40,
+        "whiteWinPct": 35,
+        "drawPct": 42,
+        "blackWinPct": 23,
+        "games": 185000,
+        "note": {
+          "hu": "2.c4 / 2.g3 Neo-Katalán",
+          "en": "2.c4 / 2.g3 Neo-Catalan"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 36,
+        "whiteWinPct": 36,
+        "drawPct": 41,
+        "blackWinPct": 23,
+        "games": 166500,
+        "note": {
+          "hu": "2.c4! Klasszikus Réti / 2.g3 Fordított Grünfeld",
+          "en": "2.c4! Classic Réti / 2.g3 Reversed Grünfeld"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 11,
+        "whiteWinPct": 35,
+        "drawPct": 41,
+        "blackWinPct": 24,
+        "games": 50800,
+        "note": {
+          "hu": "2.c4 / 2.g3",
+          "en": "2.c4 / 2.g3"
+        }
+      },
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 6,
+        "whiteWinPct": 37,
+        "drawPct": 40,
+        "blackWinPct": 23,
+        "games": 27700,
+        "note": {
+          "hu": "2.c4 / 2.d4",
+          "en": "2.c4 / 2.d4"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 4,
+        "whiteWinPct": 36,
+        "drawPct": 42,
+        "blackWinPct": 22,
+        "games": 18500,
+        "note": {
+          "hu": "2.g3 / 2.c4",
+          "en": "2.g3 / 2.c4"
+        }
+      }
+    ]
+  }
+}

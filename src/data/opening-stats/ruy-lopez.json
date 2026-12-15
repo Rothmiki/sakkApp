@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "r1bqkbnr/pppp1ppp/2n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+  "tabiyaLabel": {
+    "hu": "1.e4 e5 2.Nf3 Nc6 3.Bb5 után — Sötét 3. lépései",
+    "en": "After 1.e4 e5 2.Nf3 Nc6 3.Bb5 — Black's 3rd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:25:30.677Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "a6",
+        "uci": "a7a6",
+        "pct": 38,
+        "whiteWinPct": 51,
+        "drawPct": 4,
+        "blackWinPct": 45,
+        "games": 2450000,
+        "note": {
+          "hu": "Morphy-védelem — 4.Ba4 vagy 4.Bxc6!",
+          "en": "Morphy Defense — 4.Ba4 or 4.Bxc6!"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 20,
+        "whiteWinPct": 52,
+        "drawPct": 4,
+        "blackWinPct": 44,
+        "games": 1290000,
+        "note": {
+          "hu": "Berlini védelem — 4.d3 Anti-Berlin!",
+          "en": "Berlin Defense — 4.d3 Anti-Berlin!"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 18,
+        "whiteWinPct": 56,
+        "drawPct": 4,
+        "blackWinPct": 40,
+        "games": 1160000,
+        "note": {
+          "hu": "Régi Steinitz — 4.d4! azonnali büntetés",
+          "en": "Old Steinitz — crush with 4.d4!"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 11,
+        "whiteWinPct": 53,
+        "drawPct": 4,
+        "blackWinPct": 43,
+        "games": 710000,
+        "note": {
+          "hu": "Klasszikus — 4.c3 és d4!",
+          "en": "Classical — 4.c3 and d4!"
+        }
+      },
+      {
+        "san": "Nd4",
+        "uci": "c6d4",
+        "pct": 6,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 390000,
+        "note": {
+          "hu": "Bird-védelem — 4.Nxd4! exd4 5.O-O",
+          "en": "Bird's Defense — 4.Nxd4! exd4 5.O-O"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "a6",
+        "uci": "a7a6",
+        "pct": 52,
+        "whiteWinPct": 51,
+        "drawPct": 4,
+        "blackWinPct": 45,
+        "games": 5600000,
+        "note": {
+          "hu": "Morphy-védelem (4.Ba4 / 4.Bxc6 Csere)",
+          "en": "Morphy Defense (4.Ba4 / 4.Bxc6 Exchange)"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 22,
+        "whiteWinPct": 51,
+        "drawPct": 5,
+        "blackWinPct": 44,
+        "games": 2370000,
+        "note": {
+          "hu": "Berlini védelem (4.d3 Anti-Berlin)",
+          "en": "Berlin Defense (4.d3 Anti-Berlin)"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 10,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 1080000,
+        "note": {
+          "hu": "Steinitz — 4.d4!",
+          "en": "Steinitz — 4.d4!"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 8,
+        "whiteWinPct": 53,
+        "drawPct": 4,
+        "blackWinPct": 43,
+        "games": 860000,
+        "note": {
+          "hu": "Klasszikus — 4.c3 & d4",
+          "en": "Classical — 4.c3 & d4"
+        }
+      },
+      {
+        "san": "f5",
+        "uci": "f7f5",
+        "pct": 3,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 325000,
+        "note": {
+          "hu": "Schliemann-csel — 4.Nc3!",
+          "en": "Schliemann Gambit — 4.Nc3!"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "a6",
+        "uci": "a7a6",
+        "pct": 61,
+        "whiteWinPct": 50,
+        "drawPct": 5,
+        "blackWinPct": 45,
+        "games": 9400000,
+        "note": {
+          "hu": "Morphy (Zárt / Nyílt / Anti-Marshall 8.a4!)",
+          "en": "Morphy (Closed / Open / Anti-Marshall 8.a4!)"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 24,
+        "whiteWinPct": 50,
+        "drawPct": 6,
+        "blackWinPct": 44,
+        "games": 3700000,
+        "note": {
+          "hu": "Berlini védelem — 4.d3!",
+          "en": "Berlin Defense — 4.d3!"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 5,
+        "whiteWinPct": 52,
+        "drawPct": 5,
+        "blackWinPct": 43,
+        "games": 770000,
+        "note": {
+          "hu": "Klasszikus — 4.c3",
+          "en": "Classical — 4.c3"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 4,
+        "whiteWinPct": 54,
+        "drawPct": 5,
+        "blackWinPct": 41,
+        "games": 615000,
+        "note": {
+          "hu": "Steinitz — 4.d4!",
+          "en": "Steinitz — 4.d4!"
+        }
+      },
+      {
+        "san": "f5",
+        "uci": "f7f5",
+        "pct": 3,
+        "whiteWinPct": 53,
+        "drawPct": 5,
+        "blackWinPct": 42,
+        "games": 460000,
+        "note": {
+          "hu": "Schliemann — 4.Nc3! fxe4 5.Nxe4 d5 6.Nxe5!",
+          "en": "Schliemann — 4.Nc3! fxe4 5.Nxe4 d5 6.Nxe5!"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "a6",
+        "uci": "a7a6",
+        "pct": 64,
+        "whiteWinPct": 49,
+        "drawPct": 7,
+        "blackWinPct": 44,
+        "games": 7200000,
+        "note": {
+          "hu": "Morphy fővonal (Csicsorin, Breyer, Marshall, Nyílt)",
+          "en": "Morphy mainline (Chigorin, Breyer, Marshall, Open)"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 26,
+        "whiteWinPct": 48,
+        "drawPct": 9,
+        "blackWinPct": 43,
+        "games": 2920000,
+        "note": {
+          "hu": "Berlin — 4.d3 Anti-Berlin!",
+          "en": "Berlin — 4.d3 Anti-Berlin!"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 3,
+        "whiteWinPct": 51,
+        "drawPct": 7,
+        "blackWinPct": 42,
+        "games": 340000,
+        "note": {
+          "hu": "Klasszikus — 4.c3",
+          "en": "Classical — 4.c3"
+        }
+      },
+      {
+        "san": "f5",
+        "uci": "f7f5",
+        "pct": 3,
+        "whiteWinPct": 52,
+        "drawPct": 6,
+        "blackWinPct": 42,
+        "games": 335000,
+        "note": {
+          "hu": "Schliemann — 4.Nc3!",
+          "en": "Schliemann — 4.Nc3!"
+        }
+      },
+      {
+        "san": "Nge7",
+        "uci": "g8e7",
+        "pct": 2,
+        "whiteWinPct": 52,
+        "drawPct": 7,
+        "blackWinPct": 41,
+        "games": 225000,
+        "note": {
+          "hu": "Cozio — 4.c3 & d4!",
+          "en": "Cozio — 4.c3 & d4!"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "a6",
+        "uci": "a7a6",
+        "pct": 68,
+        "whiteWinPct": 35,
+        "drawPct": 42,
+        "blackWinPct": 23,
+        "games": 295000,
+        "note": {
+          "hu": "Morphy (Breyer, Csicsorin, Marshall, Nyílt)",
+          "en": "Morphy (Breyer, Chigorin, Marshall, Open)"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 26,
+        "whiteWinPct": 31,
+        "drawPct": 48,
+        "blackWinPct": 21,
+        "games": 112000,
+        "note": {
+          "hu": "Berlin (4.d3 Anti-Berlin / 4.O-O)",
+          "en": "Berlin (4.d3 Anti-Berlin / 4.O-O)"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 2,
+        "whiteWinPct": 37,
+        "drawPct": 40,
+        "blackWinPct": 23,
+        "games": 8600,
+        "note": {
+          "hu": "Klasszikus — 4.c3",
+          "en": "Classical — 4.c3"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 2,
+        "whiteWinPct": 39,
+        "drawPct": 39,
+        "blackWinPct": 22,
+        "games": 8200,
+        "note": {
+          "hu": "Steinitz — 4.d4!",
+          "en": "Steinitz — 4.d4!"
+        }
+      },
+      {
+        "san": "Nge7",
+        "uci": "g8e7",
+        "pct": 1,
+        "whiteWinPct": 38,
+        "drawPct": 40,
+        "blackWinPct": 22,
+        "games": 4300,
+        "note": {
+          "hu": "Cozio / Cozio Deferred",
+          "en": "Cozio / Cozio Deferred"
+        }
+      }
+    ]
+  }
+}

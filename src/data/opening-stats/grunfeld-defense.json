@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkb1r/ppp1pp1p/5np1/3p4/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 0 4",
+  "tabiyaLabel": {
+    "hu": "1.d4 Nf6 2.c4 g6 3.Nc3 d5 után — Világos 4. lépései",
+    "en": "After 1.d4 Nf6 2.c4 g6 3.Nc3 d5 — White's 4th moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:22:58.605Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "cxd5",
+        "uci": "c4d5",
+        "pct": 43,
+        "whiteWinPct": 48,
+        "drawPct": 4,
+        "blackWinPct": 48,
+        "games": 680000,
+        "note": {
+          "hu": "Csereváltozat (4...Nxd5 5.e4 Nxc3!)",
+          "en": "Exchange (4...Nxd5 5.e4 Nxc3!)"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 24,
+        "whiteWinPct": 47,
+        "drawPct": 4,
+        "blackWinPct": 49,
+        "games": 380000,
+        "note": {
+          "hu": "Orosz / Klasszikus (4...Bg7!)",
+          "en": "Russian / Classical (4...Bg7!)"
+        }
+      },
+      {
+        "san": "Bf4",
+        "uci": "c1f4",
+        "pct": 12,
+        "whiteWinPct": 46,
+        "drawPct": 4,
+        "blackWinPct": 50,
+        "games": 190000,
+        "note": {
+          "hu": "4.Bf4 — 4...Bg7, ...O-O és ...c5!",
+          "en": "4.Bf4 — 4...Bg7, ...O-O & ...c5!"
+        }
+      },
+      {
+        "san": "e3",
+        "uci": "e2e3",
+        "pct": 11,
+        "whiteWinPct": 44,
+        "drawPct": 4,
+        "blackWinPct": 52,
+        "games": 175000,
+        "note": {
+          "hu": "Passzív 4.e3 — 4...Bg7, ...O-O, ...c5!",
+          "en": "Passive 4.e3 — 4...Bg7, ...O-O, ...c5!"
+        }
+      },
+      {
+        "san": "Bg5",
+        "uci": "c1g5",
+        "pct": 6,
+        "whiteWinPct": 45,
+        "drawPct": 4,
+        "blackWinPct": 51,
+        "games": 95000,
+        "note": {
+          "hu": "4.Bg5 — azonnali 4...Ne4! csapás!",
+          "en": "4.Bg5 — instant 4...Ne4! strike!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "cxd5",
+        "uci": "c4d5",
+        "pct": 54,
+        "whiteWinPct": 49,
+        "drawPct": 5,
+        "blackWinPct": 46,
+        "games": 2150000,
+        "note": {
+          "hu": "Csereváltozat (5.e4 Nxc3 6.bxc3 Bg7 7.Bc4/Nf3 c5!)",
+          "en": "Exchange (5.e4 Nxc3 6.bxc3 Bg7 7.Bc4/Nf3 c5!)"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 23,
+        "whiteWinPct": 48,
+        "drawPct": 5,
+        "blackWinPct": 47,
+        "games": 915000,
+        "note": {
+          "hu": "Orosz 5.Qb3 / 4...Bg7",
+          "en": "Russian 5.Qb3 / 4...Bg7"
+        }
+      },
+      {
+        "san": "Bf4",
+        "uci": "c1f4",
+        "pct": 10,
+        "whiteWinPct": 48,
+        "drawPct": 5,
+        "blackWinPct": 47,
+        "games": 400000,
+        "note": {
+          "hu": "4.Bf4 rendszer (4...Bg7 5.e3 O-O 6.Rc1 c5!)",
+          "en": "4.Bf4 System (4...Bg7 5.e3 O-O 6.Rc1 c5!)"
+        }
+      },
+      {
+        "san": "Bg5",
+        "uci": "c1g5",
+        "pct": 6,
+        "whiteWinPct": 46,
+        "drawPct": 5,
+        "blackWinPct": 49,
+        "games": 240000,
+        "note": {
+          "hu": "4.Bg5 Ne4! ellencsapás",
+          "en": "4.Bg5 Ne4! counterstrike"
+        }
+      },
+      {
+        "san": "e3",
+        "uci": "e2e3",
+        "pct": 4,
+        "whiteWinPct": 46,
+        "drawPct": 5,
+        "blackWinPct": 49,
+        "games": 160000,
+        "note": {
+          "hu": "Nyugodt 4.e3 — 4...Bg7 & ...c5!",
+          "en": "Quiet 4.e3 — 4...Bg7 & ...c5!"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "cxd5",
+        "uci": "c4d5",
+        "pct": 60,
+        "whiteWinPct": 50,
+        "drawPct": 6,
+        "blackWinPct": 44,
+        "games": 4600000,
+        "note": {
+          "hu": "Csere 7.Bc4 / 7.Nf3 / 8.Rb1 — mindig ...c5!",
+          "en": "Exchange 7.Bc4 / 7.Nf3 / 8.Rb1 — always ...c5!"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 22,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 1690000,
+        "note": {
+          "hu": "Orosz rendszer 5.Qb3 dxc4 7...Bg4!",
+          "en": "Russian System 5.Qb3 dxc4 7...Bg4!"
+        }
+      },
+      {
+        "san": "Bf4",
+        "uci": "c1f4",
+        "pct": 10,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 765000,
+        "note": {
+          "hu": "4.Bf4 rendszer",
+          "en": "4.Bf4 System"
+        }
+      },
+      {
+        "san": "Bg5",
+        "uci": "c1g5",
+        "pct": 4,
+        "whiteWinPct": 47,
+        "drawPct": 6,
+        "blackWinPct": 47,
+        "games": 305000,
+        "note": {
+          "hu": "4.Bg5 Ne4!",
+          "en": "4.Bg5 Ne4!"
+        }
+      },
+      {
+        "san": "Qb3",
+        "uci": "d1b3",
+        "pct": 2,
+        "whiteWinPct": 48,
+        "drawPct": 6,
+        "blackWinPct": 46,
+        "games": 155000,
+        "note": {
+          "hu": "Korai 4.Qb3 — 4...dxc4 5.Qxc4 Bg7!",
+          "en": "Early 4.Qb3 — 4...dxc4 5.Qxc4 Bg7!"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "cxd5",
+        "uci": "c4d5",
+        "pct": 62,
+        "whiteWinPct": 50,
+        "drawPct": 8,
+        "blackWinPct": 42,
+        "games": 4100000,
+        "note": {
+          "hu": "8.Rb1 Qa5+!, 7.Bc4 Na5! MVL, 7.Nf3 Qa5!",
+          "en": "8.Rb1 Qa5+!, 7.Bc4 Na5! MVL, 7.Nf3 Qa5!"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 22,
+        "whiteWinPct": 50,
+        "drawPct": 8,
+        "blackWinPct": 42,
+        "games": 1455000,
+        "note": {
+          "hu": "Orosz 5.Qb3 — Szmiszlov 7...Bg4!",
+          "en": "Russian 5.Qb3 — Smyslov 7...Bg4!"
+        }
+      },
+      {
+        "san": "Bf4",
+        "uci": "c1f4",
+        "pct": 10,
+        "whiteWinPct": 49,
+        "drawPct": 9,
+        "blackWinPct": 42,
+        "games": 660000,
+        "note": {
+          "hu": "4.Bf4 Bg7 5.e3 O-O 6.Rc1 c5!",
+          "en": "4.Bf4 Bg7 5.e3 O-O 6.Rc1 c5!"
+        }
+      },
+      {
+        "san": "Qb3",
+        "uci": "d1b3",
+        "pct": 3,
+        "whiteWinPct": 49,
+        "drawPct": 8,
+        "blackWinPct": 43,
+        "games": 198000,
+        "note": {
+          "hu": "Gyorsított Orosz 4.Qb3",
+          "en": "Accelerated Russian 4.Qb3"
+        }
+      },
+      {
+        "san": "Bg5",
+        "uci": "c1g5",
+        "pct": 2,
+        "whiteWinPct": 48,
+        "drawPct": 8,
+        "blackWinPct": 44,
+        "games": 132000,
+        "note": {
+          "hu": "4.Bg5 Ne4!",
+          "en": "4.Bg5 Ne4!"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "cxd5",
+        "uci": "c4d5",
+        "pct": 58,
+        "whiteWinPct": 35,
+        "drawPct": 44,
+        "blackWinPct": 21,
+        "games": 118000,
+        "note": {
+          "hu": "8.Rb1, 7.Bc4 MVL 10...Na5!, 7.Nf3",
+          "en": "8.Rb1, 7.Bc4 MVL 10...Na5!, 7.Nf3"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 25,
+        "whiteWinPct": 34,
+        "drawPct": 45,
+        "blackWinPct": 21,
+        "games": 51000,
+        "note": {
+          "hu": "Orosz 5.Qb3 / 5.Bg5 / 5.Bf4",
+          "en": "Russian 5.Qb3 / 5.Bg5 / 5.Bf4"
+        }
+      },
+      {
+        "san": "Bf4",
+        "uci": "c1f4",
+        "pct": 11,
+        "whiteWinPct": 34,
+        "drawPct": 45,
+        "blackWinPct": 21,
+        "games": 22400,
+        "note": {
+          "hu": "4.Bf4 Bg7 5.e3 O-O 6.Rc1 c5!",
+          "en": "4.Bf4 Bg7 5.e3 O-O 6.Rc1 c5!"
+        }
+      },
+      {
+        "san": "Qb3",
+        "uci": "d1b3",
+        "pct": 3,
+        "whiteWinPct": 34,
+        "drawPct": 44,
+        "blackWinPct": 22,
+        "games": 6100,
+        "note": {
+          "hu": "4.Qb3 dxc4!",
+          "en": "4.Qb3 dxc4!"
+        }
+      },
+      {
+        "san": "Bg5",
+        "uci": "c1g5",
+        "pct": 2,
+        "whiteWinPct": 33,
+        "drawPct": 44,
+        "blackWinPct": 23,
+        "games": 4100,
+        "note": {
+          "hu": "4.Bg5 Ne4!",
+          "en": "4.Bg5 Ne4!"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkb1r/pp2pp1p/3p1np1/8/3NP3/2N5/PPP2PPP/R1BQKB1R w KQkq - 0 6",
+  "tabiyaLabel": {
+    "hu": "5...g6 után (Szicíliai Sárkány) — Világos 6. lépései",
+    "en": "After 5...g6 (Sicilian Dragon) — White's 6th moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:34:52.550Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "Be3",
+        "uci": "c1e3",
+        "pct": 34,
+        "whiteWinPct": 48,
+        "drawPct": 4,
+        "blackWinPct": 48,
+        "games": 520000,
+        "note": {
+          "hu": "Jugoszláv támadás — 6...Bg7!",
+          "en": "Yugoslav Attack — 6...Bg7!"
+        }
+      },
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 24,
+        "whiteWinPct": 45,
+        "drawPct": 4,
+        "blackWinPct": 51,
+        "games": 365000,
+        "note": {
+          "hu": "Korai Bc4 — 6...Bg7 7.Be3 O-O",
+          "en": "Early Bc4 — 6...Bg7 7.Be3 O-O"
+        }
+      },
+      {
+        "san": "Be2",
+        "uci": "f1e2",
+        "pct": 16,
+        "whiteWinPct": 46,
+        "drawPct": 4,
+        "blackWinPct": 50,
+        "games": 245000,
+        "note": {
+          "hu": "Klasszikus — 6...Bg7 7.O-O O-O",
+          "en": "Classical — 6...Bg7 7.O-O O-O"
+        }
+      },
+      {
+        "san": "Bg5",
+        "uci": "c1g5",
+        "pct": 12,
+        "whiteWinPct": 45,
+        "drawPct": 4,
+        "blackWinPct": 51,
+        "games": 185000,
+        "note": {
+          "hu": "6...Bg7! szilárd fejlődés",
+          "en": "6...Bg7! smooth development"
+        }
+      },
+      {
+        "san": "f4",
+        "uci": "f2f4",
+        "pct": 8,
+        "whiteWinPct": 49,
+        "drawPct": 4,
+        "blackWinPct": 47,
+        "games": 120000,
+        "note": {
+          "hu": "Levenfish — MINDIG 6...Nc6!",
+          "en": "Levenfish — ALWAYS 6...Nc6!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "Be3",
+        "uci": "c1e3",
+        "pct": 54,
+        "whiteWinPct": 49,
+        "drawPct": 4,
+        "blackWinPct": 47,
+        "games": 1850000,
+        "note": {
+          "hu": "Jugoszláv fővonal (9.Bc4 / 9.O-O-O)",
+          "en": "Yugoslav mainline (9.Bc4 / 9.O-O-O)"
+        }
+      },
+      {
+        "san": "Be2",
+        "uci": "f1e2",
+        "pct": 16,
+        "whiteWinPct": 46,
+        "drawPct": 5,
+        "blackWinPct": 49,
+        "games": 550000,
+        "note": {
+          "hu": "Klasszikus — 6...Bg7 & ...d5!",
+          "en": "Classical — 6...Bg7 & ...d5!"
+        }
+      },
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 11,
+        "whiteWinPct": 46,
+        "drawPct": 4,
+        "blackWinPct": 50,
+        "games": 380000,
+        "note": {
+          "hu": "6...Bg7! átmenet Jugoszlávba",
+          "en": "6...Bg7! transposes to Yugoslav"
+        }
+      },
+      {
+        "san": "f4",
+        "uci": "f2f4",
+        "pct": 9,
+        "whiteWinPct": 49,
+        "drawPct": 4,
+        "blackWinPct": 47,
+        "games": 310000,
+        "note": {
+          "hu": "Levenfish — 6...Nc6! kötelező",
+          "en": "Levenfish — 6...Nc6! mandatory"
+        }
+      },
+      {
+        "san": "f3",
+        "uci": "f2f3",
+        "pct": 5,
+        "whiteWinPct": 48,
+        "drawPct": 4,
+        "blackWinPct": 48,
+        "games": 170000,
+        "note": {
+          "hu": "Jugoszláv lépéssorrend (6...Bg7)",
+          "en": "Yugoslav move order (6...Bg7)"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "Be3",
+        "uci": "c1e3",
+        "pct": 68,
+        "whiteWinPct": 50,
+        "drawPct": 5,
+        "blackWinPct": 45,
+        "games": 3600000,
+        "note": {
+          "hu": "Jugoszláv támadás — Soltis / ...Rxc3!",
+          "en": "Yugoslav Attack — Soltis / ...Rxc3!"
+        }
+      },
+      {
+        "san": "Be2",
+        "uci": "f1e2",
+        "pct": 13,
+        "whiteWinPct": 47,
+        "drawPct": 6,
+        "blackWinPct": 47,
+        "games": 690000,
+        "note": {
+          "hu": "Klasszikus — ...Nc6, ...Be6, ...d5!",
+          "en": "Classical — ...Nc6, ...Be6, ...d5!"
+        }
+      },
+      {
+        "san": "f4",
+        "uci": "f2f4",
+        "pct": 8,
+        "whiteWinPct": 48,
+        "drawPct": 5,
+        "blackWinPct": 47,
+        "games": 425000,
+        "note": {
+          "hu": "Levenfish — 6...Nc6!",
+          "en": "Levenfish — 6...Nc6!"
+        }
+      },
+      {
+        "san": "f3",
+        "uci": "f2f3",
+        "pct": 5,
+        "whiteWinPct": 49,
+        "drawPct": 5,
+        "blackWinPct": 46,
+        "games": 265000,
+        "note": {
+          "hu": "Jugoszláv sorrend",
+          "en": "Yugoslav move order"
+        }
+      },
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 4,
+        "whiteWinPct": 47,
+        "drawPct": 5,
+        "blackWinPct": 48,
+        "games": 210000,
+        "note": {
+          "hu": "6...Bg7 7.Be3 O-O",
+          "en": "6...Bg7 7.Be3 O-O"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "Be3",
+        "uci": "c1e3",
+        "pct": 74,
+        "whiteWinPct": 50,
+        "drawPct": 7,
+        "blackWinPct": 43,
+        "games": 2800000,
+        "note": {
+          "hu": "Jugoszláv: 9.Bc4 Soltis / 9.O-O-O d5!",
+          "en": "Yugoslav: 9.Bc4 Soltis / 9.O-O-O d5!"
+        }
+      },
+      {
+        "san": "Be2",
+        "uci": "f1e2",
+        "pct": 12,
+        "whiteWinPct": 47,
+        "drawPct": 8,
+        "blackWinPct": 45,
+        "games": 455000,
+        "note": {
+          "hu": "Klasszikus Sárkány",
+          "en": "Classical Dragon"
+        }
+      },
+      {
+        "san": "f4",
+        "uci": "f2f4",
+        "pct": 6,
+        "whiteWinPct": 48,
+        "drawPct": 7,
+        "blackWinPct": 45,
+        "games": 225000,
+        "note": {
+          "hu": "Levenfish — 6...Nc6!",
+          "en": "Levenfish — 6...Nc6!"
+        }
+      },
+      {
+        "san": "f3",
+        "uci": "f2f3",
+        "pct": 4,
+        "whiteWinPct": 49,
+        "drawPct": 7,
+        "blackWinPct": 44,
+        "games": 150000,
+        "note": {
+          "hu": "6...Bg7 7.Be3 O-O",
+          "en": "6...Bg7 7.Be3 O-O"
+        }
+      },
+      {
+        "san": "g3",
+        "uci": "g2g3",
+        "pct": 2,
+        "whiteWinPct": 47,
+        "drawPct": 8,
+        "blackWinPct": 45,
+        "games": 75000,
+        "note": {
+          "hu": "Fianchetto — 6...Bg7 7.Bg2 Nc6",
+          "en": "Fianchetto — 6...Bg7 7.Bg2 Nc6"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "Be3",
+        "uci": "c1e3",
+        "pct": 78,
+        "whiteWinPct": 39,
+        "drawPct": 35,
+        "blackWinPct": 26,
+        "games": 58500,
+        "note": {
+          "hu": "Jugoszláv 9.Bc4 / 9.O-O-O / 9.g4",
+          "en": "Yugoslav 9.Bc4 / 9.O-O-O / 9.g4"
+        }
+      },
+      {
+        "san": "Be2",
+        "uci": "f1e2",
+        "pct": 11,
+        "whiteWinPct": 35,
+        "drawPct": 40,
+        "blackWinPct": 25,
+        "games": 8250,
+        "note": {
+          "hu": "Klasszikus — 6...Bg7 7.O-O O-O",
+          "en": "Classical — 6...Bg7 7.O-O O-O"
+        }
+      },
+      {
+        "san": "f4",
+        "uci": "f2f4",
+        "pct": 5,
+        "whiteWinPct": 36,
+        "drawPct": 38,
+        "blackWinPct": 26,
+        "games": 3750,
+        "note": {
+          "hu": "Levenfish — 6...Nc6!",
+          "en": "Levenfish — 6...Nc6!"
+        }
+      },
+      {
+        "san": "f3",
+        "uci": "f2f3",
+        "pct": 3,
+        "whiteWinPct": 38,
+        "drawPct": 37,
+        "blackWinPct": 25,
+        "games": 2250,
+        "note": {
+          "hu": "Jugoszláv sorrend",
+          "en": "Yugoslav order"
+        }
+      },
+      {
+        "san": "g3",
+        "uci": "g2g3",
+        "pct": 2,
+        "whiteWinPct": 34,
+        "drawPct": 41,
+        "blackWinPct": 25,
+        "games": 1500,
+        "note": {
+          "hu": "Fianchetto rendszer",
+          "en": "Fianchetto system"
+        }
+      }
+    ]
+  }
+}

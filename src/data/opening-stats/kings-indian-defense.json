@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqk2r/ppppppbp/5np1/8/2PP4/2N5/PP2PPPP/R1BQKBNR w KQkq - 2 4",
+  "tabiyaLabel": {
+    "hu": "1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 után — Világos 4. lépései",
+    "en": "After 1.d4 Nf6 2.c4 g6 3.Nc3 Bg7 — White's 4th moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:22:58.485Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "e4",
+        "uci": "e2e4",
+        "pct": 46,
+        "whiteWinPct": 48,
+        "drawPct": 4,
+        "blackWinPct": 48,
+        "games": 1920000,
+        "note": {
+          "hu": "Klasszikus / Négygyalogos (4...d6!)",
+          "en": "Classical / Four Pawns (4...d6!)"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 23,
+        "whiteWinPct": 47,
+        "drawPct": 4,
+        "blackWinPct": 49,
+        "games": 960000,
+        "note": {
+          "hu": "Fővonal átmenet (4...d6 5.e4)",
+          "en": "Mainline transpose (4...d6 5.e4)"
+        }
+      },
+      {
+        "san": "Bf4",
+        "uci": "c1f4",
+        "pct": 12,
+        "whiteWinPct": 45,
+        "drawPct": 4,
+        "blackWinPct": 51,
+        "games": 500000,
+        "note": {
+          "hu": "London-hibrid — 4...d6 és ...e5!",
+          "en": "London hybrid — 4...d6 & ...e5!"
+        }
+      },
+      {
+        "san": "e3",
+        "uci": "e2e3",
+        "pct": 9,
+        "whiteWinPct": 44,
+        "drawPct": 4,
+        "blackWinPct": 52,
+        "games": 375000,
+        "note": {
+          "hu": "Passzív e3 — 4...O-O, ...d6 és ...e5!",
+          "en": "Passive e3 — 4...O-O, ...d6 & ...e5!"
+        }
+      },
+      {
+        "san": "Bg5",
+        "uci": "c1g5",
+        "pct": 5,
+        "whiteWinPct": 46,
+        "drawPct": 4,
+        "blackWinPct": 50,
+        "games": 210000,
+        "note": {
+          "hu": "Korai Bg5 — 4...d6 és ...h6/...c5!",
+          "en": "Early Bg5 — 4...d6 & ...h6/...c5!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "e4",
+        "uci": "e2e4",
+        "pct": 61,
+        "whiteWinPct": 49,
+        "drawPct": 4,
+        "blackWinPct": 47,
+        "games": 4850000,
+        "note": {
+          "hu": "Klasszikus, Sämisch (5.f3), Négygyalogos (5.f4)",
+          "en": "Classical, Sämisch (5.f3), Four Pawns (5.f4)"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 18,
+        "whiteWinPct": 48,
+        "drawPct": 5,
+        "blackWinPct": 47,
+        "games": 1430000,
+        "note": {
+          "hu": "Klasszikus vagy Fianchetto (g3)",
+          "en": "Classical or Fianchetto (g3)"
+        }
+      },
+      {
+        "san": "Bf4",
+        "uci": "c1f4",
+        "pct": 7,
+        "whiteWinPct": 46,
+        "drawPct": 5,
+        "blackWinPct": 49,
+        "games": 555000,
+        "note": {
+          "hu": "London-szerkezet — 4...O-O, ...d6, ...e5!",
+          "en": "London hybrid — 4...O-O, ...d6, ...e5!"
+        }
+      },
+      {
+        "san": "e3",
+        "uci": "e2e3",
+        "pct": 6,
+        "whiteWinPct": 46,
+        "drawPct": 5,
+        "blackWinPct": 49,
+        "games": 475000,
+        "note": {
+          "hu": "Nyugodt e3 — 4...O-O és ...d6/...e5",
+          "en": "Quiet e3 — 4...O-O & ...d6/...e5"
+        }
+      },
+      {
+        "san": "g3",
+        "uci": "g2g3",
+        "pct": 5,
+        "whiteWinPct": 48,
+        "drawPct": 5,
+        "blackWinPct": 47,
+        "games": 395000,
+        "note": {
+          "hu": "Fianchetto-rendszer — Panno ...Nc6!",
+          "en": "Fianchetto System — Panno ...Nc6!"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "e4",
+        "uci": "e2e4",
+        "pct": 72,
+        "whiteWinPct": 50,
+        "drawPct": 5,
+        "blackWinPct": 45,
+        "games": 8200000,
+        "note": {
+          "hu": "Mar del Plata, Sämisch 5.f3, Gligorić, Averbakh",
+          "en": "Mar del Plata, Sämisch 5.f3, Gligorić, Averbakh"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 14,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 1590000,
+        "note": {
+          "hu": "Átmenet Klasszikusba vagy g3-ba",
+          "en": "Transpose to Classical or g3 Fianchetto"
+        }
+      },
+      {
+        "san": "g3",
+        "uci": "g2g3",
+        "pct": 6,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 680000,
+        "note": {
+          "hu": "Fianchetto-rendszer — 4...O-O, ...d6, ...Nc6!",
+          "en": "Fianchetto System — 4...O-O, ...d6, ...Nc6!"
+        }
+      },
+      {
+        "san": "Bg5",
+        "uci": "c1g5",
+        "pct": 4,
+        "whiteWinPct": 48,
+        "drawPct": 5,
+        "blackWinPct": 47,
+        "games": 455000,
+        "note": {
+          "hu": "Korai Bg5 — 4...d6, ...h6 és ...c5!",
+          "en": "Early Bg5 — 4...d6, ...h6 & ...c5!"
+        }
+      },
+      {
+        "san": "Bf4",
+        "uci": "c1f4",
+        "pct": 3,
+        "whiteWinPct": 47,
+        "drawPct": 6,
+        "blackWinPct": 47,
+        "games": 340000,
+        "note": {
+          "hu": "Makogonov/London hibrid",
+          "en": "Makogonov/London hybrid"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "e4",
+        "uci": "e2e4",
+        "pct": 78,
+        "whiteWinPct": 50,
+        "drawPct": 7,
+        "blackWinPct": 43,
+        "games": 6400000,
+        "note": {
+          "hu": "Bajonett 9.b4, Mar del Plata 9.Ne1, Sämisch 5.f3",
+          "en": "Bayonet 9.b4, Mar del Plata 9.Ne1, Sämisch 5.f3"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 11,
+        "whiteWinPct": 49,
+        "drawPct": 8,
+        "blackWinPct": 43,
+        "games": 905000,
+        "note": {
+          "hu": "Klasszikus / Fianchetto átmenet",
+          "en": "Classical / Fianchetto transposition"
+        }
+      },
+      {
+        "san": "g3",
+        "uci": "g2g3",
+        "pct": 6,
+        "whiteWinPct": 49,
+        "drawPct": 8,
+        "blackWinPct": 43,
+        "games": 490000,
+        "note": {
+          "hu": "Fianchetto — Panno ...Nc6, ...a6, ...Rb8!",
+          "en": "Fianchetto — Panno ...Nc6, ...a6, ...Rb8!"
+        }
+      },
+      {
+        "san": "Bg5",
+        "uci": "c1g5",
+        "pct": 3,
+        "whiteWinPct": 49,
+        "drawPct": 7,
+        "blackWinPct": 44,
+        "games": 245000,
+        "note": {
+          "hu": "Smyslov / Averbakh rendszer",
+          "en": "Smyslov / Averbakh setup"
+        }
+      },
+      {
+        "san": "e3",
+        "uci": "e2e3",
+        "pct": 1,
+        "whiteWinPct": 47,
+        "drawPct": 8,
+        "blackWinPct": 45,
+        "games": 85000,
+        "note": {
+          "hu": "Rugalmas e3 rendszer",
+          "en": "Flexible e3 setup"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "e4",
+        "uci": "e2e4",
+        "pct": 80,
+        "whiteWinPct": 38,
+        "drawPct": 35,
+        "blackWinPct": 27,
+        "games": 185000,
+        "note": {
+          "hu": "Bajonett, Mar del Plata, Sämisch, Makogonov",
+          "en": "Bayonet, Mar del Plata, Sämisch, Makogonov"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 11,
+        "whiteWinPct": 36,
+        "drawPct": 38,
+        "blackWinPct": 26,
+        "games": 25400,
+        "note": {
+          "hu": "Klasszikus / Fianchetto átmenet",
+          "en": "Classical / Fianchetto transpose"
+        }
+      },
+      {
+        "san": "g3",
+        "uci": "g2g3",
+        "pct": 6,
+        "whiteWinPct": 35,
+        "drawPct": 40,
+        "blackWinPct": 25,
+        "games": 13900,
+        "note": {
+          "hu": "Fianchetto-rendszer (Panno)",
+          "en": "Fianchetto System (Panno)"
+        }
+      },
+      {
+        "san": "Bg5",
+        "uci": "c1g5",
+        "pct": 2,
+        "whiteWinPct": 35,
+        "drawPct": 38,
+        "blackWinPct": 27,
+        "games": 4600,
+        "note": {
+          "hu": "Averbakh / Smyslov-rendszer",
+          "en": "Averbakh / Smyslov setup"
+        }
+      },
+      {
+        "san": "e3",
+        "uci": "e2e3",
+        "pct": 1,
+        "whiteWinPct": 33,
+        "drawPct": 40,
+        "blackWinPct": 27,
+        "games": 2300,
+        "note": {
+          "hu": "Csendes e3-rendszer",
+          "en": "Quiet e3 system"
+        }
+      }
+    ]
+  }
+}

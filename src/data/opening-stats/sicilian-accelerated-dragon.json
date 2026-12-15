@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "r1bqkbnr/pp1ppp1p/2n3p1/8/3NP3/8/PPP2PPP/RNBQKB1R w KQkq - 0 5",
+  "tabiyaLabel": {
+    "hu": "4...g6 után (Gyorsított Sárkány) — Világos 5. lépései",
+    "en": "After 4...g6 (Accelerated Dragon) — White's 5th moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:34:52.511Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 46,
+        "whiteWinPct": 46,
+        "drawPct": 4,
+        "blackWinPct": 50,
+        "games": 920000,
+        "note": {
+          "hu": "Főváltozat (5...Bg7!)",
+          "en": "Mainline (5...Bg7!)"
+        }
+      },
+      {
+        "san": "Nxc6",
+        "uci": "d4c6",
+        "pct": 23,
+        "whiteWinPct": 43,
+        "drawPct": 4,
+        "blackWinPct": 53,
+        "games": 460000,
+        "note": {
+          "hu": "5...bxc6! erős centrum + b-vonal",
+          "en": "5...bxc6! strong center + b-file"
+        }
+      },
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 12,
+        "whiteWinPct": 44,
+        "drawPct": 4,
+        "blackWinPct": 52,
+        "games": 240000,
+        "note": {
+          "hu": "5...Bg7! nyomás d4-re",
+          "en": "5...Bg7! immediate d4 pressure"
+        }
+      },
+      {
+        "san": "Be3",
+        "uci": "c1e3",
+        "pct": 10,
+        "whiteWinPct": 46,
+        "drawPct": 4,
+        "blackWinPct": 50,
+        "games": 200000,
+        "note": {
+          "hu": "5...Bg7 6.Nc3 Nf6",
+          "en": "5...Bg7 6.Nc3 Nf6"
+        }
+      },
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 6,
+        "whiteWinPct": 47,
+        "drawPct": 4,
+        "blackWinPct": 49,
+        "games": 120000,
+        "note": {
+          "hu": "Maróczy-kötés — 5...Nf6!",
+          "en": "Maróczy Bind — 5...Nf6!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 52,
+        "whiteWinPct": 47,
+        "drawPct": 4,
+        "blackWinPct": 49,
+        "games": 2150000,
+        "note": {
+          "hu": "Nyílt fővonal (5...Bg7)",
+          "en": "Open mainline (5...Bg7)"
+        }
+      },
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 16,
+        "whiteWinPct": 48,
+        "drawPct": 5,
+        "blackWinPct": 47,
+        "games": 660000,
+        "note": {
+          "hu": "Maróczy-kötés (5...Nf6 / 5...Bg7)",
+          "en": "Maróczy Bind (5...Nf6 / 5...Bg7)"
+        }
+      },
+      {
+        "san": "Nxc6",
+        "uci": "d4c6",
+        "pct": 14,
+        "whiteWinPct": 44,
+        "drawPct": 5,
+        "blackWinPct": 51,
+        "games": 580000,
+        "note": {
+          "hu": "5...bxc6! nyílt b-vonal",
+          "en": "5...bxc6! open b-file"
+        }
+      },
+      {
+        "san": "Be3",
+        "uci": "c1e3",
+        "pct": 10,
+        "whiteWinPct": 47,
+        "drawPct": 5,
+        "blackWinPct": 48,
+        "games": 410000,
+        "note": {
+          "hu": "Jugoszláv-próbálkozás — 8...d5!",
+          "en": "Yugoslav attempt — 8...d5!"
+        }
+      },
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 5,
+        "whiteWinPct": 45,
+        "drawPct": 4,
+        "blackWinPct": 51,
+        "games": 205000,
+        "note": {
+          "hu": "5...Bg7 és 8...Nxe4! csapda",
+          "en": "5...Bg7 & 8...Nxe4! fork trap"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 48,
+        "whiteWinPct": 48,
+        "drawPct": 5,
+        "blackWinPct": 47,
+        "games": 3400000,
+        "note": {
+          "hu": "Fővonal: 7.Bc4 / 7.f3 → ...d5!",
+          "en": "Mainline: 7.Bc4 / 7.f3 → ...d5!"
+        }
+      },
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 32,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 2260000,
+        "note": {
+          "hu": "Maróczy-kötés — ...Nxd4 + ...b5!",
+          "en": "Maróczy Bind — ...Nxd4 + ...b5!"
+        }
+      },
+      {
+        "san": "Be3",
+        "uci": "c1e3",
+        "pct": 9,
+        "whiteWinPct": 48,
+        "drawPct": 5,
+        "blackWinPct": 47,
+        "games": 640000,
+        "note": {
+          "hu": "5...Bg7 6.Nc3 Nf6",
+          "en": "5...Bg7 6.Nc3 Nf6"
+        }
+      },
+      {
+        "san": "Nxc6",
+        "uci": "d4c6",
+        "pct": 6,
+        "whiteWinPct": 45,
+        "drawPct": 6,
+        "blackWinPct": 49,
+        "games": 420000,
+        "note": {
+          "hu": "5...bxc6! 6.Qd4 Nf6",
+          "en": "5...bxc6! 6.Qd4 Nf6"
+        }
+      },
+      {
+        "san": "Be2",
+        "uci": "f1e2",
+        "pct": 3,
+        "whiteWinPct": 47,
+        "drawPct": 6,
+        "blackWinPct": 47,
+        "games": 210000,
+        "note": {
+          "hu": "Klasszikus — 5...Bg7 6.Be3 Nf6",
+          "en": "Classical — 5...Bg7 6.Be3 Nf6"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 47,
+        "whiteWinPct": 49,
+        "drawPct": 7,
+        "blackWinPct": 44,
+        "games": 2900000,
+        "note": {
+          "hu": "Maróczy-kötés — a kritikus 1800+ teszt",
+          "en": "Maróczy Bind — #1 1800+ test"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 40,
+        "whiteWinPct": 48,
+        "drawPct": 7,
+        "blackWinPct": 45,
+        "games": 2470000,
+        "note": {
+          "hu": "7.Bc4 O-O 8.Bb3 a5!",
+          "en": "7.Bc4 O-O 8.Bb3 a5!"
+        }
+      },
+      {
+        "san": "Be3",
+        "uci": "c1e3",
+        "pct": 6,
+        "whiteWinPct": 48,
+        "drawPct": 7,
+        "blackWinPct": 45,
+        "games": 370000,
+        "note": {
+          "hu": "5...Bg7 és ...d5!",
+          "en": "5...Bg7 & ...d5!"
+        }
+      },
+      {
+        "san": "Nxc6",
+        "uci": "d4c6",
+        "pct": 3,
+        "whiteWinPct": 45,
+        "drawPct": 8,
+        "blackWinPct": 47,
+        "games": 185000,
+        "note": {
+          "hu": "5...bxc6! aktív b-vonal",
+          "en": "5...bxc6! active b-file"
+        }
+      },
+      {
+        "san": "Be2",
+        "uci": "f1e2",
+        "pct": 2,
+        "whiteWinPct": 47,
+        "drawPct": 8,
+        "blackWinPct": 45,
+        "games": 125000,
+        "note": {
+          "hu": "Klasszikus 5...Bg7",
+          "en": "Classical 5...Bg7"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 56,
+        "whiteWinPct": 37,
+        "drawPct": 39,
+        "blackWinPct": 24,
+        "games": 44800,
+        "note": {
+          "hu": "Maróczy-kötés — ...Nxd4 / ...Bc6 terv",
+          "en": "Maróczy Bind — ...Nxd4 / ...Bc6 plan"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 36,
+        "whiteWinPct": 35,
+        "drawPct": 39,
+        "blackWinPct": 26,
+        "games": 28800,
+        "note": {
+          "hu": "7.Bc4 O-O 8.Bb3 a5!",
+          "en": "7.Bc4 O-O 8.Bb3 a5!"
+        }
+      },
+      {
+        "san": "Be3",
+        "uci": "c1e3",
+        "pct": 4,
+        "whiteWinPct": 34,
+        "drawPct": 40,
+        "blackWinPct": 26,
+        "games": 3200,
+        "note": {
+          "hu": "Átmenet 6.Nc3 / 6.c4-be",
+          "en": "Transposes to 6.Nc3 / 6.c4"
+        }
+      },
+      {
+        "san": "Nxc6",
+        "uci": "d4c6",
+        "pct": 2,
+        "whiteWinPct": 32,
+        "drawPct": 41,
+        "blackWinPct": 27,
+        "games": 1600,
+        "note": {
+          "hu": "5...bxc6!",
+          "en": "5...bxc6!"
+        }
+      },
+      {
+        "san": "Be2",
+        "uci": "f1e2",
+        "pct": 1,
+        "whiteWinPct": 33,
+        "drawPct": 42,
+        "blackWinPct": 25,
+        "games": 850,
+        "note": {
+          "hu": "5...Bg7 klasszikus",
+          "en": "5...Bg7 Classical"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "r1bqkbnr/pppp1ppp/2n5/4p3/2B1P3/5N2/PPPP1PPP/RNBQK2R b KQkq - 3 3",
+  "tabiyaLabel": {
+    "hu": "1.e4 e5 2.Nf3 Nc6 3.Bc4 után — Sötét 3. lépései",
+    "en": "After 1.e4 e5 2.Nf3 Nc6 3.Bc4 — Black's 3rd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:25:30.609Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 39,
+        "whiteWinPct": 50,
+        "drawPct": 4,
+        "blackWinPct": 46,
+        "games": 5400000,
+        "note": {
+          "hu": "Giuoco Piano — 4.c3 és 5.d4 vagy 5.d3",
+          "en": "Giuoco Piano — play 4.c3 & 5.d4/d3"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 26,
+        "whiteWinPct": 53,
+        "drawPct": 4,
+        "blackWinPct": 43,
+        "games": 3600000,
+        "note": {
+          "hu": "Két huszár — 4.Ng5 Fried Liver!",
+          "en": "Two Knights — unleash 4.Ng5 Fried Liver!"
+        }
+      },
+      {
+        "san": "h6",
+        "uci": "h7h6",
+        "pct": 12,
+        "whiteWinPct": 56,
+        "drawPct": 3,
+        "blackWinPct": 41,
+        "games": 1660000,
+        "note": {
+          "hu": "Lassú Anti-Fried Liver — 4.d4! büntetés",
+          "en": "Slow Anti-Fried Liver — crush with 4.d4!"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 10,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 1380000,
+        "note": {
+          "hu": "Passzív 3...d6 — 4.c3 és 5.d4!",
+          "en": "Passive 3...d6 — seize center with 4.c3 & 5.d4!"
+        }
+      },
+      {
+        "san": "Be7",
+        "uci": "f8e7",
+        "pct": 6,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 830000,
+        "note": {
+          "hu": "Magyar védelem — 4.d4!",
+          "en": "Hungarian Defense — strike 4.d4!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 46,
+        "whiteWinPct": 50,
+        "drawPct": 4,
+        "blackWinPct": 46,
+        "games": 9800000,
+        "note": {
+          "hu": "Giuoco Piano fővonal (4.c3)",
+          "en": "Giuoco Piano mainline (4.c3)"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 36,
+        "whiteWinPct": 52,
+        "drawPct": 4,
+        "blackWinPct": 44,
+        "games": 7650000,
+        "note": {
+          "hu": "Két huszár (4.Ng5 vagy 4.d3)",
+          "en": "Two Knights (4.Ng5 or 4.d3)"
+        }
+      },
+      {
+        "san": "h6",
+        "uci": "h7h6",
+        "pct": 6,
+        "whiteWinPct": 56,
+        "drawPct": 4,
+        "blackWinPct": 40,
+        "games": 1280000,
+        "note": {
+          "hu": "Elpazarolt tempó — 4.d4!",
+          "en": "Wasted tempo — strike 4.d4!"
+        }
+      },
+      {
+        "san": "Be7",
+        "uci": "f8e7",
+        "pct": 5,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 1060000,
+        "note": {
+          "hu": "Magyar védelem — 4.d4!",
+          "en": "Hungarian Defense — 4.d4!"
+        }
+      },
+      {
+        "san": "Nd4",
+        "uci": "c6d4",
+        "pct": 3,
+        "whiteWinPct": 52,
+        "drawPct": 3,
+        "blackWinPct": 45,
+        "games": 640000,
+        "note": {
+          "hu": "Blackburne-csapda — 4.Nxd4! cáfolat",
+          "en": "Blackburne Trap — refute with 4.Nxd4!"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 51,
+        "whiteWinPct": 50,
+        "drawPct": 5,
+        "blackWinPct": 45,
+        "games": 14200000,
+        "note": {
+          "hu": "Giuoco Piano / Pianissimo (4.c3)",
+          "en": "Giuoco Piano / Pianissimo (4.c3)"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 41,
+        "whiteWinPct": 51,
+        "drawPct": 5,
+        "blackWinPct": 44,
+        "games": 11400000,
+        "note": {
+          "hu": "Két huszár (Polerio / Traxler / 4.d3)",
+          "en": "Two Knights (Polerio / Traxler / 4.d3)"
+        }
+      },
+      {
+        "san": "Be7",
+        "uci": "f8e7",
+        "pct": 3,
+        "whiteWinPct": 54,
+        "drawPct": 5,
+        "blackWinPct": 41,
+        "games": 840000,
+        "note": {
+          "hu": "Magyar védelem — 4.d4!",
+          "en": "Hungarian Defense — 4.d4!"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 2,
+        "whiteWinPct": 54,
+        "drawPct": 5,
+        "blackWinPct": 41,
+        "games": 560000,
+        "note": {
+          "hu": "Fél-Olasz — 4.c3 és d4",
+          "en": "Semi-Italian — 4.c3 and d4"
+        }
+      },
+      {
+        "san": "f5",
+        "uci": "f7f5",
+        "pct": 1,
+        "whiteWinPct": 57,
+        "drawPct": 4,
+        "blackWinPct": 39,
+        "games": 280000,
+        "note": {
+          "hu": "Rousseau-csel — 4.d4! fxe4 5.Nxe5!",
+          "en": "Rousseau Gambit — 4.d4! fxe4 5.Nxe5!"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 54,
+        "whiteWinPct": 49,
+        "drawPct": 7,
+        "blackWinPct": 44,
+        "games": 9600000,
+        "note": {
+          "hu": "Pianissimo fővonal (c3, d3, O-O, a4)",
+          "en": "Pianissimo mainline (c3, d3, O-O, a4)"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 41,
+        "whiteWinPct": 50,
+        "drawPct": 7,
+        "blackWinPct": 43,
+        "games": 7300000,
+        "note": {
+          "hu": "Két huszár (4.d3 vagy 4.Ng5 d5 8.Qf3!)",
+          "en": "Two Knights (4.d3 or 4.Ng5 d5 8.Qf3!)"
+        }
+      },
+      {
+        "san": "Be7",
+        "uci": "f8e7",
+        "pct": 2,
+        "whiteWinPct": 53,
+        "drawPct": 8,
+        "blackWinPct": 39,
+        "games": 355000,
+        "note": {
+          "hu": "Magyar védelem — 4.d4!",
+          "en": "Hungarian Defense — 4.d4!"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 1,
+        "whiteWinPct": 52,
+        "drawPct": 8,
+        "blackWinPct": 40,
+        "games": 178000,
+        "note": {
+          "hu": "Fél-Olasz felállás",
+          "en": "Semi-Italian setup"
+        }
+      },
+      {
+        "san": "h6",
+        "uci": "h7h6",
+        "pct": 1,
+        "whiteWinPct": 55,
+        "drawPct": 7,
+        "blackWinPct": 38,
+        "games": 175000,
+        "note": {
+          "hu": "Ritka 3...h6 — 4.d4!",
+          "en": "Rare 3...h6 — 4.d4!"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 58,
+        "whiteWinPct": 35,
+        "drawPct": 41,
+        "blackWinPct": 24,
+        "games": 138000,
+        "note": {
+          "hu": "Giuoco Pianissimo (Carlsen / Caruana fővonal)",
+          "en": "Giuoco Pianissimo (Carlsen / Caruana mainline)"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 39,
+        "whiteWinPct": 36,
+        "drawPct": 40,
+        "blackWinPct": 24,
+        "games": 93000,
+        "note": {
+          "hu": "Két huszár (4.d3 Bc5 / 4.Ng5)",
+          "en": "Two Knights (4.d3 Bc5 / 4.Ng5)"
+        }
+      },
+      {
+        "san": "Be7",
+        "uci": "f8e7",
+        "pct": 2,
+        "whiteWinPct": 41,
+        "drawPct": 39,
+        "blackWinPct": 20,
+        "games": 4700,
+        "note": {
+          "hu": "Magyar védelem — 4.d4!",
+          "en": "Hungarian Defense — 4.d4!"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 1,
+        "whiteWinPct": 40,
+        "drawPct": 39,
+        "blackWinPct": 21,
+        "games": 2300,
+        "note": {
+          "hu": "Fél-Olasz",
+          "en": "Semi-Italian"
+        }
+      },
+      {
+        "san": "Nd4",
+        "uci": "c6d4",
+        "pct": 0,
+        "whiteWinPct": 48,
+        "drawPct": 30,
+        "blackWinPct": 22,
+        "games": 320,
+        "note": {
+          "hu": "Blackburne ritkaság — 4.Nxd4!",
+          "en": "Blackburne rarity — 4.Nxd4!"
+        }
+      }
+    ]
+  }
+}

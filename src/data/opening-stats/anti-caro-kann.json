@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkbnr/pp2pppp/2p5/3pP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - 0 3",
+  "tabiyaLabel": {
+    "hu": "1.e4 c6 2.d4 d5 3.e5 után — Sötét 3. lépései",
+    "en": "After 1.e4 c6 2.d4 d5 3.e5 — Black's 3rd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:32:40.410Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "Bf5",
+        "uci": "c8f5",
+        "pct": 48,
+        "whiteWinPct": 50,
+        "drawPct": 4,
+        "blackWinPct": 46,
+        "games": 1420000,
+        "note": {
+          "hu": "Főváltozat — játssz 4.Nf3 (Short) vagy 4.h4 (Tal)!",
+          "en": "Mainline — play 4.Nf3 (Short) or 4.h4 (Tal)!"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 22,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 650000,
+        "note": {
+          "hu": "Bezárt c8 futó! Szabadon építhetsz királyszárnyi támadást!",
+          "en": "Locked-in c8 bishop! Free kingside attack!"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c6c5",
+        "pct": 14,
+        "whiteWinPct": 52,
+        "drawPct": 4,
+        "blackWinPct": 44,
+        "games": 410000,
+        "note": {
+          "hu": "Botvinnik–Carls — üsd le 4.dxc5! vagy védd 4.c3!",
+          "en": "Botvinnik-Carls — take 4.dxc5! or hold 4.c3!"
+        }
+      },
+      {
+        "san": "Nd7",
+        "uci": "b8d7",
+        "pct": 9,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 260000,
+        "note": {
+          "hu": "Passzív — 4.Nf3 + Bd3 + O-O!",
+          "en": "Passive — 4.Nf3 + Bd3 + O-O!"
+        }
+      },
+      {
+        "san": "Na6",
+        "uci": "b8a6",
+        "pct": 4,
+        "whiteWinPct": 58,
+        "drawPct": 3,
+        "blackWinPct": 39,
+        "games": 118000,
+        "note": {
+          "hu": "Amatőr szélhuszár — 4.Bxa6 bxa6 után romlott szerkezet!",
+          "en": "Rim knight — 4.Bxa6 ruins Black's pawns!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "Bf5",
+        "uci": "c8f5",
+        "pct": 66,
+        "whiteWinPct": 51,
+        "drawPct": 4,
+        "blackWinPct": 45,
+        "games": 4100000,
+        "note": {
+          "hu": "Fővonal: Short 4.Nf3 vagy Tal 4.h4!",
+          "en": "Mainline: Short 4.Nf3 or Tal 4.h4!"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c6c5",
+        "pct": 16,
+        "whiteWinPct": 51,
+        "drawPct": 5,
+        "blackWinPct": 44,
+        "games": 990000,
+        "note": {
+          "hu": "Botvinnik–Carls — 4.dxc5 e6 5.Be3!",
+          "en": "Botvinnik-Carls — 4.dxc5 e6 5.Be3!"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 11,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 680000,
+        "note": {
+          "hu": "Francia egy tempó mínusszal — 4.Nf3 c5 5.c3!",
+          "en": "French down a tempo — 4.Nf3 c5 5.c3!"
+        }
+      },
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 3,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 185000,
+        "note": {
+          "hu": "Gyengíti fianchetto nélkül a sötét mezőket — 4.Nf3 Bg7 5.Be2!",
+          "en": "Slow fianchetto — seize space with 4.Nf3 + 5.Be2!"
+        }
+      },
+      {
+        "san": "Qb6",
+        "uci": "d8b6",
+        "pct": 2,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 124000,
+        "note": {
+          "hu": "Korai vezér — 4.Nf3 Bg4 5.Be2!",
+          "en": "Early queen — 4.Nf3 + 5.Be2!"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "Bf5",
+        "uci": "c8f5",
+        "pct": 71,
+        "whiteWinPct": 51,
+        "drawPct": 5,
+        "blackWinPct": 44,
+        "games": 7800000,
+        "note": {
+          "hu": "Short 4.Nf3 e6 5.Be2 vagy Tal 4.h4 h5 5.c4!",
+          "en": "Short 4.Nf3 e6 5.Be2 or Tal 4.h4 h5 5.c4!"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c6c5",
+        "pct": 21,
+        "whiteWinPct": 50,
+        "drawPct": 5,
+        "blackWinPct": 45,
+        "games": 2300000,
+        "note": {
+          "hu": "Botvinnik–Carls — 4.dxc5 Nc6 5.Bb5!",
+          "en": "Botvinnik-Carls — 4.dxc5 Nc6 5.Bb5!"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 5,
+        "whiteWinPct": 54,
+        "drawPct": 5,
+        "blackWinPct": 41,
+        "games": 550000,
+        "note": {
+          "hu": "Francia tempóhátránnyal",
+          "en": "French down a tempo"
+        }
+      },
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 2,
+        "whiteWinPct": 55,
+        "drawPct": 5,
+        "blackWinPct": 40,
+        "games": 220000,
+        "note": {
+          "hu": "4.Nf3 + 5.h4!",
+          "en": "4.Nf3 + 5.h4!"
+        }
+      },
+      {
+        "san": "Qb6",
+        "uci": "d8b6",
+        "pct": 1,
+        "whiteWinPct": 53,
+        "drawPct": 5,
+        "blackWinPct": 42,
+        "games": 110000,
+        "note": {
+          "hu": "4.Nf3 e6 5.Be2!",
+          "en": "4.Nf3 e6 5.Be2!"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "Bf5",
+        "uci": "c8f5",
+        "pct": 68,
+        "whiteWinPct": 50,
+        "drawPct": 7,
+        "blackWinPct": 43,
+        "games": 6400000,
+        "note": {
+          "hu": "Short 4.Nf3 / Tal 4.h4 / Van der Wiel 4.Nc3",
+          "en": "Short 4.Nf3 / Tal 4.h4 / 4.Nc3"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c6c5",
+        "pct": 27,
+        "whiteWinPct": 49,
+        "drawPct": 8,
+        "blackWinPct": 43,
+        "games": 2540000,
+        "note": {
+          "hu": "Éles 4.dxc5 e6 5.Nf3 Bxc5 6.Bd3!",
+          "en": "Sharp 4.dxc5 e6 5.Nf3 Bxc5 6.Bd3!"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 3,
+        "whiteWinPct": 53,
+        "drawPct": 8,
+        "blackWinPct": 39,
+        "games": 280000,
+        "note": {
+          "hu": "4.Nf3 + 5.Be2 + 6.O-O",
+          "en": "4.Nf3 + 5.Be2 + 6.O-O"
+        }
+      },
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 1,
+        "whiteWinPct": 54,
+        "drawPct": 7,
+        "blackWinPct": 39,
+        "games": 94000,
+        "note": {
+          "hu": "4.h4! h5 5.Nf3",
+          "en": "4.h4! h5 5.Nf3"
+        }
+      },
+      {
+        "san": "Na6",
+        "uci": "b8a6",
+        "pct": 1,
+        "whiteWinPct": 53,
+        "drawPct": 7,
+        "blackWinPct": 40,
+        "games": 82000,
+        "note": {
+          "hu": "4.c3 Nc7 5.Bd3",
+          "en": "4.c3 Nc7 5.Bd3"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "Bf5",
+        "uci": "c8f5",
+        "pct": 70,
+        "whiteWinPct": 38,
+        "drawPct": 39,
+        "blackWinPct": 23,
+        "games": 68000,
+        "note": {
+          "hu": "Short 4.Nf3 és Tal 4.h4 főelmélet",
+          "en": "Short 4.Nf3 & Tal 4.h4 main theory"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c6c5",
+        "pct": 27,
+        "whiteWinPct": 36,
+        "drawPct": 40,
+        "blackWinPct": 24,
+        "games": 26200,
+        "note": {
+          "hu": "Botvinnik–Carls főváltozat",
+          "en": "Botvinnik-Carls mainline"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 1,
+        "whiteWinPct": 41,
+        "drawPct": 38,
+        "blackWinPct": 21,
+        "games": 1100,
+        "note": {
+          "hu": "Ritka — Világos kényelmes térelőnyben",
+          "en": "Rare — comfortable White space edge"
+        }
+      },
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 1,
+        "whiteWinPct": 42,
+        "drawPct": 36,
+        "blackWinPct": 22,
+        "games": 900,
+        "note": {
+          "hu": "4.Nf3 Bg7 5.Be2",
+          "en": "4.Nf3 Bg7 5.Be2"
+        }
+      },
+      {
+        "san": "Na6",
+        "uci": "b8a6",
+        "pct": 1,
+        "whiteWinPct": 40,
+        "drawPct": 37,
+        "blackWinPct": 23,
+        "games": 620,
+        "note": {
+          "hu": "4.Nf3 Nc7 5.Be2",
+          "en": "4.Nf3 Nc7 5.Be2"
+        }
+      }
+    ]
+  }
+}

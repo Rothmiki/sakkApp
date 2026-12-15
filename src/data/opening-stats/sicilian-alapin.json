@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkbnr/pp1ppppp/8/2p5/4P3/2P5/PP1P1PPP/RNBQKBNR b KQkq - 0 2",
+  "tabiyaLabel": {
+    "hu": "1.e4 c5 2.c3 után — Sötét 2. lépései",
+    "en": "After 1.e4 c5 2.c3 — Black's 2nd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:23:27.115Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 36,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 2450000,
+        "note": {
+          "hu": "Rutin szicíliai — 3.d4! álomcentrum!",
+          "en": "Auto Sicilian — 3.d4! dream center!"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 18,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 1220000,
+        "note": {
+          "hu": "Passzív — 3.d4! cxd4 4.cxd4",
+          "en": "Passive — 3.d4! cxd4 4.cxd4"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 15,
+        "whiteWinPct": 52,
+        "drawPct": 4,
+        "blackWinPct": 44,
+        "games": 1020000,
+        "note": {
+          "hu": "Francia átmenet — 3.d4 d5 4.e5!",
+          "en": "French transpose — 3.d4 d5 4.e5!"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 13,
+        "whiteWinPct": 52,
+        "drawPct": 4,
+        "blackWinPct": 44,
+        "games": 880000,
+        "note": {
+          "hu": "Főváltozat — 3.e5! Nd5 4.d4!",
+          "en": "Mainline — 3.e5! Nd5 4.d4!"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 10,
+        "whiteWinPct": 52,
+        "drawPct": 4,
+        "blackWinPct": 44,
+        "games": 680000,
+        "note": {
+          "hu": "Elvi ellentörés — 3.exd5 Qxd5 4.d4!",
+          "en": "Principled strike — 3.exd5 Qxd5 4.d4!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 28,
+        "whiteWinPct": 53,
+        "drawPct": 5,
+        "blackWinPct": 42,
+        "games": 4100000,
+        "note": {
+          "hu": "3.d4! — figyelj a 7.Nc3! Bxf3?? csapdára!",
+          "en": "3.d4! — watch for the 7.Nc3! Bxf3?? trap!"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 23,
+        "whiteWinPct": 52,
+        "drawPct": 5,
+        "blackWinPct": 43,
+        "games": 3360000,
+        "note": {
+          "hu": "Főváltozat — 3.e5! Nd5 4.d4!",
+          "en": "Mainline — 3.e5! Nd5 4.d4!"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 19,
+        "whiteWinPct": 52,
+        "drawPct": 5,
+        "blackWinPct": 43,
+        "games": 2780000,
+        "note": {
+          "hu": "IQP csata — 3.exd5 Qxd5 4.d4!",
+          "en": "IQP battle — 3.exd5 Qxd5 4.d4!"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 14,
+        "whiteWinPct": 52,
+        "drawPct": 5,
+        "blackWinPct": 43,
+        "games": 2050000,
+        "note": {
+          "hu": "3.d4 d5 4.e5! Francia lánc",
+          "en": "3.d4 d5 4.e5! French chain"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 10,
+        "whiteWinPct": 54,
+        "drawPct": 5,
+        "blackWinPct": 41,
+        "games": 1460000,
+        "note": {
+          "hu": "3.d4! erős központ",
+          "en": "3.d4! dominant center"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 33,
+        "whiteWinPct": 51,
+        "drawPct": 6,
+        "blackWinPct": 43,
+        "games": 6200000,
+        "note": {
+          "hu": "3.e5! Nd5 4.d4! — Sveshnikov 10.Na3!",
+          "en": "3.e5! Nd5 4.d4! — Sveshnikov 10.Na3!"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 29,
+        "whiteWinPct": 51,
+        "drawPct": 6,
+        "blackWinPct": 43,
+        "games": 5450000,
+        "note": {
+          "hu": "3.exd5 Qxd5 4.d4! IQP támadás",
+          "en": "3.exd5 Qxd5 4.d4! IQP attack"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 16,
+        "whiteWinPct": 53,
+        "drawPct": 6,
+        "blackWinPct": 41,
+        "games": 3000000,
+        "note": {
+          "hu": "3.d4! cxd4 4.cxd4",
+          "en": "3.d4! cxd4 4.cxd4"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 11,
+        "whiteWinPct": 51,
+        "drawPct": 6,
+        "blackWinPct": 43,
+        "games": 2060000,
+        "note": {
+          "hu": "3.d4 d5 4.e5! + a3!",
+          "en": "3.d4 d5 4.e5! + a3!"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 6,
+        "whiteWinPct": 53,
+        "drawPct": 6,
+        "blackWinPct": 41,
+        "games": 1120000,
+        "note": {
+          "hu": "3.d4! teljes központ",
+          "en": "3.d4! full center"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 43,
+        "whiteWinPct": 49,
+        "drawPct": 9,
+        "blackWinPct": 42,
+        "games": 4950000,
+        "note": {
+          "hu": "3.e5! Nd5 4.d4 cxd4 5.Nf3 Nc6 6.Bc4",
+          "en": "3.e5! Nd5 4.d4 cxd4 5.Nf3 Nc6 6.Bc4"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 34,
+        "whiteWinPct": 49,
+        "drawPct": 9,
+        "blackWinPct": 42,
+        "games": 3920000,
+        "note": {
+          "hu": "3.exd5 Qxd5 4.d4! + 10.Nb5!",
+          "en": "3.exd5 Qxd5 4.d4! + 10.Nb5!"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 9,
+        "whiteWinPct": 50,
+        "drawPct": 8,
+        "blackWinPct": 42,
+        "games": 1040000,
+        "note": {
+          "hu": "3.d4 d5 4.e5! Francia",
+          "en": "3.d4 d5 4.e5! French"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 7,
+        "whiteWinPct": 52,
+        "drawPct": 8,
+        "blackWinPct": 40,
+        "games": 805000,
+        "note": {
+          "hu": "3.d4! cxd4 4.cxd4 d5",
+          "en": "3.d4! cxd4 4.cxd4 d5"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 4,
+        "whiteWinPct": 52,
+        "drawPct": 8,
+        "blackWinPct": 40,
+        "games": 460000,
+        "note": {
+          "hu": "3.d4! térelőny",
+          "en": "3.d4! space edge"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 49,
+        "whiteWinPct": 35,
+        "drawPct": 39,
+        "blackWinPct": 26,
+        "games": 69000,
+        "note": {
+          "hu": "3.e5! Nd5 4.d4! — nagymesteri főteszt",
+          "en": "3.e5! Nd5 4.d4! — GM main test"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 36,
+        "whiteWinPct": 36,
+        "drawPct": 39,
+        "blackWinPct": 25,
+        "games": 50600,
+        "note": {
+          "hu": "3.exd5 Qxd5 4.d4! — IQP harc",
+          "en": "3.exd5 Qxd5 4.d4! — IQP fight"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 7,
+        "whiteWinPct": 37,
+        "drawPct": 38,
+        "blackWinPct": 25,
+        "games": 9800,
+        "note": {
+          "hu": "3.d4 d5 4.e5!",
+          "en": "3.d4 d5 4.e5!"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 4,
+        "whiteWinPct": 39,
+        "drawPct": 37,
+        "blackWinPct": 24,
+        "games": 5600,
+        "note": {
+          "hu": "3.d4! cxd4 4.cxd4",
+          "en": "3.d4! cxd4 4.cxd4"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 3,
+        "whiteWinPct": 40,
+        "drawPct": 36,
+        "blackWinPct": 24,
+        "games": 4200,
+        "note": {
+          "hu": "3.d4! cxd4 4.cxd4",
+          "en": "3.d4! cxd4 4.cxd4"
+        }
+      }
+    ]
+  }
+}

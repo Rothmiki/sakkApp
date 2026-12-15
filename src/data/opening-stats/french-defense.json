@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkbnr/pppp1ppp/4p3/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "tabiyaLabel": {
+    "hu": "1.e4 e6 után — Világos 2. lépései",
+    "en": "After 1.e4 e6 — White's 2nd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-14T20:14:13.792Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "d4",
+        "uci": "d2d4",
+        "pct": 44,
+        "whiteWinPct": 47,
+        "drawPct": 4,
+        "blackWinPct": 49,
+        "games": 2800000,
+        "note": {
+          "hu": "Fővonal (2...d5!)",
+          "en": "Mainline (2...d5!)"
+        }
+      },
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 20,
+        "whiteWinPct": 43,
+        "drawPct": 4,
+        "blackWinPct": 53,
+        "games": 1270000,
+        "note": {
+          "hu": "Amatőr futólépés — 2...d5! azonnali tempó!",
+          "en": "Amateur bishop move — 2...d5! gains instant tempo!"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 16,
+        "whiteWinPct": 47,
+        "drawPct": 4,
+        "blackWinPct": 49,
+        "games": 1020000,
+        "note": {
+          "hu": "Két huszár — 2...d5!",
+          "en": "Two Knights — 2...d5!"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 11,
+        "whiteWinPct": 48,
+        "drawPct": 4,
+        "blackWinPct": 48,
+        "games": 700000,
+        "note": {
+          "hu": "2...d5 3.d4 / 3.Nf3",
+          "en": "2...d5 3.d4 / 3.Nf3"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e4e5",
+        "pct": 4,
+        "whiteWinPct": 42,
+        "drawPct": 4,
+        "blackWinPct": 54,
+        "games": 255000,
+        "note": {
+          "hu": "Korai 2.e5? — azonnali 2...d6 vagy 2...c5!",
+          "en": "Premature 2.e5? — immediate 2...d6 or 2...c5!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "d4",
+        "uci": "d2d4",
+        "pct": 69,
+        "whiteWinPct": 48,
+        "drawPct": 4,
+        "blackWinPct": 48,
+        "games": 7400000,
+        "note": {
+          "hu": "Előretörés (3.e5), Csere (3.exd5), Tarrasch, Klasszikus",
+          "en": "Advance (3.e5), Exchange (3.exd5), Tarrasch, Classical"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 12,
+        "whiteWinPct": 47,
+        "drawPct": 5,
+        "blackWinPct": 48,
+        "games": 1290000,
+        "note": {
+          "hu": "Két huszár — 2...d5!",
+          "en": "Two Knights — 2...d5!"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 8,
+        "whiteWinPct": 48,
+        "drawPct": 5,
+        "blackWinPct": 47,
+        "games": 860000,
+        "note": {
+          "hu": "2...d5 fővonal",
+          "en": "2...d5 mainline"
+        }
+      },
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 6,
+        "whiteWinPct": 44,
+        "drawPct": 4,
+        "blackWinPct": 52,
+        "games": 640000,
+        "note": {
+          "hu": "2...d5! elnyeri a centrumot",
+          "en": "2...d5! seizes the center"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d2d3",
+        "pct": 3,
+        "whiteWinPct": 46,
+        "drawPct": 5,
+        "blackWinPct": 49,
+        "games": 320000,
+        "note": {
+          "hu": "Királyindiai támadás (KIA)",
+          "en": "King's Indian Attack (KIA)"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "d4",
+        "uci": "d2d4",
+        "pct": 80,
+        "whiteWinPct": 49,
+        "drawPct": 5,
+        "blackWinPct": 46,
+        "games": 13800000,
+        "note": {
+          "hu": "Előretörés 3.e5, Tarrasch 3.Nd2, Winawer/Klasszikus 3.Nc3",
+          "en": "Advance 3.e5, Tarrasch 3.Nd2, Winawer/Classical 3.Nc3"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 8,
+        "whiteWinPct": 48,
+        "drawPct": 6,
+        "blackWinPct": 46,
+        "games": 1380000,
+        "note": {
+          "hu": "Két huszár (2...d5 3.Nc3 Nf6)",
+          "en": "Two Knights (2...d5 3.Nc3 Nf6)"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d2d3",
+        "pct": 5,
+        "whiteWinPct": 47,
+        "drawPct": 6,
+        "blackWinPct": 47,
+        "games": 860000,
+        "note": {
+          "hu": "KIA (2...d5 3.Nd2 c5!)",
+          "en": "KIA (2...d5 3.Nd2 c5!)"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 4,
+        "whiteWinPct": 48,
+        "drawPct": 6,
+        "blackWinPct": 46,
+        "games": 690000,
+        "note": {
+          "hu": "2...d5 fővonal",
+          "en": "2...d5 mainline"
+        }
+      },
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 2,
+        "whiteWinPct": 46,
+        "drawPct": 6,
+        "blackWinPct": 48,
+        "games": 345000,
+        "note": {
+          "hu": "Steiner-változat — 2...d5!",
+          "en": "Steiner Variation — 2...d5!"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "d4",
+        "uci": "d2d4",
+        "pct": 84,
+        "whiteWinPct": 49,
+        "drawPct": 7,
+        "blackWinPct": 44,
+        "games": 10900000,
+        "note": {
+          "hu": "3.Nc3 (Winawer/Klasszikus), 3.Nd2 (Tarrasch), 3.e5, 3.exd5",
+          "en": "3.Nc3 (Winawer/Classical), 3.Nd2 (Tarrasch), 3.e5, 3.exd5"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 6,
+        "whiteWinPct": 48,
+        "drawPct": 8,
+        "blackWinPct": 44,
+        "games": 780000,
+        "note": {
+          "hu": "Két huszár teszt",
+          "en": "Two Knights test"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d2d3",
+        "pct": 5,
+        "whiteWinPct": 47,
+        "drawPct": 8,
+        "blackWinPct": 45,
+        "games": 650000,
+        "note": {
+          "hu": "KIA — 2...d5 3.Nd2 c5!",
+          "en": "KIA — 2...d5 3.Nd2 c5!"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 3,
+        "whiteWinPct": 49,
+        "drawPct": 7,
+        "blackWinPct": 44,
+        "games": 390000,
+        "note": {
+          "hu": "2...d5",
+          "en": "2...d5"
+        }
+      },
+      {
+        "san": "Qe2",
+        "uci": "d1e2",
+        "pct": 1,
+        "whiteWinPct": 47,
+        "drawPct": 8,
+        "blackWinPct": 45,
+        "games": 130000,
+        "note": {
+          "hu": "Chigorin-változat — 2...c5!",
+          "en": "Chigorin Variation — 2...c5!"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "d4",
+        "uci": "d2d4",
+        "pct": 87,
+        "whiteWinPct": 37,
+        "drawPct": 38,
+        "blackWinPct": 25,
+        "games": 248000,
+        "note": {
+          "hu": "3.Nc3, 3.Nd2, 3.e5, 3.exd5",
+          "en": "3.Nc3, 3.Nd2, 3.e5, 3.exd5"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d2d3",
+        "pct": 5,
+        "whiteWinPct": 34,
+        "drawPct": 40,
+        "blackWinPct": 26,
+        "games": 14200,
+        "note": {
+          "hu": "Királyindiai támadás (Fischer-kedvenc)",
+          "en": "King's Indian Attack (Fischer favorite)"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 4,
+        "whiteWinPct": 33,
+        "drawPct": 41,
+        "blackWinPct": 26,
+        "games": 11400,
+        "note": {
+          "hu": "Két huszár",
+          "en": "Two Knights"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 2,
+        "whiteWinPct": 35,
+        "drawPct": 40,
+        "blackWinPct": 25,
+        "games": 5700,
+        "note": {
+          "hu": "2...d5 fővonal",
+          "en": "2...d5 mainline"
+        }
+      },
+      {
+        "san": "Qe2",
+        "uci": "d1e2",
+        "pct": 1,
+        "whiteWinPct": 34,
+        "drawPct": 39,
+        "blackWinPct": 27,
+        "games": 2800,
+        "note": {
+          "hu": "Chigorin-változat",
+          "en": "Chigorin Variation"
+        }
+      }
+    ]
+  }
+}

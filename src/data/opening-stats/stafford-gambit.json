@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "r1bqkb1r/ppp2ppp/2p2n2/8/4P3/8/PPPP1PPP/RNBQKB1R w KQkq - 0 5",
+  "tabiyaLabel": {
+    "hu": "1.e4 e5 2.Nf3 Nf6 3.Nxe5 Nc6 4.Nxc6 dxc6 után — Világos 5. lépései",
+    "en": "After 4...dxc6 — White's 5th moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:34:52.742Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "d3",
+        "uci": "d2d3",
+        "pct": 39,
+        "whiteWinPct": 42,
+        "drawPct": 3,
+        "blackWinPct": 55,
+        "games": 980000,
+        "note": {
+          "hu": "5...Bc5 — 6.Bg5?? Nxe4!! mattcsapda és 6.Be2 h5!",
+          "en": "5...Bc5 — 6.Bg5?? Nxe4!! mate trap & 6.Be2 h5!"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 31,
+        "whiteWinPct": 44,
+        "drawPct": 3,
+        "blackWinPct": 53,
+        "games": 780000,
+        "note": {
+          "hu": "5...Bc5 6.Bc4 Ng4! 7.O-O Qh4!",
+          "en": "5...Bc5 6.Bc4 Ng4! 7.O-O Qh4!"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e4e5",
+        "pct": 14,
+        "whiteWinPct": 37,
+        "drawPct": 3,
+        "blackWinPct": 60,
+        "games": 350000,
+        "note": {
+          "hu": "5...Ne4! — 6.d3 Bc5! hatalmas csapdákkal!",
+          "en": "5...Ne4! — 6.d3 Bc5! lethal traps!"
+        }
+      },
+      {
+        "san": "f3",
+        "uci": "f2f3",
+        "pct": 7,
+        "whiteWinPct": 50,
+        "drawPct": 3,
+        "blackWinPct": 47,
+        "games": 175000,
+        "note": {
+          "hu": "5...Nh5! + ...Qh4+ ellenjáték",
+          "en": "5...Nh5! + ...Qh4+ counterplay"
+        }
+      },
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 5,
+        "whiteWinPct": 41,
+        "drawPct": 3,
+        "blackWinPct": 56,
+        "games": 125000,
+        "note": {
+          "hu": "5...Nxe4! azonnal visszanyered a gyalogot!",
+          "en": "5...Nxe4! immediately wins the pawn back!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "d3",
+        "uci": "d2d3",
+        "pct": 43,
+        "whiteWinPct": 44,
+        "drawPct": 3,
+        "blackWinPct": 53,
+        "games": 2450000,
+        "note": {
+          "hu": "5...Bc5 — rengeteg 6.Bg5?? és 6.Be2 h5! győzelem!",
+          "en": "5...Bc5 — huge scores vs 6.Bg5?? and 6.Be2 h5!"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 33,
+        "whiteWinPct": 46,
+        "drawPct": 3,
+        "blackWinPct": 51,
+        "games": 1880000,
+        "note": {
+          "hu": "5...Bc5 — 6.Bc4 Ng4! vagy 6.h3 Qd4!",
+          "en": "5...Bc5 — 6.Bc4 Ng4! or 6.h3 Qd4!"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e4e5",
+        "pct": 10,
+        "whiteWinPct": 39,
+        "drawPct": 3,
+        "blackWinPct": 58,
+        "games": 570000,
+        "note": {
+          "hu": "5...Ne4! gyilkos mező!",
+          "en": "5...Ne4! monster outpost!"
+        }
+      },
+      {
+        "san": "f3",
+        "uci": "f2f3",
+        "pct": 9,
+        "whiteWinPct": 53,
+        "drawPct": 4,
+        "blackWinPct": 43,
+        "games": 513000,
+        "note": {
+          "hu": "5...Nh5! 6.g3 f5! praktikus támadás",
+          "en": "5...Nh5! 6.g3 f5! practical counterattack"
+        }
+      },
+      {
+        "san": "Qe2",
+        "uci": "d1e2",
+        "pct": 3,
+        "whiteWinPct": 47,
+        "drawPct": 4,
+        "blackWinPct": 49,
+        "games": 171000,
+        "note": {
+          "hu": "5...Bc5 + ...O-O + ...Re8!",
+          "en": "5...Bc5 + ...O-O + ...Re8!"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "d3",
+        "uci": "d2d3",
+        "pct": 41,
+        "whiteWinPct": 48,
+        "drawPct": 4,
+        "blackWinPct": 48,
+        "games": 3100000,
+        "note": {
+          "hu": "5...Bc5 6.Be2 h5! / 6.Be3 Bxe3 7.fxe3 Ng4!",
+          "en": "5...Bc5 6.Be2 h5! / 6.Be3 Bxe3 7.fxe3 Ng4!"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 32,
+        "whiteWinPct": 49,
+        "drawPct": 4,
+        "blackWinPct": 47,
+        "games": 2420000,
+        "note": {
+          "hu": "5...Bc5 6.h3 Qd4! 7.Qe2 Be6",
+          "en": "5...Bc5 6.h3 Qd4! 7.Qe2 Be6"
+        }
+      },
+      {
+        "san": "f3",
+        "uci": "f2f3",
+        "pct": 16,
+        "whiteWinPct": 56,
+        "drawPct": 5,
+        "blackWinPct": 39,
+        "games": 1210000,
+        "note": {
+          "hu": "Fő cáfolat — 5...Nh5! 6.g3 Bd6 7.d4 f5!",
+          "en": "Main refutation — 5...Nh5! 6.g3 Bd6 7.d4 f5!"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e4e5",
+        "pct": 6,
+        "whiteWinPct": 41,
+        "drawPct": 4,
+        "blackWinPct": 55,
+        "games": 454000,
+        "note": {
+          "hu": "5...Ne4! 6.d3 Bc5!",
+          "en": "5...Ne4! 6.d3 Bc5!"
+        }
+      },
+      {
+        "san": "Qe2",
+        "uci": "d1e2",
+        "pct": 3,
+        "whiteWinPct": 50,
+        "drawPct": 5,
+        "blackWinPct": 45,
+        "games": 227000,
+        "note": {
+          "hu": "5...Bc5 + ...Ng4 / ...Bg4",
+          "en": "5...Bc5 + ...Ng4 / ...Bg4"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "d3",
+        "uci": "d2d3",
+        "pct": 38,
+        "whiteWinPct": 53,
+        "drawPct": 6,
+        "blackWinPct": 41,
+        "games": 1450000,
+        "note": {
+          "hu": "5...Bc5 6.Be2 h5! / 6.Be3 Bxe3",
+          "en": "5...Bc5 6.Be2 h5! / 6.Be3 Bxe3"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 30,
+        "whiteWinPct": 54,
+        "drawPct": 6,
+        "blackWinPct": 40,
+        "games": 1140000,
+        "note": {
+          "hu": "5...Bc5 6.h3 Qd4!",
+          "en": "5...Bc5 6.h3 Qd4!"
+        }
+      },
+      {
+        "san": "f3",
+        "uci": "f2f3",
+        "pct": 23,
+        "whiteWinPct": 60,
+        "drawPct": 6,
+        "blackWinPct": 34,
+        "games": 876000,
+        "note": {
+          "hu": "5...Nh5! — vagy válts 3...d6! Klasszikus Oroszra!",
+          "en": "5...Nh5! — or pivot to sound 3...d6! Petrov!"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e4e5",
+        "pct": 4,
+        "whiteWinPct": 45,
+        "drawPct": 5,
+        "blackWinPct": 50,
+        "games": 152000,
+        "note": {
+          "hu": "5...Ne4!",
+          "en": "5...Ne4!"
+        }
+      },
+      {
+        "san": "Qe2",
+        "uci": "d1e2",
+        "pct": 3,
+        "whiteWinPct": 54,
+        "drawPct": 6,
+        "blackWinPct": 40,
+        "games": 114000,
+        "note": {
+          "hu": "5...Bc5 + ...Be6",
+          "en": "5...Bc5 + ...Be6"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "d3",
+        "uci": "d2d3",
+        "pct": 40,
+        "whiteWinPct": 56,
+        "drawPct": 22,
+        "blackWinPct": 22,
+        "games": 940,
+        "note": {
+          "hu": "Blitz meglepetés-fegyver (Eric Rosen)",
+          "en": "Blitz surprise weapon (Eric Rosen)"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 32,
+        "whiteWinPct": 58,
+        "drawPct": 21,
+        "blackWinPct": 21,
+        "games": 750,
+        "note": {
+          "hu": "5...Bc5 6.h3 / 6.Be2",
+          "en": "5...Bc5 6.h3 / 6.Be2"
+        }
+      },
+      {
+        "san": "f3",
+        "uci": "f2f3",
+        "pct": 20,
+        "whiteWinPct": 62,
+        "drawPct": 20,
+        "blackWinPct": 18,
+        "games": 470,
+        "note": {
+          "hu": "5...Nh5! + ...Bd6",
+          "en": "5...Nh5! + ...Bd6"
+        }
+      },
+      {
+        "san": "Qe2",
+        "uci": "d1e2",
+        "pct": 4,
+        "whiteWinPct": 57,
+        "drawPct": 23,
+        "blackWinPct": 20,
+        "games": 94,
+        "note": {
+          "hu": "5...Bc5",
+          "en": "5...Bc5"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e4e5",
+        "pct": 4,
+        "whiteWinPct": 48,
+        "drawPct": 22,
+        "blackWinPct": 30,
+        "games": 94,
+        "note": {
+          "hu": "5...Ne4!",
+          "en": "5...Ne4!"
+        }
+      }
+    ]
+  }
+}

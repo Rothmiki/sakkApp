@@ -1,0 +1,265 @@
+@import "tailwindcss";
+@import "@lichess-org/chessground/assets/chessground.base.css";
+@import "@lichess-org/chessground/assets/chessground.brown.css";
+@import "@lichess-org/chessground/assets/chessground.cburnett.css";
+
+/* =====================================================================
+   HANDCRAFTED EDITORIAL CHESS PALETTE (Zero Tailwind Slate / Zero Neon)
+   ===================================================================== */
+:root,
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #151310;
+  --surface: #1d1a16;
+  --surface-2: #26221c;
+  --surface-3: #302b24;
+  --line: #342f28;
+  --line-strong: #494238;
+  --ink: #f2ede3;
+  --ink-muted: #a69d90;
+  --ink-faint: #756d62;
+  --accent: #6c9946;
+  --accent-hover: #7cac53;
+  --accent-soft: rgba(108, 153, 70, 0.14);
+  --accent-ink: #0f160a;
+  --brass: #cfa050;
+  --brass-soft: rgba(207, 160, 80, 0.14);
+  --crimson: #cf5252;
+  --crimson-soft: rgba(207, 82, 82, 0.15);
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3efe6;
+  --surface: #faf7f0;
+  --surface-2: #ece6d9;
+  --surface-3: #e2dac9;
+  --line: #d6cdbd;
+  --line-strong: #b9ae9a;
+  --ink: #1b1916;
+  --ink-muted: #5d554a;
+  --ink-faint: #867c6e;
+  --accent: #4c752b;
+  --accent-hover: #3d6120;
+  --accent-soft: rgba(76, 117, 43, 0.11);
+  --accent-ink: #faf7f0;
+  --brass: #996b1f;
+  --brass-soft: rgba(153, 107, 31, 0.11);
+  --crimson: #a83333;
+  --crimson-soft: rgba(168, 51, 51, 0.11);
+}
+
+html,
+body {
+  background-color: var(--bg);
+  color: var(--ink);
+  min-block-size: 100dvb;
+  scrollbar-gutter: stable;
+  -webkit-font-smoothing: antialiased;
+  font-size: 16px;
+}
+
+.font-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+/* Native dialog scroll containment */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: rgba(12, 10, 8, 0.72);
+  backdrop-filter: blur(3px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Restrained custom scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+/* Structural editorial utilities */
+.panel {
+  background-color: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+
+.panel-inset {
+  background-color: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+
+/* =====================================================================
+   TOURNAMENT-GRADE CHESSBOARD (Sharp, Tactile, Zero Ugly Green Rings)
+   ===================================================================== */
+.chessforge-board-wrap {
+  aspect-ratio: 1 / 1;
+  inline-size: 100%;
+  position: relative;
+  border-radius: 4px;
+  overflow: clip;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.55);
+  user-select: none;
+}
+
+.chessforge-board-wrap .cg-wrap {
+  width: 100%;
+  height: 100%;
+}
+
+.cg-wrap piece {
+  filter: drop-shadow(0 1.5px 1.5px rgba(0, 0, 0, 0.25));
+  will-change: transform;
+}
+
+/* Theme 1: Tournament Felt Green (Chess.com classic #739552 / #ebecd0) */
+.board-theme-emerald cg-board {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><rect width='8' height='8' fill='%23739552'/><path fill='%23ebecd0' d='M0 0h1v1H0zm2 0h1v1H2zm2 0h1v1H4zm2 0h1v1H6zM1 1h1v1H1zm2 0h1v1H3zm2 0h1v1H5zm2 0h1v1H7zM0 2h1v1H0zm2 0h1v1H2zm2 0h1v1H4zm2 0h1v1H6zM1 3h1v1H1zm2 0h1v1H3zm2 0h1v1H5zm2 0h1v1H7zM0 4h1v1H0zm2 0h1v1H2zm2 0h1v1H4zm2 0h1v1H6zM1 5h1v1H1zm2 0h1v1H3zm2 0h1v1H5zm2 0h1v1H7zM0 6h1v1H0zm2 0h1v1H2zm2 0h1v1H4zm2 0h1v1H6zM1 7h1v1H1zm2 0h1v1H3zm2 0h1v1H5zm2 0h1v1H7z'/></svg>") !important;
+  background-size: cover !important;
+}
+
+/* Theme 2: Classic Walnut Wood (#b58863 / #f0d9b5) */
+.board-theme-brown cg-board {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><rect width='8' height='8' fill='%23b58863'/><path fill='%23f0d9b5' d='M0 0h1v1H0zm2 0h1v1H2zm2 0h1v1H4zm2 0h1v1H6zM1 1h1v1H1zm2 0h1v1H3zm2 0h1v1H5zm2 0h1v1H7zM0 2h1v1H0zm2 0h1v1H2zm2 0h1v1H4zm2 0h1v1H6zM1 3h1v1H1zm2 0h1v1H3zm2 0h1v1H5zm2 0h1v1H7zM0 4h1v1H0zm2 0h1v1H2zm2 0h1v1H4zm2 0h1v1H6zM1 5h1v1H1zm2 0h1v1H3zm2 0h1v1H5zm2 0h1v1H7zM0 6h1v1H0zm2 0h1v1H2zm2 0h1v1H4zm2 0h1v1H6zM1 7h1v1H1zm2 0h1v1H3zm2 0h1v1H5zm2 0h1v1H7z'/></svg>") !important;
+  background-size: cover !important;
+}
+
+/* Theme 3: Warm Archival Stone (#8e8679 / #e8e3d8) */
+.board-theme-slate cg-board {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><rect width='8' height='8' fill='%238c8273'/><path fill='%23e8e2d5' d='M0 0h1v1H0zm2 0h1v1H2zm2 0h1v1H4zm2 0h1v1H6zM1 1h1v1H1zm2 0h1v1H3zm2 0h1v1H5zm2 0h1v1H7zM0 2h1v1H0zm2 0h1v1H2zm2 0h1v1H4zm2 0h1v1H6zM1 3h1v1H1zm2 0h1v1H3zm2 0h1v1H5zm2 0h1v1H7zM0 4h1v1H0zm2 0h1v1H2zm2 0h1v1H4zm2 0h1v1H6zM1 5h1v1H1zm2 0h1v1H3zm2 0h1v1H5zm2 0h1v1H7zM0 6h1v1H0zm2 0h1v1H2zm2 0h1v1H4zm2 0h1v1H6zM1 7h1v1H1zm2 0h1v1H3zm2 0h1v1H5zm2 0h1v1H7z'/></svg>") !important;
+  background-size: cover !important;
+}
+
+/* Theme 4: Steel Blue (#5b7b99 / #eae8dc) */
+.board-theme-blue cg-board {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'><rect width='8' height='8' fill='%235b7b99'/><path fill='%23eae8dc' d='M0 0h1v1H0zm2 0h1v1H2zm2 0h1v1H4zm2 0h1v1H6zM1 1h1v1H1zm2 0h1v1H3zm2 0h1v1H5zm2 0h1v1H7zM0 2h1v1H0zm2 0h1v1H2zm2 0h1v1H4zm2 0h1v1H6zM1 3h1v1H1zm2 0h1v1H3zm2 0h1v1H5zm2 0h1v1H7zM0 4h1v1H0zm2 0h1v1H2zm2 0h1v1H4zm2 0h1v1H6zM1 5h1v1H1zm2 0h1v1H3zm2 0h1v1H5zm2 0h1v1H7zM0 6h1v1H0zm2 0h1v1H2zm2 0h1v1H4zm2 0h1v1H6zM1 7h1v1H1zm2 0h1v1H3zm2 0h1v1H5zm2 0h1v1H7z'/></svg>") !important;
+  background-size: cover !important;
+}
+
+/* Chess.com-grade move highlights & dots */
+.cg-wrap square.last-move {
+  background-color: rgba(246, 246, 105, 0.5) !important;
+}
+
+.cg-wrap square.selected {
+  background-color: rgba(246, 246, 105, 0.68) !important;
+}
+
+.cg-wrap square.move-dest {
+  background: radial-gradient(
+    circle,
+    rgba(0, 0, 0, 0.22) 0%,
+    rgba(0, 0, 0, 0.22) 22%,
+    transparent 24%
+  ) !important;
+}
+
+.cg-wrap square.move-dest:hover {
+  background: radial-gradient(
+      circle,
+      rgba(0, 0, 0, 0.34) 0%,
+      rgba(0, 0, 0, 0.34) 25%,
+      transparent 27%
+    ),
+    rgba(255, 255, 255, 0.14) !important;
+}
+
+.cg-wrap square.move-dest.oc {
+  background: radial-gradient(
+    circle,
+    transparent 0%,
+    transparent 64%,
+    rgba(0, 0, 0, 0.25) 66%,
+    rgba(0, 0, 0, 0.25) 84%,
+    transparent 86%
+  ) !important;
+}
+
+.cg-wrap square.check {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(215, 55, 55, 0.94) 0%,
+    rgba(195, 38, 38, 0.72) 40%,
+    rgba(180, 24, 24, 0) 85%
+  ) !important;
+}
+
+/* Crisp internal board coordinates */
+.cg-wrap coords {
+  font-family: var(--font-mono), monospace;
+  font-weight: 700 !important;
+  font-size: 11.5px !important;
+  text-shadow: none !important;
+  opacity: 0.9;
+}
+
+.cg-wrap coords.ranks {
+  left: 4px !important;
+  top: 2px !important;
+  right: auto !important;
+  width: 14px !important;
+}
+
+.cg-wrap coords.ranks coord {
+  text-align: left !important;
+  justify-content: flex-start !important;
+  align-items: flex-start !important;
+}
+
+.cg-wrap coords.files {
+  bottom: 2px !important;
+  right: 4px !important;
+  left: 0 !important;
+  text-align: right !important;
+  text-transform: lowercase !important;
+}
+
+.cg-wrap coords.files coord {
+  text-align: right !important;
+  padding-right: 4px;
+}
+
+.board-theme-emerald .cg-wrap coords.ranks coord:nth-child(odd),
+.board-theme-emerald .cg-wrap coords.files coord:nth-child(even) {
+  color: #5c7c3e !important;
+}
+.board-theme-emerald .cg-wrap coords.ranks coord:nth-child(even),
+.board-theme-emerald .cg-wrap coords.files coord:nth-child(odd) {
+  color: #ebecd0 !important;
+}
+
+.board-theme-brown .cg-wrap coords.ranks coord:nth-child(odd),
+.board-theme-brown .cg-wrap coords.files coord:nth-child(even) {
+  color: #936846 !important;
+}
+.board-theme-brown .cg-wrap coords.ranks coord:nth-child(even),
+.board-theme-brown .cg-wrap coords.files coord:nth-child(odd) {
+  color: #f0d9b5 !important;
+}
+
+.board-theme-slate .cg-wrap coords.ranks coord:nth-child(odd),
+.board-theme-slate .cg-wrap coords.files coord:nth-child(even) {
+  color: #6b6255 !important;
+}
+.board-theme-slate .cg-wrap coords.ranks coord:nth-child(even),
+.board-theme-slate .cg-wrap coords.files coord:nth-child(odd) {
+  color: #e8e2d5 !important;
+}
+
+.board-theme-blue .cg-wrap coords.ranks coord:nth-child(odd),
+.board-theme-blue .cg-wrap coords.files coord:nth-child(even) {
+  color: #42617e !important;
+}
+.board-theme-blue .cg-wrap coords.ranks coord:nth-child(even),
+.board-theme-blue .cg-wrap coords.files coord:nth-child(odd) {
+  color: #eae8dc !important;
+}
+
+.cg-wrap svg.cg-shapes {
+  opacity: 0.88;
+}

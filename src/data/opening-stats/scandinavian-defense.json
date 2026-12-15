@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2",
+  "tabiyaLabel": {
+    "hu": "1.e4 d5 után — Világos 2. lépései",
+    "en": "After 1.e4 d5 — White's 2nd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-14T22:10:19.210Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "exd5",
+        "uci": "e4d5",
+        "pct": 58,
+        "whiteWinPct": 48,
+        "drawPct": 4,
+        "blackWinPct": 48,
+        "games": 4150000,
+        "note": {
+          "hu": "Főváltozat: 2...Qxd5 3.Nc3 Qa5 / Qd6 / Qd8",
+          "en": "Mainline: 2...Qxd5 3.Nc3 Qa5 / Qd6 / Qd8"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 15,
+        "whiteWinPct": 44,
+        "drawPct": 4,
+        "blackWinPct": 52,
+        "games": 1070000,
+        "note": {
+          "hu": "Amatőr védelem — 2...d4! + 3...e5! hatalmas tér",
+          "en": "Amateur defense — 2...d4! + 3...e5! huge space"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e4e5",
+        "pct": 12,
+        "whiteWinPct": 44,
+        "drawPct": 4,
+        "blackWinPct": 52,
+        "games": 860000,
+        "note": {
+          "hu": "Javított Francia — 2...Bf5! és ...c5!",
+          "en": "Upgraded French — 2...Bf5! & ...c5!"
+        }
+      },
+      {
+        "san": "d4",
+        "uci": "d2d4",
+        "pct": 7,
+        "whiteWinPct": 43,
+        "drawPct": 3,
+        "blackWinPct": 54,
+        "games": 500000,
+        "note": {
+          "hu": "Blackmar–Diemer csel — 2...dxe4! 4...Bf5!",
+          "en": "Blackmar–Diemer — 2...dxe4! 4...Bf5!"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 4,
+        "whiteWinPct": 44,
+        "drawPct": 4,
+        "blackWinPct": 52,
+        "games": 286000,
+        "note": {
+          "hu": "Tennison-csel — 2...dxe4! 3.Ng5 Nf6!",
+          "en": "Tennison Gambit — 2...dxe4! 3.Ng5 Nf6!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "exd5",
+        "uci": "e4d5",
+        "pct": 76,
+        "whiteWinPct": 49,
+        "drawPct": 4,
+        "blackWinPct": 47,
+        "games": 9850000,
+        "note": {
+          "hu": "Fővonal: 2...Qxd5 (Qa5/Qd6/Qd8) vagy 2...Nf6!",
+          "en": "Mainline: 2...Qxd5 (Qa5/Qd6/Qd8) or 2...Nf6!"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 8,
+        "whiteWinPct": 46,
+        "drawPct": 4,
+        "blackWinPct": 50,
+        "games": 1035000,
+        "note": {
+          "hu": "2...d4! tempóval elűzi a huszárt",
+          "en": "2...d4! kicks the knight with tempo"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e4e5",
+        "pct": 7,
+        "whiteWinPct": 45,
+        "drawPct": 4,
+        "blackWinPct": 51,
+        "games": 908000,
+        "note": {
+          "hu": "2...Bf5! (vagy 2...c5!) azonnali egyenlőség",
+          "en": "2...Bf5! (or 2...c5!) instant equality+"
+        }
+      },
+      {
+        "san": "d4",
+        "uci": "d2d4",
+        "pct": 4,
+        "whiteWinPct": 45,
+        "drawPct": 4,
+        "blackWinPct": 51,
+        "games": 518000,
+        "note": {
+          "hu": "Blackmar–Diemer — 2...dxe4! tiszta pluszgyalog",
+          "en": "Blackmar–Diemer — 2...dxe4! clean extra pawn"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d2d3",
+        "pct": 2,
+        "whiteWinPct": 46,
+        "drawPct": 5,
+        "blackWinPct": 49,
+        "games": 260000,
+        "note": {
+          "hu": "2...dxe4 3.dxe4 Qxd1+ 4.Kxd1 szuper végjáték",
+          "en": "2...dxe4 3.dxe4 Qxd1+ 4.Kxd1 comfortable ending"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "exd5",
+        "uci": "e4d5",
+        "pct": 86,
+        "whiteWinPct": 50,
+        "drawPct": 5,
+        "blackWinPct": 45,
+        "games": 14600000,
+        "note": {
+          "hu": "Qa5 (...c6!), Qd6 (...a6!), Portugál & Izlandi",
+          "en": "Qa5 (...c6!), Qd6 (...a6!), Portuguese & Icelandic"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 5,
+        "whiteWinPct": 47,
+        "drawPct": 5,
+        "blackWinPct": 48,
+        "games": 850000,
+        "note": {
+          "hu": "2...d4! 3.Nce2 e5!",
+          "en": "2...d4! 3.Nce2 e5!"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e4e5",
+        "pct": 4,
+        "whiteWinPct": 46,
+        "drawPct": 5,
+        "blackWinPct": 49,
+        "games": 680000,
+        "note": {
+          "hu": "2...Bf5! + ...e6 + ...c5!",
+          "en": "2...Bf5! + ...e6 + ...c5!"
+        }
+      },
+      {
+        "san": "d4",
+        "uci": "d2d4",
+        "pct": 2,
+        "whiteWinPct": 46,
+        "drawPct": 5,
+        "blackWinPct": 49,
+        "games": 340000,
+        "note": {
+          "hu": "Blackmar–Diemer — 2...dxe4 3.Nc3 Nf6 4.f3 exf3!",
+          "en": "Blackmar–Diemer — 2...dxe4 3.Nc3 Nf6 4.f3 exf3!"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 2,
+        "whiteWinPct": 47,
+        "drawPct": 5,
+        "blackWinPct": 48,
+        "games": 340000,
+        "note": {
+          "hu": "2...dxe4 3.Ng5 Nf6!",
+          "en": "2...dxe4 3.Ng5 Nf6!"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "exd5",
+        "uci": "e4d5",
+        "pct": 90,
+        "whiteWinPct": 50,
+        "drawPct": 7,
+        "blackWinPct": 43,
+        "games": 9450000,
+        "note": {
+          "hu": "Tiviakov 7...Be6!, Bartholomew 3...Qd6 5...a6!",
+          "en": "Tiviakov 7...Be6!, Bartholomew 3...Qd6 5...a6!"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 4,
+        "whiteWinPct": 48,
+        "drawPct": 7,
+        "blackWinPct": 45,
+        "games": 420000,
+        "note": {
+          "hu": "2...d4! 3.Nce2 e5!",
+          "en": "2...d4! 3.Nce2 e5!"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e4e5",
+        "pct": 3,
+        "whiteWinPct": 47,
+        "drawPct": 7,
+        "blackWinPct": 46,
+        "games": 315000,
+        "note": {
+          "hu": "2...c5! vagy 2...Bf5!",
+          "en": "2...c5! or 2...Bf5!"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 1,
+        "whiteWinPct": 47,
+        "drawPct": 7,
+        "blackWinPct": 46,
+        "games": 105000,
+        "note": {
+          "hu": "2...dxe4 3.Ng5 Nf6!",
+          "en": "2...dxe4 3.Ng5 Nf6!"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d2d3",
+        "pct": 1,
+        "whiteWinPct": 47,
+        "drawPct": 8,
+        "blackWinPct": 45,
+        "games": 105000,
+        "note": {
+          "hu": "2...dxe4 3.dxe4 Qxd1+ 4.Kxd1 Nf6",
+          "en": "2...dxe4 3.dxe4 Qxd1+ 4.Kxd1 Nf6"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "exd5",
+        "uci": "e4d5",
+        "pct": 94,
+        "whiteWinPct": 38,
+        "drawPct": 38,
+        "blackWinPct": 24,
+        "games": 78500,
+        "note": {
+          "hu": "3...Qa5, 3...Qd6, 3...Qd8, 2...Nf6",
+          "en": "3...Qa5, 3...Qd6, 3...Qd8, 2...Nf6"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 2,
+        "whiteWinPct": 34,
+        "drawPct": 39,
+        "blackWinPct": 27,
+        "games": 1670,
+        "note": {
+          "hu": "2...d4! / 2...dxe4",
+          "en": "2...d4! / 2...dxe4"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e4e5",
+        "pct": 2,
+        "whiteWinPct": 32,
+        "drawPct": 38,
+        "blackWinPct": 30,
+        "games": 1670,
+        "note": {
+          "hu": "2...c5! / 2...Bf5!",
+          "en": "2...c5! / 2...Bf5!"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 1,
+        "whiteWinPct": 33,
+        "drawPct": 38,
+        "blackWinPct": 29,
+        "games": 835,
+        "note": {
+          "hu": "2...dxe4 3.Ng5 Nf6",
+          "en": "2...dxe4 3.Ng5 Nf6"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d2d3",
+        "pct": 1,
+        "whiteWinPct": 32,
+        "drawPct": 41,
+        "blackWinPct": 27,
+        "games": 835,
+        "note": {
+          "hu": "2...dxe4 3.dxe4 Qxd1+",
+          "en": "2...dxe4 3.dxe4 Qxd1+"
+        }
+      }
+    ]
+  }
+}

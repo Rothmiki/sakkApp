@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 1 2",
+  "tabiyaLabel": {
+    "hu": "1.e4 Nf6 után (Aljechin-védelem) — Világos 2. lépései",
+    "en": "After 1.e4 Nf6 (Alekhine's Defense) — White's 2nd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:34:52.717Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "e5",
+        "uci": "e4e5",
+        "pct": 45,
+        "whiteWinPct": 48,
+        "drawPct": 4,
+        "blackWinPct": 48,
+        "games": 960000,
+        "note": {
+          "hu": "Főváltozat — 2...Nd5!",
+          "en": "Mainline — 2...Nd5!"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 25,
+        "whiteWinPct": 46,
+        "drawPct": 4,
+        "blackWinPct": 50,
+        "games": 530000,
+        "note": {
+          "hu": "2...d5! azonnali centrumütés",
+          "en": "2...d5! instant central strike"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d2d3",
+        "pct": 12,
+        "whiteWinPct": 45,
+        "drawPct": 4,
+        "blackWinPct": 51,
+        "games": 255000,
+        "note": {
+          "hu": "Passzív — 2...e5! & ...d5!",
+          "en": "Passive — 2...e5! & ...d5!"
+        }
+      },
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 8,
+        "whiteWinPct": 39,
+        "drawPct": 3,
+        "blackWinPct": 58,
+        "games": 170000,
+        "note": {
+          "hu": "2...Nxe4! ingyen gyalog!",
+          "en": "2...Nxe4! free pawn!"
+        }
+      },
+      {
+        "san": "f3",
+        "uci": "f2f3",
+        "pct": 4,
+        "whiteWinPct": 44,
+        "drawPct": 4,
+        "blackWinPct": 52,
+        "games": 85000,
+        "note": {
+          "hu": "2...e5! gyengült királyszárny ellen",
+          "en": "2...e5! vs weakened kingside"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "e5",
+        "uci": "e4e5",
+        "pct": 61,
+        "whiteWinPct": 49,
+        "drawPct": 4,
+        "blackWinPct": 47,
+        "games": 2150000,
+        "note": {
+          "hu": "Modern / Csere / Négy Gyalog",
+          "en": "Modern / Exchange / Four Pawns"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 23,
+        "whiteWinPct": 47,
+        "drawPct": 5,
+        "blackWinPct": 48,
+        "games": 810000,
+        "note": {
+          "hu": "2...d5! (3.e5 Nfd7! / 3.exd5 Nxd5)",
+          "en": "2...d5! (3.e5 Nfd7! / 3.exd5 Nxd5)"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d2d3",
+        "pct": 7,
+        "whiteWinPct": 46,
+        "drawPct": 5,
+        "blackWinPct": 49,
+        "games": 245000,
+        "note": {
+          "hu": "2...e5! & ...d5!",
+          "en": "2...e5! & ...d5!"
+        }
+      },
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 3,
+        "whiteWinPct": 40,
+        "drawPct": 4,
+        "blackWinPct": 56,
+        "games": 105000,
+        "note": {
+          "hu": "2...Nxe4! tiszta gyalogelőny",
+          "en": "2...Nxe4! clean extra pawn"
+        }
+      },
+      {
+        "san": "Bd3",
+        "uci": "f1d3",
+        "pct": 2,
+        "whiteWinPct": 45,
+        "drawPct": 5,
+        "blackWinPct": 50,
+        "games": 70000,
+        "note": {
+          "hu": "2...e5! blokkolt d-gyalog ellen",
+          "en": "2...e5! vs blocked d-pawn"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "e5",
+        "uci": "e4e5",
+        "pct": 74,
+        "whiteWinPct": 49,
+        "drawPct": 5,
+        "blackWinPct": 46,
+        "games": 3100000,
+        "note": {
+          "hu": "4.Nf3 Modern / 5.exd6 Csere / 5.f4 Négy Gyalog",
+          "en": "4.Nf3 Modern / 5.exd6 Exchange / 5.f4 Four Pawns"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 18,
+        "whiteWinPct": 47,
+        "drawPct": 6,
+        "blackWinPct": 47,
+        "games": 755000,
+        "note": {
+          "hu": "2...d5! Skandináv-Aljechin",
+          "en": "2...d5! Scandinavian-Alekhine"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d2d3",
+        "pct": 4,
+        "whiteWinPct": 46,
+        "drawPct": 6,
+        "blackWinPct": 48,
+        "games": 168000,
+        "note": {
+          "hu": "2...e5! könnyű középjáték",
+          "en": "2...e5! easy middlegame"
+        }
+      },
+      {
+        "san": "Bd3",
+        "uci": "f1d3",
+        "pct": 1,
+        "whiteWinPct": 45,
+        "drawPct": 6,
+        "blackWinPct": 49,
+        "games": 42000,
+        "note": {
+          "hu": "2...e5!",
+          "en": "2...e5!"
+        }
+      },
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 1,
+        "whiteWinPct": 41,
+        "drawPct": 4,
+        "blackWinPct": 55,
+        "games": 38000,
+        "note": {
+          "hu": "2...Nxe4!",
+          "en": "2...Nxe4!"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "e5",
+        "uci": "e4e5",
+        "pct": 81,
+        "whiteWinPct": 50,
+        "drawPct": 7,
+        "blackWinPct": 43,
+        "games": 2450000,
+        "note": {
+          "hu": "Modern 4.Nf3 / Csere 5.exd6 / Négy Gyalog",
+          "en": "Modern 4.Nf3 / Exchange 5.exd6 / Four Pawns"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 14,
+        "whiteWinPct": 48,
+        "drawPct": 7,
+        "blackWinPct": 45,
+        "games": 420000,
+        "note": {
+          "hu": "2...d5! 3.e5 Nfd7!",
+          "en": "2...d5! 3.e5 Nfd7!"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d2d3",
+        "pct": 2,
+        "whiteWinPct": 47,
+        "drawPct": 8,
+        "blackWinPct": 45,
+        "games": 60000,
+        "note": {
+          "hu": "2...e5! & ...d5!",
+          "en": "2...e5! & ...d5!"
+        }
+      },
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 1,
+        "whiteWinPct": 42,
+        "drawPct": 5,
+        "blackWinPct": 53,
+        "games": 30000,
+        "note": {
+          "hu": "2...Nxe4!",
+          "en": "2...Nxe4!"
+        }
+      },
+      {
+        "san": "f3",
+        "uci": "f2f3",
+        "pct": 1,
+        "whiteWinPct": 46,
+        "drawPct": 7,
+        "blackWinPct": 47,
+        "games": 28000,
+        "note": {
+          "hu": "2...e5!",
+          "en": "2...e5!"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "e5",
+        "uci": "e4e5",
+        "pct": 86,
+        "whiteWinPct": 38,
+        "drawPct": 36,
+        "blackWinPct": 26,
+        "games": 54000,
+        "note": {
+          "hu": "Modern 4.Nf3 / Csere / Négy Gyalog",
+          "en": "Modern 4.Nf3 / Exchange / Four Pawns"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 11,
+        "whiteWinPct": 35,
+        "drawPct": 39,
+        "blackWinPct": 26,
+        "games": 6900,
+        "note": {
+          "hu": "2...d5! (3.e5 Nfd7! / 3.exd5)",
+          "en": "2...d5! (3.e5 Nfd7! / 3.exd5)"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d2d3",
+        "pct": 1,
+        "whiteWinPct": 32,
+        "drawPct": 42,
+        "blackWinPct": 26,
+        "games": 650,
+        "note": {
+          "hu": "2...e5!",
+          "en": "2...e5!"
+        }
+      },
+      {
+        "san": "Bd3",
+        "uci": "f1d3",
+        "pct": 1,
+        "whiteWinPct": 33,
+        "drawPct": 41,
+        "blackWinPct": 26,
+        "games": 420,
+        "note": {
+          "hu": "2...e5!",
+          "en": "2...e5!"
+        }
+      },
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 1,
+        "whiteWinPct": 31,
+        "drawPct": 34,
+        "blackWinPct": 35,
+        "games": 380,
+        "note": {
+          "hu": "2...Nxe4!",
+          "en": "2...Nxe4!"
+        }
+      }
+    ]
+  }
+}

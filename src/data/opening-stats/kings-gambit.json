@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkbnr/pppp1ppp/8/4p3/4PP2/8/PPPP2PP/RNBQKBNR b KQkq - 0 2",
+  "tabiyaLabel": {
+    "hu": "1.e4 e5 2.f4 után — Sötét 2. lépései",
+    "en": "After 1.e4 e5 2.f4 — Black's 2nd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:25:30.738Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "exf4",
+        "uci": "e5f4",
+        "pct": 48,
+        "whiteWinPct": 54,
+        "drawPct": 3,
+        "blackWinPct": 43,
+        "games": 1450000,
+        "note": {
+          "hu": "Elfogadott — mindig 3.Nf3!",
+          "en": "Accepted — always play 3.Nf3!"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 18,
+        "whiteWinPct": 56,
+        "drawPct": 4,
+        "blackWinPct": 40,
+        "games": 540000,
+        "note": {
+          "hu": "Amatőr elutasítás — 3.Nf3 + Bc4",
+          "en": "Amateur decline — 3.Nf3 + Bc4"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 12,
+        "whiteWinPct": 57,
+        "drawPct": 4,
+        "blackWinPct": 39,
+        "games": 360000,
+        "note": {
+          "hu": "Passzív — 3.Nf3 + Bc4 + d4",
+          "en": "Passive — 3.Nf3 + Bc4 + d4"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 9,
+        "whiteWinPct": 52,
+        "drawPct": 4,
+        "blackWinPct": 44,
+        "games": 270000,
+        "note": {
+          "hu": "Klasszikus elutasítás — 3.Nf3 d6 4.c3!",
+          "en": "Classical Declined — 3.Nf3 d6 4.c3!"
+        }
+      },
+      {
+        "san": "Qh4+",
+        "uci": "d8h4",
+        "pct": 5,
+        "whiteWinPct": 59,
+        "drawPct": 3,
+        "blackWinPct": 38,
+        "games": 150000,
+        "note": {
+          "hu": "Korai vezérsakk — 3.g3! tempónyerés",
+          "en": "Early queen check — crush with 3.g3!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "exf4",
+        "uci": "e5f4",
+        "pct": 58,
+        "whiteWinPct": 53,
+        "drawPct": 4,
+        "blackWinPct": 43,
+        "games": 2650000,
+        "note": {
+          "hu": "Elfogadott — 3.Nf3 (Kieseritzky / Muzio / Fischer)",
+          "en": "Accepted — 3.Nf3 (Kieseritzky / Muzio / Fischer)"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 15,
+        "whiteWinPct": 52,
+        "drawPct": 4,
+        "blackWinPct": 44,
+        "games": 685000,
+        "note": {
+          "hu": "Elutasított — 3.Nf3 d6 4.c3 & d4!",
+          "en": "Declined — 3.Nf3 d6 4.c3 & d4!"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 10,
+        "whiteWinPct": 53,
+        "drawPct": 4,
+        "blackWinPct": 43,
+        "games": 455000,
+        "note": {
+          "hu": "Falkbeer — 3.exd5! e4 4.d3!",
+          "en": "Falkbeer — 3.exd5! e4 4.d3!"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 8,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 365000,
+        "note": {
+          "hu": "3.Nf3",
+          "en": "3.Nf3"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 5,
+        "whiteWinPct": 56,
+        "drawPct": 4,
+        "blackWinPct": 40,
+        "games": 230000,
+        "note": {
+          "hu": "Passzív 2...d6 — 3.Nf3",
+          "en": "Passive 2...d6 — 3.Nf3"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "exf4",
+        "uci": "e5f4",
+        "pct": 64,
+        "whiteWinPct": 51,
+        "drawPct": 4,
+        "blackWinPct": 45,
+        "games": 3100000,
+        "note": {
+          "hu": "Elfogadott (3...g5, 3...d6 Fischer, 3...d5 Modern)",
+          "en": "Accepted (3...g5, 3...d6 Fischer, 3...d5 Modern)"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 16,
+        "whiteWinPct": 51,
+        "drawPct": 5,
+        "blackWinPct": 44,
+        "games": 775000,
+        "note": {
+          "hu": "Elutasított — 3.Nf3 d6 4.c3!",
+          "en": "Declined — 3.Nf3 d6 4.c3!"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 13,
+        "whiteWinPct": 52,
+        "drawPct": 5,
+        "blackWinPct": 43,
+        "games": 630000,
+        "note": {
+          "hu": "Falkbeer — 3.exd5! e4 4.d3!",
+          "en": "Falkbeer — 3.exd5! e4 4.d3!"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 3,
+        "whiteWinPct": 54,
+        "drawPct": 5,
+        "blackWinPct": 41,
+        "games": 145000,
+        "note": {
+          "hu": "3.Nf3",
+          "en": "3.Nf3"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 2,
+        "whiteWinPct": 54,
+        "drawPct": 5,
+        "blackWinPct": 41,
+        "games": 96000,
+        "note": {
+          "hu": "2...d6",
+          "en": "2...d6"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "exf4",
+        "uci": "e5f4",
+        "pct": 68,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 1850000,
+        "note": {
+          "hu": "3.Nf3 d5 Modern / 3...d6 Fischer / 3...g5 Kieseritzky",
+          "en": "3.Nf3 d5 Modern / 3...d6 Fischer / 3...g5 Kieseritzky"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 15,
+        "whiteWinPct": 50,
+        "drawPct": 7,
+        "blackWinPct": 43,
+        "games": 410000,
+        "note": {
+          "hu": "Elutasított — 3.Nf3 d6 4.c3!",
+          "en": "Declined — 3.Nf3 d6 4.c3!"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 13,
+        "whiteWinPct": 50,
+        "drawPct": 7,
+        "blackWinPct": 43,
+        "games": 355000,
+        "note": {
+          "hu": "Falkbeer — 3.exd5! e4 4.d3!",
+          "en": "Falkbeer — 3.exd5! e4 4.d3!"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 2,
+        "whiteWinPct": 52,
+        "drawPct": 7,
+        "blackWinPct": 41,
+        "games": 55000,
+        "note": {
+          "hu": "3.Nf3",
+          "en": "3.Nf3"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 1,
+        "whiteWinPct": 52,
+        "drawPct": 7,
+        "blackWinPct": 41,
+        "games": 28000,
+        "note": {
+          "hu": "3.fxe5 Nxe4 4.Nf3",
+          "en": "3.fxe5 Nxe4 4.Nf3"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "exf4",
+        "uci": "e5f4",
+        "pct": 70,
+        "whiteWinPct": 38,
+        "drawPct": 28,
+        "blackWinPct": 34,
+        "games": 26500,
+        "note": {
+          "hu": "Elfogadott (Modern 3...d5, Fischer 3...d6, Kieseritzky)",
+          "en": "Accepted (Modern 3...d5, Fischer 3...d6, Kieseritzky)"
+        }
+      },
+      {
+        "san": "Bc5",
+        "uci": "f8c5",
+        "pct": 16,
+        "whiteWinPct": 39,
+        "drawPct": 31,
+        "blackWinPct": 30,
+        "games": 6050,
+        "note": {
+          "hu": "Klasszikus elutasítás",
+          "en": "Classical Declined"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 12,
+        "whiteWinPct": 40,
+        "drawPct": 30,
+        "blackWinPct": 30,
+        "games": 4540,
+        "note": {
+          "hu": "Falkbeer-ellencsel",
+          "en": "Falkbeer Countergambit"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 1,
+        "whiteWinPct": 42,
+        "drawPct": 30,
+        "blackWinPct": 28,
+        "games": 380,
+        "note": {
+          "hu": "3.fxe5 Nxe4",
+          "en": "3.fxe5 Nxe4"
+        }
+      },
+      {
+        "san": "d6",
+        "uci": "d7d6",
+        "pct": 1,
+        "whiteWinPct": 44,
+        "drawPct": 30,
+        "blackWinPct": 26,
+        "games": 360,
+        "note": {
+          "hu": "2...d6",
+          "en": "2...d6"
+        }
+      }
+    ]
+  }
+}

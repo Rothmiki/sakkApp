@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkbnr/ppppp1pp/8/5p2/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+  "tabiyaLabel": {
+    "hu": "1.d4 f5 után — Világos 2. lépései",
+    "en": "After 1.d4 f5 — White's 2nd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:22:58.634Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "Bf4",
+        "uci": "c1f4",
+        "pct": 25,
+        "whiteWinPct": 46,
+        "drawPct": 4,
+        "blackWinPct": 50,
+        "games": 980000,
+        "note": {
+          "hu": "London-rendszer (2...Nf6, ...g6, ...Bg7, ...e5!)",
+          "en": "London System (2...Nf6, ...g6, ...Bg7, ...e5!)"
+        }
+      },
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 22,
+        "whiteWinPct": 48,
+        "drawPct": 4,
+        "blackWinPct": 48,
+        "games": 860000,
+        "note": {
+          "hu": "Fővonal (2...Nf6 — Leningrádi / Kőfal)",
+          "en": "Mainline (2...Nf6 — Leningrad / Stonewall)"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 20,
+        "whiteWinPct": 47,
+        "drawPct": 4,
+        "blackWinPct": 49,
+        "games": 785000,
+        "note": {
+          "hu": "Fejlődés (2...Nf6 és ...g6 / ...e6)",
+          "en": "Development (2...Nf6 & ...g6 / ...e6)"
+        }
+      },
+      {
+        "san": "e4",
+        "uci": "e2e4",
+        "pct": 14,
+        "whiteWinPct": 47,
+        "drawPct": 3,
+        "blackWinPct": 50,
+        "games": 550000,
+        "note": {
+          "hu": "Staunton-csel! (2...fxe4! 3.Nc3 Nf6 4.Bg5 Nc6!)",
+          "en": "Staunton Gambit! (2...fxe4! 3.Nc3 Nf6 4.Bg5 Nc6!)"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 10,
+        "whiteWinPct": 46,
+        "drawPct": 4,
+        "blackWinPct": 50,
+        "games": 390000,
+        "note": {
+          "hu": "2.Nc3 — állítsd meg e4-et 2...Nf6!-tal!",
+          "en": "2.Nc3 — stop e4 with 2...Nf6!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 32,
+        "whiteWinPct": 49,
+        "drawPct": 5,
+        "blackWinPct": 46,
+        "games": 2450000,
+        "note": {
+          "hu": "Fővonal (Leningrádi / Kőfal / Klasszikus)",
+          "en": "Mainline (Leningrad / Stonewall / Classical)"
+        }
+      },
+      {
+        "san": "g3",
+        "uci": "g2g3",
+        "pct": 21,
+        "whiteWinPct": 49,
+        "drawPct": 5,
+        "blackWinPct": 46,
+        "games": 1610000,
+        "note": {
+          "hu": "Fianchetto főválasz (2...Nf6 3.Bg2 g6!)",
+          "en": "Fianchetto main reply (2...Nf6 3.Bg2 g6!)"
+        }
+      },
+      {
+        "san": "Bf4",
+        "uci": "c1f4",
+        "pct": 16,
+        "whiteWinPct": 47,
+        "drawPct": 5,
+        "blackWinPct": 48,
+        "games": 1225000,
+        "note": {
+          "hu": "London-rendszer — Leningrádi ...e5!",
+          "en": "London System — Leningrad ...e5!"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 15,
+        "whiteWinPct": 48,
+        "drawPct": 5,
+        "blackWinPct": 47,
+        "games": 1150000,
+        "note": {
+          "hu": "Fővonal átmenet (2...Nf6)",
+          "en": "Mainline transpose (2...Nf6)"
+        }
+      },
+      {
+        "san": "e4",
+        "uci": "e2e4",
+        "pct": 9,
+        "whiteWinPct": 46,
+        "drawPct": 4,
+        "blackWinPct": 50,
+        "games": 690000,
+        "note": {
+          "hu": "Staunton-csel (2...fxe4 3.Nc3 Nf6 4.Bg5 Nc6!)",
+          "en": "Staunton Gambit (2...fxe4 3.Nc3 Nf6 4.Bg5 Nc6!)"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 36,
+        "whiteWinPct": 50,
+        "drawPct": 5,
+        "blackWinPct": 45,
+        "games": 3850000,
+        "note": {
+          "hu": "Leningrádi / Kőfal / Klasszikus fővonal",
+          "en": "Leningrad / Stonewall / Classical mainline"
+        }
+      },
+      {
+        "san": "g3",
+        "uci": "g2g3",
+        "pct": 26,
+        "whiteWinPct": 50,
+        "drawPct": 6,
+        "blackWinPct": 44,
+        "games": 2780000,
+        "note": {
+          "hu": "Fianchetto fővonal (7...Qe8 / 7...c6!)",
+          "en": "Fianchetto mainline (7...Qe8 / 7...c6!)"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 14,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 1495000,
+        "note": {
+          "hu": "Rugalmas 2.Nf3 (2...Nf6)",
+          "en": "Flexible 2.Nf3 (2...Nf6)"
+        }
+      },
+      {
+        "san": "Bg5",
+        "uci": "c1g5",
+        "pct": 9,
+        "whiteWinPct": 48,
+        "drawPct": 5,
+        "blackWinPct": 47,
+        "games": 960000,
+        "note": {
+          "hu": "Hopton 2.Bg5 (2...h6 3.Bh4 g5 4.e3 Nf6!)",
+          "en": "Hopton 2.Bg5 (2...h6 3.Bh4 g5 4.e3 Nf6!)"
+        }
+      },
+      {
+        "san": "e4",
+        "uci": "e2e4",
+        "pct": 6,
+        "whiteWinPct": 46,
+        "drawPct": 4,
+        "blackWinPct": 50,
+        "games": 640000,
+        "note": {
+          "hu": "Staunton-csel (4...Nc6!)",
+          "en": "Staunton Gambit (4...Nc6!)"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 37,
+        "whiteWinPct": 51,
+        "drawPct": 7,
+        "blackWinPct": 42,
+        "games": 2950000,
+        "note": {
+          "hu": "Fővonal: Leningrádi 7...c6 / 7...Nc6, Kőfal",
+          "en": "Mainline: Leningrad 7...c6 / 7...Nc6, Stonewall"
+        }
+      },
+      {
+        "san": "g3",
+        "uci": "g2g3",
+        "pct": 31,
+        "whiteWinPct": 51,
+        "drawPct": 7,
+        "blackWinPct": 42,
+        "games": 2470000,
+        "note": {
+          "hu": "Fianchetto (Malaniuk 7...c6! / 7...Nc6!)",
+          "en": "Fianchetto (Malaniuk 7...c6! / 7...Nc6!)"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 13,
+        "whiteWinPct": 50,
+        "drawPct": 7,
+        "blackWinPct": 43,
+        "games": 1035000,
+        "note": {
+          "hu": "Átmenet fővonalba",
+          "en": "Transpose to mainline"
+        }
+      },
+      {
+        "san": "Bg5",
+        "uci": "c1g5",
+        "pct": 8,
+        "whiteWinPct": 49,
+        "drawPct": 7,
+        "blackWinPct": 44,
+        "games": 640000,
+        "note": {
+          "hu": "Hopton 2.Bg5 (2...h6 3.Bh4 g5 4.e3 Nf6!)",
+          "en": "Hopton 2.Bg5 (2...h6 3.Bh4 g5 4.e3 Nf6!)"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 4,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 320000,
+        "note": {
+          "hu": "Anti-Holland 2.Nc3 Nf6 3.Bg5",
+          "en": "Anti-Dutch 2.Nc3 Nf6 3.Bg5"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "g3",
+        "uci": "g2g3",
+        "pct": 43,
+        "whiteWinPct": 38,
+        "drawPct": 35,
+        "blackWinPct": 27,
+        "games": 52000,
+        "note": {
+          "hu": "Leningrádi & Kőfal fővonal",
+          "en": "Leningrad & Stonewall mainline"
+        }
+      },
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 33,
+        "whiteWinPct": 39,
+        "drawPct": 34,
+        "blackWinPct": 27,
+        "games": 39900,
+        "note": {
+          "hu": "Fővonal átmenet",
+          "en": "Mainline transposition"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 14,
+        "whiteWinPct": 37,
+        "drawPct": 36,
+        "blackWinPct": 27,
+        "games": 16900,
+        "note": {
+          "hu": "Rugalmas 2.Nf3",
+          "en": "Flexible 2.Nf3"
+        }
+      },
+      {
+        "san": "Bg5",
+        "uci": "c1g5",
+        "pct": 5,
+        "whiteWinPct": 37,
+        "drawPct": 34,
+        "blackWinPct": 29,
+        "games": 6050,
+        "note": {
+          "hu": "Hopton-támadás",
+          "en": "Hopton Attack"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 3,
+        "whiteWinPct": 38,
+        "drawPct": 33,
+        "blackWinPct": 29,
+        "games": 3600,
+        "note": {
+          "hu": "2.Nc3 Nf6 3.Bg5 rendszer",
+          "en": "2.Nc3 Nf6 3.Bg5 system"
+        }
+      }
+    ]
+  }
+}

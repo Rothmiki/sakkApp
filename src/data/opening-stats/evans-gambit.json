@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "r1bqk1nr/pppp1ppp/2n5/2b1p3/1PB1P3/5N2/P1PP1PPP/RNBQK2R b KQkq - 0 4",
+  "tabiyaLabel": {
+    "hu": "1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4 után — Sötét 4. lépései",
+    "en": "After 1.e4 e5 2.Nf3 Nc6 3.Bc4 Bc5 4.b4 — Black's 4th moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:25:30.767Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "Bxb4",
+        "uci": "c5b4",
+        "pct": 55,
+        "whiteWinPct": 57,
+        "drawPct": 3,
+        "blackWinPct": 40,
+        "games": 620000,
+        "note": {
+          "hu": "Elfogadott — 5.c3, 6.d4, 7.O-O, Qb3!",
+          "en": "Accepted — 5.c3, 6.d4, 7.O-O, Qb3!"
+        }
+      },
+      {
+        "san": "Bb6",
+        "uci": "c5b6",
+        "pct": 22,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 248000,
+        "note": {
+          "hu": "Elutasított — 5.a4! a6 6.Nc3 Nd5",
+          "en": "Declined — 5.a4! a6 6.Nc3 Nd5"
+        }
+      },
+      {
+        "san": "Nxb4",
+        "uci": "c6b4",
+        "pct": 13,
+        "whiteWinPct": 60,
+        "drawPct": 3,
+        "blackWinPct": 37,
+        "games": 146000,
+        "note": {
+          "hu": "Amatőr hiba — 5.c3 Nc6 6.d4!",
+          "en": "Amateur blunder — 5.c3 Nc6 6.d4!"
+        }
+      },
+      {
+        "san": "Be7",
+        "uci": "c5e7",
+        "pct": 5,
+        "whiteWinPct": 56,
+        "drawPct": 4,
+        "blackWinPct": 40,
+        "games": 56000,
+        "note": {
+          "hu": "Passzív — 5.b5! vagy 5.c3",
+          "en": "Passive — 5.b5! or 5.c3"
+        }
+      },
+      {
+        "san": "Bd6",
+        "uci": "c5d6",
+        "pct": 3,
+        "whiteWinPct": 61,
+        "drawPct": 3,
+        "blackWinPct": 36,
+        "games": 34000,
+        "note": {
+          "hu": "Blokkolja d7-et — 5.c3 és d4!",
+          "en": "Blocks d7 — crush with 5.c3 & d4!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "Bxb4",
+        "uci": "c5b4",
+        "pct": 66,
+        "whiteWinPct": 56,
+        "drawPct": 4,
+        "blackWinPct": 40,
+        "games": 1380000,
+        "note": {
+          "hu": "Elfogadott (5...Ba5 / Bc5 / Be7)",
+          "en": "Accepted (5...Ba5 / Bc5 / Be7)"
+        }
+      },
+      {
+        "san": "Bb6",
+        "uci": "c5b6",
+        "pct": 23,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 480000,
+        "note": {
+          "hu": "Elutasított — 5.a4! térfoglalás",
+          "en": "Declined — 5.a4! queenside clamp"
+        }
+      },
+      {
+        "san": "Nxb4",
+        "uci": "c6b4",
+        "pct": 6,
+        "whiteWinPct": 60,
+        "drawPct": 3,
+        "blackWinPct": 37,
+        "games": 125000,
+        "note": {
+          "hu": "5.c3 Nc6 6.d4!",
+          "en": "5.c3 Nc6 6.d4!"
+        }
+      },
+      {
+        "san": "Be7",
+        "uci": "c5e7",
+        "pct": 3,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 63000,
+        "note": {
+          "hu": "5.c3 / 5.b5",
+          "en": "5.c3 / 5.b5"
+        }
+      },
+      {
+        "san": "Bd6",
+        "uci": "c5d6",
+        "pct": 1,
+        "whiteWinPct": 60,
+        "drawPct": 3,
+        "blackWinPct": 37,
+        "games": 21000,
+        "note": {
+          "hu": "5.c3 & d4",
+          "en": "5.c3 & d4"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "Bxb4",
+        "uci": "c5b4",
+        "pct": 74,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 1920000,
+        "note": {
+          "hu": "Elfogadott (5...Ba5, Bc5, Be7 Lasker)",
+          "en": "Accepted (5...Ba5, Bc5, Be7 Lasker)"
+        }
+      },
+      {
+        "san": "Bb6",
+        "uci": "c5b6",
+        "pct": 21,
+        "whiteWinPct": 53,
+        "drawPct": 5,
+        "blackWinPct": 42,
+        "games": 545000,
+        "note": {
+          "hu": "Elutasított — 5.a4!",
+          "en": "Declined — 5.a4!"
+        }
+      },
+      {
+        "san": "Nxb4",
+        "uci": "c6b4",
+        "pct": 2,
+        "whiteWinPct": 59,
+        "drawPct": 4,
+        "blackWinPct": 37,
+        "games": 52000,
+        "note": {
+          "hu": "5.c3 Nc6 6.d4!",
+          "en": "5.c3 Nc6 6.d4!"
+        }
+      },
+      {
+        "san": "Be7",
+        "uci": "c5e7",
+        "pct": 1,
+        "whiteWinPct": 55,
+        "drawPct": 5,
+        "blackWinPct": 40,
+        "games": 26000,
+        "note": {
+          "hu": "5.c3",
+          "en": "5.c3"
+        }
+      },
+      {
+        "san": "Bd6",
+        "uci": "c5d6",
+        "pct": 1,
+        "whiteWinPct": 59,
+        "drawPct": 4,
+        "blackWinPct": 37,
+        "games": 24000,
+        "note": {
+          "hu": "5.c3 & d4",
+          "en": "5.c3 & d4"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "Bxb4",
+        "uci": "c5b4",
+        "pct": 78,
+        "whiteWinPct": 51,
+        "drawPct": 6,
+        "blackWinPct": 43,
+        "games": 1120000,
+        "note": {
+          "hu": "5...Ba5 6.d4 d6 7.Qb3 / 5...Be7 7.Be2!",
+          "en": "5...Ba5 6.d4 d6 7.Qb3 / 5...Be7 7.Be2!"
+        }
+      },
+      {
+        "san": "Bb6",
+        "uci": "c5b6",
+        "pct": 19,
+        "whiteWinPct": 51,
+        "drawPct": 7,
+        "blackWinPct": 42,
+        "games": 273000,
+        "note": {
+          "hu": "Elutasított — 5.a4!",
+          "en": "Declined — 5.a4!"
+        }
+      },
+      {
+        "san": "Nxb4",
+        "uci": "c6b4",
+        "pct": 1,
+        "whiteWinPct": 58,
+        "drawPct": 5,
+        "blackWinPct": 37,
+        "games": 14500,
+        "note": {
+          "hu": "5.c3 Nc6 6.d4!",
+          "en": "5.c3 Nc6 6.d4!"
+        }
+      },
+      {
+        "san": "Be7",
+        "uci": "c5e7",
+        "pct": 1,
+        "whiteWinPct": 54,
+        "drawPct": 6,
+        "blackWinPct": 40,
+        "games": 13800,
+        "note": {
+          "hu": "5.c3",
+          "en": "5.c3"
+        }
+      },
+      {
+        "san": "Bd6",
+        "uci": "c5d6",
+        "pct": 0,
+        "whiteWinPct": 58,
+        "drawPct": 5,
+        "blackWinPct": 37,
+        "games": 3100,
+        "note": {
+          "hu": "Ritka 4...Bd6",
+          "en": "Rare 4...Bd6"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "Bxb4",
+        "uci": "c5b4",
+        "pct": 80,
+        "whiteWinPct": 41,
+        "drawPct": 29,
+        "blackWinPct": 30,
+        "games": 11800,
+        "note": {
+          "hu": "5...Ba5 / 5...Be7 (Kaszparov 7.Be2!) / 5...Bc5",
+          "en": "5...Ba5 / 5...Be7 (Kasparov 7.Be2!) / 5...Bc5"
+        }
+      },
+      {
+        "san": "Bb6",
+        "uci": "c5b6",
+        "pct": 18,
+        "whiteWinPct": 39,
+        "drawPct": 33,
+        "blackWinPct": 28,
+        "games": 2650,
+        "note": {
+          "hu": "Elutasított — 5.a4!",
+          "en": "Declined — 5.a4!"
+        }
+      },
+      {
+        "san": "Nxb4",
+        "uci": "c6b4",
+        "pct": 1,
+        "whiteWinPct": 52,
+        "drawPct": 24,
+        "blackWinPct": 24,
+        "games": 150,
+        "note": {
+          "hu": "5.c3!",
+          "en": "5.c3!"
+        }
+      },
+      {
+        "san": "Be7",
+        "uci": "c5e7",
+        "pct": 1,
+        "whiteWinPct": 46,
+        "drawPct": 28,
+        "blackWinPct": 26,
+        "games": 130,
+        "note": {
+          "hu": "5.c3",
+          "en": "5.c3"
+        }
+      },
+      {
+        "san": "Bd6",
+        "uci": "c5d6",
+        "pct": 0,
+        "whiteWinPct": 54,
+        "drawPct": 24,
+        "blackWinPct": 22,
+        "games": 40,
+        "note": {
+          "hu": "4...Bd6",
+          "en": "4...Bd6"
+        }
+      }
+    ]
+  }
+}

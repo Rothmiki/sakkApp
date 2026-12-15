@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkb1r/pppppppp/5n2/6B1/3P4/8/PPP1PPPP/RN1QKBNR b KQkq - 2 2",
+  "tabiyaLabel": {
+    "hu": "1.d4 Nf6 2.Bg5 után — Sötét 2. lépései",
+    "en": "After 1.d4 Nf6 2.Bg5 — Black's 2nd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-14T22:10:19.200Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 28,
+        "whiteWinPct": 51,
+        "drawPct": 4,
+        "blackWinPct": 45,
+        "games": 520000,
+        "note": {
+          "hu": "Szolid válasz — büntesd 3.e4!-gyel!",
+          "en": "Solid reply — claim the center with 3.e4!"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 25,
+        "whiteWinPct": 52,
+        "drawPct": 4,
+        "blackWinPct": 44,
+        "games": 465000,
+        "note": {
+          "hu": "3.Bxf6! megkettőzi Sötét f-gyalogjait",
+          "en": "3.Bxf6! doubles Black's f-pawns permanently"
+        }
+      },
+      {
+        "san": "h6",
+        "uci": "h7h6",
+        "pct": 18,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 335000,
+        "note": {
+          "hu": "Amatőr reflex — 3.Bxf6! szétveri a királyszárnyat",
+          "en": "Amateur reflex — 3.Bxf6! shatters the kingside"
+        }
+      },
+      {
+        "san": "Ne4",
+        "uci": "f6e4",
+        "pct": 16,
+        "whiteWinPct": 50,
+        "drawPct": 4,
+        "blackWinPct": 46,
+        "games": 298000,
+        "note": {
+          "hu": "Főváltozat — 3.Bf4! vagy 3.h4! Raptor",
+          "en": "Mainline — 3.Bf4! or 3.h4! Raptor"
+        }
+      },
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 8,
+        "whiteWinPct": 56,
+        "drawPct": 3,
+        "blackWinPct": 41,
+        "games": 148000,
+        "note": {
+          "hu": "Robotpilóta Királyindiai — azonnal 3.Bxf6!",
+          "en": "Autopilot KID — immediate 3.Bxf6!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 30,
+        "whiteWinPct": 51,
+        "drawPct": 5,
+        "blackWinPct": 44,
+        "games": 1180000,
+        "note": {
+          "hu": "3.e4! nagy centrum vagy 3.Nd2",
+          "en": "3.e4! full center or 3.Nd2"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 26,
+        "whiteWinPct": 51,
+        "drawPct": 5,
+        "blackWinPct": 44,
+        "games": 1020000,
+        "note": {
+          "hu": "3.Bxf6 exf6 — 4:3 vezérszárnyi végjáték-előny",
+          "en": "3.Bxf6 exf6 — long-term structural edge"
+        }
+      },
+      {
+        "san": "Ne4",
+        "uci": "f6e4",
+        "pct": 23,
+        "whiteWinPct": 50,
+        "drawPct": 5,
+        "blackWinPct": 45,
+        "games": 905000,
+        "note": {
+          "hu": "3.Bf4! (4.f3! vagy Bd3) / 3.h4! Raptor",
+          "en": "3.Bf4! (4.f3! or Bd3) / 3.h4! Raptor"
+        }
+      },
+      {
+        "san": "h6",
+        "uci": "h7h6",
+        "pct": 10,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 392000,
+        "note": {
+          "hu": "3.Bxf6! exf6 — tiszta szerkezeti győzelem",
+          "en": "3.Bxf6! exf6 — instant structural victory"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 7,
+        "whiteWinPct": 51,
+        "drawPct": 5,
+        "blackWinPct": 44,
+        "games": 275000,
+        "note": {
+          "hu": "Éles 3.d5! (3...Qb6 4.Nc3! mérgezett b2)",
+          "en": "Sharp 3.d5! (3...Qb6 4.Nc3! poisoned b2)"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "Ne4",
+        "uci": "f6e4",
+        "pct": 35,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 1840000,
+        "note": {
+          "hu": "1. számú elvi teszt: 3.Bf4 c5 4.f3! / 3.h4!",
+          "en": "#1 principled test: 3.Bf4 c5 4.f3! / 3.h4!"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 26,
+        "whiteWinPct": 50,
+        "drawPct": 6,
+        "blackWinPct": 44,
+        "games": 1365000,
+        "note": {
+          "hu": "3.e4! h6 4.Bxf6 Qxf6 + O-O-O támadás",
+          "en": "3.e4! h6 4.Bxf6 Qxf6 + O-O-O storm"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 21,
+        "whiteWinPct": 50,
+        "drawPct": 6,
+        "blackWinPct": 44,
+        "games": 1105000,
+        "note": {
+          "hu": "3.Bxf6 exf6 vagy gxf6 + c4!",
+          "en": "3.Bxf6 exf6 or gxf6 + c4!"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 10,
+        "whiteWinPct": 51,
+        "drawPct": 6,
+        "blackWinPct": 43,
+        "games": 525000,
+        "note": {
+          "hu": "3.d5! Qb6 4.Nc3 Qxb2 5.Bd2! támadás",
+          "en": "3.d5! Qb6 4.Nc3 Qxb2 5.Bd2! attack"
+        }
+      },
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 4,
+        "whiteWinPct": 53,
+        "drawPct": 5,
+        "blackWinPct": 42,
+        "games": 210000,
+        "note": {
+          "hu": "3.Bxf6 exf6 4.e3 + c4!",
+          "en": "3.Bxf6 exf6 4.e3 + c4!"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "Ne4",
+        "uci": "f6e4",
+        "pct": 41,
+        "whiteWinPct": 48,
+        "drawPct": 8,
+        "blackWinPct": 44,
+        "games": 1420000,
+        "note": {
+          "hu": "Fővonal: 3.Bf4 c5 4.f3! / 3.h4! Raptor",
+          "en": "Mainline: 3.Bf4 c5 4.f3! / 3.h4! Raptor"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 23,
+        "whiteWinPct": 49,
+        "drawPct": 8,
+        "blackWinPct": 43,
+        "games": 795000,
+        "note": {
+          "hu": "3.e4! vagy pozíciós 3.Nd2!",
+          "en": "3.e4! or positional 3.Nd2!"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 19,
+        "whiteWinPct": 49,
+        "drawPct": 9,
+        "blackWinPct": 42,
+        "games": 658000,
+        "note": {
+          "hu": "3.Bxf6 exf6 / gxf6",
+          "en": "3.Bxf6 exf6 / gxf6"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 11,
+        "whiteWinPct": 50,
+        "drawPct": 8,
+        "blackWinPct": 42,
+        "games": 380000,
+        "note": {
+          "hu": "3.d5! (vagy 3.Bxf6 gxf6 4.d5)",
+          "en": "3.d5! (or 3.Bxf6 gxf6 4.d5)"
+        }
+      },
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 3,
+        "whiteWinPct": 51,
+        "drawPct": 8,
+        "blackWinPct": 41,
+        "games": 104000,
+        "note": {
+          "hu": "3.Bxf6 exf6 4.e3",
+          "en": "3.Bxf6 exf6 4.e3"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "Ne4",
+        "uci": "f6e4",
+        "pct": 44,
+        "whiteWinPct": 35,
+        "drawPct": 39,
+        "blackWinPct": 26,
+        "games": 19800,
+        "note": {
+          "hu": "GM főváltozat: 3.Bf4 c5 4.f3! / 3.h4!",
+          "en": "GM mainline: 3.Bf4 c5 4.f3! / 3.h4!"
+        }
+      },
+      {
+        "san": "d5",
+        "uci": "d7d5",
+        "pct": 22,
+        "whiteWinPct": 36,
+        "drawPct": 40,
+        "blackWinPct": 24,
+        "games": 9900,
+        "note": {
+          "hu": "3.Bxf6 exf6 / gxf6",
+          "en": "3.Bxf6 exf6 / gxf6"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 20,
+        "whiteWinPct": 37,
+        "drawPct": 38,
+        "blackWinPct": 25,
+        "games": 9000,
+        "note": {
+          "hu": "3.e4! és 3.Nd2!",
+          "en": "3.e4! and 3.Nd2!"
+        }
+      },
+      {
+        "san": "c5",
+        "uci": "c7c5",
+        "pct": 11,
+        "whiteWinPct": 36,
+        "drawPct": 37,
+        "blackWinPct": 27,
+        "games": 4950,
+        "note": {
+          "hu": "3.d5! Qb6 4.Nc3!",
+          "en": "3.d5! Qb6 4.Nc3!"
+        }
+      },
+      {
+        "san": "g6",
+        "uci": "g7g6",
+        "pct": 2,
+        "whiteWinPct": 39,
+        "drawPct": 37,
+        "blackWinPct": 24,
+        "games": 900,
+        "note": {
+          "hu": "3.Bxf6 exf6",
+          "en": "3.Bxf6 exf6"
+        }
+      }
+    ]
+  }
+}

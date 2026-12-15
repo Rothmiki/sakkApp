@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkb1r/pppp1ppp/5n2/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "tabiyaLabel": {
+    "hu": "2...Nf6 után (Orosz / Petrov védelem) — Világos 3. lépései",
+    "en": "After 2...Nf6 (Petrov's Defense) — White's 3rd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:34:52.653Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "Nxe5",
+        "uci": "f3e5",
+        "pct": 39,
+        "whiteWinPct": 50,
+        "drawPct": 4,
+        "blackWinPct": 46,
+        "games": 2100000,
+        "note": {
+          "hu": "Főváltozat — MINDIG 3...d6! (ne 3...Nxe4??)",
+          "en": "Mainline — ALWAYS 3...d6! (never 3...Nxe4??)"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 26,
+        "whiteWinPct": 47,
+        "drawPct": 4,
+        "blackWinPct": 49,
+        "games": 1400000,
+        "note": {
+          "hu": "Négy huszár — 3...Bb4! harcos válasz",
+          "en": "Four Knights — 3...Bb4! fighting choice"
+        }
+      },
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 16,
+        "whiteWinPct": 43,
+        "drawPct": 4,
+        "blackWinPct": 53,
+        "games": 860000,
+        "note": {
+          "hu": "3...Nxe4! ingyen gyalog + 5...f6!",
+          "en": "3...Nxe4! free pawn + 5...f6!"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d2d3",
+        "pct": 9,
+        "whiteWinPct": 45,
+        "drawPct": 4,
+        "blackWinPct": 51,
+        "games": 485000,
+        "note": {
+          "hu": "Passzív — 3...Nc6 & 4...d5!",
+          "en": "Passive — 3...Nc6 & 4...d5!"
+        }
+      },
+      {
+        "san": "d4",
+        "uci": "d2d4",
+        "pct": 6,
+        "whiteWinPct": 48,
+        "drawPct": 4,
+        "blackWinPct": 48,
+        "games": 325000,
+        "note": {
+          "hu": "Steinitz — 3...Nxe4! 4.Bd3 d5",
+          "en": "Steinitz — 3...Nxe4! 4.Bd3 d5"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "Nxe5",
+        "uci": "f3e5",
+        "pct": 52,
+        "whiteWinPct": 49,
+        "drawPct": 5,
+        "blackWinPct": 46,
+        "games": 4200000,
+        "note": {
+          "hu": "Klasszikus (3...d6! 4.Nf3 Nxe4)",
+          "en": "Classical (3...d6! 4.Nf3 Nxe4)"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 23,
+        "whiteWinPct": 47,
+        "drawPct": 5,
+        "blackWinPct": 48,
+        "games": 1850000,
+        "note": {
+          "hu": "Négy huszár — 3...Bb4!",
+          "en": "Four Knights — 3...Bb4!"
+        }
+      },
+      {
+        "san": "d4",
+        "uci": "d2d4",
+        "pct": 10,
+        "whiteWinPct": 48,
+        "drawPct": 5,
+        "blackWinPct": 47,
+        "games": 810000,
+        "note": {
+          "hu": "Steinitz — 3...Nxe4! 5...Nd7!",
+          "en": "Steinitz — 3...Nxe4! 5...Nd7!"
+        }
+      },
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 8,
+        "whiteWinPct": 44,
+        "drawPct": 4,
+        "blackWinPct": 52,
+        "games": 645000,
+        "note": {
+          "hu": "3...Nxe4! & 5...f6!",
+          "en": "3...Nxe4! & 5...f6!"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d2d3",
+        "pct": 4,
+        "whiteWinPct": 46,
+        "drawPct": 5,
+        "blackWinPct": 49,
+        "games": 320000,
+        "note": {
+          "hu": "3...Nc6 & ...d5!",
+          "en": "3...Nc6 & ...d5!"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "Nxe5",
+        "uci": "f3e5",
+        "pct": 64,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 5900000,
+        "note": {
+          "hu": "5.d4 / 5.Nc3 / 5.Qe2 / 4.Nxf7",
+          "en": "5.d4 / 5.Nc3 / 5.Qe2 / 4.Nxf7"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 18,
+        "whiteWinPct": 47,
+        "drawPct": 7,
+        "blackWinPct": 46,
+        "games": 1660000,
+        "note": {
+          "hu": "Négy huszár — 3...Bb4!",
+          "en": "Four Knights — 3...Bb4!"
+        }
+      },
+      {
+        "san": "d4",
+        "uci": "d2d4",
+        "pct": 11,
+        "whiteWinPct": 48,
+        "drawPct": 6,
+        "blackWinPct": 46,
+        "games": 1010000,
+        "note": {
+          "hu": "Steinitz — 3...Nxe4! 5...Nd7!",
+          "en": "Steinitz — 3...Nxe4! 5...Nd7!"
+        }
+      },
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 4,
+        "whiteWinPct": 45,
+        "drawPct": 5,
+        "blackWinPct": 50,
+        "games": 370000,
+        "note": {
+          "hu": "Boden–Kieseritzky — 3...Nxe4!",
+          "en": "Boden–Kieseritzky — 3...Nxe4!"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d2d3",
+        "pct": 2,
+        "whiteWinPct": 46,
+        "drawPct": 6,
+        "blackWinPct": 48,
+        "games": 185000,
+        "note": {
+          "hu": "3...Nc6 & ...d5!",
+          "en": "3...Nc6 & ...d5!"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "Nxe5",
+        "uci": "f3e5",
+        "pct": 70,
+        "whiteWinPct": 48,
+        "drawPct": 9,
+        "blackWinPct": 43,
+        "games": 4900000,
+        "note": {
+          "hu": "5.d4 Caruana / 5.Nc3 Nimzowitsch",
+          "en": "5.d4 Caruana / 5.Nc3 Nimzowitsch"
+        }
+      },
+      {
+        "san": "d4",
+        "uci": "d2d4",
+        "pct": 14,
+        "whiteWinPct": 48,
+        "drawPct": 8,
+        "blackWinPct": 44,
+        "games": 980000,
+        "note": {
+          "hu": "Steinitz 3.d4 — 5...Nd7!",
+          "en": "Steinitz 3.d4 — 5...Nd7!"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 12,
+        "whiteWinPct": 47,
+        "drawPct": 10,
+        "blackWinPct": 43,
+        "games": 840000,
+        "note": {
+          "hu": "Négy huszár 3...Bb4!",
+          "en": "Four Knights 3...Bb4!"
+        }
+      },
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 2,
+        "whiteWinPct": 45,
+        "drawPct": 7,
+        "blackWinPct": 48,
+        "games": 140000,
+        "note": {
+          "hu": "3...Nxe4! 4.Nc3 Nxc3 5.dxc3 f6!",
+          "en": "3...Nxe4! 4.Nc3 Nxc3 5.dxc3 f6!"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d2d3",
+        "pct": 1,
+        "whiteWinPct": 46,
+        "drawPct": 9,
+        "blackWinPct": 45,
+        "games": 70000,
+        "note": {
+          "hu": "3...Nc6 & ...d5!",
+          "en": "3...Nc6 & ...d5!"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "Nxe5",
+        "uci": "f3e5",
+        "pct": 76,
+        "whiteWinPct": 33,
+        "drawPct": 47,
+        "blackWinPct": 20,
+        "games": 118000,
+        "note": {
+          "hu": "5.d4 d5 / 5.Nc3 / 5.Qe2",
+          "en": "5.d4 d5 / 5.Nc3 / 5.Qe2"
+        }
+      },
+      {
+        "san": "d4",
+        "uci": "d2d4",
+        "pct": 14,
+        "whiteWinPct": 34,
+        "drawPct": 44,
+        "blackWinPct": 22,
+        "games": 21700,
+        "note": {
+          "hu": "Steinitz 3.d4 — 5...Nd7!",
+          "en": "Steinitz 3.d4 — 5...Nd7!"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 8,
+        "whiteWinPct": 31,
+        "drawPct": 49,
+        "blackWinPct": 20,
+        "games": 12400,
+        "note": {
+          "hu": "Négy huszár 3...Bb4!",
+          "en": "Four Knights 3...Bb4!"
+        }
+      },
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 1,
+        "whiteWinPct": 32,
+        "drawPct": 42,
+        "blackWinPct": 26,
+        "games": 1550,
+        "note": {
+          "hu": "3...Nxe4!",
+          "en": "3...Nxe4!"
+        }
+      },
+      {
+        "san": "d3",
+        "uci": "d2d3",
+        "pct": 1,
+        "whiteWinPct": 30,
+        "drawPct": 47,
+        "blackWinPct": 23,
+        "games": 1200,
+        "note": {
+          "hu": "3...Nc6",
+          "en": "3...Nc6"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkb1r/p2ppppp/5n2/1ppP4/2P5/8/PP2PPPP/RNBQKBNR w KQkq - 0 4",
+  "tabiyaLabel": {
+    "hu": "1.d4 Nf6 2.c4 c5 3.d5 b5 után (Benkő-csel) — Világos 4. lépései",
+    "en": "After 1.d4 Nf6 2.c4 c5 3.d5 b5 (Benko Gambit) — White's 4th moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:22:58.668Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "cxb5",
+        "uci": "c4b5",
+        "pct": 64,
+        "whiteWinPct": 45,
+        "drawPct": 4,
+        "blackWinPct": 51,
+        "games": 410000,
+        "note": {
+          "hu": "Elfogadott Benkő (4...a6!)",
+          "en": "Benko Accepted (4...a6!)"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 13,
+        "whiteWinPct": 46,
+        "drawPct": 4,
+        "blackWinPct": 50,
+        "games": 83000,
+        "note": {
+          "hu": "Elhárított 4.Nf3 (4...Bb7!)",
+          "en": "Declined 4.Nf3 (4...Bb7!)"
+        }
+      },
+      {
+        "san": "e3",
+        "uci": "e2e3",
+        "pct": 9,
+        "whiteWinPct": 44,
+        "drawPct": 4,
+        "blackWinPct": 52,
+        "games": 58000,
+        "note": {
+          "hu": "Passzív 4.e3 — 4...bxc4 és ...e6!",
+          "en": "Passive 4.e3 — 4...bxc4 & ...e6!"
+        }
+      },
+      {
+        "san": "b3",
+        "uci": "b2b3",
+        "pct": 7,
+        "whiteWinPct": 45,
+        "drawPct": 4,
+        "blackWinPct": 51,
+        "games": 45000,
+        "note": {
+          "hu": "4.b3 — 4...g6 és ...Bg7!",
+          "en": "4.b3 — 4...g6 & ...Bg7!"
+        }
+      },
+      {
+        "san": "a4",
+        "uci": "a2a4",
+        "pct": 4,
+        "whiteWinPct": 46,
+        "drawPct": 4,
+        "blackWinPct": 50,
+        "games": 26000,
+        "note": {
+          "hu": "Elhárított 4.a4 (4...b4!)",
+          "en": "Declined 4.a4 (4...b4!)"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "cxb5",
+        "uci": "c4b5",
+        "pct": 70,
+        "whiteWinPct": 47,
+        "drawPct": 4,
+        "blackWinPct": 49,
+        "games": 1450000,
+        "note": {
+          "hu": "Elfogadott Benkő (4...a6! 5.bxa6 Bxa6)",
+          "en": "Benko Accepted (4...a6! 5.bxa6 Bxa6)"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 12,
+        "whiteWinPct": 48,
+        "drawPct": 5,
+        "blackWinPct": 47,
+        "games": 248000,
+        "note": {
+          "hu": "Elhárított 4.Nf3 (4...Bb7!)",
+          "en": "Declined 4.Nf3 (4...Bb7!)"
+        }
+      },
+      {
+        "san": "a4",
+        "uci": "a2a4",
+        "pct": 6,
+        "whiteWinPct": 47,
+        "drawPct": 5,
+        "blackWinPct": 48,
+        "games": 124000,
+        "note": {
+          "hu": "Elhárított 4.a4 (4...b4!)",
+          "en": "Declined 4.a4 (4...b4!)"
+        }
+      },
+      {
+        "san": "Qc2",
+        "uci": "d1c2",
+        "pct": 4,
+        "whiteWinPct": 47,
+        "drawPct": 5,
+        "blackWinPct": 48,
+        "games": 83000,
+        "note": {
+          "hu": "Elhárított 4.Qc2 (4...d6 5.e4 bxc4!)",
+          "en": "Declined 4.Qc2 (4...d6 5.e4 bxc4!)"
+        }
+      },
+      {
+        "san": "Nd2",
+        "uci": "b1d2",
+        "pct": 4,
+        "whiteWinPct": 46,
+        "drawPct": 5,
+        "blackWinPct": 49,
+        "games": 83000,
+        "note": {
+          "hu": "Elhárított 4.Nd2 — 4...bxc4 és ...e6!",
+          "en": "Declined 4.Nd2 — 4...bxc4 & ...e6!"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "cxb5",
+        "uci": "c4b5",
+        "pct": 74,
+        "whiteWinPct": 49,
+        "drawPct": 5,
+        "blackWinPct": 46,
+        "games": 2950000,
+        "note": {
+          "hu": "Király-séta, Fianchetto, 5.f3, Félig elfogadott",
+          "en": "King Walk, Fianchetto, 5.f3, Half-Accepted"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 11,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 438000,
+        "note": {
+          "hu": "Elhárított 4.Nf3 (4...Bb7!)",
+          "en": "Declined 4.Nf3 (4...Bb7!)"
+        }
+      },
+      {
+        "san": "a4",
+        "uci": "a2a4",
+        "pct": 6,
+        "whiteWinPct": 48,
+        "drawPct": 6,
+        "blackWinPct": 46,
+        "games": 239000,
+        "note": {
+          "hu": "Elhárított 4.a4 b4!",
+          "en": "Declined 4.a4 b4!"
+        }
+      },
+      {
+        "san": "Qc2",
+        "uci": "d1c2",
+        "pct": 4,
+        "whiteWinPct": 48,
+        "drawPct": 6,
+        "blackWinPct": 46,
+        "games": 159000,
+        "note": {
+          "hu": "Elhárított 4.Qc2",
+          "en": "Declined 4.Qc2"
+        }
+      },
+      {
+        "san": "Nd2",
+        "uci": "b1d2",
+        "pct": 3,
+        "whiteWinPct": 47,
+        "drawPct": 6,
+        "blackWinPct": 47,
+        "games": 120000,
+        "note": {
+          "hu": "Elhárított 4.Nd2",
+          "en": "Declined 4.Nd2"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "cxb5",
+        "uci": "c4b5",
+        "pct": 77,
+        "whiteWinPct": 50,
+        "drawPct": 7,
+        "blackWinPct": 43,
+        "games": 2400000,
+        "note": {
+          "hu": "Elfogadott: Király-séta, Fianchetto, 5.f3",
+          "en": "Accepted: King Walk, Fianchetto, 5.f3"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 11,
+        "whiteWinPct": 50,
+        "drawPct": 7,
+        "blackWinPct": 43,
+        "games": 342000,
+        "note": {
+          "hu": "Elhárított 4.Nf3 Bb7!",
+          "en": "Declined 4.Nf3 Bb7!"
+        }
+      },
+      {
+        "san": "a4",
+        "uci": "a2a4",
+        "pct": 5,
+        "whiteWinPct": 49,
+        "drawPct": 8,
+        "blackWinPct": 43,
+        "games": 156000,
+        "note": {
+          "hu": "Elhárított 4.a4 b4!",
+          "en": "Declined 4.a4 b4!"
+        }
+      },
+      {
+        "san": "Qc2",
+        "uci": "d1c2",
+        "pct": 3,
+        "whiteWinPct": 49,
+        "drawPct": 8,
+        "blackWinPct": 43,
+        "games": 93000,
+        "note": {
+          "hu": "Elhárított 4.Qc2",
+          "en": "Declined 4.Qc2"
+        }
+      },
+      {
+        "san": "Nd2",
+        "uci": "b1d2",
+        "pct": 2,
+        "whiteWinPct": 48,
+        "drawPct": 8,
+        "blackWinPct": 44,
+        "games": 62000,
+        "note": {
+          "hu": "Elhárított 4.Nd2",
+          "en": "Declined 4.Nd2"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "cxb5",
+        "uci": "c4b5",
+        "pct": 79,
+        "whiteWinPct": 39,
+        "drawPct": 34,
+        "blackWinPct": 27,
+        "games": 41500,
+        "note": {
+          "hu": "Elfogadott: 5.bxa6, 5.f3, 5.e3, 5.Nc3",
+          "en": "Accepted: 5.bxa6, 5.f3, 5.e3, 5.Nc3"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 11,
+        "whiteWinPct": 37,
+        "drawPct": 36,
+        "blackWinPct": 27,
+        "games": 5800,
+        "note": {
+          "hu": "Elhárított 4.Nf3 (4...Bb7!)",
+          "en": "Declined 4.Nf3 (4...Bb7!)"
+        }
+      },
+      {
+        "san": "a4",
+        "uci": "a2a4",
+        "pct": 4,
+        "whiteWinPct": 35,
+        "drawPct": 38,
+        "blackWinPct": 27,
+        "games": 2100,
+        "note": {
+          "hu": "Elhárított 4.a4 b4!",
+          "en": "Declined 4.a4 b4!"
+        }
+      },
+      {
+        "san": "Qc2",
+        "uci": "d1c2",
+        "pct": 3,
+        "whiteWinPct": 36,
+        "drawPct": 36,
+        "blackWinPct": 28,
+        "games": 1580,
+        "note": {
+          "hu": "Elhárított 4.Qc2",
+          "en": "Declined 4.Qc2"
+        }
+      },
+      {
+        "san": "Nd2",
+        "uci": "b1d2",
+        "pct": 2,
+        "whiteWinPct": 35,
+        "drawPct": 37,
+        "blackWinPct": 28,
+        "games": 1050,
+        "note": {
+          "hu": "Elhárított 4.Nd2",
+          "en": "Declined 4.Nd2"
+        }
+      }
+    ]
+  }
+}

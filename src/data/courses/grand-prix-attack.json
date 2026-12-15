@@ -1,0 +1,2441 @@
+{
+  "slug": "grand-prix-attack",
+  "masterclassTier": "golden-12",
+  "overviewHu": "A Grand Prix támadás (1.e4 c5 2.Nc3 Nc6 3.f4) a Szicíliai védelem elleni legnépszerűbb klub- és mesterszintű támadórendszer! Elfelejtheted a végtelen nyílt szicíliai elméletet: a 2.Nc3 + 3.f4 + Nf3 + Bb5/Bc4 + O-O + Qe1–h4 + f5! négy-lépéses mattgépezettel minden partiban közvetlenül Sötét királyát ostromolhatod, miközben a modern 5.Bb5! (Gawain Jones) még 2000+ szinten is borotvaéles!",
+  "keyIdeasHu": [
+    "MINDIG 2.Nc3-mal kezdj 3.f4 előtt — ezzel kizárod a veszélyes 2.f4 d5! Tal-cselt!",
+    "A 4 lépéses Grand Prix mattgépezet: 1) Qe1–h4, 2) f4–f5!, 3) Bh6 (g7 eltüntetése!), 4) Ng5 + Rxf6! = matt h7-en!",
+    "1400+ szint felett válaszd a modern 5.Bb5! főváltozatot (és 6.O-O a6-ra a zseniális 7.Bd3! lépést!), hogy kikerüld Sötét ...d5 ellenütését.",
+    "2...e6 + 3...d5! ellen ne légy passzív: 4.Nf3! dxe4 5.Nxe4 Nc6 6.Bb5! + b3–Bb2 + Ne5 aktív támadást ad!",
+    "3...Nf6?! amatőr lépést azonnal büntesd 4.e5!-tel — a huszár visszaszorul g8-ra!"
+  ],
+  "commonTrapsHu": [
+    "Soha ne játssz korai 6.f5?-öt 5.Bc4 e6 után — mert 6...d5! villával szétveri a centrumodat! (Előbb 6.O-O, d3, és ...d5-re Bb3!)",
+    "Soha ne játssz 2.f4?-et 2.Nc3 előtt — mert 2...d5! azonnal átveszi a kezdeményezést!",
+    "Az 5.Bc4 változatban ha Sötét mohón üt ...exf5 és ...fxe4-et, a 10.Qh4! + 11.Ng5! + 12.Nxf7! villámgyorsan mattol!",
+    "Ne felejtsd el a Ne2–g3/f4 manővert: ha Sötét ...b4-gyel elűzi a c3 huszárt, a huszár egyenesen a királyszárnyi támadásba ugrik!"
+  ],
+  "pawnStructureHu": "Három fő struktúra: az f4–f5! királyszárnyi roham (c1–h6 + f-vonal), a 5.Bc4 + Bb3 (a2–g8 átló), és a 2...e6 + 3...d5 nyitott centrum (f4 + e5 támaszpont).",
+  "lines": [
+    {
+      "id": "gpa-600-classic-bc4",
+      "name": "Classic Grand Prix System (5.Bc4 + Qe1–h4)",
+      "nameHu": "Klasszikus Grand Prix rendszer (5.Bc4 + Qe1–h4)",
+      "subtitle": "The automatic kingside mating blueprint that crushes club Sicilians",
+      "subtitleHu": "Az automatikus királyszárnyi mattrendszer a Szicíliai ellen",
+      "difficulty": "Beginner",
+      "eloTier": "600–1000",
+      "chapterType": "mainline",
+      "planSummary": "Always play 2.Nc3 BEFORE 3.f4! Then develop Nf3, Bc4, O-O, d3, and swing your queen via Qe1–h4 followed by f5! and Bh6 — an unstoppable kingside storm!",
+      "planSummaryHu": "Mindig 2.Nc3-mal kezdj 3.f4 előtt! Utána Nf3, Bc4, O-O, d3, majd jön a klasszikus Qe1–h4 vezérátdobás, f5! és Bh6 — elsöprő királyszárnyi támadás!",
+      "moves": [
+        {
+          "san": "e4",
+          "comment": "Stake a claim in the center.",
+          "commentHu": "Centrumfoglalás."
+        },
+        {
+          "san": "c5",
+          "comment": "Sicilian Defense.",
+          "commentHu": "Szicíliai védelem."
+        },
+        {
+          "san": "Nc3",
+          "comment": "CRITICAL MOVE ORDER! Play 2.Nc3 before 3.f4 so Black cannot hit you with the 2.f4 d5! Tal Gambit!",
+          "commentHu": "KRITIKUS LÉPÉSSORREND! Mindig 2.Nc3-mal kezdj 3.f4 előtt, hogy kizárd a veszélyes 2.f4 d5! cselt!",
+          "badge": "key"
+        },
+        {
+          "san": "Nc6",
+          "comment": "Black develops naturally.",
+          "commentHu": "Sötét természetesen fejlődik."
+        },
+        {
+          "san": "f4",
+          "comment": "THE GRAND PRIX ATTACK! Claim kingside space and open the f-file for your rook!",
+          "commentHu": "A GRAND PRIX TÁMADÁS! Királyszárnyi térelőny és nyitott f-vonal előkészítése!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "f2",
+              "dest": "f4",
+              "brush": "green"
+            }
+          ]
+        },
+        {
+          "san": "g6",
+          "comment": "Black prepares to fianchetto.",
+          "commentHu": "Sötét fianchettózni készül."
+        },
+        {
+          "san": "Nf3",
+          "comment": "Natural development.",
+          "commentHu": "Természetes fejlesztés."
+        },
+        {
+          "san": "Bg7",
+          "comment": "Dragon bishop.",
+          "commentHu": "Sárkány-futó."
+        },
+        {
+          "san": "Bc4",
+          "comment": "Classical Grand Prix square — eyeing f7 and preparing O-O!",
+          "commentHu": "Klasszikus Grand Prix mező: f7-re céloz és sáncra készül!",
+          "arrows": [
+            {
+              "orig": "c4",
+              "dest": "f7",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "e6",
+          "comment": "Black prepares ...Nge7 and ...d5.",
+          "commentHu": "Sötét ...Nge7-et és ...d5-öt készít elő."
+        },
+        {
+          "san": "O-O",
+          "comment": "Castle early so your rook sits on the f-file!",
+          "commentHu": "Korai sánc, hogy a bástyád azonnal az f-vonalra kerüljön!"
+        },
+        {
+          "san": "Nge7",
+          "comment": "Black prepares to castle.",
+          "commentHu": "Sötét sáncra készül."
+        },
+        {
+          "san": "d3",
+          "comment": "Solidify e4 and free the c1 bishop for h6!",
+          "commentHu": "Megerősíti e4-et és megnyitja a c1 futót h6 felé!"
+        },
+        {
+          "san": "O-O",
+          "comment": "Black castles straight into our mating storm!",
+          "commentHu": "Sötét pontosan a viharba sáncol!"
+        },
+        {
+          "san": "Qe1",
+          "comment": "THE ICONIC QUEEN SWING! Heading straight to h4, followed by f5! and Bh6!",
+          "commentHu": "AZ IKONIKUS VEZÉRÁTMENET! Egyenesen h4-re tart, utána f5! és Bh6!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "d1",
+              "dest": "e1",
+              "brush": "green"
+            },
+            {
+              "orig": "e1",
+              "dest": "h4",
+              "brush": "red"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gpa-600-nf6-kick",
+      "name": "vs 3...Nf6?! Instant Space Kick (4.e5!)",
+      "nameHu": "3...Nf6?! ellen — Azonnali térnyerés (4.e5!)",
+      "subtitle": "Chasing Black's knight right back to g8 on move 4!",
+      "subtitleHu": "Sötét huszárjának visszakergetése g8-ra már a 4. lépésben!",
+      "difficulty": "Beginner",
+      "eloTier": "600–1000",
+      "chapterType": "response",
+      "planSummary": "Amateurs frequently meet 3.f4 with 3...Nf6?! Immediately push 4.e5! sending the knight straight back to g8 while you seize giant space across the entire board.",
+      "planSummaryHu": "Kezdők és klubjátékosok gyakran 3...Nf6?!-tal válaszolnak 3.f4-re. Azonnal 4.e5! — a huszár visszakényszerül g8-ra, te pedig uralod a táblát!",
+      "moves": [
+        {
+          "san": "e4",
+          "comment": "1.e4",
+          "commentHu": "1.e4"
+        },
+        {
+          "san": "c5",
+          "comment": "1...c5",
+          "commentHu": "1...c5"
+        },
+        {
+          "san": "Nc3",
+          "comment": "2.Nc3",
+          "commentHu": "2.Nc3"
+        },
+        {
+          "san": "Nc6",
+          "comment": "2...Nc6",
+          "commentHu": "2...Nc6"
+        },
+        {
+          "san": "f4",
+          "comment": "Grand Prix Attack.",
+          "commentHu": "Grand Prix támadás."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Common beginner error — runs straight into 4.e5!",
+          "commentHu": "Gyakori hiba — egyenesen belesétál a 4.e5! lökésbe!",
+          "badge": "mistake"
+        },
+        {
+          "san": "e5",
+          "comment": "KICK THE KNIGHT BACK HOME! Massive space advantage on move 4!",
+          "commentHu": "KERGESD HAZA A HUSZÁRT! Hatalmas térelőny már a 4. lépésben!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "e4",
+              "dest": "e5",
+              "brush": "green"
+            },
+            {
+              "orig": "e5",
+              "dest": "f6",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "Ng8",
+          "comment": "Humiliating retreat back to move zero!",
+          "commentHu": "Megalázó visszavonulás a kiinduló mezőre!"
+        },
+        {
+          "san": "Nf3",
+          "comment": "Develop swiftly.",
+          "commentHu": "Gyors fejlődés."
+        },
+        {
+          "san": "d6",
+          "comment": "Black tries to chip away at e5.",
+          "commentHu": "Sötét próbálja lebontani e5-öt."
+        },
+        {
+          "san": "Bb5",
+          "comment": "Pin c6, castle next, and crush Black's cramped position!",
+          "commentHu": "Átköti c6-ot — utána O-O, d3 és elsöprő támadás!",
+          "badge": "idea"
+        }
+      ]
+    },
+    {
+      "id": "gpa-600-trap-f5-sac",
+      "name": "Lethal Trap: The 7.f5! Pawn Sac & Ng5! Mating Blitz",
+      "nameHu": "Halálos csapda: A 7.f5! gyalogáldozat és Ng5! mattroham",
+      "subtitle": "Punishing greedy ...exf5 and ...fxe4 captures with an instant knockout",
+      "subtitleHu": "A mohó ...exf5 és ...fxe4 gyalograblás azonnali megbüntetése",
+      "difficulty": "Beginner",
+      "eloTier": "600–1000",
+      "chapterType": "trap",
+      "planSummary": "When Black skips ...d5 and plays ...d6 + ...e6, sacrifice with f5! If Black greedily takes ...exf5 and ...fxe4, unleash Qh4! and Ng5! crashing straight into h7 and f7!",
+      "planSummaryHu": "Ha Sötét ...d6 + ...e6-ot játszik ...d5 helyett, robbants f5!-tel! Ha mohón üt ...exf5 és ...fxe4-et, jön a Qh4! + Ng5! villámmatt h7-en és f7-en!",
+      "moves": [
+        {
+          "san": "e4",
+          "comment": "1.e4",
+          "commentHu": "1.e4"
+        },
+        {
+          "san": "c5",
+          "comment": "1...c5",
+          "commentHu": "1...c5"
+        },
+        {
+          "san": "Nc3",
+          "comment": "2.Nc3",
+          "commentHu": "2.Nc3"
+        },
+        {
+          "san": "Nc6",
+          "comment": "2...Nc6",
+          "commentHu": "2...Nc6"
+        },
+        {
+          "san": "f4",
+          "comment": "Grand Prix Attack.",
+          "commentHu": "Grand Prix támadás."
+        },
+        {
+          "san": "g6",
+          "comment": "3...g6",
+          "commentHu": "3...g6"
+        },
+        {
+          "san": "Nf3",
+          "comment": "4.Nf3",
+          "commentHu": "4.Nf3"
+        },
+        {
+          "san": "Bg7",
+          "comment": "4...Bg7",
+          "commentHu": "4...Bg7"
+        },
+        {
+          "san": "Bc4",
+          "comment": "5.Bc4",
+          "commentHu": "5.Bc4"
+        },
+        {
+          "san": "d6",
+          "comment": "5...d6",
+          "commentHu": "5...d6"
+        },
+        {
+          "san": "O-O",
+          "comment": "6.O-O",
+          "commentHu": "6.O-O"
+        },
+        {
+          "san": "e6",
+          "comment": "6...e6",
+          "commentHu": "6...e6"
+        },
+        {
+          "san": "f5",
+          "comment": "THE GRAND PRIX DETONATOR! Opens the c1–h6 diagonal AND the f-file at once!",
+          "commentHu": "A GRAND PRIX DETONÁTOR! Egyszerre nyitja meg a c1–h6 átlót és az f-vonalat!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "f4",
+              "dest": "f5",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "exf5",
+          "comment": "Black greedily accepts.",
+          "commentHu": "Sötét mohón leüti."
+        },
+        {
+          "san": "d3",
+          "comment": "Quietly unleash the c1 bishop and prepare Qe1–h4!",
+          "commentHu": "Csendesen felszabadítja a c1 futót és előkészíti a Qe1–h4 rohamot!"
+        },
+        {
+          "san": "Nge7",
+          "comment": "Black develops.",
+          "commentHu": "Sötét fejlődik."
+        },
+        {
+          "san": "Qe1",
+          "comment": "Queen heads to h4! Next come Qh4, Bh6, and Ng5 — Black's kingside melts!",
+          "commentHu": "A vezér h4-re tart! Jön Qh4, Bh6 és Ng5 — Sötét királyszárnya elolvad!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "e1",
+              "dest": "h4",
+              "brush": "red"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gpa-1000-bb5-main",
+      "name": "Modern Grand Prix Mainline (5.Bb5! Nd4 6.O-O)",
+      "nameHu": "Modern Grand Prix főváltozat (5.Bb5! Nd4 6.O-O)",
+      "subtitle": "Gawain Jones's top GM choice: sidestepping ...d5 and tearing up the kingside",
+      "subtitleHu": "Gawain Jones nagymesteri fegyvere: a ...d5 elkerülése és királyszárnyi roham",
+      "difficulty": "Beginner",
+      "eloTier": "1000–1400",
+      "chapterType": "mainline",
+      "planSummary": "Play 5.Bb5! instead of 5.Bc4 to dodge Black's ...e6 + ...d5 counterstrike! After 5...Nd4 6.O-O Nxb5 7.Nxb5, follow smoothly with d3, Qe1–h4, and f5!",
+      "planSummaryHu": "5.Bc4 helyett az 5.Bb5! a legmodernebb főváltozat: megelőzi a ...d5 ellenlökést! 5...Nd4 6.O-O Nxb5 7.Nxb5 után jön d3, Qe1–h4 és f5!",
+      "moves": [
+        {
+          "san": "e4",
+          "comment": "1.e4",
+          "commentHu": "1.e4"
+        },
+        {
+          "san": "c5",
+          "comment": "1...c5",
+          "commentHu": "1...c5"
+        },
+        {
+          "san": "Nc3",
+          "comment": "2.Nc3",
+          "commentHu": "2.Nc3"
+        },
+        {
+          "san": "Nc6",
+          "comment": "2...Nc6",
+          "commentHu": "2...Nc6"
+        },
+        {
+          "san": "f4",
+          "comment": "Grand Prix Attack.",
+          "commentHu": "Grand Prix támadás."
+        },
+        {
+          "san": "g6",
+          "comment": "3...g6",
+          "commentHu": "3...g6"
+        },
+        {
+          "san": "Nf3",
+          "comment": "4.Nf3",
+          "commentHu": "4.Nf3"
+        },
+        {
+          "san": "Bg7",
+          "comment": "4...Bg7",
+          "commentHu": "4...Bg7"
+        },
+        {
+          "san": "Bb5",
+          "comment": "MODERN GM MAINLINE! Threatens Bxc6 ruining Black's structure and denies ...d5 tempos!",
+          "commentHu": "MODERN NAGYMESTERI FŐVONAL! Bxc6-tal fenyeget és nem ad tempót Sötét ...d5-jének!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "b5",
+              "dest": "c6",
+              "brush": "green"
+            }
+          ]
+        },
+        {
+          "san": "Nd4",
+          "comment": "Black's #1 response, avoiding doubled pawns.",
+          "commentHu": "Sötét fő lépése a kettős gyalog elkerülésére."
+        },
+        {
+          "san": "O-O",
+          "comment": "Castle smoothly! Notice 6...Nxb5 7.Nxb5 gives White rapid development and zero worries.",
+          "commentHu": "Gördülékeny sánc! 6...Nxb5 7.Nxb5 után gyors fejlődésed és tiszta támadásod van."
+        },
+        {
+          "san": "Nxb5",
+          "comment": "Black takes the bishop.",
+          "commentHu": "Sötét leüti a futót."
+        },
+        {
+          "san": "Nxb5",
+          "comment": "Knight sits actively on b5 eyeing d6 and ready to drop back to c3–e2.",
+          "commentHu": "Aktív huszár b5-ön, utána d3, Qe1–h4 és f5!"
+        },
+        {
+          "san": "d6",
+          "comment": "Black opens the c8 bishop.",
+          "commentHu": "Sötét utat nyit a futónak."
+        },
+        {
+          "san": "d3",
+          "comment": "Solid center — next come Qe1–h4, f5!, and Bh6 for a textbook attack!",
+          "commentHu": "Szilárd központ — következik Qe1–h4, f5! és Bh6 tankönyvi támadással!",
+          "badge": "idea"
+        }
+      ]
+    },
+    {
+      "id": "gpa-1000-vs-d6",
+      "name": "vs 2...d6 / 3...d6 Setup (Bb5 + Qe1–h4 Storm)",
+      "nameHu": "2...d6 / 3...d6 felállás ellen (Bb5 + Qe1–h4 roham)",
+      "subtitle": "Smooth automatic buildup when Black plays Najdorf/Dragon move orders",
+      "subtitleHu": "Gördülékeny felépítés a Najdorf/Sárkány lépéssorrendek ellen",
+      "difficulty": "Beginner",
+      "eloTier": "1000–1400",
+      "chapterType": "response",
+      "planSummary": "Against 2...d6 3.f4 Nc6 4.Nf3 g6 5.Bb5! Bd7, calmly castle, play d3, Qe1–h4, and strike with f5! — Black's ...d5 break is completely impossible!",
+      "planSummaryHu": "2...d6 3.f4 Nc6 4.Nf3 g6 5.Bb5! Bd7 után sáncolj, játssz d3-at, Qe1–h4-et és robbants f5!-tel — Sötét képtelen ...d5-tel ellenjátszani!",
+      "moves": [
+        {
+          "san": "e4",
+          "comment": "1.e4",
+          "commentHu": "1.e4"
+        },
+        {
+          "san": "c5",
+          "comment": "1...c5",
+          "commentHu": "1...c5"
+        },
+        {
+          "san": "Nc3",
+          "comment": "2.Nc3",
+          "commentHu": "2.Nc3"
+        },
+        {
+          "san": "d6",
+          "comment": "Najdorf/Dragon player move order.",
+          "commentHu": "Najdorf/Sárkány játékosok lépéssorrendje."
+        },
+        {
+          "san": "f4",
+          "comment": "Launch the Grand Prix right away!",
+          "commentHu": "Azonnal indítod a Grand Prix támadást!",
+          "badge": "key"
+        },
+        {
+          "san": "Nc6",
+          "comment": "Black develops.",
+          "commentHu": "Sötét fejlődik."
+        },
+        {
+          "san": "Nf3",
+          "comment": "Develop kingside.",
+          "commentHu": "Királyszárnyi fejlődés."
+        },
+        {
+          "san": "g6",
+          "comment": "Black fianchettoes.",
+          "commentHu": "Sötét fianchettózik."
+        },
+        {
+          "san": "Bb5",
+          "comment": "Pin c6! Notice Black cannot jump ...Nd4 cleanly after ...Bd7.",
+          "commentHu": "Átköti c6-ot — kontrollálja a centrumot!"
+        },
+        {
+          "san": "Bd7",
+          "comment": "Black breaks the pin.",
+          "commentHu": "Sötét feloldja a kötést."
+        },
+        {
+          "san": "O-O",
+          "comment": "Castle early.",
+          "commentHu": "Korai sánc."
+        },
+        {
+          "san": "Bg7",
+          "comment": "Black develops.",
+          "commentHu": "Sötét fejlődik."
+        },
+        {
+          "san": "d3",
+          "comment": "Solid base — next come Qe1–h4, f5!, and Bh6!",
+          "commentHu": "Stabil alap — jön Qe1–h4, f5! és Bh6!",
+          "badge": "idea"
+        }
+      ]
+    },
+    {
+      "id": "gpa-1000-vs-e6-d5",
+      "name": "vs 2...e6 + 3...d5! (The Anti-Grand Prix Test)",
+      "nameHu": "2...e6 + 3...d5! ellen (Az Anti-Grand Prix főteszt)",
+      "subtitle": "Defusing Black's best central counterstrike with 4.Nf3 & 6.Bb5!",
+      "subtitleHu": "Sötét legerősebb centrum-ellenütésének semlegesítése 4.Nf3-mal és 6.Bb5!-tel",
+      "difficulty": "Intermediate",
+      "eloTier": "1000–1400",
+      "chapterType": "response",
+      "planSummary": "Knowledgeable Sicilian players meet 2.Nc3 with 2...e6 3.f4 d5! Don't play 4.e5?! passively — develop 4.Nf3! dxe4 5.Nxe4 Nc6 6.Bb5! Bd7 7.O-O and seize the e5 outpost!",
+      "planSummaryHu": "Felkészült szicíliai játékosok 2...e6 3.f4 d5!-tel támadnak vissza. Ne zárj 4.e5?!-tel passzívan — játssz aktívan 4.Nf3! dxe4 5.Nxe4 Nc6 6.Bb5! Bd7 7.O-O-val és szerezd meg az e5 mezőt!",
+      "moves": [
+        {
+          "san": "e4",
+          "comment": "1.e4",
+          "commentHu": "1.e4"
+        },
+        {
+          "san": "c5",
+          "comment": "1...c5",
+          "commentHu": "1...c5"
+        },
+        {
+          "san": "Nc3",
+          "comment": "2.Nc3",
+          "commentHu": "2.Nc3"
+        },
+        {
+          "san": "e6",
+          "comment": "Black prepares the principled ...d5 strike!",
+          "commentHu": "Sötét az elvi ...d5 ellencsapásra készül!"
+        },
+        {
+          "san": "f4",
+          "comment": "Stay true to your Grand Prix repertoire.",
+          "commentHu": "Maradj hű a Grand Prix repertoárodhoz."
+        },
+        {
+          "san": "d5",
+          "comment": "Black challenges the center immediately.",
+          "commentHu": "Sötét azonnal támadja a centrumot."
+        },
+        {
+          "san": "Nf3",
+          "comment": "ACTIVE DEVELOPMENT! Don't fear ...dxe4 — it hands your knight a dream square on e4!",
+          "commentHu": "AKTÍV FEJLESZTÉS! Ne félj a ...dxe4 ütéstől — a huszárod álommezőt kap e4-en!",
+          "badge": "key"
+        },
+        {
+          "san": "dxe4",
+          "comment": "Black trades pawns.",
+          "commentHu": "Sötét cserél."
+        },
+        {
+          "san": "Nxe4",
+          "comment": "Active central knight.",
+          "commentHu": "Aktív központi huszár."
+        },
+        {
+          "san": "Nc6",
+          "comment": "Black develops.",
+          "commentHu": "Sötét fejlődik."
+        },
+        {
+          "san": "Bb5",
+          "comment": "PIN c6 AND FIGHT FOR e5! Follow with b3, Bb2, O-O, and Ne5!",
+          "commentHu": "KÖSD ÁT c6-OT ÉS HARCOLJ e5-ÉRT! Utána b3, Bb2, O-O és Ne5!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "b5",
+              "dest": "c6",
+              "brush": "green"
+            },
+            {
+              "orig": "f3",
+              "dest": "e5",
+              "brush": "blue"
+            }
+          ]
+        },
+        {
+          "san": "Bd7",
+          "comment": "Black unpins.",
+          "commentHu": "Sötét feloldja a kötést."
+        },
+        {
+          "san": "O-O",
+          "comment": "Fast development and clean kingside attacking chances!",
+          "commentHu": "Gyors fejlődés és tiszta királyszárnyi esélyek!"
+        }
+      ]
+    },
+    {
+      "id": "gpa-1400-trap-d5-avoid",
+      "name": "Trap Defense: Never Allow the 6...d5! Fork in the 5.Bc4 Line!",
+      "nameHu": "Csapda-védelem: Soha ne engedd a 6...d5! villát az 5.Bc4 változatban!",
+      "subtitle": "Why 6.O-O (and retreating Bb3!) saves you from Black's ...d5! ambush",
+      "subtitleHu": "Miért ment meg a 6.O-O és a Bb3 visszavonulás Sötét ...d5! csapdájától",
+      "difficulty": "Intermediate",
+      "eloTier": "1400–1800",
+      "chapterType": "trap",
+      "planSummary": "After 5.Bc4 e6, NEVER rush 6.f5? because 6...d5! forks your bishop and e4 pawn! Instead castle 6.O-O Nge7 7.d3 O-O 8.Qe1 d5 9.Bb3! keeping your bishop alive and attack rolling!",
+      "planSummaryHu": "5.Bc4 e6 után SOHA ne kapkodj 6.f5?-tel, mert 6...d5! kettős támadással szétveri a centrumodat! Előbb 6.O-O, d3, és ha ...d5 jön, nyugodtan 9.Bb3! — a futód életben marad!",
+      "moves": [
+        {
+          "san": "e4",
+          "comment": "1.e4",
+          "commentHu": "1.e4"
+        },
+        {
+          "san": "c5",
+          "comment": "1...c5",
+          "commentHu": "1...c5"
+        },
+        {
+          "san": "Nc3",
+          "comment": "2.Nc3",
+          "commentHu": "2.Nc3"
+        },
+        {
+          "san": "Nc6",
+          "comment": "2...Nc6",
+          "commentHu": "2...Nc6"
+        },
+        {
+          "san": "f4",
+          "comment": "3.f4",
+          "commentHu": "3.f4"
+        },
+        {
+          "san": "g6",
+          "comment": "3...g6",
+          "commentHu": "3...g6"
+        },
+        {
+          "san": "Nf3",
+          "comment": "4.Nf3",
+          "commentHu": "4.Nf3"
+        },
+        {
+          "san": "Bg7",
+          "comment": "4...Bg7",
+          "commentHu": "4...Bg7"
+        },
+        {
+          "san": "Bc4",
+          "comment": "5.Bc4",
+          "commentHu": "5.Bc4"
+        },
+        {
+          "san": "e6",
+          "comment": "WATCH OUT! Black prepares ...Nge7 and ...d5!",
+          "commentHu": "VIGYÁZAT! Sötét ...Nge7-tel és ...d5!-tel fenyeget!",
+          "badge": "trap"
+        },
+        {
+          "san": "O-O",
+          "comment": "SAFE & PATIENT! Don't blunder 6.f5? d5! — castle first!",
+          "commentHu": "BIZTONSÁGOS ÉS TÜRELMES! Ne lépj 6.f5? d5!-be — előbb sáncolj!",
+          "badge": "key"
+        },
+        {
+          "san": "Nge7",
+          "comment": "Black prepares ...d5.",
+          "commentHu": "Sötét előkészíti a ...d5-öt."
+        },
+        {
+          "san": "d3",
+          "comment": "Solidify e4 and open c1.",
+          "commentHu": "Stabilizálja e4-et."
+        },
+        {
+          "san": "d5",
+          "comment": "Black launches the ...d5 break!",
+          "commentHu": "Sötét megindítja a ...d5 áttörést!"
+        },
+        {
+          "san": "Bb3",
+          "comment": "CALM RETREAT! Keep your bishop on the awesome a2–g8 diagonal — next come Qe1–h4 and f5!",
+          "commentHu": "HIGGADT VISSZAVONULÁS! A futód megmarad a halálos a2–g8 átlón — jön Qe1–h4 és f5!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "c4",
+              "dest": "b3",
+              "brush": "green"
+            },
+            {
+              "orig": "b3",
+              "dest": "g8",
+              "brush": "blue"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gpa-1400-bb5-bc4",
+      "name": "Sharp Hybrid: 5.Bb5 Nd4 6.Bc4! (Keeping Both Bishops)",
+      "nameHu": "Éles hibrid: 5.Bb5 Nd4 6.Bc4! (A futó megőrzése)",
+      "subtitle": "Sidestepping the trade on b5 and dominating d4 with Nxd4 + Ne2!",
+      "subtitleHu": "A b5 csere kikerülése és a d4 huszár kiszorítása Nxd4 + Ne2-vel",
+      "difficulty": "Intermediate",
+      "eloTier": "1400–1800",
+      "chapterType": "mainline",
+      "planSummary": "When Black plays 5...Nd4 against 5.Bb5, you can keep your prized bishop alive with 6.Bc4! After 6...e6 7.O-O Ne7 8.d3, trade 9.Nxd4 cxd4 10.Ne2 and swing to the kingside!",
+      "planSummaryHu": "5.Bb5 Nd4 ellen a 6.Bc4! megőrzi az értékes világosmezős futódat! 6...e6 7.O-O Ne7 8.d3 után cseréld le d4-et, és indítsd a Qe1–h4 rohamot!",
+      "moves": [
+        {
+          "san": "e4",
+          "comment": "1.e4",
+          "commentHu": "1.e4"
+        },
+        {
+          "san": "c5",
+          "comment": "1...c5",
+          "commentHu": "1...c5"
+        },
+        {
+          "san": "Nc3",
+          "comment": "2.Nc3",
+          "commentHu": "2.Nc3"
+        },
+        {
+          "san": "Nc6",
+          "comment": "2...Nc6",
+          "commentHu": "2...Nc6"
+        },
+        {
+          "san": "f4",
+          "comment": "3.f4",
+          "commentHu": "3.f4"
+        },
+        {
+          "san": "g6",
+          "comment": "3...g6",
+          "commentHu": "3...g6"
+        },
+        {
+          "san": "Nf3",
+          "comment": "4.Nf3",
+          "commentHu": "4.Nf3"
+        },
+        {
+          "san": "Bg7",
+          "comment": "4...Bg7",
+          "commentHu": "4...Bg7"
+        },
+        {
+          "san": "Bb5",
+          "comment": "5.Bb5",
+          "commentHu": "5.Bb5"
+        },
+        {
+          "san": "Nd4",
+          "comment": "5...Nd4",
+          "commentHu": "5...Nd4"
+        },
+        {
+          "san": "Bc4",
+          "comment": "CLEVER HYBRID! Keeps the bishop aimed at f7 now that Black's c6 knight is committed to d4!",
+          "commentHu": "RAFINÁLT HIBRID! Megőrzi a futót f7 felé, miközben Sötét már elkötelezte a huszárját d4-re!",
+          "badge": "key"
+        },
+        {
+          "san": "e6",
+          "comment": "Black blocks f7.",
+          "commentHu": "Sötét elzárja az f7 átlót."
+        },
+        {
+          "san": "O-O",
+          "comment": "Castle smoothly.",
+          "commentHu": "Nyugodt sánc."
+        },
+        {
+          "san": "Ne7",
+          "comment": "Black prepares ...d5.",
+          "commentHu": "Sötét ...d5-öt készít elő."
+        },
+        {
+          "san": "d3",
+          "comment": "Solid base — ready for Qe1–h4 and f5!",
+          "commentHu": "Stabil központ — készen áll a Qe1–h4 és f5 rohamra!",
+          "badge": "idea"
+        }
+      ]
+    },
+    {
+      "id": "gpa-1400-e6-d5-nf6",
+      "name": "vs 2...e6 3.f4 d5 4.Nf3 Nf6 (5.e5! French Hybrid)",
+      "nameHu": "2...e6 3.f4 d5 4.Nf3 Nf6 ellen (5.e5! Francia hibrid)",
+      "subtitle": "Grabbing kingside space when Black delays ...dxe4",
+      "subtitleHu": "Királyszárnyi térnyerés, ha Sötét nem üt le e4-en",
+      "difficulty": "Intermediate",
+      "eloTier": "1400–1800",
+      "chapterType": "response",
+      "planSummary": "If Black meets 4.Nf3 with 4...Nf6 instead of 4...dxe4, push 5.e5! kicking the knight to d7, then build Bb5+, O-O, and a fierce f5! attack!",
+      "planSummaryHu": "Ha Sötét 4.Nf3-ra 4...dxe4 helyett 4...Nf6-ot lép, azonnal 5.e5! — elűzöd a huszárt d7-re, majd Bb5+, O-O és f5! roham következik!",
+      "moves": [
+        {
+          "san": "e4",
+          "comment": "1.e4",
+          "commentHu": "1.e4"
+        },
+        {
+          "san": "c5",
+          "comment": "1...c5",
+          "commentHu": "1...c5"
+        },
+        {
+          "san": "Nc3",
+          "comment": "2.Nc3",
+          "commentHu": "2.Nc3"
+        },
+        {
+          "san": "e6",
+          "comment": "2...e6",
+          "commentHu": "2...e6"
+        },
+        {
+          "san": "f4",
+          "comment": "3.f4",
+          "commentHu": "3.f4"
+        },
+        {
+          "san": "d5",
+          "comment": "3...d5",
+          "commentHu": "3...d5"
+        },
+        {
+          "san": "Nf3",
+          "comment": "4.Nf3",
+          "commentHu": "4.Nf3"
+        },
+        {
+          "san": "Nf6",
+          "comment": "Black develops instead of capturing e4.",
+          "commentHu": "Sötét fejleszt e4 leütése helyett."
+        },
+        {
+          "san": "e5",
+          "comment": "KICK THE KNIGHT! Now Black's kingside lacks a defender on f6!",
+          "commentHu": "ŰZD EL A HUSZÁRT! Sötét királyszárnya f6 védő nélkül marad!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "e4",
+              "dest": "e5",
+              "brush": "green"
+            }
+          ]
+        },
+        {
+          "san": "Nfd7",
+          "comment": "Knight drops back awkwardly.",
+          "commentHu": "A huszár kényelmetlenül hátrál."
+        },
+        {
+          "san": "Bb5",
+          "comment": "Pin or provoke ...a6, then castle and aim everything at Black's kingside!",
+          "commentHu": "Aktív fejlesztés, majd O-O, d3 és királyszárnyi roham!",
+          "badge": "idea"
+        }
+      ]
+    },
+    {
+      "id": "gpa-1400-f5-tactics",
+      "name": "Tactical Blueprint: The f5! Sac + Bh6 + Ng5 Combo",
+      "nameHu": "Taktikai recept: Az f5! áldozat + Bh6 + Ng5 kombináció",
+      "subtitle": "Stripping away Black's g7 dragon bishop to deliver checkmate on h7",
+      "subtitleHu": "Sötét g7 sárkányfutójának eltüntetése a h7-es mattért",
+      "difficulty": "Intermediate",
+      "eloTier": "1400–1800",
+      "chapterType": "tactics",
+      "planSummary": "The #1 tactical idea of the Grand Prix: push f5! to clear the c1–h6 diagonal, play Bh6 trading off Black's g7 defender, and leap Ng5 threatening Rxf6 + Qxh7#!",
+      "planSummaryHu": "A Grand Prix 1. számú taktikai receptje: f5!-tel nyisd meg a c1–h6 átlót, Bh6-tal cseréld le Sötét g7 védőfutóját, majd Ng5-tel fenyegetsz Rxf6 + Qxh7# mattot!",
+      "moves": [
+        {
+          "san": "e4",
+          "comment": "1.e4",
+          "commentHu": "1.e4"
+        },
+        {
+          "san": "c5",
+          "comment": "1...c5",
+          "commentHu": "1...c5"
+        },
+        {
+          "san": "Nc3",
+          "comment": "2.Nc3",
+          "commentHu": "2.Nc3"
+        },
+        {
+          "san": "Nc6",
+          "comment": "2...Nc6",
+          "commentHu": "2...Nc6"
+        },
+        {
+          "san": "f4",
+          "comment": "3.f4",
+          "commentHu": "3.f4"
+        },
+        {
+          "san": "g6",
+          "comment": "3...g6",
+          "commentHu": "3...g6"
+        },
+        {
+          "san": "Nf3",
+          "comment": "4.Nf3",
+          "commentHu": "4.Nf3"
+        },
+        {
+          "san": "Bg7",
+          "comment": "4...Bg7",
+          "commentHu": "4...Bg7"
+        },
+        {
+          "san": "Bb5",
+          "comment": "5.Bb5!",
+          "commentHu": "5.Bb5!"
+        },
+        {
+          "san": "Nd4",
+          "comment": "5...Nd4",
+          "commentHu": "5...Nd4"
+        },
+        {
+          "san": "O-O",
+          "comment": "6.O-O",
+          "commentHu": "6.O-O"
+        },
+        {
+          "san": "Nxb5",
+          "comment": "6...Nxb5",
+          "commentHu": "6...Nxb5"
+        },
+        {
+          "san": "Nxb5",
+          "comment": "7.Nxb5",
+          "commentHu": "7.Nxb5"
+        },
+        {
+          "san": "d6",
+          "comment": "7...d6",
+          "commentHu": "7...d6"
+        },
+        {
+          "san": "d3",
+          "comment": "8.d3",
+          "commentHu": "8.d3"
+        },
+        {
+          "san": "Nf6",
+          "comment": "8...Nf6",
+          "commentHu": "8...Nf6"
+        },
+        {
+          "san": "Qe1",
+          "comment": "9.Qe1",
+          "commentHu": "9.Qe1"
+        },
+        {
+          "san": "O-O",
+          "comment": "9...O-O",
+          "commentHu": "9...O-O"
+        },
+        {
+          "san": "Qh4",
+          "comment": "10.Qh4!",
+          "commentHu": "10.Qh4!"
+        },
+        {
+          "san": "a6",
+          "comment": "10...a6",
+          "commentHu": "10...a6"
+        },
+        {
+          "san": "Nc3",
+          "comment": "11.Nc3",
+          "commentHu": "11.Nc3"
+        },
+        {
+          "san": "b5",
+          "comment": "11...b5",
+          "commentHu": "11...b5"
+        },
+        {
+          "san": "f5",
+          "comment": "IGNITE THE ATTACK! Opens c1–h6 for Bh6 — once g7 is gone, Ng5 + Rxf6 + Qxh7# is unstoppable!",
+          "commentHu": "GYÚJTSD BE A RAKÉTÁKAT! Megnyitja a c1–h6 átlót Bh6-nak — g7 eltűnése után Ng5 + Rxf6 + Qxh7# védhetetlen!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "f4",
+              "dest": "f5",
+              "brush": "red"
+            },
+            {
+              "orig": "c1",
+              "dest": "h6",
+              "brush": "green"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gpa-1800-jones-bd3",
+      "name": "1800+ Deep Theory: Gawain Jones's 7.Bd3! Retreat",
+      "nameHu": "1800+ mély elmélet: Gawain Jones 7.Bd3! visszavonulása",
+      "subtitle": "Keeping your prized bishop aimed straight at h7 against 6...a6!",
+      "subtitleHu": "A világosmezős futó átirányítása h7 ellen a 6...a6 teszt ellen!",
+      "difficulty": "Advanced",
+      "eloTier": "1800–2000+",
+      "chapterType": "mainline",
+      "planSummary": "Masters meet 5.Bb5 Nd4 6.O-O with 6...a6! forcing the bishop to decide. Surprise them with Gawain Jones's 7.Bd3! — keeping the bishop aimed straight at h7 after f5 or e5!",
+      "planSummaryHu": "Mesterek 5.Bb5 Nd4 6.O-O-ra 6...a6!-tal kérdeznek rá a futóra. Lepd meg őket Gawain Jones 7.Bd3! lépésével — a futó közvetlenül h7-re céloz, majd Nxd4 + Ne2 + c3 jön!",
+      "moves": [
+        {
+          "san": "e4",
+          "comment": "1.e4",
+          "commentHu": "1.e4"
+        },
+        {
+          "san": "c5",
+          "comment": "1...c5",
+          "commentHu": "1...c5"
+        },
+        {
+          "san": "Nc3",
+          "comment": "2.Nc3",
+          "commentHu": "2.Nc3"
+        },
+        {
+          "san": "Nc6",
+          "comment": "2...Nc6",
+          "commentHu": "2...Nc6"
+        },
+        {
+          "san": "f4",
+          "comment": "3.f4",
+          "commentHu": "3.f4"
+        },
+        {
+          "san": "g6",
+          "comment": "3...g6",
+          "commentHu": "3...g6"
+        },
+        {
+          "san": "Nf3",
+          "comment": "4.Nf3",
+          "commentHu": "4.Nf3"
+        },
+        {
+          "san": "Bg7",
+          "comment": "4...Bg7",
+          "commentHu": "4...Bg7"
+        },
+        {
+          "san": "Bb5",
+          "comment": "5.Bb5",
+          "commentHu": "5.Bb5"
+        },
+        {
+          "san": "Nd4",
+          "comment": "5...Nd4",
+          "commentHu": "5...Nd4"
+        },
+        {
+          "san": "O-O",
+          "comment": "6.O-O",
+          "commentHu": "6.O-O"
+        },
+        {
+          "san": "a6",
+          "comment": "Top 1800+ reply trying to gain queenside space with tempo.",
+          "commentHu": "Top 1800+ válasz vezérszárnyi térelőnyért."
+        },
+        {
+          "san": "Bd3",
+          "comment": "GAWAIN JONES'S SECRET WEAPON! Temporarily blocks d2, but after Nxd4 cxd4 Ne2 and c3 White dominates the center and h7!",
+          "commentHu": "GAWAIN JONES TITKOS FEGYVERE! Nxd4 cxd4 Ne2 és c3 után a d3 futó közvetlenül h7-re tüzel!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "b5",
+              "dest": "d3",
+              "brush": "green"
+            },
+            {
+              "orig": "d3",
+              "dest": "h7",
+              "brush": "blue"
+            }
+          ]
+        },
+        {
+          "san": "d6",
+          "comment": "Black develops solidly.",
+          "commentHu": "Sötét szilárdan fejlődik."
+        },
+        {
+          "san": "Nxd4",
+          "comment": "Eliminate the annoying knight!",
+          "commentHu": "Leveszed a zavaró huszárt!"
+        },
+        {
+          "san": "cxd4",
+          "comment": "Black recaptures.",
+          "commentHu": "Sötét visszaüt."
+        },
+        {
+          "san": "Ne2",
+          "comment": "Next come c3 (blasting open d4!) and Bc2/Qe1–h4 — pure 2000+ mastery!",
+          "commentHu": "Következik c3 (d4 szétbontása!) és Qe1–h4 — tiszta 2000+ mesterjáték!",
+          "badge": "idea"
+        }
+      ]
+    },
+    {
+      "id": "gpa-1800-vs-e5",
+      "name": "1800+ Deep Theory: Punishing 3...e5?! (5.Bb5! & d4!)",
+      "nameHu": "1800+ mély elmélet: A 3...e5?! megbüntetése (5.Bb5! és d4!)",
+      "subtitle": "Turning Black's reversed King's Gambit attempt into total central domination",
+      "subtitleHu": "Sötét korai 3...e5?! kísérletének megbüntetése 4.Nf3 és 5.Bb5!-tel",
+      "difficulty": "Advanced",
+      "eloTier": "1800–2000+",
+      "chapterType": "response",
+      "planSummary": "When bold opponents play 3...e5?! locking the center, never close it with 4.f5? — simply develop 4.Nf3 d6 5.Bb5! exf4 6.d4! seizing huge space and dark-square control!",
+      "planSummaryHu": "Ha az ellenfél 3...e5?!-tel blokkolná a centrumot, ne zárd le 4.f5?-tel — 4.Nf3 d6 5.Bb5! exf4 6.d4! hatalmas térelőnyt és nyitott vonalakat ad!",
+      "moves": [
+        {
+          "san": "e4",
+          "comment": "1.e4",
+          "commentHu": "1.e4"
+        },
+        {
+          "san": "c5",
+          "comment": "1...c5",
+          "commentHu": "1...c5"
+        },
+        {
+          "san": "Nc3",
+          "comment": "2.Nc3",
+          "commentHu": "2.Nc3"
+        },
+        {
+          "san": "Nc6",
+          "comment": "2...Nc6",
+          "commentHu": "2...Nc6"
+        },
+        {
+          "san": "f4",
+          "comment": "3.f4",
+          "commentHu": "3.f4"
+        },
+        {
+          "san": "e5",
+          "comment": "Sharp sideline trying to grab the d4 square.",
+          "commentHu": "Éles mellékváltozat a d4 mező megszerzésére."
+        },
+        {
+          "san": "Nf3",
+          "comment": "Keep the f4 tension alive and develop!",
+          "commentHu": "Tartsd fenn az f4 feszültséget és fejlődj!",
+          "badge": "key"
+        },
+        {
+          "san": "d6",
+          "comment": "Black defends e5.",
+          "commentHu": "Sötét védi e5-öt."
+        },
+        {
+          "san": "Bb5",
+          "comment": "Pin c6 and prepare d4 or Bxc6!",
+          "commentHu": "Átköti c6-ot és előkészíti a d4-et!",
+          "badge": "key"
+        },
+        {
+          "san": "exf4",
+          "comment": "Black takes f4.",
+          "commentHu": "Sötét üt f4-en."
+        },
+        {
+          "san": "d4",
+          "comment": "BLAST THE CENTER! Recover f4 with Bxf4 while dominating the entire board!",
+          "commentHu": "ROBBANTSD A CENTRUMOT! Bxf4-gyel visszaveszed a gyalogot és uralod a táblát!",
+          "badge": "idea"
+        }
+      ]
+    },
+    {
+      "id": "gpa-mid-mating-machine",
+      "name": "Middlegame Plan: The 4-Step Grand Prix Mating Machine",
+      "nameHu": "Középjáték-terv: A 4 lépéses Grand Prix mattgépezet",
+      "subtitle": "Step 1: Qe1–h4 • Step 2: f4–f5! • Step 3: Bh6 • Step 4: Ng5 + Rxf6!",
+      "subtitleHu": "1. lépés: Qe1–h4 • 2. lépés: f4–f5! • 3. lépés: Bh6 • 4. lépés: Ng5 + Rxf6!",
+      "difficulty": "Intermediate",
+      "eloTier": "1400–1800",
+      "chapterType": "middlegame",
+      "planSummary": "No matter which Sicilian setup Black plays, memorize the 4-step Grand Prix mating formula: swing Qe1–h4, smash open the diagonal with f5!, trade Black's g7 defender with Bh6, and finish with Ng5 + Rxf6!",
+      "planSummaryHu": "Bármilyen Szicíliait játszik Sötét, jegyezd meg a 4 lépéses Grand Prix képletet: 1) Qe1–h4, 2) f4–f5!, 3) Bh6 (g7 eltüntetése!), 4) Ng5 + Rxf6! = matt h7-en!",
+      "moves": [
+        {
+          "san": "e4",
+          "comment": "1.e4",
+          "commentHu": "1.e4"
+        },
+        {
+          "san": "c5",
+          "comment": "1...c5",
+          "commentHu": "1...c5"
+        },
+        {
+          "san": "Nc3",
+          "comment": "2.Nc3",
+          "commentHu": "2.Nc3"
+        },
+        {
+          "san": "Nc6",
+          "comment": "2...Nc6",
+          "commentHu": "2...Nc6"
+        },
+        {
+          "san": "f4",
+          "comment": "3.f4",
+          "commentHu": "3.f4"
+        },
+        {
+          "san": "g6",
+          "comment": "3...g6",
+          "commentHu": "3...g6"
+        },
+        {
+          "san": "Nf3",
+          "comment": "4.Nf3",
+          "commentHu": "4.Nf3"
+        },
+        {
+          "san": "Bg7",
+          "comment": "4...Bg7",
+          "commentHu": "4...Bg7"
+        },
+        {
+          "san": "Bb5",
+          "comment": "5.Bb5",
+          "commentHu": "5.Bb5"
+        },
+        {
+          "san": "Nd4",
+          "comment": "5...Nd4",
+          "commentHu": "5...Nd4"
+        },
+        {
+          "san": "O-O",
+          "comment": "6.O-O",
+          "commentHu": "6.O-O"
+        },
+        {
+          "san": "Nxb5",
+          "comment": "6...Nxb5",
+          "commentHu": "6...Nxb5"
+        },
+        {
+          "san": "Nxb5",
+          "comment": "7.Nxb5",
+          "commentHu": "7.Nxb5"
+        },
+        {
+          "san": "d6",
+          "comment": "7...d6",
+          "commentHu": "7...d6"
+        },
+        {
+          "san": "d3",
+          "comment": "8.d3",
+          "commentHu": "8.d3"
+        },
+        {
+          "san": "Nf6",
+          "comment": "8...Nf6",
+          "commentHu": "8...Nf6"
+        },
+        {
+          "san": "Qe1",
+          "comment": "STEP 1: Start the queen transfer!",
+          "commentHu": "1. LÉPÉS: Indul a vezérátmenet!",
+          "badge": "key"
+        },
+        {
+          "san": "O-O",
+          "comment": "9...O-O",
+          "commentHu": "9...O-O"
+        },
+        {
+          "san": "Qh4",
+          "comment": "STEP 1 COMPLETE: Queen aims straight at h7!",
+          "commentHu": "A vezér h4-en állva célba vette a h7-et!",
+          "badge": "key"
+        },
+        {
+          "san": "Bd7",
+          "comment": "Black kicks the b5 knight.",
+          "commentHu": "Sötét megtámadja a b5 huszárt."
+        },
+        {
+          "san": "Nc3",
+          "comment": "Knight drops back ready for e2–g3 or d5!",
+          "commentHu": "A huszár visszalép, készen a királyszárnyi csatlakozásra."
+        },
+        {
+          "san": "b5",
+          "comment": "Black attacks the queenside.",
+          "commentHu": "Sötét a vezérszárnyon próbálkozik."
+        },
+        {
+          "san": "f5",
+          "comment": "STEP 2: f5! blasts open the c1–h6 diagonal — next come Step 3 (Bh6!) and Step 4 (Ng5!)!",
+          "commentHu": "2. LÉPÉS: f5! megnyitja a c1–h6 átlót — jön a 3. lépés (Bh6!) és a 4. lépés (Ng5!)!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "f4",
+              "dest": "f5",
+              "brush": "red"
+            },
+            {
+              "orig": "c1",
+              "dest": "h6",
+              "brush": "green"
+            },
+            {
+              "orig": "f3",
+              "dest": "g5",
+              "brush": "yellow"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "pawnStructures": [
+    {
+      "id": "gpa-ps-f5-storm",
+      "name": {
+        "hu": "Grand Prix f4–f5! királyszárnyi roham struktúra",
+        "en": "Grand Prix f4–f5! Kingside Storm Structure"
+      },
+      "subtitle": {
+        "hu": "A c1–h6 átló kinyitása, Bh6 csere és Ng5–Rxf6! matt",
+        "en": "Opening the c1–h6 diagonal, trading on h6 & Ng5–Rxf6!"
+      },
+      "fen": "r1bq1rk1/4ppbp/p2p1np1/1pp2P2/4P2Q/2NP1N2/PPP3PP/R1B2RK1 b - - 0 12",
+      "orientation": "white",
+      "summary": {
+        "hu": "Ez a Grand Prix támadás arany struktúrája: az e4+d3 centrum lezárja Sötét ellenjátékát, miközben az f4–f5! gyaloglökés felnyitja az f-vonalat a bástyádnak és a c1–h6 átlót a futódnak! Egyszerű versenyfutás: a te mattot adó támadásod sokkal gyorsabb Sötét ...b4 ellenjátékánál!",
+        "en": "The golden Grand Prix structure: e4+d3 stabilizes the center while f4–f5! rips open both the f-file and the c1–h6 diagonal! In the opposite-wing race, White's direct attack on Black's king arrives far faster than Black's queenside counterplay!"
+      },
+      "keyBreaks": [
+        {
+          "hu": "f4–f5! — a királyszárnyi támadás fő gyújtózsinórja!",
+          "en": "f4–f5! — the primary detonator unleashing Bh6, Rf1, and Ng5!"
+        },
+        {
+          "hu": "Bh6 + Ng5 — eltünteti Sötét g7 sárkányfutóját és megnyitja az utat Rxf6! + Qxh7# felé!",
+          "en": "Bh6 + Ng5 — eliminates Black's g7 defender and sets up Rxf6! + Qxh7#!"
+        }
+      ],
+      "whitePlans": [
+        {
+          "hu": "Bh6, Ng5 és Rxf6! minőségáldozat a h7-es matt kikényszerítésére",
+          "en": "Play Bh6, Ng5, and the thematic Rxf6! exchange sacrifice to mate on h7"
+        },
+        {
+          "hu": "Ne2–g3 (vagy f4) a huszár bevonása a támadásba, ha Sötét ...b4-et lép",
+          "en": "Swing Nc3–e2–g3/f4 straight into the kingside assault when kicked by ...b4"
+        }
+      ],
+      "blackPlans": [
+        {
+          "hu": "Gyors vezérszárnyi roham (...b4, ...c4, ...Rc8) az e4/c2 gyalogok ellen",
+          "en": "Race on the queenside (...b4, ...c4, ...Rc8) to distract White"
+        },
+        {
+          "hu": "Centrális ellencsapás ...d5!-tel, mielőtt a királyszárny összeomlik",
+          "en": "Counter in the center with ...d5! if White neglects central control"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "f5",
+          "brush": "green"
+        },
+        {
+          "square": "h6",
+          "brush": "red"
+        },
+        {
+          "square": "h7",
+          "brush": "red"
+        }
+      ],
+      "arrows": [
+        {
+          "orig": "c1",
+          "dest": "h6",
+          "brush": "green"
+        },
+        {
+          "orig": "f3",
+          "dest": "g5",
+          "brush": "red"
+        },
+        {
+          "orig": "f1",
+          "dest": "f6",
+          "brush": "yellow"
+        }
+      ]
+    },
+    {
+      "id": "gpa-ps-bc4-bb3",
+      "name": {
+        "hu": "Klasszikus 5.Bc4 + Bb3 (Sötét ...d5 ellenlökése ellen)",
+        "en": "Classical 5.Bc4 + Bb3 Structure (vs ...d5)"
+      },
+      "subtitle": {
+        "hu": "Az a2–g8 átló megtartása és f4–f5 roham zárt centrumban",
+        "en": "Preserving the a2–g8 diagonal & launching f5 in a locked center"
+      },
+      "fen": "r1bq1rk1/pp2npbp/2n1p1p1/2pp4/4PP2/1BNP1N2/PPP3PP/R1B1QRK1 b - - 3 9",
+      "orientation": "white",
+      "summary": {
+        "hu": "Ha Sötét ...e6 + ...d5-tel támad a centrumban, a Bb3 visszavonulás zseniális: a futód továbbra is röntgenezi az f7/g8 mezőket! Ha Sötét ...d4-gyel lezárja a centrumot, a királyszárnyi f5! támadás még veszélyesebbé válik.",
+        "en": "When Black counters with ...e6 and ...d5, tucking Bb3 keeps lethal pressure along the a2–g8 diagonal! If Black locks the center with ...d4, White's Ne2 and f5! kingside storm gains even more speed."
+      },
+      "keyBreaks": [
+        {
+          "hu": "f4–f5! — akkor is megállíthatatlan, ha Sötét középen ...d4-et lép!",
+          "en": "f4–f5! — even stronger if Black closes the center with ...d4!"
+        },
+        {
+          "hu": "e4–e5! — ha Sötét ...f6 nélkül játszik, elzárja a g7 futó átlóját!",
+          "en": "e4–e5! — shuts down Black's g7 bishop whenever Black captures ...dxe4!"
+        }
+      ],
+      "whitePlans": [
+        {
+          "hu": "Qe1–h4, f5! és Bh6 összpontosítása a királyszárnyra",
+          "en": "Concentrate Qe1–h4, f5!, and Bh6 directly on Black's king"
+        },
+        {
+          "hu": "Ha ...d4 jön: Ne2, Qh4, Ng5 és Ng3",
+          "en": "After ...d4: swing Ne2–g3 and pile pieces onto h7 and f7"
+        }
+      ],
+      "blackPlans": [
+        {
+          "hu": "A c4/b3 futó elcserélése ...Na5!-tel",
+          "en": "Eliminate White's dangerous b3 bishop with ...Na5!"
+        },
+        {
+          "hu": "Vezérszárnyi térnyerés ...b5 és ...c4 lépésekkel",
+          "en": "Expand rapidly with ...b5 and ...c4"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "b3",
+          "brush": "green"
+        },
+        {
+          "square": "f7",
+          "brush": "red"
+        },
+        {
+          "square": "f5",
+          "brush": "green"
+        }
+      ],
+      "arrows": [
+        {
+          "orig": "b3",
+          "dest": "g8",
+          "brush": "blue"
+        },
+        {
+          "orig": "e1",
+          "dest": "h4",
+          "brush": "red"
+        }
+      ]
+    },
+    {
+      "id": "gpa-ps-e6-d5-open",
+      "name": {
+        "hu": "Grand Prix 2...e6 3.f4 d5! nyitott centrum (e5 támaszpont)",
+        "en": "Grand Prix vs 2...e6 3.f4 d5! Open Center (e5 Outpost)"
+      },
+      "subtitle": {
+        "hu": "Aktív figurajáték, Bb5 kötés és a b3–Bb2 + Ne5 támadás",
+        "en": "Active piece play, Bb5 pin & the b3–Bb2 + Ne5 battery"
+      },
+      "fen": "r2qk2r/pp1bbppp/2n1pn2/1Bp5/4NP2/3P1N2/PPP3PP/R1BQ1RK1 w kq - 1 9",
+      "orientation": "white",
+      "summary": {
+        "hu": "A 2...e6 + 3...d5! struktúrában nincs zárt centrum, ezért Világos átvált dinamikus bábujátékra: a Bb5 + b3 + Bb2 + Ne5 felállással a hosszú átlót és az e5 mezőt uralod, miközben az f4 gyalog támogatja az e5 támaszpontot!",
+        "en": "Against 2...e6 + 3...d5!, the center opens up and White shifts smoothly to active piece play: your f4 pawn cements the e5 outpost while Bb5, b3, Bb2, and Ne5 create dangerous kingside pressure!"
+      },
+      "keyBreaks": [
+        {
+          "hu": "Ne5! — a f4 gyalog támogatásával bebetonozott szörnyeteg huszár!",
+          "en": "Ne5! — an immovable outpost knight anchored by your f4 pawn!"
+        },
+        {
+          "hu": "f4–f5! — ha Sötét röviden sáncol, megnyitja az f-vonalat és a b2 futó átlóját!",
+          "en": "f4–f5! — blasts open the f-file once your Bb2 bishop aims at g7!"
+        }
+      ],
+      "whitePlans": [
+        {
+          "hu": "b3, Bb2, Qe2/Qe1–g3 és Ne5 — halálos átlós nyomás g7 ellen!",
+          "en": "Fianchetto Bb2, plant Ne5, and swing Qe1–g3 directly at g7!"
+        },
+        {
+          "hu": "Bxc6 Bxc6 Ne5 kettős támadás a c6 futóra",
+          "en": "Trade Bxc6 when advantageous to dominate the e5 outpost uncontested"
+        }
+      ],
+      "blackPlans": [
+        {
+          "hu": "Bábucserék keresése (...Nxe4, ...Nd4) a nyomás csökkentésére",
+          "en": "Trade pieces (...Nxe4, ...Nd4) to blunt White's attacking potential"
+        },
+        {
+          "hu": "Nyomásgyakorlás a d-vonalon és a c4 mezőn",
+          "en": "Contest the d-file and generate queenside counterplay"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "e5",
+          "brush": "green"
+        },
+        {
+          "square": "f4",
+          "brush": "green"
+        },
+        {
+          "square": "g7",
+          "brush": "red"
+        }
+      ],
+      "arrows": [
+        {
+          "orig": "f3",
+          "dest": "e5",
+          "brush": "green"
+        },
+        {
+          "orig": "b2",
+          "dest": "g7",
+          "brush": "red"
+        }
+      ]
+    }
+  ],
+  "decisionQuizzes": [
+    {
+      "id": "gpa-quiz-e5-kick",
+      "title": {
+        "hu": "Kvíz 1: Azonnali büntetés 3...Nf6?! ellen!",
+        "en": "Quiz 1: Instant Punishment vs 3...Nf6?!"
+      },
+      "eloTier": "600–1000",
+      "fen": "r1bqkb1r/pp1ppppp/2n2n2/2p5/4PP2/2N5/PPPP2PP/R1BQKBNR w KQkq - 1 4",
+      "orientation": "white",
+      "prompt": {
+        "hu": "Sötét 3...Nf6?!-tal fejlődött a Grand Prix 3.f4 ellen. Melyik energikus gyaloglépéssel kergeted vissza azonnal a huszárt g8-ra?",
+        "en": "Black played 3...Nf6?! against your 3.f4 Grand Prix Attack. Which punchy pawn thrust sends the knight straight back to g8?"
+      },
+      "acceptedMoves": [
+        "e5",
+        "e4e5"
+      ],
+      "bestMoveSan": "e5",
+      "hint": {
+        "hu": "Támadd meg az f6 huszárt az e-gyalogoddal — nincs biztonságos előre mezője!",
+        "en": "Push your e-pawn to attack f6 — Black's knight has no safe forward squares!"
+      },
+      "explanation": {
+        "hu": "4.e5! azonnal hazakergeti a huszárt g8-ra (4...Ng8), óriási térelőnyt és tempót adva Világosnak!",
+        "en": "4.e5! sends the knight straight back to g8, handing White massive space and effortless development!"
+      },
+      "arrows": [
+        {
+          "orig": "e4",
+          "dest": "e5",
+          "brush": "green"
+        },
+        {
+          "orig": "e5",
+          "dest": "f6",
+          "brush": "red"
+        }
+      ]
+    },
+    {
+      "id": "gpa-quiz-qe1-swing",
+      "title": {
+        "hu": "Kvíz 2: A Grand Prix ikonikus vezérátdobása!",
+        "en": "Quiz 2: Launch the Iconic Grand Prix Queen Swing!"
+      },
+      "eloTier": "600–1000",
+      "fen": "r1bq1rk1/pp1pnpbp/2n1p1p1/2p5/2B1PP2/2NP1N2/PPP3PP/R1BQ1RK1 w - - 1 8",
+      "orientation": "white",
+      "prompt": {
+        "hu": "Sötét éppen besáncolt (7...O-O). Melyik védjegy-vezérlépéssel indítod el a halálos h4-es királyszárnyi mattrohamot?",
+        "en": "Black just castled kingside (7...O-O). Which signature Grand Prix queen move starts the unstoppable transfer to h4?"
+      },
+      "acceptedMoves": [
+        "Qe1",
+        "d1e1",
+        "f5",
+        "f4f5"
+      ],
+      "bestMoveSan": "Qe1",
+      "hint": {
+        "hu": "Készítsd elő a Qh4 átdobást a királyszárnyra az e1 mezőn keresztül!",
+        "en": "Start transferring your queen toward h4 via the e1 square!"
+      },
+      "explanation": {
+        "hu": "8.Qe1! a Grand Prix védjegye: a következő lépésben Qh4 jön, majd f5!, Bh6 és Ng5 elsöprő támadással!",
+        "en": "8.Qe1! is the signature Grand Prix maneuver: next come Qh4, f5!, Bh6, and Ng5 directly against Black's king!"
+      },
+      "arrows": [
+        {
+          "orig": "d1",
+          "dest": "e1",
+          "brush": "green"
+        },
+        {
+          "orig": "e1",
+          "dest": "h4",
+          "brush": "red"
+        }
+      ]
+    },
+    {
+      "id": "gpa-quiz-ng5-blitz",
+      "title": {
+        "hu": "Kvíz 3: A 10...fxe4? mohóság azonnali megbüntetése!",
+        "en": "Quiz 3: Punish Greedy 10...fxe4? on the Spot!"
+      },
+      "eloTier": "1000–1400",
+      "fen": "r1bq1rk1/pp2npbp/2np2p1/2p5/2B1p2Q/2NP1N2/PPP3PP/R1B2RK1 w - - 0 11",
+      "orientation": "white",
+      "prompt": {
+        "hu": "Sötét mohón leütötte a második gyalogodat is (10...fxe4?), elfeledkezve a saját királyáról! Találd meg a gyilkos lépést, amely azonnali Qxh7# mattot és Nxf7-et fenyeget!",
+        "en": "Black greedily grabbed a second pawn (10...fxe4?) ignoring their king! Find the crushing move threatening Qxh7# and Nxf7!"
+      },
+      "acceptedMoves": [
+        "Ng5",
+        "f3g5"
+      ],
+      "bestMoveSan": "Ng5",
+      "hint": {
+        "hu": "Ugorj előre az f3 huszárral a királyszárnyra, egyszerre támadva h7-et és f7-et!",
+        "en": "Leap your f3 knight straight toward h7 and f7!"
+      },
+      "explanation": {
+        "hu": "11.Ng5!! megállíthatatlan! 11...h6-ra 12.Nxf7! Rxf7 13.Bxf7+ szétzúzza Sötét királyát, 11...h5-re pedig szintén 12.Nxf7! nyer!",
+        "en": "11.Ng5!! is unstoppable! Both 11...h6 and 11...h5 walk straight into 12.Nxf7! Rxf7 13.Bxf7+ demolishing Black's king!"
+      },
+      "arrows": [
+        {
+          "orig": "f3",
+          "dest": "g5",
+          "brush": "green"
+        },
+        {
+          "orig": "g5",
+          "dest": "h7",
+          "brush": "red"
+        },
+        {
+          "orig": "g5",
+          "dest": "f7",
+          "brush": "red"
+        }
+      ]
+    },
+    {
+      "id": "gpa-quiz-f5-detonator",
+      "title": {
+        "hu": "Kvíz 4: A Grand Prix fő detonátora az 5.Bb5 változatban!",
+        "en": "Quiz 4: Pull the Trigger in the 5.Bb5 Grand Prix!"
+      },
+      "eloTier": "1400–1800",
+      "fen": "r1bq1rk1/4ppbp/p2p1np1/1pp5/4PP1Q/2NP1N2/PPP3PP/R1B2RK1 w - - 0 12",
+      "orientation": "white",
+      "prompt": {
+        "hu": "A vezéred már h4-en áll, Sötét pedig ...b5-tel a vezérszárnyon próbálkozik. Melyik kulcs-gyalogáttöréssel nyitod ki azonnal a c1–h6 átlót Bh6 és Ng5 számára?",
+        "en": "Your queen is poised on h4 while Black expands with ...b5. Which thematic pawn thrust opens the c1–h6 diagonal for Bh6 and Ng5?"
+      },
+      "acceptedMoves": [
+        "f5",
+        "f4f5"
+      ],
+      "bestMoveSan": "f5",
+      "hint": {
+        "hu": "Told előre az f-gyalogodat — azonnal szabad az út a c1 futónak h6 felé!",
+        "en": "Push your f-pawn forward to open the c1–h6 diagonal immediately!"
+      },
+      "explanation": {
+        "hu": "12.f5! beindítja a klasszikus Grand Prix mattgépezetet: jön Bh6 (a g7 védő lecserélése!), majd Ng5 és Rxf6! — sokkal gyorsabb Sötét vezérszárnyi játékánál!",
+        "en": "12.f5! ignites the classic Grand Prix mating machine: Bh6 eliminates the g7 defender, followed by Ng5 and Rxf6! crashing straight into h7!"
+      },
+      "arrows": [
+        {
+          "orig": "f4",
+          "dest": "f5",
+          "brush": "green"
+        },
+        {
+          "orig": "c1",
+          "dest": "h6",
+          "brush": "red"
+        }
+      ]
+    }
+  ],
+  "modelGames": [
+    {
+      "id": "gpa-model-classic-mate",
+      "title": {
+        "hu": "Tematikus mesterjátszma 1 • Klasszikus 5.Bc4: Az f5! áldozat és a 21.Qh7# mattkavalkád",
+        "en": "Instructive Model Game 1 • Classic 5.Bc4: The f5! Sac & 21.Qh7# Mating Fireworks"
+      },
+      "white": "Tematikus mesterjátszma (Világos)",
+      "black": "Klubjátékos (Sötét)",
+      "event": "SakkMűhely Mesterkurzus • Instructive Model Game",
+      "year": 2025,
+      "result": "1-0",
+      "eco": "B23",
+      "orientation": "white",
+      "summary": {
+        "hu": "A Klasszikus 5.Bc4 Grand Prix támadás leglátványosabb tűzijátéka: 9.f5! felnyitja az f-vonalat, 11.Ng5! és 12.Nxf7! szétveri a sáncot, a csodálatos 15.Bxh6!! és 17.Ne8+! pedig egyenesen a 21.Qh7# mattba hajszolja Sötét királyát!",
+        "en": "Pure Classical 5.Bc4 Grand Prix fireworks: 9.f5! rips open the f-file, 11.Ng5! and 12.Nxf7! shatter the king shelter, and 15.Bxh6!! + 17.Ne8+! weave a forced mating net culminating in 21.Qh7#!"
+      },
+      "keyMoveIndices": [
+        16,
+        20,
+        22,
+        28,
+        32,
+        40
+      ],
+      "moves": [
+        {
+          "san": "e4",
+          "comment": "Move 1: White plays e4, improving the pawn and fighting for key squares.",
+          "commentHu": "1. lépés: Világos e4-t lép, javítva a gyalog helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "c5",
+          "comment": "Move 1...: Black plays c5, improving the pawn and fighting for key squares.",
+          "commentHu": "1... lépés: Sötét c5-t lép, javítva a gyalog helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Nc3",
+          "comment": "Move 2: White plays Nc3, improving the knight and fighting for key squares.",
+          "commentHu": "2. lépés: Világos Nc3-t lép, javítva a huszár helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Nc6",
+          "comment": "Move 2...: Black plays Nc6, improving the knight and fighting for key squares.",
+          "commentHu": "2... lépés: Sötét Nc6-t lép, javítva a huszár helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "f4",
+          "comment": "Move 3: White plays f4, improving the pawn and fighting for key squares.",
+          "commentHu": "3. lépés: Világos f4-t lép, javítva a gyalog helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "g6",
+          "comment": "Move 3...: Black plays g6, improving the pawn and fighting for key squares.",
+          "commentHu": "3... lépés: Sötét g6-t lép, javítva a gyalog helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Nf3",
+          "comment": "Move 4: White plays Nf3, improving the knight and fighting for key squares.",
+          "commentHu": "4. lépés: Világos Nf3-t lép, javítva a huszár helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Bg7",
+          "comment": "Move 4...: Black plays Bg7, improving the bishop and fighting for key squares.",
+          "commentHu": "4... lépés: Sötét Bg7-t lép, javítva a futó helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Bc4",
+          "comment": "Move 5: White plays Bc4, improving the bishop and fighting for key squares.",
+          "commentHu": "5. lépés: Világos Bc4-t lép, javítva a futó helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "d6",
+          "comment": "Move 5...: Black plays d6, improving the pawn and fighting for key squares.",
+          "commentHu": "5... lépés: Sötét d6-t lép, javítva a gyalog helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "O-O",
+          "comment": "Move 6: White castles kingside, securing king safety and connecting the rooks.",
+          "commentHu": "6. lépés: Világos röviden sáncol, biztonságba helyezi a királyt és összeköti a bástyákat."
+        },
+        {
+          "san": "e6",
+          "comment": "Move 6...: Black plays e6, improving the pawn and fighting for key squares.",
+          "commentHu": "6... lépés: Sötét e6-t lép, javítva a gyalog helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "d3",
+          "comment": "Move 7: White plays d3, improving the pawn and fighting for key squares.",
+          "commentHu": "7. lépés: Világos d3-t lép, javítva a gyalog helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Nge7",
+          "comment": "Move 7...: Black plays Nge7, improving the knight and fighting for key squares.",
+          "commentHu": "7... lépés: Sötét Nge7-t lép, javítva a huszár helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Qe1",
+          "comment": "8.Qe1! Initiating the famous Grand Prix queen transfer to h4.",
+          "commentHu": "8.Qe1! Elindul a híres Grand Prix vezérátdobás h4-re.",
+          "badge": "idea"
+        },
+        {
+          "san": "O-O",
+          "comment": "Move 8...: Black castles kingside, securing king safety and connecting the rooks.",
+          "commentHu": "8... lépés: Sötét röviden sáncol, biztonságba helyezi a királyt és összeköti a bástyákat."
+        },
+        {
+          "san": "f5",
+          "comment": "9.f5! THE DETONATOR! Sacrificing a pawn to blast open the f-file and c1–h6 diagonal!",
+          "commentHu": "9.f5! A DETONÁTOR! Gyalogáldozattal megnyitja az f-vonalat és a c1–h6 átlót!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "f4",
+              "dest": "f5",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "exf5",
+          "comment": "Move 9...: Black captures the pawn with exf5, clarifying the tension on f5.",
+          "commentHu": "9... lépés: Sötét leüti a gyalogt (exf5), tisztázva a feszültséget a f5 mezőn."
+        },
+        {
+          "san": "Qh4",
+          "comment": "Move 10: White plays Qh4, improving the queen and fighting for key squares.",
+          "commentHu": "10. lépés: Világos Qh4-t lép, javítva a vezér helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "fxe4",
+          "comment": "Move 10...: Black captures the pawn with fxe4, clarifying the tension on e4.",
+          "commentHu": "10... lépés: Sötét leüti a gyalogt (fxe4), tisztázva a feszültséget a e4 mezőn."
+        },
+        {
+          "san": "Ng5",
+          "comment": "11.Ng5!! Instant threat of Qxh7# and Nxf7 — Black's greedy 10...fxe4? is punished immediately!",
+          "commentHu": "11.Ng5!! Azonnali Qxh7# és Nxf7 fenyegetés — Sötét mohósága azonnal megbosszulja magát!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "f3",
+              "dest": "g5",
+              "brush": "red"
+            },
+            {
+              "orig": "g5",
+              "dest": "h7",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "h6",
+          "comment": "Move 11...: Black plays h6, improving the pawn and fighting for key squares.",
+          "commentHu": "11... lépés: Sötét h6-t lép, javítva a gyalog helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Nxf7",
+          "comment": "12.Nxf7! Forking Qd8 and Rf8 and ripping Black's castle apart!",
+          "commentHu": "12.Nxf7! Villa Qd8-ra és Rf8-ra — szétrobban Sötét sánckerítése!",
+          "badge": "key"
+        },
+        {
+          "san": "Rxf7",
+          "comment": "Move 12...: Black captures the knight with Rxf7, clarifying the tension on f7.",
+          "commentHu": "12... lépés: Sötét leüti a huszárt (Rxf7), tisztázva a feszültséget a f7 mezőn."
+        },
+        {
+          "san": "Bxf7+",
+          "comment": "Move 13: White captures the rook with Bxf7+, clarifying the tension on f7.",
+          "commentHu": "13. lépés: Világos leüti a bástyat (Bxf7+), tisztázva a feszültséget a f7 mezőn."
+        },
+        {
+          "san": "Kh7",
+          "comment": "Move 13...: Black plays Kh7, improving the king and fighting for key squares.",
+          "commentHu": "13... lépés: Sötét Kh7-t lép, javítva a király helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Nxe4",
+          "comment": "Move 14: White captures the pawn with Nxe4, clarifying the tension on e4.",
+          "commentHu": "14. lépés: Világos leüti a gyalogt (Nxe4), tisztázva a feszültséget a e4 mezőn."
+        },
+        {
+          "san": "Ne5",
+          "comment": "Move 14...: Black plays Ne5, improving the knight and fighting for key squares.",
+          "commentHu": "14... lépés: Sötét Ne5-t lép, javítva a huszár helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Bxh6",
+          "comment": "15.Bxh6!! DESTROYING THE SHIELD! Clears h6 so Nf6+ crashes into Black's king!",
+          "commentHu": "15.Bxh6!! LEROMBOLJA A PAJZSOT! Megtisztítja a király környékét a gyilkos Nf6+ számára!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "c1",
+              "dest": "h6",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "Bxh6",
+          "comment": "Move 15...: Black captures the bishop with Bxh6, clarifying the tension on h6.",
+          "commentHu": "15... lépés: Sötét leüti a futót (Bxh6), tisztázva a feszültséget a h6 mezőn."
+        },
+        {
+          "san": "Nf6+",
+          "comment": "Move 16: White gives check with Nf6+, seizing the initiative.",
+          "commentHu": "16. lépés: Világos sakkot ad (Nf6+), magához ragadva a kezdeményezést."
+        },
+        {
+          "san": "Kg7",
+          "comment": "Move 16...: Black plays Kg7, improving the king and fighting for key squares.",
+          "commentHu": "16... lépés: Sötét Kg7-t lép, javítva a király helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Ne8+",
+          "comment": "17.Ne8+!! Protected by Bf7 — drives the king back to h7 for the decisive Qf6!",
+          "commentHu": "17.Ne8+!! Az f7 futó védelmével visszaszorítja a királyt h7-re a döntő Qf6 előtt!",
+          "badge": "brilliant"
+        },
+        {
+          "san": "Kh7",
+          "comment": "Move 17...: Black plays Kh7, improving the king and fighting for key squares.",
+          "commentHu": "17... lépés: Sötét Kh7-t lép, javítva a király helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Qf6",
+          "comment": "Move 18: White plays Qf6, improving the queen and fighting for key squares.",
+          "commentHu": "18. lépés: Világos Qf6-t lép, javítva a vezér helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Nf5",
+          "comment": "Move 18...: Black plays Nf5, improving the knight and fighting for key squares.",
+          "commentHu": "18... lépés: Sötét Nf5-t lép, javítva a huszár helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Bxg6+",
+          "comment": "Move 19: White captures the pawn with Bxg6+, clarifying the tension on g6.",
+          "commentHu": "19. lépés: Világos leüti a gyalogt (Bxg6+), tisztázva a feszültséget a g6 mezőn."
+        },
+        {
+          "san": "Kg8",
+          "comment": "Move 19...: Black plays Kg8, improving the king and fighting for key squares.",
+          "commentHu": "19... lépés: Sötét Kg8-t lép, javítva a király helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Qf7+",
+          "comment": "Move 20: White gives check with Qf7+, seizing the initiative.",
+          "commentHu": "20. lépés: Világos sakkot ad (Qf7+), magához ragadva a kezdeményezést."
+        },
+        {
+          "san": "Kh8",
+          "comment": "Move 20...: Black plays Kh8, improving the king and fighting for key squares.",
+          "commentHu": "20... lépés: Sötét Kh8-t lép, javítva a király helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Qh7#",
+          "comment": "21.Qh7# CHECKMATE! Protected by the bishop on g6 — pure Grand Prix perfection!",
+          "commentHu": "21.Qh7# SAKK-MATT! A g6 futó védelmével — vegytiszta Grand Prix tökéletesség!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "f7",
+              "dest": "h7",
+              "brush": "red"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gpa-model-bb5-rxf6",
+      "title": {
+        "hu": "Tematikus mesterjátszma 2 • Modern 5.Bb5!: A Bh6 + Ng5 + 18.Rxf6!! tankönyvi matt",
+        "en": "Instructive Model Game 2 • Modern 5.Bb5!: The Bh6 + Ng5 + 18.Rxf6!! Textbook Mate"
+      },
+      "white": "Tematikus mesterjátszma (Világos)",
+      "black": "Klubjátékos (Sötét)",
+      "event": "SakkMűhely Mesterkurzus • Instructive Model Game",
+      "year": 2025,
+      "result": "1-0",
+      "eco": "B23",
+      "orientation": "white",
+      "summary": {
+        "hu": "A 4 lépéses Grand Prix mattgépezet tankönyvi bemutatója az 5.Bb5! főváltozatban: Qe1–h4, 12.f5!, 14.Bh6! (eltüntetve a g7 sárkányfutót!), 16.Ng5!, 17.Rxf5! és a klasszikus 18.Rxf6!! áldozat a 20.Qxf7# mattal!",
+        "en": "A crystal-clear demonstration of the 4-step Grand Prix Mating Machine in the 5.Bb5! mainline: Qe1–h4, 12.f5!, 14.Bh6! (trading off g7!), 16.Ng5!, 17.Rxf5!, and the iconic 18.Rxf6!! sacrifice finishing with 20.Qxf7#!"
+      },
+      "keyMoveIndices": [
+        8,
+        18,
+        22,
+        26,
+        30,
+        34
+      ],
+      "moves": [
+        {
+          "san": "e4",
+          "comment": "Move 1: White plays e4, improving the pawn and fighting for key squares.",
+          "commentHu": "1. lépés: Világos e4-t lép, javítva a gyalog helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "c5",
+          "comment": "Move 1...: Black plays c5, improving the pawn and fighting for key squares.",
+          "commentHu": "1... lépés: Sötét c5-t lép, javítva a gyalog helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Nc3",
+          "comment": "Move 2: White plays Nc3, improving the knight and fighting for key squares.",
+          "commentHu": "2. lépés: Világos Nc3-t lép, javítva a huszár helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Nc6",
+          "comment": "Move 2...: Black plays Nc6, improving the knight and fighting for key squares.",
+          "commentHu": "2... lépés: Sötét Nc6-t lép, javítva a huszár helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "f4",
+          "comment": "Move 3: White plays f4, improving the pawn and fighting for key squares.",
+          "commentHu": "3. lépés: Világos f4-t lép, javítva a gyalog helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "g6",
+          "comment": "Move 3...: Black plays g6, improving the pawn and fighting for key squares.",
+          "commentHu": "3... lépés: Sötét g6-t lép, javítva a gyalog helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Nf3",
+          "comment": "Move 4: White plays Nf3, improving the knight and fighting for key squares.",
+          "commentHu": "4. lépés: Világos Nf3-t lép, javítva a huszár helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Bg7",
+          "comment": "Move 4...: Black plays Bg7, improving the bishop and fighting for key squares.",
+          "commentHu": "4... lépés: Sötét Bg7-t lép, javítva a futó helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Bb5",
+          "comment": "5.Bb5! Modern GM Grand Prix — denying Black easy ...d5 counterplay.",
+          "commentHu": "5.Bb5! Modern nagymesteri Grand Prix — megfosztja Sötétet a könnyű ...d5 ellenjátéktól.",
+          "badge": "key"
+        },
+        {
+          "san": "Nd4",
+          "comment": "Move 5...: Black plays Nd4, improving the knight and fighting for key squares.",
+          "commentHu": "5... lépés: Sötét Nd4-t lép, javítva a huszár helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "O-O",
+          "comment": "Move 6: White castles kingside, securing king safety and connecting the rooks.",
+          "commentHu": "6. lépés: Világos röviden sáncol, biztonságba helyezi a királyt és összeköti a bástyákat."
+        },
+        {
+          "san": "Nxb5",
+          "comment": "Move 6...: Black captures the bishop with Nxb5, clarifying the tension on b5.",
+          "commentHu": "6... lépés: Sötét leüti a futót (Nxb5), tisztázva a feszültséget a b5 mezőn."
+        },
+        {
+          "san": "Nxb5",
+          "comment": "Move 7: White captures the knight with Nxb5, clarifying the tension on b5.",
+          "commentHu": "7. lépés: Világos leüti a huszárt (Nxb5), tisztázva a feszültséget a b5 mezőn."
+        },
+        {
+          "san": "d6",
+          "comment": "Move 7...: Black plays d6, improving the pawn and fighting for key squares.",
+          "commentHu": "7... lépés: Sötét d6-t lép, javítva a gyalog helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "d3",
+          "comment": "Move 8: White plays d3, improving the pawn and fighting for key squares.",
+          "commentHu": "8. lépés: Világos d3-t lép, javítva a gyalog helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Move 8...: Black plays Nf6, improving the knight and fighting for key squares.",
+          "commentHu": "8... lépés: Sötét Nf6-t lép, javítva a huszár helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Qe1",
+          "comment": "Move 9: White plays Qe1, improving the queen and fighting for key squares.",
+          "commentHu": "9. lépés: Világos Qe1-t lép, javítva a vezér helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "O-O",
+          "comment": "Move 9...: Black castles kingside, securing king safety and connecting the rooks.",
+          "commentHu": "9... lépés: Sötét röviden sáncol, biztonságba helyezi a királyt és összeköti a bástyákat."
+        },
+        {
+          "san": "Qh4",
+          "comment": "10.Qh4! Step 1 complete — queen targets h7 directly!",
+          "commentHu": "10.Qh4! Az 1. lépés kész — a vezér közvetlenül h7-re céloz!",
+          "badge": "key"
+        },
+        {
+          "san": "a6",
+          "comment": "Move 10...: Black plays a6, improving the pawn and fighting for key squares.",
+          "commentHu": "10... lépés: Sötét a6-t lép, javítva a gyalog helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Nc3",
+          "comment": "Move 11: White plays Nc3, improving the knight and fighting for key squares.",
+          "commentHu": "11. lépés: Világos Nc3-t lép, javítva a huszár helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "b5",
+          "comment": "Move 11...: Black plays b5, improving the pawn and fighting for key squares.",
+          "commentHu": "11... lépés: Sötét b5-t lép, javítva a gyalog helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "f5",
+          "comment": "12.f5! Step 2 — blasting open the c1–h6 diagonal!",
+          "commentHu": "12.f5! 2. lépés — megnyitja a c1–h6 átlót!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "f4",
+              "dest": "f5",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "b4",
+          "comment": "Move 12...: Black plays b4, improving the pawn and fighting for key squares.",
+          "commentHu": "12... lépés: Sötét b4-t lép, javítva a gyalog helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Ne2",
+          "comment": "Move 13: White plays Ne2, improving the knight and fighting for key squares.",
+          "commentHu": "13. lépés: Világos Ne2-t lép, javítva a huszár helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "gxf5",
+          "comment": "Move 13...: Black captures the pawn with gxf5, clarifying the tension on f5.",
+          "commentHu": "13... lépés: Sötét leüti a gyalogt (gxf5), tisztázva a feszültséget a f5 mezőn."
+        },
+        {
+          "san": "Bh6",
+          "comment": "14.Bh6! Step 3 — eliminating Black's prized g7 dragon defender!",
+          "commentHu": "14.Bh6! 3. lépés — eltünteti Sötét legfontosabb védőjét, a g7 sárkányfutót!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "c1",
+              "dest": "h6",
+              "brush": "green"
+            }
+          ]
+        },
+        {
+          "san": "Bxh6",
+          "comment": "Move 14...: Black captures the bishop with Bxh6, clarifying the tension on h6.",
+          "commentHu": "14... lépés: Sötét leüti a futót (Bxh6), tisztázva a feszültséget a h6 mezőn."
+        },
+        {
+          "san": "Qxh6",
+          "comment": "Move 15: White captures the bishop with Qxh6, clarifying the tension on h6.",
+          "commentHu": "15. lépés: Világos leüti a futót (Qxh6), tisztázva a feszültséget a h6 mezőn."
+        },
+        {
+          "san": "fxe4",
+          "comment": "Move 15...: Black captures the pawn with fxe4, clarifying the tension on e4.",
+          "commentHu": "15... lépés: Sötét leüti a gyalogt (fxe4), tisztázva a feszültséget a e4 mezőn."
+        },
+        {
+          "san": "Ng5",
+          "comment": "16.Ng5! Step 4 — threatening Rxf6 + Qxh7#! Even 16...Bf5 cannot save Black!",
+          "commentHu": "16.Ng5! 4. lépés — Rxf6 + Qxh7# fenyeget! Még a 16...Bf5 védekezés sem menti meg Sötétet!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "f3",
+              "dest": "g5",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "Bf5",
+          "comment": "Move 16...: Black plays Bf5, improving the bishop and fighting for key squares.",
+          "commentHu": "16... lépés: Sötét Bf5-t lép, javítva a futó helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Rxf5",
+          "comment": "Move 17: White captures the bishop with Rxf5, clarifying the tension on f5.",
+          "commentHu": "17. lépés: Világos leüti a futót (Rxf5), tisztázva a feszültséget a f5 mezőn."
+        },
+        {
+          "san": "Re8",
+          "comment": "Move 17...: Black plays Re8, improving the rook and fighting for key squares.",
+          "commentHu": "17... lépés: Sötét Re8-t lép, javítva a bástya helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Rxf6",
+          "comment": "18.Rxf6!! THE SIGNATURE GRAND PRIX EXCHANGE SACRIFICE! Removes the last defender of h7 — forced mate in 2 (19.Qxh7+ Kf8 20.Qxf7#)!",
+          "commentHu": "18.Rxf6!! A GRAND PRIX VÉDJEGY-MINŐSÉGÁLDOZATA! Eltávolítja h7 utolsó védőjét — kényszerített matt 2 lépésben (20.Qxf7#)!",
+          "badge": "brilliant",
+          "arrows": [
+            {
+              "orig": "f5",
+              "dest": "f6",
+              "brush": "red"
+            },
+            {
+              "orig": "h6",
+              "dest": "h7",
+              "brush": "red"
+            }
+          ]
+        },
+        {
+          "san": "exf6",
+          "comment": "Move 18...: Black captures the rook with exf6, clarifying the tension on f6.",
+          "commentHu": "18... lépés: Sötét leüti a bástyat (exf6), tisztázva a feszültséget a f6 mezőn."
+        },
+        {
+          "san": "Qxh7+",
+          "comment": "Move 19: White captures the pawn with Qxh7+, clarifying the tension on h7.",
+          "commentHu": "19. lépés: Világos leüti a gyalogt (Qxh7+), tisztázva a feszültséget a h7 mezőn."
+        },
+        {
+          "san": "Kf8",
+          "comment": "Move 19...: Black plays Kf8, improving the king and fighting for key squares.",
+          "commentHu": "19... lépés: Sötét Kf8-t lép, javítva a király helyzetét és harcolva a kulcsmezőkért."
+        },
+        {
+          "san": "Qxf7#",
+          "comment": "Move 20: White captures the pawn with Qxf7#, clarifying the tension on f7.",
+          "commentHu": "20. lépés: Világos leüti a gyalogt (Qxf7#), tisztázva a feszültséget a f7 mezőn."
+        }
+      ]
+    }
+  ],
+  "characteristicEndgames": [
+    {
+      "id": "gpa-end-f-file-rook",
+      "title": {
+        "hu": "Grand Prix végjáték 1: Nyitott f-vonal és királyszárnyi többség",
+        "en": "Grand Prix Endgame 1: Open f-File & Kingside Pawn Majority"
+      },
+      "eloTier": "1000–1400",
+      "fen": "2r3k1/3b1R1p/p2pp3/1pp5/4P3/2PP3P/PP2N1P1/6K1 w - - 0 30",
+      "orientation": "white",
+      "objective": "win",
+      "summary": {
+        "hu": "Miután a Grand Prix támadásban felnyitottad az f-vonalat és betörtél a 7. sorra (Rf7!), gyaloggal vezetsz és Sötét d7 futója szorult helyzetben van! Használd az f-vonalat és a királyszárnyi szabadgyalogot!",
+        "en": "After opening the f-file and invading the 7th rank (Rf7!) in the Grand Prix, White is a clean pawn up with Black's king and d7 bishop tied down! Convert your kingside majority smoothly!"
+      },
+      "keyRules": [
+        {
+          "hu": "A 7. soron álló bástyád támadja d7-et és h7-et — tartsd aktívan!",
+          "en": "Your 7th-rank rook pressures both d7 and h7 — keep it super active!"
+        },
+        {
+          "hu": "Aktivizáld a huszárodat (Nf4–h5 vagy Ng3–h5) és told előre a királyszárnyi gyalogtöbbséget!",
+          "en": "Bring your knight to f4/g3 and march your kingside majority!"
+        }
+      ],
+      "recommendedElo": 1200,
+      "highlights": [
+        {
+          "square": "f7",
+          "brush": "green"
+        },
+        {
+          "square": "d7",
+          "brush": "red"
+        }
+      ],
+      "arrows": [
+        {
+          "orig": "f7",
+          "dest": "d7",
+          "brush": "green"
+        },
+        {
+          "orig": "e2",
+          "dest": "f4",
+          "brush": "blue"
+        }
+      ]
+    },
+    {
+      "id": "gpa-end-e5-outpost",
+      "title": {
+        "hu": "Grand Prix végjáték 2: A 2...e6 + ...d5 e5-huszár dominanciája",
+        "en": "Grand Prix Endgame 2: The Unstoppable e5 Outpost Knight (vs ...e6/...d5)"
+      },
+      "eloTier": "1400–1800",
+      "fen": "6k1/pp2bppp/2b1p3/2p1N3/5P2/1P1P3P/PBP2KP1/8 w - - 0 28",
+      "orientation": "white",
+      "objective": "win",
+      "summary": {
+        "hu": "A 2...e6 + ...d5 rendszer tipikus kis tisztes végjátéka: Világos f4 gyalogja bebetonozta a szörnyeteg e5 huszárt, a b2 futó pedig az a1–h8 átlót uralja! Cseréld le a c6 futót (Nxc6!), és vidd győzelemre a sérült gyalogszerkezetet!",
+        "en": "Classic minor-piece conversion from the 2...e6 + ...d5 Grand Prix: your f4 pawn anchors a monster e5 knight while Bb2 slices across the long diagonal! Trade Nxc6! to shatter Black's pawns or invade on the kingside!"
+      },
+      "keyRules": [
+        {
+          "hu": "Nxc6! bxc6 után Sötét kettős c-gyalogjai könnyű célpontok a királyod és futód számára!",
+          "en": "After Nxc6! bxc6, Black's crippled c-pawns become effortless targets!"
+        },
+        {
+          "hu": "Hozd be a királyodat (Kf3–e4) és készíts f4–f5 vagy g2–g4 áttörést!",
+          "en": "Activate your king (Kf3–e4) and push your kingside majority!"
+        }
+      ],
+      "recommendedElo": 1250,
+      "highlights": [
+        {
+          "square": "e5",
+          "brush": "green"
+        },
+        {
+          "square": "b2",
+          "brush": "green"
+        },
+        {
+          "square": "c6",
+          "brush": "red"
+        }
+      ],
+      "arrows": [
+        {
+          "orig": "e5",
+          "dest": "c6",
+          "brush": "green"
+        },
+        {
+          "orig": "b2",
+          "dest": "g7",
+          "brush": "blue"
+        }
+      ]
+    },
+    {
+      "id": "gpa-end-kingside-passer",
+      "title": {
+        "hu": "Grand Prix végjáték 3: A királyszárnyi szabadgyalog győzelme",
+        "en": "Grand Prix Endgame 3: Converting the Kingside Passed Pawn"
+      },
+      "eloTier": "1400–1800",
+      "fen": "2r3k1/5p1p/p2p4/1pp2P2/4P1PP/3P4/PP4K1/5R2 w - - 0 34",
+      "orientation": "white",
+      "objective": "win",
+      "summary": {
+        "hu": "Miután a Grand Prix királyszárnyi roham (f5, g4, h4) szétszakította Sötét védelmét, 1 gyaloggal vezetsz és 3-a-2 elleni elsöprő királyszárnyi gyaloghengered van! Hozd előre a királyt és g5–f6-tal csinálj megállíthatatlan szabadgyalogot!",
+        "en": "When the Grand Prix storm transitions into a rook endgame, White emerges a pawn up with a crushing f5–g4–h4 pawn roller! March your king up and push g5–f6 to create an unstoppable passed pawn!"
+      },
+      "keyRules": [
+        {
+          "hu": "A királyszárnyi gyaloghenger (g5, f6, h5) + aktív király (Kf3–f4) sokkal gyorsabb Sötét vezérszárnyánál!",
+          "en": "Push your connected f5–g4–h4 roller backed by Kf3–f4!"
+        },
+        {
+          "hu": "Tartsd aktívan a bástyádat (Rf2–c2 vagy f-vonal), nehogy Sötét ellenjátékot kapjon a c-vonalon!",
+          "en": "Keep your rook active to restrain Black's ...c4 counterplay while your kingside pawns promote!"
+        }
+      ],
+      "recommendedElo": 1300,
+      "highlights": [
+        {
+          "square": "f5",
+          "brush": "green"
+        },
+        {
+          "square": "g4",
+          "brush": "green"
+        },
+        {
+          "square": "h4",
+          "brush": "green"
+        }
+      ],
+      "arrows": [
+        {
+          "orig": "g4",
+          "dest": "g5",
+          "brush": "green"
+        },
+        {
+          "orig": "g2",
+          "dest": "f3",
+          "brush": "blue"
+        }
+      ]
+    }
+  ]
+}

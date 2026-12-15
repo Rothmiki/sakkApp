@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkbnr/ppp2ppp/4p3/3p4/2PP4/8/PP2PPPP/RNBQKBNR w KQkq - 0 3",
+  "tabiyaLabel": {
+    "hu": "1.d4 d5 2.c4 e6 után — Világos 3. lépései",
+    "en": "After 1.d4 d5 2.c4 e6 — White's 3rd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:22:58.516Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 40,
+        "whiteWinPct": 48,
+        "drawPct": 4,
+        "blackWinPct": 48,
+        "games": 2650000,
+        "note": {
+          "hu": "Klasszikus QGD (3...Nf6!)",
+          "en": "Classical QGD (3...Nf6!)"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 21,
+        "whiteWinPct": 47,
+        "drawPct": 4,
+        "blackWinPct": 49,
+        "games": 1390000,
+        "note": {
+          "hu": "Fővonal / Ragozin átmenet (3...Nf6)",
+          "en": "Mainline / Ragozin (3...Nf6)"
+        }
+      },
+      {
+        "san": "cxd5",
+        "uci": "c4d5",
+        "pct": 18,
+        "whiteWinPct": 46,
+        "drawPct": 4,
+        "blackWinPct": 50,
+        "games": 1190000,
+        "note": {
+          "hu": "Korai Csereváltozat (3...exd5!)",
+          "en": "Early Exchange (3...exd5!)"
+        }
+      },
+      {
+        "san": "e3",
+        "uci": "e2e3",
+        "pct": 10,
+        "whiteWinPct": 45,
+        "drawPct": 4,
+        "blackWinPct": 51,
+        "games": 660000,
+        "note": {
+          "hu": "Passzív 3.e3 — 3...Nf6 és ...c5!",
+          "en": "Passive 3.e3 — 3...Nf6 & ...c5!"
+        }
+      },
+      {
+        "san": "Bf4",
+        "uci": "c1f4",
+        "pct": 6,
+        "whiteWinPct": 46,
+        "drawPct": 4,
+        "blackWinPct": 50,
+        "games": 395000,
+        "note": {
+          "hu": "Harrwitz / London — 3...Nf6 és ...c5!",
+          "en": "Harrwitz / London — 3...Nf6 & ...c5!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 53,
+        "whiteWinPct": 49,
+        "drawPct": 5,
+        "blackWinPct": 46,
+        "games": 5900000,
+        "note": {
+          "hu": "4.Bg5 Klasszikus, 4.cxd5 Carlsbad, Elefánt-csapda!",
+          "en": "4.Bg5 Classical, 4.cxd5 Carlsbad, Elephant Trap!"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 23,
+        "whiteWinPct": 48,
+        "drawPct": 5,
+        "blackWinPct": 47,
+        "games": 2560000,
+        "note": {
+          "hu": "Ragozin (4...Bb4!) / Katalán",
+          "en": "Ragozin (4...Bb4!) / Catalan"
+        }
+      },
+      {
+        "san": "cxd5",
+        "uci": "c4d5",
+        "pct": 13,
+        "whiteWinPct": 47,
+        "drawPct": 5,
+        "blackWinPct": 48,
+        "games": 1450000,
+        "note": {
+          "hu": "Korai Carlsbad Csereváltozat",
+          "en": "Early Carlsbad Exchange"
+        }
+      },
+      {
+        "san": "e3",
+        "uci": "e2e3",
+        "pct": 5,
+        "whiteWinPct": 46,
+        "drawPct": 5,
+        "blackWinPct": 49,
+        "games": 555000,
+        "note": {
+          "hu": "Csendes 3.e3 — ...Nf6 és ...c5!",
+          "en": "Quiet 3.e3 — ...Nf6 & ...c5!"
+        }
+      },
+      {
+        "san": "Bf4",
+        "uci": "c1f4",
+        "pct": 4,
+        "whiteWinPct": 47,
+        "drawPct": 5,
+        "blackWinPct": 48,
+        "games": 445000,
+        "note": {
+          "hu": "Korai Harrwitz 3.Bf4",
+          "en": "Early Harrwitz 3.Bf4"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 58,
+        "whiteWinPct": 50,
+        "drawPct": 6,
+        "blackWinPct": 44,
+        "games": 9400000,
+        "note": {
+          "hu": "Carlsbad Csere, Lasker ...Ne4, Tartakower ...b6",
+          "en": "Carlsbad Exchange, Lasker ...Ne4, Tartakower ...b6"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 28,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 4540000,
+        "note": {
+          "hu": "Ragozin 4...Bb4!, Harrwitz 4.Bf4, Katalán",
+          "en": "Ragozin 4...Bb4!, Harrwitz 4.Bf4, Catalan"
+        }
+      },
+      {
+        "san": "cxd5",
+        "uci": "c4d5",
+        "pct": 8,
+        "whiteWinPct": 48,
+        "drawPct": 6,
+        "blackWinPct": 46,
+        "games": 1300000,
+        "note": {
+          "hu": "Csereváltozat (...exd5, ...c6, ...Be7)",
+          "en": "Exchange (...exd5, ...c6, ...Be7)"
+        }
+      },
+      {
+        "san": "g3",
+        "uci": "g2g3",
+        "pct": 3,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 485000,
+        "note": {
+          "hu": "Katalán megnyitás (3...Nf6 4.Bg2 Be7)",
+          "en": "Catalan Opening (3...Nf6 4.Bg2 Be7)"
+        }
+      },
+      {
+        "san": "Bf4",
+        "uci": "c1f4",
+        "pct": 2,
+        "whiteWinPct": 47,
+        "drawPct": 6,
+        "blackWinPct": 47,
+        "games": 325000,
+        "note": {
+          "hu": "Harrwitz-felállás",
+          "en": "Harrwitz setup"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 56,
+        "whiteWinPct": 50,
+        "drawPct": 8,
+        "blackWinPct": 42,
+        "games": 7200000,
+        "note": {
+          "hu": "Csereváltozat Nge2/Qc2, Klasszikus 4.Bg5, Ragozin",
+          "en": "Exchange Nge2/Qc2, Classical 4.Bg5, Ragozin"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 33,
+        "whiteWinPct": 50,
+        "drawPct": 8,
+        "blackWinPct": 42,
+        "games": 4240000,
+        "note": {
+          "hu": "Ragozin, Bécsi 5...dxc4!, Katalán",
+          "en": "Ragozin, Vienna 5...dxc4!, Catalan"
+        }
+      },
+      {
+        "san": "cxd5",
+        "uci": "c4d5",
+        "pct": 6,
+        "whiteWinPct": 49,
+        "drawPct": 9,
+        "blackWinPct": 42,
+        "games": 770000,
+        "note": {
+          "hu": "Korai Csere (3...exd5 4.Nc3 c6)",
+          "en": "Early Exchange (3...exd5 4.Nc3 c6)"
+        }
+      },
+      {
+        "san": "g3",
+        "uci": "g2g3",
+        "pct": 3,
+        "whiteWinPct": 50,
+        "drawPct": 9,
+        "blackWinPct": 41,
+        "games": 385000,
+        "note": {
+          "hu": "Katalán-teszt",
+          "en": "Catalan test"
+        }
+      },
+      {
+        "san": "Bf4",
+        "uci": "c1f4",
+        "pct": 1,
+        "whiteWinPct": 48,
+        "drawPct": 9,
+        "blackWinPct": 43,
+        "games": 130000,
+        "note": {
+          "hu": "Korai Harrwitz",
+          "en": "Early Harrwitz"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 51,
+        "whiteWinPct": 36,
+        "drawPct": 42,
+        "blackWinPct": 22,
+        "games": 196000,
+        "note": {
+          "hu": "Carlsbad Csere, Lasker, Tartakower, Ragozin",
+          "en": "Carlsbad Exchange, Lasker, Tartakower, Ragozin"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 41,
+        "whiteWinPct": 35,
+        "drawPct": 43,
+        "blackWinPct": 22,
+        "games": 158000,
+        "note": {
+          "hu": "Ragozin, Bécsi, Katalán, Harrwitz",
+          "en": "Ragozin, Vienna, Catalan, Harrwitz"
+        }
+      },
+      {
+        "san": "cxd5",
+        "uci": "c4d5",
+        "pct": 4,
+        "whiteWinPct": 34,
+        "drawPct": 44,
+        "blackWinPct": 22,
+        "games": 15400,
+        "note": {
+          "hu": "Csereváltozat (...Nh5! terv)",
+          "en": "Exchange (...Nh5! plan)"
+        }
+      },
+      {
+        "san": "g3",
+        "uci": "g2g3",
+        "pct": 3,
+        "whiteWinPct": 36,
+        "drawPct": 43,
+        "blackWinPct": 21,
+        "games": 11500,
+        "note": {
+          "hu": "Katalán fővonal",
+          "en": "Catalan mainline"
+        }
+      },
+      {
+        "san": "Bf4",
+        "uci": "c1f4",
+        "pct": 1,
+        "whiteWinPct": 33,
+        "drawPct": 44,
+        "blackWinPct": 23,
+        "games": 3800,
+        "note": {
+          "hu": "Harrwitz-változat",
+          "en": "Harrwitz Variation"
+        }
+      }
+    ]
+  }
+}

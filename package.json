@@ -1,0 +1,46 @@
+{
+  "name": "chessforge",
+  "version": "1.0.0",
+  "description": "ChessForge — Local Chessly-style Interactive Chess Mastery Platform (600 to 2000+ Elo)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "node scripts/copy-stockfish.mjs && next build",
+    "start": "next start",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "setup:stockfish": "node scripts/copy-stockfish.mjs",
+    "seed:eco": "node scripts/seed-eco-openings.mjs",
+    "import:puzzles": "node scripts/import-lichess-puzzles.mjs",
+    "extract:opening-puzzles": "node scripts/extract-opening-puzzles.mjs",
+    "fetch:lichess-brackets": "node scripts/fetch-lichess-brackets.mjs",
+    "verify:courses": "node scripts/verify-courses-engine.mjs",
+    "seed:admin": "node scripts/seed-admin.mjs",
+    "postinstall": "node scripts/copy-stockfish.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "@lichess-org/chessground": "^10.5.0",
+    "chess.js": "^1.4.0",
+    "lucide-react": "^1.91.0",
+    "next": "^15.5.29",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "stockfish": "^19.0.2"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitest/ui": "^5.1.2",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5.8.3",
+    "vitest": "^5.1.2"
+  }
+}

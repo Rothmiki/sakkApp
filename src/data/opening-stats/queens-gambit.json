@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+  "tabiyaLabel": {
+    "hu": "1.d4 d5 2.c4 után — Sötét 2. lépései",
+    "en": "After 1.d4 d5 2.c4 — Black's 2nd moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-15T09:32:40.410Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "dxc4",
+        "uci": "d5c4",
+        "pct": 38,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 3100000,
+        "note": {
+          "hu": "Elfogadott Vezércsel — 3.e4! vagy 3.e3 (b5? 4.a4 csapda!)",
+          "en": "QGA — 3.e4! or 3.e3 (punishing 3...b5? with 4.a4!)"
+        }
+      },
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 26,
+        "whiteWinPct": 51,
+        "drawPct": 4,
+        "blackWinPct": 45,
+        "games": 2120000,
+        "note": {
+          "hu": "QGD — 3.Nc3 Nf6 4.cxd5 exd5 5.Bg5 Carlsbad!",
+          "en": "QGD — 3.Nc3 Nf6 4.cxd5 exd5 5.Bg5 Carlsbad!"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 16,
+        "whiteWinPct": 56,
+        "drawPct": 4,
+        "blackWinPct": 40,
+        "games": 1300000,
+        "note": {
+          "hu": "Marshall-hiba! 3.cxd5 Nxd5 4.e4! hatalmas centrum!",
+          "en": "Marshall mistake! 3.cxd5 Nxd5 4.e4! giant center!"
+        }
+      },
+      {
+        "san": "c6",
+        "uci": "c7c6",
+        "pct": 12,
+        "whiteWinPct": 51,
+        "drawPct": 4,
+        "blackWinPct": 45,
+        "games": 980000,
+        "note": {
+          "hu": "Szláv védelem — 3.Nf3 Nf6 4.Nc3!",
+          "en": "Slav Defense — 3.Nf3 Nf6 4.Nc3!"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 5,
+        "whiteWinPct": 55,
+        "drawPct": 4,
+        "blackWinPct": 41,
+        "games": 410000,
+        "note": {
+          "hu": "Csigorin — 3.cxd5 Qxd5 4.Nf3 + 5.Nc3!",
+          "en": "Chigorin — 3.cxd5 Qxd5 4.Nf3 + 5.Nc3!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 36,
+        "whiteWinPct": 51,
+        "drawPct": 4,
+        "blackWinPct": 45,
+        "games": 5400000,
+        "note": {
+          "hu": "Elhárított Vezércsel (QGD) — Carlsbad terv!",
+          "en": "QGD — Exchange Carlsbad Minority Attack!"
+        }
+      },
+      {
+        "san": "dxc4",
+        "uci": "d5c4",
+        "pct": 26,
+        "whiteWinPct": 53,
+        "drawPct": 4,
+        "blackWinPct": 43,
+        "games": 3900000,
+        "note": {
+          "hu": "Elfogadott Vezércsel — 3.e4! centrális roham!",
+          "en": "QGA — 3.e4! seizing the full center!"
+        }
+      },
+      {
+        "san": "c6",
+        "uci": "c7c6",
+        "pct": 23,
+        "whiteWinPct": 51,
+        "drawPct": 5,
+        "blackWinPct": 44,
+        "games": 3450000,
+        "note": {
+          "hu": "Szláv védelem — 3.Nf3 Nf6 4.Nc3",
+          "en": "Slav Defense — 3.Nf3 Nf6 4.Nc3"
+        }
+      },
+      {
+        "san": "Nf6",
+        "uci": "g8f6",
+        "pct": 8,
+        "whiteWinPct": 56,
+        "drawPct": 4,
+        "blackWinPct": 40,
+        "games": 1200000,
+        "note": {
+          "hu": "3.cxd5 Nxd5 4.e4! ingyen centrum",
+          "en": "3.cxd5 Nxd5 4.e4! free center"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e7e5",
+        "pct": 4,
+        "whiteWinPct": 54,
+        "drawPct": 4,
+        "blackWinPct": 42,
+        "games": 600000,
+        "note": {
+          "hu": "Albin-ellencsel — 3.dxe5 d4 4.Nf3 Nc6 5.a3!",
+          "en": "Albin Countergambit — 3.dxe5 d4 4.Nf3!"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 43,
+        "whiteWinPct": 51,
+        "drawPct": 5,
+        "blackWinPct": 44,
+        "games": 9600000,
+        "note": {
+          "hu": "QGD — Carlsbad Csere vagy Klasszikus 4.Bg5",
+          "en": "QGD — Carlsbad Exchange or Classical 4.Bg5"
+        }
+      },
+      {
+        "san": "c6",
+        "uci": "c7c6",
+        "pct": 31,
+        "whiteWinPct": 50,
+        "drawPct": 6,
+        "blackWinPct": 44,
+        "games": 6900000,
+        "note": {
+          "hu": "Szláv / Fél-szláv — 3.Nf3 Nf6 4.Nc3",
+          "en": "Slav / Semi-Slav — 3.Nf3 Nf6 4.Nc3"
+        }
+      },
+      {
+        "san": "dxc4",
+        "uci": "d5c4",
+        "pct": 18,
+        "whiteWinPct": 52,
+        "drawPct": 5,
+        "blackWinPct": 43,
+        "games": 4000000,
+        "note": {
+          "hu": "QGA — 3.Nf3 Nf6 4.e3 / 3.e4!",
+          "en": "QGA — 3.Nf3 Nf6 4.e3 or 3.e4!"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e7e5",
+        "pct": 4,
+        "whiteWinPct": 54,
+        "drawPct": 5,
+        "blackWinPct": 41,
+        "games": 890000,
+        "note": {
+          "hu": "Albin-ellencsel — 3.dxe5 d4 4.Nf3 Nc6 5.g3!",
+          "en": "Albin — 3.dxe5 d4 4.Nf3 Nc6 5.g3!"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 3,
+        "whiteWinPct": 55,
+        "drawPct": 5,
+        "blackWinPct": 40,
+        "games": 670000,
+        "note": {
+          "hu": "Csigorin — 3.Nf3 Bg4 4.cxd5!",
+          "en": "Chigorin — 3.Nf3 Bg4 4.cxd5!"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 46,
+        "whiteWinPct": 50,
+        "drawPct": 8,
+        "blackWinPct": 42,
+        "games": 8200000,
+        "note": {
+          "hu": "QGD — Carlsbad 4.cxd5 exd5 5.Bg5",
+          "en": "QGD — Carlsbad Exchange 4.cxd5 exd5 5.Bg5"
+        }
+      },
+      {
+        "san": "c6",
+        "uci": "c7c6",
+        "pct": 33,
+        "whiteWinPct": 49,
+        "drawPct": 8,
+        "blackWinPct": 43,
+        "games": 5900000,
+        "note": {
+          "hu": "Szláv & Fél-szláv főelmélet",
+          "en": "Slav & Semi-Slav main theory"
+        }
+      },
+      {
+        "san": "dxc4",
+        "uci": "d5c4",
+        "pct": 15,
+        "whiteWinPct": 51,
+        "drawPct": 8,
+        "blackWinPct": 41,
+        "games": 2680000,
+        "note": {
+          "hu": "QGA — 3.e4 vagy 3.Nf3 Nf6 4.e3",
+          "en": "QGA — 3.e4 or 3.Nf3 Nf6 4.e3"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e7e5",
+        "pct": 3,
+        "whiteWinPct": 54,
+        "drawPct": 7,
+        "blackWinPct": 39,
+        "games": 535000,
+        "note": {
+          "hu": "Albin-ellencsel",
+          "en": "Albin Countergambit"
+        }
+      },
+      {
+        "san": "Bf5",
+        "uci": "c8f5",
+        "pct": 2,
+        "whiteWinPct": 55,
+        "drawPct": 7,
+        "blackWinPct": 38,
+        "games": 356000,
+        "note": {
+          "hu": "Balti védelem — 3.cxd5 Bxb1 4.Qa4+!",
+          "en": "Baltic Defense — 3.cxd5 Bxb1 4.Qa4+!"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "e6",
+        "uci": "e7e6",
+        "pct": 47,
+        "whiteWinPct": 38,
+        "drawPct": 42,
+        "blackWinPct": 20,
+        "games": 215000,
+        "note": {
+          "hu": "QGD fővonal",
+          "en": "QGD mainline"
+        }
+      },
+      {
+        "san": "c6",
+        "uci": "c7c6",
+        "pct": 37,
+        "whiteWinPct": 37,
+        "drawPct": 42,
+        "blackWinPct": 21,
+        "games": 169000,
+        "note": {
+          "hu": "Szláv & Fél-szláv",
+          "en": "Slav & Semi-Slav"
+        }
+      },
+      {
+        "san": "dxc4",
+        "uci": "d5c4",
+        "pct": 14,
+        "whiteWinPct": 38,
+        "drawPct": 41,
+        "blackWinPct": 21,
+        "games": 64000,
+        "note": {
+          "hu": "Elfogadott Vezércsel",
+          "en": "Queen's Gambit Accepted"
+        }
+      },
+      {
+        "san": "Nc6",
+        "uci": "b8c6",
+        "pct": 1,
+        "whiteWinPct": 44,
+        "drawPct": 36,
+        "blackWinPct": 20,
+        "games": 4500,
+        "note": {
+          "hu": "Csigorin-védelem",
+          "en": "Chigorin Defense"
+        }
+      },
+      {
+        "san": "e5",
+        "uci": "e7e5",
+        "pct": 1,
+        "whiteWinPct": 45,
+        "drawPct": 34,
+        "blackWinPct": 21,
+        "games": 3200,
+        "note": {
+          "hu": "Albin-ellencsel",
+          "en": "Albin Countergambit"
+        }
+      }
+    ]
+  }
+}
