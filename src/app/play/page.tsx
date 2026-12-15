@@ -6,6 +6,7 @@ import { Copy, HelpCircle, RotateCcw, Undo2 } from "lucide-react";
 import type { BoardArrow, ColorSide, MoveClassification } from "@/types/chess";
 import { InteractiveBoard } from "@/components/chess/InteractiveBoard";
 import { EvalBar } from "@/components/chess/EvalBar";
+import { PlayerMaterialBar } from "@/components/chess/CapturedPiecesBar";
 import { CoachBubble, type CoachMood } from "@/components/chess/CoachBubble";
 import { SequencePlayer } from "@/components/chess/SequencePlayer";
 import { useAppContext } from "@/components/layout/AppShell";
@@ -298,26 +299,50 @@ export default function PlayBotsPage() {
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         <div className="mx-auto w-full max-w-[680px] lg:col-span-7">
-          <div className="flex gap-2">
-            {coachMode && <EvalBar whiteCp={evalCp} mateWhite={mateWhite} orientation={userSide} />}
-            <div className="flex-1">
-              <InteractiveBoard
-                fen={seqStep ? seqStep.fenAfter : fen}
-                orientation={userSide}
-                interactive={!thinking && !chess.isGameOver() && !seqStep}
-                allowedColor={userSide}
-                lastMove={seqStep ? [seqStep.from, seqStep.to] : lastMove}
-                arrows={seqStep ? [] : hintArrows}
-                moveBadge={
-                  !seqStep && coachMode && coachFeedback.classification && coachFeedback.badgeSquare
-                    ? { square: coachFeedback.badgeSquare, classification: coachFeedback.classification }
-                    : null
-                }
-                boardTheme={boardTheme}
-                onMove={handleUserMove}
-              />
-            </div>
-          </div>
+          {(() => {
+            const activeFen = seqStep ? seqStep.fenAfter : fen;
+            const botSide: ColorSide = userSide === "white" ? "black" : "white";
+            const turnSide: ColorSide = activeFen.split(" ")[1] === "b" ? "black" : "white";
+            return (
+              <div className="flex gap-2">
+                {coachMode && (
+                  <div className="py-9">
+                    <EvalBar whiteCp={evalCp} mateWhite={mateWhite} orientation={userSide} />
+                  </div>
+                )}
+                <div className="flex-1 space-y-1.5">
+                  <PlayerMaterialBar
+                    fen={activeFen}
+                    side={botSide}
+                    label={`${bot.name} (${bot.elo} Elo)`}
+                    isTurn={!chess.isGameOver() && turnSide === botSide}
+                  />
+                  <InteractiveBoard
+                    fen={activeFen}
+                    orientation={userSide}
+                    interactive={!thinking && !chess.isGameOver() && !seqStep}
+                    allowedColor={userSide}
+                    lastMove={seqStep ? [seqStep.from, seqStep.to] : lastMove}
+                    arrows={seqStep ? [] : hintArrows}
+                    moveBadge={
+                      !seqStep && coachMode && coachFeedback.classification && coachFeedback.badgeSquare
+                        ? { square: coachFeedback.badgeSquare, classification: coachFeedback.classification }
+                        : null
+                    }
+                    boardTheme={boardTheme}
+                    onMove={handleUserMove}
+                  />
+                  <PlayerMaterialBar
+                    fen={activeFen}
+                    side={userSide}
+                    label={locale === "hu" ? "Te" : "You"}
+                    sublabel={userSide === "white" ? t.common.white : t.common.black}
+                    isTurn={!chess.isGameOver() && turnSide === userSide}
+                  />
+                </div>
+              </div>
+            );
+          })()}
         </div>
 
         <div className="panel flex flex-col overflow-hidden lg:col-span-5 lg:h-[680px]">

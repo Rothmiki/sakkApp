@@ -178,6 +178,7 @@ export function buildFourKnights() {
         { san: "d6", comment: "Black mirrors d3.", commentHu: "Sötét lemásolja a lépést." },
         { san: "Bg5", comment: "BREAK THE SYMMETRY! Now Nd5! threatens to destroy Black's kingside — Black cannot safely copy with 7...Bg4? because 8.Nd5! wins!", commentHu: "TÖRD MEG A SZIMMETRIÁT! Máris fenyeget a Nd5! — Sötét már nem másolhat 7...Bg4?-gyel, mert 8.Nd5! döntő előnyt ad!", badge: "brilliant", arrows: [{ orig: "g5", dest: "d8", brush: "red" }, { orig: "c3", dest: "d5", brush: "green" }] },
         { san: "Bxc3", comment: "Black is practically forced to surrender the bishop pair to prevent Nd5.", commentHu: "Sötét gyakorlatilag kénytelen feladni a futópárt, hogy megállítsa Nd5-öt." },
+        { san: "bxc3", comment: "Recapture cleanly! You keep the powerful bishop pair, open b-file, and a clear positional edge.", commentHu: "Tiszta visszavétel! Megmarad az erős futópárod, a nyílt b-vonal és a tartós pozíciós fölényed.", badge: "key" },
       ],
     },
     // 7. 1400-1800 Trap Defense: Rubinstein Countergambit (4.Bb5 Nd4!)

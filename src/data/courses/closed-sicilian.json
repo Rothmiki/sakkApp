@@ -1165,10 +1165,9 @@
           "commentHu": "4...Bg7"
         },
         {
-          "san": "Nge2",
-          "comment": "CHAMELEON MOVE ORDER! Delaying d3 keeps d4 alive in one single tempo!",
-          "commentHu": "KAMÉLEON LÉPÉSSORREND! A d3 elhalasztása életben tartja az egylépéses d4! meglepetést!",
-          "badge": "key"
+          "san": "d3",
+          "comment": "5.d3 — disguising your plan as a quiet Closed Sicilian.",
+          "commentHu": "5.d3 — nyugodt Zárt Szicíliai álcát öltesz."
         },
         {
           "san": "d6",
@@ -1176,9 +1175,17 @@
           "commentHu": "Sötét Zárt Szicíliai rutinból lép."
         },
         {
-          "san": "O-O",
-          "comment": "Castle smoothly.",
-          "commentHu": "Nyugodt sánc."
+          "san": "Be3",
+          "comment": "CHAMELEON SETUP! Develops the bishop AND prepares to support d4 twice (Be3 + Qd2)!",
+          "commentHu": "KAMÉLEON ELŐKÉSZÍTÉS! Kifejleszti a futót és előkészíti d4 kétszeres védelmét (Be3 + Qd2)!",
+          "badge": "key",
+          "arrows": [
+            {
+              "orig": "c1",
+              "dest": "e3",
+              "brush": "green"
+            }
+          ]
         },
         {
           "san": "e6",
@@ -1186,13 +1193,33 @@
           "commentHu": "Sötét ...Nge7-re készül."
         },
         {
+          "san": "Qd2",
+          "comment": "Connects with Be3 — threatening both Bh6 and a sudden central d4! strike.",
+          "commentHu": "Összekapcsolódik Be3-mal — egyszerre fenyegeti a Bh6-ot és a váratlan d4! centrumnyitást."
+        },
+        {
+          "san": "Nge7",
+          "comment": "Black continues their autopilot setup.",
+          "commentHu": "Sötét továbbra is rutinból fejlődik."
+        },
+        {
+          "san": "Nge2",
+          "comment": "Reinforces d4 and prepares O-O.",
+          "commentHu": "Támogatja d4-et és előkészíti a sáncot."
+        },
+        {
+          "san": "O-O",
+          "comment": "Black castles.",
+          "commentHu": "Sötét sáncol."
+        },
+        {
           "san": "d4",
-          "comment": "CHAMELEON STRIKE!! Immediately blasts open the center while Black's pieces are tangled on the back rank!",
-          "commentHu": "KAMÉLEON CSAPÁS!! Hirtelen felrobbantja a centrumot, miközben Sötét bábjai még nincsenek kint!",
+          "comment": "CHAMELEON STRIKE!! Suddenly transforms the Closed Sicilian into a dream Open Sicilian!",
+          "commentHu": "KAMÉLEON CSAPÁS!! Váratlanul Nyílt Szicíliaivá robbantja a zárt állást!",
           "badge": "brilliant",
           "arrows": [
             {
-              "orig": "d2",
+              "orig": "d3",
               "dest": "d4",
               "brush": "red"
             }
@@ -1205,8 +1232,8 @@
         },
         {
           "san": "Nxd4",
-          "comment": "Central domination — 8...Nxd4? walks into 9.Be3 and huge pressure on d6!",
-          "commentHu": "Centrális uralom — gyors Be3 és elsöprő nyomás a d6 pontra!",
+          "comment": "Central domination — d4 is rock-solid (protected by Qd2 + Be3) with huge pressure on d6!",
+          "commentHu": "Centrális uralom — d4 kétszeresen védett (Qd2 + Be3), elsöprő nyomással d6-ra!",
           "badge": "idea"
         }
       ]

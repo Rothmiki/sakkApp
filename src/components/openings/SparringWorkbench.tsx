@@ -26,6 +26,7 @@ import type {
 } from "@/types/chess";
 import { InteractiveBoard } from "@/components/chess/InteractiveBoard";
 import { EvalBar } from "@/components/chess/EvalBar";
+import { PlayerMaterialBar } from "@/components/chess/CapturedPiecesBar";
 import { CoachBubble, type CoachMood } from "@/components/chess/CoachBubble";
 import { SequencePlayer } from "@/components/chess/SequencePlayer";
 import type { BoardTheme } from "@/components/layout/AppShell";
@@ -750,29 +751,66 @@ export function SparringWorkbench({
 
   return (
     <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-      {/* LEFT: BOARD + EVAL BAR */}
+      {/* LEFT: BOARD + EVAL BAR + CHESS.COM-STYLE CAPTURED PIECES BARS */}
       <div className="mx-auto w-full max-w-[680px] lg:col-span-7">
-        <div className="flex gap-2">
-          <EvalBar whiteCp={phase === "setup" ? 0 : evalCp} orientation={activePlayerSide} />
-          <div className="flex-1">
-            <InteractiveBoard
-              fen={displayFen}
-              orientation={activePlayerSide}
-              interactive={phase === "playing" && !botThinking && !seqStep}
-              allowedColor={activePlayerSide}
-              lastMove={displayLastMove}
-              arrows={displayArrows}
-              highlights={displayHighlights}
-              moveBadge={
-                phase === "playing" && !seqStep && coach?.classification && coach.badgeSquare
-                  ? { square: coach.badgeSquare, classification: coach.classification }
-                  : null
-              }
-              boardTheme={boardTheme}
-              onMove={handleUserMove}
-            />
-          </div>
-        </div>
+        {(() => {
+          const topSide: ColorSide = activePlayerSide === "white" ? "black" : "white";
+          const turnSide: ColorSide = displayFen.split(" ")[1] === "b" ? "black" : "white";
+          const shownElo = phase === "setup" ? selectedElo : lockedElo;
+          const baseline = phase === "setup"
+            ? category === "endgame" && selectedEndgame
+              ? selectedEndgame.fen
+              : null
+            : baseFen;
+          return (
+            <div className="flex gap-2">
+              <div className="py-9">
+                <EvalBar whiteCp={phase === "setup" ? 0 : evalCp} orientation={activePlayerSide} />
+              </div>
+              <div className="flex-1 space-y-1.5">
+                <PlayerMaterialBar
+                  fen={displayFen}
+                  baselineFen={baseline}
+                  side={topSide}
+                  label={`Stockfish (${shownElo} Elo)`}
+                  isTurn={phase === "playing" && turnSide === topSide}
+                />
+                <InteractiveBoard
+                  fen={displayFen}
+                  orientation={activePlayerSide}
+                  interactive={phase === "playing" && !botThinking && !seqStep}
+                  allowedColor={activePlayerSide}
+                  lastMove={displayLastMove}
+                  arrows={displayArrows}
+                  highlights={displayHighlights}
+                  moveBadge={
+                    phase === "playing" && !seqStep && coach?.classification && coach.badgeSquare
+                      ? { square: coach.badgeSquare, classification: coach.classification }
+                      : null
+                  }
+                  boardTheme={boardTheme}
+                  onMove={handleUserMove}
+                />
+                <PlayerMaterialBar
+                  fen={displayFen}
+                  baselineFen={baseline}
+                  side={activePlayerSide}
+                  label={isHu ? "Te" : "You"}
+                  sublabel={
+                    activePlayerSide === "white"
+                      ? isHu
+                        ? "Világos"
+                        : "White"
+                      : isHu
+                      ? "Fekete"
+                      : "Black"
+                  }
+                  isTurn={phase === "playing" && turnSide === activePlayerSide}
+                />
+              </div>
+            </div>
+          );
+        })()}
       </div>
 
       {/* RIGHT: STRUCTURED 3-PHASE SPARRING & ENDGAME PANEL (Fixed 680px height = zero jump) */}

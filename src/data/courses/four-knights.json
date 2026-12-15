@@ -633,6 +633,12 @@
           "san": "Bxc3",
           "comment": "Black is practically forced to surrender the bishop pair to prevent Nd5.",
           "commentHu": "Sötét gyakorlatilag kénytelen feladni a futópárt, hogy megállítsa Nd5-öt."
+        },
+        {
+          "san": "bxc3",
+          "comment": "Recapture cleanly! You keep the powerful bishop pair, open b-file, and a clear positional edge.",
+          "commentHu": "Tiszta visszavétel! Megmarad az erős futópárod, a nyílt b-vonal és a tartós pozíciós fölényed.",
+          "badge": "key"
         }
       ]
     },

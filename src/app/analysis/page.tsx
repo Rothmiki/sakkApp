@@ -15,6 +15,7 @@ import {
 import type { BoardArrow, ColorSide, GameReviewResult, MoveClassification } from "@/types/chess";
 import { InteractiveBoard } from "@/components/chess/InteractiveBoard";
 import { EvalBar } from "@/components/chess/EvalBar";
+import { PlayerMaterialBar } from "@/components/chess/CapturedPiecesBar";
 import { SequencePlayer } from "@/components/chess/SequencePlayer";
 import {
   ANALYSIS_IMPORT_KEY,
@@ -281,26 +282,49 @@ export default function AnalysisBoardPage() {
 
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
         <div className="mx-auto w-full max-w-[680px] lg:col-span-7">
-          <div className="flex gap-2">
-            <EvalBar whiteCp={evalCp} mateWhite={mateWhite} orientation={orientation} />
-            <div className="flex-1">
-              <InteractiveBoard
-                fen={seqStep ? seqStep.fenAfter : currentFen}
-                orientation={orientation}
-                interactive={!seqStep}
-                allowedColor="both"
-                lastMove={seqStep ? [seqStep.from, seqStep.to] : lastMove}
-                arrows={bestArrows}
-                moveBadge={
-                  !seqStep && currentReviewedMove && lastMove
-                    ? { square: lastMove[1], classification: currentReviewedMove.classification }
-                    : null
-                }
-                boardTheme={boardTheme}
-                onMove={handleMove}
-              />
-            </div>
-          </div>
+          {(() => {
+            const activeFen = seqStep ? seqStep.fenAfter : currentFen;
+            const topSide: ColorSide = orientation === "white" ? "black" : "white";
+            const turnSide: ColorSide = activeFen.split(" ")[1] === "b" ? "black" : "white";
+            return (
+              <div className="flex gap-2">
+                <div className="py-9">
+                  <EvalBar whiteCp={evalCp} mateWhite={mateWhite} orientation={orientation} />
+                </div>
+                <div className="flex-1 space-y-1.5">
+                  <PlayerMaterialBar
+                    fen={activeFen}
+                    baselineFen={baseFen}
+                    side={topSide}
+                    label={topSide === "white" ? t.common.white : t.common.black}
+                    isTurn={turnSide === topSide}
+                  />
+                  <InteractiveBoard
+                    fen={activeFen}
+                    orientation={orientation}
+                    interactive={!seqStep}
+                    allowedColor="both"
+                    lastMove={seqStep ? [seqStep.from, seqStep.to] : lastMove}
+                    arrows={bestArrows}
+                    moveBadge={
+                      !seqStep && currentReviewedMove && lastMove
+                        ? { square: lastMove[1], classification: currentReviewedMove.classification }
+                        : null
+                    }
+                    boardTheme={boardTheme}
+                    onMove={handleMove}
+                  />
+                  <PlayerMaterialBar
+                    fen={activeFen}
+                    baselineFen={baseFen}
+                    side={orientation}
+                    label={orientation === "white" ? t.common.white : t.common.black}
+                    isTurn={turnSide === orientation}
+                  />
+                </div>
+              </div>
+            );
+          })()}
         </div>
 
         <div className="panel flex flex-col overflow-hidden lg:col-span-5">
