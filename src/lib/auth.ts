@@ -112,31 +112,57 @@ interface RawUserRow {
   locale: string;
 }
 
+function buildGuestProfile(): UserProfile {
+  return {
+    id: "guest",
+    email: "",
+    username: "Vendég",
+    role: "user",
+    isAuthenticated: false,
+    storageMode: getStorageMode(),
+    chesscom_username: "",
+    current_elo: 600,
+    target_elo: 2000,
+    xp: 0,
+    streak_days: 1,
+    last_active_date: "",
+    tactics_rating: 650,
+    sound_enabled: 1,
+    board_theme: "emerald",
+    ui_theme: "dark",
+    locale: "hu",
+  };
+}
+
 export async function getCurrentUser(): Promise<UserProfile> {
-  let userId = "guest";
-  let isAuthenticated = false;
+  let userId: string | null = null;
 
   try {
     const cookieStore = await cookies();
     const rawToken = cookieStore.get(SESSION_COOKIE_NAME)?.value;
-    if (rawToken) {
-      const sess = await dbGet<{ user_id: string; expires_at: string }>(
-        "SELECT user_id, expires_at FROM sessions WHERE token_hash = ?",
-        [sha256(rawToken)]
-      );
-      if (sess && new Date(sess.expires_at).getTime() > Date.now()) {
-        userId = sess.user_id;
-        isAuthenticated = true;
-      } else if (sess) {
-        // Opportunistically clean up expired session tokens
-        await dbRun("DELETE FROM sessions WHERE token_hash = ?", [sha256(rawToken)]);
-      }
+    if (!rawToken) {
+      return buildGuestProfile();
+    }
+    const sess = await dbGet<{ user_id: string; expires_at: string }>(
+      "SELECT user_id, expires_at FROM sessions WHERE token_hash = ?",
+      [sha256(rawToken)]
+    );
+    if (sess && new Date(sess.expires_at).getTime() > Date.now()) {
+      userId = sess.user_id;
+    } else if (sess) {
+      // Opportunistically clean up expired session tokens
+      await dbRun("DELETE FROM sessions WHERE token_hash = ?", [sha256(rawToken)]);
     }
   } catch {
     // Outside request context (e.g. build) fallback to guest
+    return buildGuestProfile();
   }
 
-  let row = await dbGet<RawUserRow>(
+  if (!userId) {
+    return buildGuestProfile();
+  }
+
+  const row = await dbGet<RawUserRow>(
     `SELECT id, email, username, role, chesscom_username, current_elo, target_elo, xp,
             streak_days, last_active_date, tactics_rating, sound_enabled, board_theme, ui_theme, locale
      FROM users WHERE id = ?`,
@@ -144,33 +170,34 @@ export async function getCurrentUser(): Promise<UserProfile> {
   );
 
   if (!row) {
-    isAuthenticated = false;
-    row = await dbGet<RawUserRow>(
-      `SELECT id, email, username, role, chesscom_username, current_elo, target_elo, xp,
-              streak_days, last_active_date, tactics_rating, sound_enabled, board_theme, ui_theme, locale
-       FROM users WHERE id = 'guest'`
-    );
+    return buildGuestProfile();
   }
 
   return {
-    id: row?.id ?? "guest",
-    email: row?.email ?? "",
-    username: row?.username ?? "Vendég",
-    role: row?.role === "admin" ? "admin" : "user",
-    isAuthenticated,
+    id: row.id,
+    email: row.email ?? "",
+    username: row.username ?? "Player",
+    role: row.role === "admin" ? "admin" : "user",
+    isAuthenticated: true,
     storageMode: getStorageMode(),
-    chesscom_username: row?.chesscom_username ?? "",
-    current_elo: Number(row?.current_elo ?? 600),
-    target_elo: Number(row?.target_elo ?? 2000),
-    xp: Number(row?.xp ?? 0),
-    streak_days: Number(row?.streak_days ?? 1),
-    last_active_date: row?.last_active_date ?? "",
-    tactics_rating: Number(row?.tactics_rating ?? 650),
-    sound_enabled: Number(row?.sound_enabled ?? 1),
-    board_theme: row?.board_theme ?? "emerald",
-    ui_theme: row?.ui_theme === "light" ? "light" : "dark",
-    locale: row?.locale === "en" ? "en" : "hu",
+    chesscom_username: row.chesscom_username ?? "",
+    current_elo: Number(row.current_elo ?? 600),
+    target_elo: Number(row.target_elo ?? 2000),
+    xp: Number(row.xp ?? 0),
+    streak_days: Number(row.streak_days ?? 1),
+    last_active_date: row.last_active_date ?? "",
+    tactics_rating: Number(row.tactics_rating ?? 650),
+    sound_enabled: Number(row.sound_enabled ?? 1),
+    board_theme: row.board_theme ?? "emerald",
+    ui_theme: row.ui_theme === "light" ? "light" : "dark",
+    locale: row.locale === "en" ? "en" : "hu",
   };
+}
+
+export async function requireAuth(): Promise<UserProfile | null> {
+  const user = await getCurrentUser();
+  if (!user.isAuthenticated) return null;
+  return user;
 }
 
 export async function requireAdmin(): Promise<UserProfile | null> {

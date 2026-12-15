@@ -1,12 +1,15 @@
 import { NextResponse } from "next/server";
 import { dbAll, dbGet } from "@/lib/db";
-import { getCurrentUser } from "@/lib/auth";
+import { requireAuth } from "@/lib/auth";
 import { ALL_OPENING_COURSES } from "@/data/openings";
 import { STARTER_PUZZLES } from "@/data/puzzles/starter-puzzles";
 import { getAllEcoOpenings } from "@/lib/eco";
 
 export async function GET() {
-  const profile = await getCurrentUser();
+  const profile = await requireAuth();
+  if (!profile) {
+    return NextResponse.json({ error: "Authentication required." }, { status: 401 });
+  }
   const uid = profile.id;
 
   const fsrsAll = await dbAll<{ due_at: string }>(

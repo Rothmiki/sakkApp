@@ -1,11 +1,14 @@
 import { NextResponse } from "next/server";
-import { awardXpForUser, dbAll, dbRun, getStorageMode } from "@/lib/db";
-import { getCurrentUser } from "@/lib/auth";
+import { awardXpForUser, dbAll, dbRun } from "@/lib/db";
+import { requireAuth } from "@/lib/auth";
 import { STARTER_PUZZLES } from "@/data/puzzles/starter-puzzles";
 import type { ChessPuzzle } from "@/types/chess";
 
 export async function GET(request: Request) {
-  const user = await getCurrentUser();
+  const user = await requireAuth();
+  if (!user) {
+    return NextResponse.json({ error: "Authentication required." }, { status: 401 });
+  }
   const { searchParams } = new URL(request.url);
   const theme = searchParams.get("theme") || "all";
   const source = searchParams.get("source") || "all";
@@ -51,7 +54,10 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const user = await getCurrentUser();
+  const user = await requireAuth();
+  if (!user) {
+    return NextResponse.json({ error: "Authentication required." }, { status: 401 });
+  }
   const body = (await request.json()) as {
     puzzleId: string;
     motif: string;
@@ -67,11 +73,6 @@ export async function POST(request: Request) {
   const actual = body.solved ? 1 : 0;
   const delta = Math.round(28 * (actual - expected));
   const newRating = Math.max(400, Math.min(2800, oldRating + delta));
-
-  // In hosted/multi-user mode, let guests solve puzzles freely without mutating the shared 'guest' row
-  if (!user.isAuthenticated && getStorageMode() !== "local") {
-    return NextResponse.json({ newRating, delta, saved: false });
-  }
 
   const now = new Date().toISOString();
 

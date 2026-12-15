@@ -1,11 +1,10 @@
 import { NextResponse } from "next/server";
 import { Chess } from "chess.js";
-import { awardXpForUser, dbRun, getStorageMode } from "@/lib/db";
-import { getCurrentUser } from "@/lib/auth";
+import { awardXpForUser, dbRun } from "@/lib/db";
+import { requireAuth } from "@/lib/auth";
 import { detectOpeningFromMoves } from "@/lib/eco";
 import {
   checkRateLimit,
-  getClientIp,
   isSafeChessComArchiveUrl,
   isValidChessComUsername,
   rateLimitExceededResponse,
@@ -43,17 +42,16 @@ function normalizeResult(res: string): "win" | "loss" | "draw" {
 
 export async function POST(request: Request) {
   try {
-    const user = await getCurrentUser();
-    if (!user.isAuthenticated && getStorageMode() !== "local") {
+    const user = await requireAuth();
+    if (!user) {
       return NextResponse.json(
-        { error: "Jelentkezz be a Chess.com meccseid szinkronizálásához / Please sign in to sync Chess.com games." },
+        { error: "Authentication required." },
         { status: 401 }
       );
     }
 
-    const ip = getClientIp(request);
     const limit = await checkRateLimit({
-      key: `chesscom-sync:${user.isAuthenticated ? user.id : ip}`,
+      key: `chesscom-sync:${user.id}`,
       limit: 6,
       windowMs: 10 * 60 * 1000,
     });

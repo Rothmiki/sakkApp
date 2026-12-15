@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Menu, Moon, Shield, Sun, User, Volume2, VolumeX, X } from "lucide-react";
 import type { UserProfile } from "@/types/chess";
 import { setSoundEnabled } from "@/lib/sound";
@@ -10,6 +10,12 @@ import { DICTIONARY, type Locale } from "@/lib/i18n/dictionary";
 
 export type BoardTheme = "emerald" | "brown" | "slate" | "blue";
 export type UiTheme = "dark" | "light";
+
+const PUBLIC_PATHS = new Set(["/", "/auth"]);
+
+function isProtectedRoute(pathname: string): boolean {
+  return !PUBLIC_PATHS.has(pathname);
+}
 
 interface AppContextValue {
   profile: UserProfile | null;
@@ -52,13 +58,26 @@ function KnightEmblem() {
   );
 }
 
-export function AppShell({ children }: { children: React.ReactNode }) {
+export function AppShell({
+  children,
+  initialProfile,
+}: {
+  children: React.ReactNode;
+  initialProfile: UserProfile;
+}) {
   const pathname = usePathname();
-  const [profile, setProfile] = useState<UserProfile | null>(null);
-  const [boardTheme, setBoardThemeState] = useState<BoardTheme>("emerald");
-  const [uiTheme, setUiThemeState] = useState<UiTheme>("dark");
-  const [locale, setLocaleState] = useState<Locale>("hu");
-  const [soundOn, setSoundOn] = useState(true);
+  const router = useRouter();
+  const [profile, setProfile] = useState<UserProfile>(initialProfile);
+  const [boardTheme, setBoardThemeState] = useState<BoardTheme>(
+    (initialProfile.board_theme as BoardTheme) || "emerald"
+  );
+  const [uiTheme, setUiThemeState] = useState<UiTheme>(
+    initialProfile.ui_theme === "light" ? "light" : "dark"
+  );
+  const [locale, setLocaleState] = useState<Locale>(
+    initialProfile.locale === "en" ? "en" : "hu"
+  );
+  const [soundOn, setSoundOn] = useState(Boolean(initialProfile.sound_enabled));
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const applyTheme = (theme: UiTheme) => {
@@ -85,7 +104,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     }
   };
 
-  const saveGuestPref = (patch: Partial<{ boardTheme: BoardTheme; uiTheme: UiTheme; locale: Locale; soundOn: boolean }>) => {
+  const saveGuestPref = (
+    patch: Partial<{ boardTheme: BoardTheme; uiTheme: UiTheme; locale: Locale; soundOn: boolean }>
+  ) => {
     if (typeof window === "undefined") return;
     try {
       const prev = readGuestPrefs() ?? {};
@@ -95,26 +116,30 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const syncProfileState = (data: UserProfile) => {
+    setProfile(data);
+    const gp = !data.isAuthenticated ? readGuestPrefs() : null;
+    const resolvedBoard = gp?.boardTheme ?? ((data.board_theme as BoardTheme) || "emerald");
+    const resolvedUi: UiTheme = gp?.uiTheme ?? (data.ui_theme === "light" ? "light" : "dark");
+    const resolvedLocale: Locale = gp?.locale ?? (data.locale === "en" ? "en" : "hu");
+    const resolvedSound = gp?.soundOn ?? Boolean(data.sound_enabled);
+
+    setBoardThemeState(resolvedBoard);
+    applyTheme(resolvedUi);
+    setLocaleState(resolvedLocale);
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = resolvedLocale;
+    }
+    setSoundOn(resolvedSound);
+    setSoundEnabled(resolvedSound);
+  };
+
   const refreshProfile = async () => {
     try {
       const res = await fetch("/api/profile", { cache: "no-store" });
       if (res.ok) {
         const data = (await res.json()) as UserProfile;
-        setProfile(data);
-        const gp = !data.isAuthenticated ? readGuestPrefs() : null;
-        const resolvedBoard = gp?.boardTheme ?? ((data.board_theme as BoardTheme) || "emerald");
-        const resolvedUi: UiTheme = gp?.uiTheme ?? (data.ui_theme === "light" ? "light" : "dark");
-        const resolvedLocale: Locale = gp?.locale ?? (data.locale === "en" ? "en" : "hu");
-        const resolvedSound = gp?.soundOn ?? Boolean(data.sound_enabled);
-
-        setBoardThemeState(resolvedBoard);
-        applyTheme(resolvedUi);
-        setLocaleState(resolvedLocale);
-        if (typeof document !== "undefined") {
-          document.documentElement.lang = resolvedLocale;
-        }
-        setSoundOn(resolvedSound);
-        setSoundEnabled(resolvedSound);
+        syncProfileState(data);
       }
     } catch {
       // fallback
@@ -122,13 +147,25 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
-    refreshProfile();
+    syncProfileState(initialProfile);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [initialProfile.id, initialProfile.isAuthenticated]);
+
+  // Client-side defense-in-depth auth gate (handles expired/revoked cookies)
+  const blockedByAuthGate = !profile.isAuthenticated && isProtectedRoute(pathname);
+
+  useEffect(() => {
+    if (blockedByAuthGate) {
+      router.replace(`/auth?mode=login&next=${encodeURIComponent(pathname)}`);
+    }
+  }, [blockedByAuthGate, pathname, router]);
 
   const setBoardTheme = async (theme: BoardTheme) => {
     setBoardThemeState(theme);
-    if (!profile?.isAuthenticated) saveGuestPref({ boardTheme: theme });
+    if (!profile.isAuthenticated) {
+      saveGuestPref({ boardTheme: theme });
+      return;
+    }
     fetch("/api/profile", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -139,7 +176,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const toggleUiTheme = async () => {
     const next: UiTheme = uiTheme === "dark" ? "light" : "dark";
     applyTheme(next);
-    if (!profile?.isAuthenticated) saveGuestPref({ uiTheme: next });
+    if (!profile.isAuthenticated) {
+      saveGuestPref({ uiTheme: next });
+      return;
+    }
     fetch("/api/profile", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -152,7 +192,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     if (typeof document !== "undefined") {
       document.documentElement.lang = loc;
     }
-    if (!profile?.isAuthenticated) saveGuestPref({ locale: loc });
+    if (!profile.isAuthenticated) {
+      saveGuestPref({ locale: loc });
+      return;
+    }
     fetch("/api/profile", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -164,7 +207,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     const next = !soundOn;
     setSoundOn(next);
     setSoundEnabled(next);
-    if (!profile?.isAuthenticated) saveGuestPref({ soundOn: next });
+    if (!profile.isAuthenticated) {
+      saveGuestPref({ soundOn: next });
+      return;
+    }
     fetch("/api/profile", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -173,6 +219,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   };
 
   const t = DICTIONARY[locale];
+  const isAuthed = profile.isAuthenticated;
 
   const navItems = [
     { href: "/", label: t.nav.dashboard },
@@ -182,6 +229,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     { href: "/vision", label: t.nav.vision },
     { href: "/play", label: t.nav.bots },
     { href: "/analysis", label: t.nav.analysis },
+  ];
+
+  const publicNavItems = [
+    { href: "/#modszer", label: locale === "hu" ? "Módszer" : "Method" },
+    { href: "/#kurikulum", label: locale === "hu" ? "Kurikulum" : "Curriculum" },
+    { href: "/#gyik", label: locale === "hu" ? "GYIK" : "FAQ" },
   ];
 
   return (
@@ -201,7 +254,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       }}
     >
       <div className="flex min-h-dvh flex-col bg-[var(--bg)] text-[var(--ink)]">
-        {/* HANDCRAFTED EDITORIAL MASTHEAD (Top Bar — Maximum Board Width!) */}
+        {/* HANDCRAFTED EDITORIAL MASTHEAD */}
         <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--surface)]">
           <div className="mx-auto flex h-14 max-w-[1580px] items-center justify-between gap-4 px-4 sm:px-6">
             {/* Brand Left */}
@@ -215,54 +268,70 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </span>
               </Link>
 
-              {/* Desktop Horizontal Nav — Crisp Underline Active Indicator */}
-              <nav className="hidden items-center gap-1 lg:flex">
-                {navItems.map((item) => {
-                  const active =
-                    item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-                  return (
+              {/* Desktop Horizontal Nav — Authenticated Workbench vs. Public Landing */}
+              {isAuthed ? (
+                <nav className="hidden items-center gap-1 lg:flex">
+                  {navItems.map((item) => {
+                    const active =
+                      item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        className={`relative px-3 py-4 text-sm font-medium transition ${
+                          active
+                            ? "text-[var(--ink)] after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:bg-[var(--accent)]"
+                            : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    );
+                  })}
+                </nav>
+              ) : (
+                <nav className="hidden items-center gap-1 md:flex">
+                  {publicNavItems.map((item) => (
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`relative px-3 py-4 text-sm font-medium transition ${
-                        active
-                          ? "text-[var(--ink)] after:absolute after:inset-x-3 after:bottom-0 after:h-[2px] after:bg-[var(--accent)]"
-                          : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
-                      }`}
+                      className="px-3 py-4 text-sm font-medium text-[var(--ink-muted)] transition hover:text-[var(--ink)]"
                     >
                       {item.label}
                     </Link>
-                  );
-                })}
-              </nav>
+                  ))}
+                </nav>
+              )}
             </div>
 
-            {/* Right Controls: HU/EN, Theme, Board Swatches, Sound, Account */}
+            {/* Right Controls */}
             <div className="flex items-center gap-2">
-              {/* Board Swatches */}
-              <div className="hidden items-center gap-1.5 border-r border-[var(--line)] pr-3 xl:flex">
-                {(
-                  [
-                    { id: "emerald", color: "#739552" },
-                    { id: "brown", color: "#b58863" },
-                    { id: "slate", color: "#8c8273" },
-                    { id: "blue", color: "#5b7b99" },
-                  ] as const
-                ).map((b) => (
-                  <button
-                    key={b.id}
-                    type="button"
-                    onClick={() => setBoardTheme(b.id)}
-                    title={`${t.theme.board}: ${b.id}`}
-                    style={{ backgroundColor: b.color }}
-                    className={`h-3.5 w-3.5 rounded-[2px] transition ${
-                      boardTheme === b.id
-                        ? "ring-2 ring-[var(--ink)] ring-offset-1 ring-offset-[var(--surface)]"
-                        : "opacity-60 hover:opacity-100"
-                    }`}
-                  />
-                ))}
-              </div>
+              {/* Board Swatches (authenticated studio only) */}
+              {isAuthed && (
+                <div className="hidden items-center gap-1.5 border-r border-[var(--line)] pr-3 xl:flex">
+                  {(
+                    [
+                      { id: "emerald", color: "#739552" },
+                      { id: "brown", color: "#b58863" },
+                      { id: "slate", color: "#8c8273" },
+                      { id: "blue", color: "#5b7b99" },
+                    ] as const
+                  ).map((b) => (
+                    <button
+                      key={b.id}
+                      type="button"
+                      onClick={() => setBoardTheme(b.id)}
+                      title={`${t.theme.board}: ${b.id}`}
+                      style={{ backgroundColor: b.color }}
+                      className={`h-3.5 w-3.5 rounded-[2px] transition ${
+                        boardTheme === b.id
+                          ? "ring-2 ring-[var(--ink)] ring-offset-1 ring-offset-[var(--surface)]"
+                          : "opacity-60 hover:opacity-100"
+                      }`}
+                    />
+                  ))}
+                </div>
+              )}
 
               {/* Language HU / EN */}
               <div className="flex overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--surface-2)] font-mono text-xs font-bold">
@@ -292,18 +361,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 {uiTheme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
               </button>
 
-              {/* Sound Toggle */}
-              <button
-                type="button"
-                onClick={toggleSound}
-                title={soundOn ? t.theme.soundOn : t.theme.soundOff}
-                className="hidden h-8 w-8 items-center justify-center rounded-[4px] border border-[var(--line)] bg-[var(--surface-2)] text-[var(--ink-muted)] hover:text-[var(--ink)] sm:flex"
-              >
-                {soundOn ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
-              </button>
+              {/* Sound Toggle (authenticated studio only) */}
+              {isAuthed && (
+                <button
+                  type="button"
+                  onClick={toggleSound}
+                  title={soundOn ? t.theme.soundOn : t.theme.soundOff}
+                  className="hidden h-8 w-8 items-center justify-center rounded-[4px] border border-[var(--line)] bg-[var(--surface-2)] text-[var(--ink-muted)] hover:text-[var(--ink)] sm:flex"
+                >
+                  {soundOn ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
+                </button>
+              )}
 
               {/* Admin Console shortcut for Admin role */}
-              {profile?.isAuthenticated && profile.role === "admin" && (
+              {isAuthed && profile.role === "admin" && (
                 <Link
                   href="/admin"
                   className="inline-flex items-center gap-1.5 rounded-[4px] border border-[var(--brass)] bg-[var(--brass-soft)] px-2.5 py-1.5 font-mono text-xs font-bold text-[var(--brass)] transition hover:opacity-90"
@@ -313,61 +384,99 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </Link>
               )}
 
-              {/* Account / Sign In Link */}
-              <Link
-                href={profile?.isAuthenticated ? "/account" : "/auth"}
-                className={`inline-flex items-center gap-2 rounded-[4px] border px-3 py-1.5 text-xs font-bold transition ${
-                  profile?.isAuthenticated
-                    ? "border-[var(--line-strong)] bg-[var(--surface-2)] text-[var(--ink)] hover:bg-[var(--surface-3)]"
-                    : "border-[var(--accent)] bg-[var(--accent)] text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
-                }`}
-              >
-                <User className="h-3.5 w-3.5" />
-                <span className="max-w-[96px] truncate">
-                  {profile?.isAuthenticated ? profile.username : t.nav.signIn}
-                </span>
-              </Link>
+              {/* Auth Actions */}
+              {isAuthed ? (
+                <Link
+                  href="/account"
+                  className="inline-flex items-center gap-2 rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface-2)] px-3 py-1.5 text-xs font-bold text-[var(--ink)] transition hover:bg-[var(--surface-3)]"
+                >
+                  <User className="h-3.5 w-3.5" />
+                  <span className="max-w-[96px] truncate">{profile.username}</span>
+                </Link>
+              ) : (
+                <div className="flex items-center gap-2">
+                  <Link
+                    href="/auth?mode=login"
+                    className="hidden rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface-2)] px-3 py-1.5 text-xs font-bold text-[var(--ink)] transition hover:border-[var(--accent)] sm:inline-flex"
+                  >
+                    {t.nav.signIn}
+                  </Link>
+                  <Link
+                    href="/auth?mode=register"
+                    className="inline-flex items-center gap-1.5 rounded-[4px] border border-[var(--accent)] bg-[var(--accent)] px-3 py-1.5 text-xs font-bold text-[var(--accent-ink)] transition hover:bg-[var(--accent-hover)]"
+                  >
+                    {locale === "hu" ? "Regisztráció" : "Get Started"}
+                  </Link>
+                </div>
+              )}
 
               {/* Mobile menu button */}
-              <button
-                type="button"
-                onClick={() => setMobileOpen((o) => !o)}
-                className="flex h-8 w-8 items-center justify-center rounded-[4px] border border-[var(--line)] text-[var(--ink)] lg:hidden"
-              >
-                {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-              </button>
+              {isAuthed && (
+                <button
+                  type="button"
+                  onClick={() => setMobileOpen((o) => !o)}
+                  className="flex h-8 w-8 items-center justify-center rounded-[4px] border border-[var(--line)] text-[var(--ink)] lg:hidden"
+                  aria-label="Menu"
+                >
+                  {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+                </button>
+              )}
             </div>
           </div>
 
-          {/* Mobile Nav Strip */}
-          {mobileOpen && (
-            <nav className="flex flex-wrap gap-1 border-t border-[var(--line)] bg-[var(--surface)] px-4 py-2.5 lg:hidden">
-              {navItems.map((item) => {
-                const active =
-                  item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={`rounded-[4px] px-3 py-1.5 text-sm font-medium ${
-                      active
-                        ? "bg-[var(--accent)] text-[var(--accent-ink)]"
-                        : "text-[var(--ink-muted)]"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
+          {/* Mobile Drawer (authenticated only) */}
+          {isAuthed && mobileOpen && (
+            <nav className="border-t border-[var(--line)] bg-[var(--surface)] px-4 py-3 lg:hidden">
+              <div className="grid grid-cols-2 gap-1.5">
+                {navItems.map((item) => {
+                  const active =
+                    item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={`rounded-[4px] px-3 py-2 text-sm font-medium ${
+                        active
+                          ? "bg-[var(--accent-soft)] text-[var(--accent)]"
+                          : "text-[var(--ink-muted)] hover:bg-[var(--surface-2)]"
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  );
+                })}
+              </div>
             </nav>
           )}
         </header>
 
         {/* Main Content Canvas */}
-        <main className="mx-auto w-full max-w-[1580px] flex-1 px-4 py-5 sm:px-6">
-          {children}
+        <main className="mx-auto w-full max-w-[1580px] flex-1 px-4 py-6 sm:px-6 lg:py-8">
+          {blockedByAuthGate ? (
+            <div className="mx-auto my-20 max-w-md text-center font-mono text-xs text-[var(--ink-muted)]">
+              {locale === "hu"
+                ? "Átirányítás a bejelentkezéshez..."
+                : "Redirecting to sign in..."}
+            </div>
+          ) : (
+            children
+          )}
         </main>
+
+        {/* Subtle Editorial Colophon Footer */}
+        <footer className="border-t border-[var(--line)] bg-[var(--surface)]">
+          <div className="mx-auto flex max-w-[1580px] flex-wrap items-center justify-between gap-2 px-4 py-3 font-mono text-[11px] text-[var(--ink-faint)] sm:px-6">
+            <span>
+              {t.brand} • {t.brandSub}
+            </span>
+            <span>
+              {locale === "hu"
+                ? "45 arany mesterkurzus • 2 081 Lichess taktika • Stockfish 19 WASM"
+                : "45 Golden masterclasses • 2,081 Lichess tactics • Stockfish 19 WASM"}
+            </span>
+          </div>
+        </footer>
       </div>
     </AppContext.Provider>
   );

@@ -1,11 +1,14 @@
 import { NextResponse } from "next/server";
-import { awardXpForUser, dbAll, dbGet, dbRun, getStorageMode } from "@/lib/db";
-import { getCurrentUser } from "@/lib/auth";
+import { awardXpForUser, dbAll, dbGet, dbRun } from "@/lib/db";
+import { requireAuth } from "@/lib/auth";
 import { scheduleFsrsCard, type FsrsRating } from "@/lib/fsrs";
 import type { FsrsCard } from "@/types/chess";
 
 export async function GET(request: Request) {
-  const user = await getCurrentUser();
+  const user = await requireAuth();
+  if (!user) {
+    return NextResponse.json({ error: "Authentication required." }, { status: 401 });
+  }
   const { searchParams } = new URL(request.url);
   const courseId = searchParams.get("courseId");
   const dueOnly = searchParams.get("dueOnly") === "true";
@@ -29,7 +32,10 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const user = await getCurrentUser();
+  const user = await requireAuth();
+  if (!user) {
+    return NextResponse.json({ error: "Authentication required." }, { status: 401 });
+  }
   const body = (await request.json()) as {
     cardId: string;
     courseId: string;
@@ -47,12 +53,6 @@ export async function POST(request: Request) {
     ![1, 2, 3, 4].includes(rating)
   ) {
     return NextResponse.json({ error: "Invalid FSRS payload." }, { status: 400 });
-  }
-
-  // In hosted/multi-user mode, let guests drill freely without polluting the shared 'guest' row
-  if (!user.isAuthenticated && getStorageMode() !== "local") {
-    const next = scheduleFsrsCard(null, rating as FsrsRating);
-    return NextResponse.json({ card: { ...body, ...next }, saved: false });
   }
 
   const existing = await dbGet<FsrsCard>(

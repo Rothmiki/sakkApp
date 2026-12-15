@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { awardXpForUser, dbAll, dbRun, getStorageMode } from "@/lib/db";
-import { getCurrentUser } from "@/lib/auth";
+import { awardXpForUser, dbAll, dbRun } from "@/lib/db";
+import { requireAuth } from "@/lib/auth";
 import { extractPersonalBlunders } from "@/lib/stockfish/game-review";
 import { matchOpeningCourse } from "@/data/openings";
 import type { ColorSide, GameReviewResult } from "@/types/chess";
@@ -26,7 +26,10 @@ interface StoredGameRow {
 }
 
 export async function GET(request: Request) {
-  const user = await getCurrentUser();
+  const user = await requireAuth();
+  if (!user) {
+    return NextResponse.json({ error: "Authentication required." }, { status: 401 });
+  }
   const { searchParams } = new URL(request.url);
   const username = searchParams.get("username")?.trim().toLowerCase();
 
@@ -70,12 +73,9 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const user = await getCurrentUser();
-  if (!user.isAuthenticated && getStorageMode() !== "local") {
-    return NextResponse.json(
-      { error: "Please sign in to save game reviews." },
-      { status: 401 }
-    );
+  const user = await requireAuth();
+  if (!user) {
+    return NextResponse.json({ error: "Authentication required." }, { status: 401 });
   }
 
   const body = (await request.json()) as {

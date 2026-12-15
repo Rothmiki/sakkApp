@@ -1,7 +1,12 @@
 import { NextResponse } from "next/server";
 import { Chess } from "chess.js";
+import { requireAuth } from "@/lib/auth";
 
 export async function GET() {
+  const user = await requireAuth();
+  if (!user) {
+    return NextResponse.json({ error: "Authentication required." }, { status: 401 });
+  }
   try {
     const res = await fetch("https://lichess.org/api/puzzle/daily", {
       headers: { Accept: "application/json", "User-Agent": "ChessForgeLocal/1.0" },

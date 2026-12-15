@@ -1,10 +1,13 @@
 import { NextResponse } from "next/server";
 import { Chess } from "chess.js";
-import { awardXpForUser, dbAll, dbRun, getStorageMode } from "@/lib/db";
-import { getCurrentUser } from "@/lib/auth";
+import { awardXpForUser, dbAll, dbRun } from "@/lib/db";
+import { requireAuth } from "@/lib/auth";
 
 export async function GET() {
-  const user = await getCurrentUser();
+  const user = await requireAuth();
+  if (!user) {
+    return NextResponse.json({ error: "Authentication required." }, { status: 401 });
+  }
   const rows = await dbAll(
     "SELECT id, name, side, pgn, created_at FROM user_repertoires WHERE user_id = ? ORDER BY created_at DESC",
     [user.id]
@@ -13,12 +16,9 @@ export async function GET() {
 }
 
 export async function POST(request: Request) {
-  const user = await getCurrentUser();
-  if (!user.isAuthenticated && getStorageMode() !== "local") {
-    return NextResponse.json(
-      { error: "Please sign in to save custom repertoires." },
-      { status: 401 }
-    );
+  const user = await requireAuth();
+  if (!user) {
+    return NextResponse.json({ error: "Authentication required." }, { status: 401 });
   }
   const body = (await request.json()) as {
     name: string;
@@ -65,9 +65,9 @@ export async function POST(request: Request) {
 }
 
 export async function DELETE(request: Request) {
-  const user = await getCurrentUser();
-  if (!user.isAuthenticated && getStorageMode() !== "local") {
-    return NextResponse.json({ error: "Not authenticated." }, { status: 401 });
+  const user = await requireAuth();
+  if (!user) {
+    return NextResponse.json({ error: "Authentication required." }, { status: 401 });
   }
   const { searchParams } = new URL(request.url);
   const id = searchParams.get("id");

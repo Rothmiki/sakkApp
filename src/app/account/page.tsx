@@ -70,6 +70,7 @@ export default function AccountPage() {
     await fetch("/api/auth/logout", { method: "POST" });
     await refreshProfile();
     router.push("/");
+    router.refresh();
   };
 
   const storageText =

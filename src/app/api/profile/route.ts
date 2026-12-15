@@ -15,28 +15,10 @@ export async function GET() {
 export async function PATCH(request: Request) {
   try {
     const user = await getCurrentUser();
-    const body = (await request.json()) as Record<string, unknown>;
-
-    // Guests never overwrite the shared 'guest' DB record — UI prefs are persisted in localStorage
     if (!user.isAuthenticated) {
-      return NextResponse.json({
-        ...user,
-        board_theme:
-          typeof body.board_theme === "string" && VALID_BOARD_THEMES.has(body.board_theme)
-            ? body.board_theme
-            : user.board_theme,
-        ui_theme:
-          typeof body.ui_theme === "string" && VALID_UI_THEMES.has(body.ui_theme)
-            ? body.ui_theme
-            : user.ui_theme,
-        locale:
-          typeof body.locale === "string" && VALID_LOCALES.has(body.locale)
-            ? body.locale
-            : user.locale,
-        sound_enabled:
-          body.sound_enabled !== undefined ? (body.sound_enabled ? 1 : 0) : user.sound_enabled,
-      });
+      return NextResponse.json({ error: "Authentication required." }, { status: 401 });
     }
+    const body = (await request.json()) as Record<string, unknown>;
 
     if (typeof body.xpDelta === "number" && Number.isFinite(body.xpDelta) && body.xpDelta > 0) {
       const clampedXp = Math.min(100, Math.round(body.xpDelta));
