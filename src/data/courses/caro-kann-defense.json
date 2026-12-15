@@ -105,13 +105,13 @@
       "id": "ck-600-wayward-queen",
       "name": "vs 2.Qh5?! Early Queen Raid",
       "nameHu": "2.Qh5?! Korai vezérkaland ellen",
-      "subtitle": "How to crush Scholar's Mate lovers with development and central breaks",
-      "subtitleHu": "Hogyan büntesd meg a korai vezértámadást fejlődéssel és centrumtöréssel",
+      "subtitle": "Punish Scholar's Mate lovers cleanly with 2...d5! and 3...Nf6!",
+      "subtitleHu": "Büntesd meg tisztán a korai vezértámadást 2...d5!-tel és 3...Nf6!-tal",
       "difficulty": "Beginner",
       "eloTier": "600–1000",
       "chapterType": "trap",
-      "planSummary": "Never panic against 2.Qh5. Play 2...d5 or 2...Nf6! attacking the queen with tempo and racing ahead in development.",
-      "planSummaryHu": "Ne ijedj meg a 2.Qh5-től! A 2...d5 és ...Nf6 lépésekkel tempóval űzöd el a vezért, és behozhatatlan fejlődési előnyt szerzel.",
+      "planSummary": "Since 1...c6 leaves zero weaknesses on e5 or f7, 2.Qh5 does nothing! Strike 2...d5! immediately, kick the queen with 3...Nf6! BEFORE recapturing on d5, and enjoy a massive development lead.",
+      "planSummaryHu": "Mivel 1...c6 után sem az e5, sem az f7 mező nincs veszélyben, a 2.Qh5?! üres fenyegetés! Támadd meg azonnal a centrumot 2...d5!-tel, majd üsd el tempóval a vezért 3...Nf6!-tal a visszavétel előtt — Sötét hatalmas fejlődési előnyt szerez!",
       "moves": [
         {
           "san": "e4",
@@ -120,70 +120,93 @@
         },
         {
           "san": "c6",
-          "comment": "Caro-Kann Defense.",
-          "commentHu": "Caro-Kann védelem."
+          "comment": "Caro-Kann Defense — rock solid with no e5 target.",
+          "commentHu": "Caro-Kann védelem — sziklaszilárd, nincs támadható e5 gyalog."
         },
         {
           "san": "Qh5",
-          "comment": "Amateur move hoping for f7 tricks.",
-          "commentHu": "Amatőr próbálkozás az f7 mező ellen."
+          "comment": "Amateur Scholar's Mate attempt hoping for cheap f7 tricks.",
+          "commentHu": "Amatőr susztermatt-próbálkozás az f7 mező ellen."
         },
         {
-          "san": "Nf6",
-          "comment": "Develop with instant tempo attacking the queen! Note e4 is also hanging!",
-          "commentHu": "Azonnali fejlődés tempóval a vezér ellen — ráadásul az e4 gyalog is védtelen!",
+          "san": "d5",
+          "comment": "STRIKE THE CENTER! Ignore the queen completely and attack e4 — White has zero threats on f7!",
+          "commentHu": "TÁMADD A CENTRUMOT! Ne foglalkozz a vezérrel, üsd meg azonnal e4-et — Világosnak semmilyen fenyegetése nincs f7-en!",
           "badge": "key",
           "arrows": [
             {
-              "orig": "f6",
-              "dest": "h5",
-              "brush": "red"
-            },
-            {
-              "orig": "f6",
+              "orig": "d5",
               "dest": "e4",
               "brush": "green"
             }
           ]
         },
         {
-          "san": "Qf3",
-          "comment": "White protects e4 with the queen.",
-          "commentHu": "Világos a vezérrel védi e4-et."
+          "san": "exd5",
+          "comment": "White captures on d5.",
+          "commentHu": "Világos üt d5-ön."
         },
         {
-          "san": "d5",
-          "comment": "Strike the center immediately! White's queen is blocking the f3 knight.",
-          "commentHu": "Azonnal támadd a centrumot! Világos vezére elveszi a saját huszárja legjobb mezőjét (f3).",
-          "badge": "idea"
-        },
-        {
-          "san": "e5",
-          "comment": "White tries to kick the knight.",
-          "commentHu": "Világos megpróbálja elűzni a huszárt."
-        },
-        {
-          "san": "Bg4",
-          "comment": "COUNTER-ATTACK! Hit the queen first before moving your knight!",
-          "commentHu": "ELLENTÁMADÁS! Előbb a vezért támadod meg tempóval, mielőtt a huszároddal elmozdulnál!",
+          "san": "Nf6",
+          "comment": "IN-BETWEEN MOVE! Kick the queen with tempo BEFORE recapturing on d5! White's queen is chased right back!",
+          "commentHu": "KÖZBEÉKELT LÉPÉS! Előbb tempóval elűzöd a vezért, és csak utána veszed vissza a d5 gyalogot!",
           "badge": "brilliant",
           "arrows": [
             {
-              "orig": "g4",
-              "dest": "f3",
+              "orig": "f6",
+              "dest": "h5",
               "brush": "red"
             }
           ]
         },
         {
-          "san": "Qf4",
-          "comment": "Queen sidesteps.",
-          "commentHu": "A vezér félreáll."
+          "san": "Qd1",
+          "comment": "White's queen retreats home empty-handed (4.Qe2 cxd5 and 4.Qh4 cxd5 are just as good for Black).",
+          "commentHu": "Világos vezére üres kézzel kénytelen visszavonulni (4.Qe2 cxd5 vagy 4.Qh4 cxd5 után is Sötét áll tisztán jobban)."
         },
         {
-          "san": "Nfd7",
-          "comment": "Knight drops safely back and targets the overextended e5 pawn with ...e6 and ...c5!",
-          "commentHu": "A huszár biztonságban visszavonul, majd ...e6-tal és ...c5-tel szétbontod Világos centrumát!"
+          "san": "cxd5",
+          "comment": "Now recapture cleanly! Black has a full center and a huge 2-tempo development lead.",
+          "commentHu": "Most tisztán visszaveszed a gyalogot — Sötét teljes centrumot és 2 ingyen fejlődési tempót nyert!",
+          "badge": "key"
+        },
+        {
+          "san": "d4",
+          "comment": "White tries to catch up in the center.",
+          "commentHu": "Világos próbálja visszahozni a centrumot."
+        },
+        {
+          "san": "Nc6",
+          "comment": "Develop smoothly with immediate pressure on d4.",
+          "commentHu": "Gördülékeny fejlesztés azonnali nyomással d4-re."
+        },
+        {
+          "san": "Nf3",
+          "comment": "White develops the kingside knight.",
+          "commentHu": "Világos kifejleszti a királyszárnyi huszárt."
+        },
+        {
+          "san": "Bg4",
+          "comment": "Pin the f3 knight outside your pawn chain! (4...Bf5 is also super solid.)",
+          "commentHu": "Aktív futófejlesztés a gyaloglánc elé, átkötve az f3 huszárt! (A 4...Bf5 is kiváló.)",
+          "badge": "idea",
+          "arrows": [
+            {
+              "orig": "g4",
+              "dest": "d1",
+              "brush": "green"
+            }
+          ]
+        },
+        {
+          "san": "Be2",
+          "comment": "White breaks the pin.",
+          "commentHu": "Világos feloldja az átkötést."
+        },
+        {
+          "san": "e6",
+          "comment": "Rock-solid structure! Next come ...Bd6 and ...O-O — Black already stands clearly better with zero weaknesses!",
+          "commentHu": "Hibátlan szerkezet! Jön ...Bd6 és ...O-O — Sötét már a 7. lépésben egyértelműen jobban áll, egyetlen gyengeség nélkül!"
         }
       ]
     },
