@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Chess } from "chess.js";
 import {
+  BarChart3,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -11,17 +12,30 @@ import {
   FlipVertical,
   RotateCcw,
 } from "lucide-react";
-import type { BoardArrow, ColorSide } from "@/types/chess";
+import type { BoardArrow, ColorSide, GameReviewResult, MoveClassification } from "@/types/chess";
 import { InteractiveBoard } from "@/components/chess/InteractiveBoard";
 import { EvalBar } from "@/components/chess/EvalBar";
 import { SequencePlayer } from "@/components/chess/SequencePlayer";
+import {
+  ANALYSIS_IMPORT_KEY,
+  type AnalysisImportPayload,
+} from "@/components/openings/SparringWorkbench";
 import { useAppContext } from "@/components/layout/AppShell";
 import { getStockfish, type EngineLine } from "@/lib/stockfish/engine";
 import { detectOpeningFromMoves } from "@/lib/eco";
 import { formatFigurine, type SequenceStep } from "@/lib/notation";
 
+function badgeColorClass(cls: MoveClassification): string {
+  if (cls === "brilliant" || cls === "great" || cls === "best") return "text-[var(--accent)]";
+  if (cls === "blunder") return "text-[var(--crimson)]";
+  if (cls === "mistake" || cls === "inaccuracy") return "text-[var(--brass)]";
+  return "text-[var(--ink-muted)]";
+}
+
 export default function AnalysisBoardPage() {
-  const { boardTheme, t } = useAppContext();
+  const { boardTheme, locale, t } = useAppContext();
+  const isHu = locale === "hu";
+
   const [moves, setMoves] = useState<string[]>([]);
   const [plyIdx, setPlyIdx] = useState(0);
   const [baseFen, setBaseFen] = useState<string | null>(null);
@@ -32,6 +46,13 @@ export default function AnalysisBoardPage() {
   const [mateWhite, setMateWhite] = useState<number | null>(null);
   const [engineBusy, setEngineBusy] = useState(false);
 
+  const [importedMeta, setImportedMeta] = useState<{ title: string; subtitle: string } | null>(null);
+  const [review, setReview] = useState<GameReviewResult | null>(null);
+  const [reviewing, setReviewing] = useState(false);
+  const [reviewProgress, setReviewProgress] = useState<{ current: number; total: number } | null>(
+    null
+  );
+
   const [activeLineIdx, setActiveLineIdx] = useState<number | null>(null);
   const [seqStep, setSeqStep] = useState<SequenceStep | null>(null);
   const [seqIdx, setSeqIdx] = useState(-1);
@@ -40,6 +61,33 @@ export default function AnalysisBoardPage() {
   const [importInput, setImportInput] = useState("");
   const [importError, setImportError] = useState("");
   const [copiedFen, setCopiedFen] = useState(false);
+
+  // Auto-load imported sparring / endgame match from sessionStorage
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    try {
+      const raw = window.sessionStorage.getItem(ANALYSIS_IMPORT_KEY);
+      if (!raw) return;
+      const payload = JSON.parse(raw) as AnalysisImportPayload;
+      window.sessionStorage.removeItem(ANALYSIS_IMPORT_KEY);
+
+      setBaseFen(payload.baseFen ?? null);
+      setMoves(Array.isArray(payload.moves) ? payload.moves : []);
+      setOrientation(payload.orientation === "black" ? "black" : "white");
+      setPlyIdx(
+        payload.bookPlies > 0 && payload.bookPlies < (payload.moves?.length ?? 0)
+          ? payload.bookPlies
+          : (payload.moves?.length ?? 0)
+      );
+      setImportedMeta({
+        title: payload.title,
+        subtitle: payload.subtitle,
+      });
+      setReview(null);
+    } catch {
+      // ignore invalid storage
+    }
+  }, []);
 
   const currentChess = new Chess(baseFen ?? undefined);
   let lastMove: [string, string] | null = null;
@@ -57,8 +105,8 @@ export default function AnalysisBoardPage() {
   }, [currentFen]);
 
   useEffect(() => {
-    if (!engineOn) {
-      setLines([]);
+    if (!engineOn || reviewing) {
+      if (!engineOn) setLines([]);
       return;
     }
     let cancelled = false;
@@ -81,7 +129,7 @@ export default function AnalysisBoardPage() {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [currentFen, engineOn]);
+  }, [currentFen, engineOn, reviewing]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -97,6 +145,27 @@ export default function AnalysisBoardPage() {
     const nextMoves = [...moves.slice(0, plyIdx), move.san];
     setMoves(nextMoves);
     setPlyIdx(nextMoves.length);
+    setReview(null);
+  };
+
+  const handleRunFullReview = async () => {
+    if (reviewing || moves.length === 0 || baseFen) return;
+    setReviewing(true);
+    setReviewProgress({ current: 0, total: moves.length + 1 });
+    try {
+      const c = new Chess();
+      for (const san of moves) c.move(san);
+      const res = await getStockfish().analyzeGame(c.pgn(), {
+        depth: 11,
+        onProgress: (current, total) => setReviewProgress({ current, total }),
+      });
+      setReview(res);
+    } catch (err) {
+      console.error("[Analysis] Full review error:", err);
+    } finally {
+      setReviewing(false);
+      setReviewProgress(null);
+    }
   };
 
   const handleImport = () => {
@@ -109,6 +178,8 @@ export default function AnalysisBoardPage() {
         setBaseFen(c.fen());
         setMoves([]);
         setPlyIdx(0);
+        setReview(null);
+        setImportedMeta(null);
         setImportInput("");
         setImportOpen(false);
         return;
@@ -123,12 +194,16 @@ export default function AnalysisBoardPage() {
       setBaseFen(null);
       setMoves(hist);
       setPlyIdx(hist.length);
+      setReview(null);
+      setImportedMeta(null);
       setImportInput("");
       setImportOpen(false);
     } catch {
       setImportError("Invalid FEN / PGN.");
     }
   };
+
+  const currentReviewedMove = review && plyIdx > 0 ? review.moves[plyIdx - 1] ?? null : null;
 
   const bestArrows: BoardArrow[] =
     !seqStep && engineOn && lines[0]?.pvUci[0] && lines[0].pvUci[0].length >= 4
@@ -140,16 +215,33 @@ export default function AnalysisBoardPage() {
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] pb-3">
         <div>
           <h1 className="font-editorial text-3xl font-semibold text-[var(--ink)]">
-            {t.analysis.title}
+            {importedMeta ? importedMeta.title : t.analysis.title}
           </h1>
           <p className="font-mono text-xs text-[var(--ink-muted)]">
-            {openingInfo?.opening
+            {importedMeta
+              ? importedMeta.subtitle
+              : openingInfo?.opening
               ? `${openingInfo.opening.eco} — ${openingInfo.opening.name}`
               : "Stockfish 19 NNUE • Multi-PV 3"}
           </p>
         </div>
 
-        <div className="flex gap-2 font-mono text-xs font-bold">
+        <div className="flex flex-wrap gap-2 font-mono text-xs font-bold">
+          {moves.length > 0 && !baseFen && (
+            <button
+              type="button"
+              disabled={reviewing}
+              onClick={handleRunFullReview}
+              className="inline-flex items-center gap-1.5 rounded-[4px] bg-[var(--accent)] px-3 py-2 text-[var(--accent-ink)] transition hover:bg-[var(--accent-hover)] disabled:opacity-50"
+            >
+              <BarChart3 className="h-3.5 w-3.5" />
+              {reviewing && reviewProgress
+                ? `${isHu ? "Elemzés" : "Reviewing"} ${reviewProgress.current}/${reviewProgress.total}`
+                : isHu
+                ? "Teljes parti elemzése"
+                : "Full Game Review"}
+            </button>
+          )}
           <button
             type="button"
             onClick={() => setEngineOn((e) => !e)}
@@ -176,6 +268,8 @@ export default function AnalysisBoardPage() {
               setBaseFen(null);
               setMoves([]);
               setPlyIdx(0);
+              setReview(null);
+              setImportedMeta(null);
             }}
             className="inline-flex items-center gap-1 rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-2 text-[var(--ink)]"
           >
@@ -197,6 +291,11 @@ export default function AnalysisBoardPage() {
                 allowedColor="both"
                 lastMove={seqStep ? [seqStep.from, seqStep.to] : lastMove}
                 arrows={bestArrows}
+                moveBadge={
+                  !seqStep && currentReviewedMove && lastMove
+                    ? { square: lastMove[1], classification: currentReviewedMove.classification }
+                    : null
+                }
                 boardTheme={boardTheme}
                 onMove={handleMove}
               />
@@ -205,6 +304,45 @@ export default function AnalysisBoardPage() {
         </div>
 
         <div className="panel flex flex-col overflow-hidden lg:col-span-5">
+          {/* Full Game Review Accuracy Banner (when run) */}
+          {review && (
+            <div className="grid grid-cols-2 divide-x divide-[var(--line)] border-b border-[var(--line)] bg-[var(--surface-2)] text-center font-mono">
+              <div className="p-3">
+                <div className="text-[10px] text-[var(--ink-muted)] uppercase">
+                  {isHu ? "Világos pontosság" : "White Accuracy"}
+                </div>
+                <div className="mt-0.5 text-lg font-bold text-[var(--ink)]">
+                  {review.whiteAccuracy.toFixed(1)}%
+                </div>
+              </div>
+              <div className="p-3">
+                <div className="text-[10px] text-[var(--ink-muted)] uppercase">
+                  {isHu ? "Fekete pontosság" : "Black Accuracy"}
+                </div>
+                <div className="mt-0.5 text-lg font-bold text-[var(--ink)]">
+                  {review.blackAccuracy.toFixed(1)}%
+                </div>
+              </div>
+            </div>
+          )}
+
+          {/* Reviewed Move Summary */}
+          {currentReviewedMove && (
+            <div className="border-b border-[var(--line)] bg-[var(--bg)] px-4 py-2.5 text-xs">
+              <div className="flex items-center justify-between font-mono">
+                <span className={`font-bold uppercase ${badgeColorClass(currentReviewedMove.classification)}`}>
+                  {t.classifications[currentReviewedMove.classification]}
+                </span>
+                <span className="text-[var(--ink-muted)]">
+                  {currentReviewedMove.san}
+                  {currentReviewedMove.winPctLoss > 2
+                    ? ` (−${currentReviewedMove.winPctLoss.toFixed(1)}%)`
+                    : ""}
+                </span>
+              </div>
+            </div>
+          )}
+
           {/* Interactive Stockfish PV Lines */}
           <div className="space-y-2.5 border-b border-[var(--line)] p-4">
             <div className="flex items-center justify-between font-mono text-xs">
@@ -241,24 +379,34 @@ export default function AnalysisBoardPage() {
           {/* Moves */}
           <div className="border-b border-[var(--line)] p-4">
             <div className="mb-2 font-mono text-xs font-bold text-[var(--ink-muted)] uppercase">
-              {t.common.moves}
+              {t.common.moves} ({moves.length})
             </div>
             <div className="flex max-h-40 flex-wrap gap-1.5 overflow-y-auto font-mono text-sm">
-              {moves.map((san, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  onClick={() => setPlyIdx(idx + 1)}
-                  className={`rounded-[3px] px-2 py-0.5 font-medium ${
-                    plyIdx === idx + 1
-                      ? "bg-[var(--accent)] font-bold text-[var(--accent-ink)]"
-                      : "bg-[var(--surface-2)] text-[var(--ink)]"
-                  }`}
-                >
-                  {idx % 2 === 0 ? `${Math.floor(idx / 2) + 1}. ` : ""}
-                  {formatFigurine(san, idx % 2 === 0 ? "white" : "black")}
-                </button>
-              ))}
+              {moves.map((san, idx) => {
+                const rev = review?.moves[idx];
+                const isBlunder = rev?.classification === "blunder";
+                const isMistake = rev?.classification === "mistake";
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => setPlyIdx(idx + 1)}
+                    className={`rounded-[3px] px-2 py-0.5 font-medium ${
+                      plyIdx === idx + 1
+                        ? "bg-[var(--accent)] font-bold text-[var(--accent-ink)]"
+                        : isBlunder
+                        ? "border border-[var(--crimson)]/60 bg-[var(--crimson-soft)] text-[var(--crimson)]"
+                        : isMistake
+                        ? "border border-[var(--brass)]/60 bg-[var(--brass-soft)] text-[var(--brass)]"
+                        : "bg-[var(--surface-2)] text-[var(--ink)]"
+                    }`}
+                  >
+                    {idx % 2 === 0 ? `${Math.floor(idx / 2) + 1}. ` : ""}
+                    {formatFigurine(san, idx % 2 === 0 ? "white" : "black")}
+                    {isBlunder ? " ??" : isMistake ? " ?" : ""}
+                  </button>
+                );
+              })}
             </div>
           </div>
 

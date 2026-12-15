@@ -73,6 +73,8 @@ class StockfishEngineManager {
         w.onmessage = onLine;
         w.onerror = (err) => {
           console.error("Stockfish worker error:", err);
+          this.worker = null;
+          this.readyPromise = null;
           reject(err);
         };
 
@@ -111,9 +113,33 @@ class StockfishEngineManager {
       const pvMap = new Map<number, EngineLine>();
 
       return new Promise<EngineEvalResult>((resolve) => {
-        const timeout = setTimeout(() => {
+        let settled = false;
+        const finish = (bestMoveUci: string) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(softTimeout);
+          clearTimeout(hardTimeout);
+          this.listeners.delete(listener);
+          const lines = Array.from(pvMap.values()).sort((a, b) => a.multipv - b.multipv);
+          const top = lines[0];
+          resolve({
+            fen,
+            bestMoveUci: bestMoveUci === "(none)" ? "" : bestMoveUci,
+            whiteCp: top?.whiteCp ?? 0,
+            mateWhite: top?.mateWhite ?? null,
+            depth: top?.depth ?? depth,
+            lines,
+          });
+        };
+
+        const softMs = movetime ? movetime + 2000 : 6500;
+        const softTimeout = setTimeout(() => {
           w.postMessage("stop");
-        }, movetime ? movetime + 2500 : 8000);
+        }, softMs);
+        const hardTimeout = setTimeout(() => {
+          const top = Array.from(pvMap.values()).sort((a, b) => a.multipv - b.multipv)[0];
+          finish(top?.pvUci[0] || "");
+        }, softMs + 1500);
 
         const listener = (line: string) => {
           if (line.startsWith("info ") && line.includes(" score ") && line.includes(" pv ")) {
@@ -147,19 +173,7 @@ class StockfishEngineManager {
               });
             }
           } else if (line.startsWith("bestmove ")) {
-            clearTimeout(timeout);
-            this.listeners.delete(listener);
-            const bestMoveUci = line.split(/\s+/)[1] || "";
-            const lines = Array.from(pvMap.values()).sort((a, b) => a.multipv - b.multipv);
-            const top = lines[0];
-            resolve({
-              fen,
-              bestMoveUci,
-              whiteCp: top?.whiteCp ?? 0,
-              mateWhite: top?.mateWhite ?? null,
-              depth: top?.depth ?? depth,
-              lines,
-            });
+            finish(line.split(/\s+/)[1] || "");
           }
         };
 
@@ -218,14 +232,29 @@ class StockfishEngineManager {
       // Standard Stockfish UCI_LimitStrength for 1320 - 2400
       const w = this.worker!;
       const clampedElo = Math.max(1320, Math.min(2800, Math.round(targetElo)));
+      const fallbackLegal = legal[0].from + legal[0].to + (legal[0].promotion || "");
 
       return new Promise<string>((resolve) => {
-        const timeout = setTimeout(() => w.postMessage("stop"), 4000);
+        let settled = false;
+        const finish = (uci: string) => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(softTimeout);
+          clearTimeout(hardTimeout);
+          this.listeners.delete(listener);
+          if (!uci || uci === "(none)" || uci.length < 4) {
+            resolve(fallbackLegal);
+            return;
+          }
+          resolve(uci);
+        };
+
+        const softTimeout = setTimeout(() => w.postMessage("stop"), 3500);
+        const hardTimeout = setTimeout(() => finish(fallbackLegal), 5000);
+
         const listener = (line: string) => {
           if (line.startsWith("bestmove ")) {
-            clearTimeout(timeout);
-            this.listeners.delete(listener);
-            resolve(line.split(/\s+/)[1] || "");
+            finish(line.split(/\s+/)[1] || "");
           }
         };
         this.listeners.add(listener);
@@ -249,7 +278,30 @@ class StockfishEngineManager {
     const pvMap = new Map<number, EngineLine>();
 
     return new Promise<EngineEvalResult>((resolve) => {
-      const timeout = setTimeout(() => w.postMessage("stop"), 4000);
+      let settled = false;
+      const finish = (bestMoveUci: string) => {
+        if (settled) return;
+        settled = true;
+        clearTimeout(softTimeout);
+        clearTimeout(hardTimeout);
+        this.listeners.delete(listener);
+        const lines = Array.from(pvMap.values()).sort((a, b) => a.multipv - b.multipv);
+        resolve({
+          fen,
+          bestMoveUci: bestMoveUci === "(none)" ? "" : bestMoveUci,
+          whiteCp: lines[0]?.whiteCp ?? 0,
+          mateWhite: lines[0]?.mateWhite ?? null,
+          depth,
+          lines,
+        });
+      };
+
+      const softTimeout = setTimeout(() => w.postMessage("stop"), 3500);
+      const hardTimeout = setTimeout(() => {
+        const top = Array.from(pvMap.values()).sort((a, b) => a.multipv - b.multipv)[0];
+        finish(top?.pvUci[0] || "");
+      }, 5000);
+
       const listener = (line: string) => {
         if (line.startsWith("info ") && line.includes(" score ") && line.includes(" pv ")) {
           const mpvMatch = line.match(/\bmultipv (\d+)/);
@@ -277,18 +329,7 @@ class StockfishEngineManager {
             });
           }
         } else if (line.startsWith("bestmove ")) {
-          clearTimeout(timeout);
-          this.listeners.delete(listener);
-          const bestMoveUci = line.split(/\s+/)[1] || "";
-          const lines = Array.from(pvMap.values()).sort((a, b) => a.multipv - b.multipv);
-          resolve({
-            fen,
-            bestMoveUci,
-            whiteCp: lines[0]?.whiteCp ?? 0,
-            mateWhite: lines[0]?.mateWhite ?? null,
-            depth,
-            lines,
-          });
+          finish(line.split(/\s+/)[1] || "");
         }
       };
       this.listeners.add(listener);

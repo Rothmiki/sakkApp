@@ -15,28 +15,23 @@ import {
 import { getOpeningCourseBySlug } from "@/data/openings";
 import type {
   BoardArrow,
-  CharacteristicEndgame,
   ColorSide,
-  MoveClassification,
   OpeningCourse,
 } from "@/types/chess";
 import { InteractiveBoard } from "@/components/chess/InteractiveBoard";
-import { EvalBar } from "@/components/chess/EvalBar";
 import { CoachBubble, type CoachMood } from "@/components/chess/CoachBubble";
-import { SequencePlayer } from "@/components/chess/SequencePlayer";
 import { EloBracketStatsBar } from "@/components/openings/EloBracketStatsBar";
 import { OpeningTacticsWorkbench } from "@/components/openings/OpeningTacticsWorkbench";
 import { StructuresQuizWorkbench } from "@/components/openings/StructuresQuizWorkbench";
 import { ModelGamesWorkbench } from "@/components/openings/ModelGamesWorkbench";
+import { SparringWorkbench } from "@/components/openings/SparringWorkbench";
 import { useAppContext } from "@/components/layout/AppShell";
 import { playChapterCompleteSound, playErrorSound, playSuccessSound } from "@/lib/sound";
-import { getStockfish } from "@/lib/stockfish/engine";
-import { classifyMove, cpToWinPct } from "@/lib/stockfish/game-review";
-import { formatFigurine, uciToFigurine, type SequenceStep } from "@/lib/notation";
+import { formatFigurine } from "@/lib/notation";
 import { localizeCourseMeta } from "@/lib/i18n/openings-hu";
-import { pickBilingual, pickList, pickText } from "@/lib/i18n/localized";
+import { pickBilingual, pickList } from "@/lib/i18n/localized";
 
-type StudioMode = "learn" | "drill" | "structures" | "tactics" | "models" | "spar";
+type StudioMode = "learn" | "drill" | "structures" | "tactics" | "models" | "spar" | "endgame";
 
 function pgnToCourse(rep: { id: string; name: string; side: ColorSide; pgn: string }): OpeningCourse {
   const c = new Chess();
@@ -100,28 +95,6 @@ export default function OpeningCourseStudioPage({
   const [drillAttemptsOnCurrent, setDrillAttemptsOnCurrent] = useState(0);
   const [completedLineIds, setCompletedLineIds] = useState<Set<string>>(() => new Set());
   const drillCompletedAnnouncedRef = React.useRef<string | null>(null);
-
-  // Reactive Spar & Characteristic Endgame mode
-  const [activeEndgame, setActiveEndgame] = useState<CharacteristicEndgame | null>(null);
-  const [sparChess, setSparChess] = useState(() => new Chess());
-  const [sparFen, setSparFen] = useState(() => new Chess().fen());
-  const [sparElo, setSparElo] = useState(1100);
-  const [sparThinking, setSparThinking] = useState(false);
-  const [sparEval, setSparEval] = useState(0);
-  const [sparLastMove, setSparLastMove] = useState<[string, string] | null>(null);
-  const [sparCoach, setSparCoach] = useState<{
-    mood: CoachMood;
-    eyebrow: string;
-    movePill?: string;
-    message: string;
-    classification?: MoveClassification;
-    badgeSquare?: string;
-    bestArrow?: BoardArrow[];
-    pvStartFen?: string;
-    pvUci?: string[];
-  } | null>(null);
-  const [seqStep, setSeqStep] = useState<SequenceStep | null>(null);
-  const [seqIdx, setSeqIdx] = useState(-1);
 
   // Hydrate enriched 12-Pillar Golden course (lazy-loaded on server via /api/openings/[slug])
   useEffect(() => {
@@ -284,97 +257,13 @@ export default function OpeningCourseStudioPage({
     }
   }, [mode, drillPly, lineSteps, course, activeLine, drillMistakes, locale]);
 
-  const startOpeningSpar = useCallback(() => {
-    setActiveEndgame(null);
-    const c = new Chess();
-    for (const s of lineSteps) c.move(s.san);
-    setSparChess(c);
-    setSparFen(c.fen());
-    setSparLastMove(null);
-    setSparEval(0);
-    setSparThinking(false);
-    setSeqStep(null);
-    setSeqIdx(-1);
-    const localizedPlan = activeLine
-      ? pickBilingual(activeLine.planSummary, activeLine.planSummaryHu, locale)
-      : "";
-    setSparCoach({
-      mood: "coach",
-      eyebrow: locale === "hu" ? "Reaktív Stockfish Edző" : "Reactive Stockfish Coach",
-      message:
-        localizedPlan ||
-        (locale === "hu"
-          ? `A könyvlépések véget értek! Játszd tovább a középjátékot Stockfish (${sparElo} Élő) ellen — minden lépésed után élőben értékellek.`
-          : `Book moves complete! Play the middlegame against Stockfish (${sparElo} Elo) — I will grade every move live.`),
-    });
-  }, [lineSteps, activeLine, sparElo, locale]);
-
-  const startEndgameDrill = useCallback(
-    (eg: CharacteristicEndgame) => {
-      setActiveEndgame(eg);
-      setSparElo(eg.recommendedElo);
-      const c = new Chess(eg.fen);
-      setSparChess(c);
-      setSparFen(c.fen());
-      setSparLastMove(null);
-      setSparEval(0);
-      setSparThinking(false);
-      setSeqStep(null);
-      setSeqIdx(-1);
-      setSparCoach({
-        mood: "coach",
-        eyebrow:
-          eg.objective === "win" ? t.openings.objectiveWin : t.openings.objectiveDraw,
-        message: pickText(eg.summary, locale),
-      });
-    },
-    [locale, t.openings.objectiveDraw, t.openings.objectiveWin]
-  );
-
   useEffect(() => {
     if (mode === "drill") startDrill();
-    else if (mode === "spar") {
-      if (activeEndgame) startEndgameDrill(activeEndgame);
-      else startOpeningSpar();
-    } else if (mode === "learn") {
+    else if (mode === "learn") {
       setPlyIndex(0);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode, lineIdx]);
-
-  const sparSide: ColorSide = activeEndgame?.orientation ?? course?.side ?? "white";
-
-  useEffect(() => {
-    if (mode !== "spar" || !course || sparChess.isGameOver() || sparThinking) return;
-    const turnSide: ColorSide = sparChess.turn() === "w" ? "white" : "black";
-    if (turnSide === sparSide) return;
-
-    let cancelled = false;
-    setSparThinking(true);
-    getStockfish()
-      .getBestMoveForElo(sparFen, sparElo)
-      .then((uci) => {
-        if (cancelled || !uci) return;
-        const next = new Chess(sparFen);
-        const m = next.move({
-          from: uci.slice(0, 2),
-          to: uci.slice(2, 4),
-          promotion: uci.length > 4 ? uci[4] : undefined,
-        });
-        if (m) {
-          setSparChess(next);
-          setSparFen(next.fen());
-          setSparLastMove([m.from, m.to]);
-        }
-      })
-      .finally(() => {
-        if (!cancelled) setSparThinking(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, sparFen, sparSide]);
 
   if (loadingCustom) {
     return <div className="py-20 text-center text-[var(--ink-muted)]">{t.common.loading}</div>;
@@ -487,136 +376,6 @@ export default function OpeningCourseStudioPage({
     }
   };
 
-  const handleSparMove = async (move: { from: string; to: string; promotion?: string; san: string; uci: string }) => {
-    if (sparThinking || sparChess.isGameOver() || seqStep) return;
-    const fenBefore = sparFen;
-    const next = new Chess(fenBefore);
-    const m = next.move({ from: move.from, to: move.to, promotion: move.promotion });
-    if (!m) return;
-
-    const playedFig = formatFigurine(m.san, sparSide);
-    setSparChess(next);
-    setSparFen(next.fen());
-    setSparLastMove([m.from, m.to]);
-
-    if (next.isCheckmate()) {
-      playSuccessSound();
-      setSparEval(sparSide === "white" ? 1500 : -1500);
-      setSparCoach({
-        mood: "brilliant",
-        eyebrow: t.openings.checkmateWin,
-        movePill: `${playedFig} #`,
-        message:
-          locale === "hu"
-            ? `Sakk-matt a ${playedFig} lépéssel! Legyőzted a ${sparElo} Élős motort a ${meta.name} állásából.`
-            : `Checkmate with ${playedFig}! You defeated Stockfish (${sparElo} Elo) out of ${course.name}.`,
-        classification: "brilliant",
-        badgeSquare: m.to,
-      });
-      return;
-    }
-    if (next.isDraw() || next.isStalemate()) {
-      setSparEval(0);
-      setSparCoach({
-        mood: "warning",
-        eyebrow: next.isStalemate() ? t.openings.stalemate : t.openings.draw,
-        movePill: playedFig,
-        message: next.isStalemate()
-          ? locale === "hu"
-            ? `${playedFig} pattot okozott! Nyerő állásban mindig figyelj az ellenfél királyának mezőire.`
-            : `${playedFig} caused stalemate! Always check enemy king squares when winning.`
-          : locale === "hu"
-          ? "A parti döntetlennel zárult."
-          : "Game ended in a draw.",
-      });
-      return;
-    }
-
-    setSparThinking(true);
-    try {
-      const [evBefore, evAfter] = await Promise.all([
-        getStockfish().evaluatePosition(fenBefore, { depth: 11 }),
-        getStockfish().evaluatePosition(next.fen(), { depth: 11 }),
-      ]);
-      setSparEval(evAfter.whiteCp);
-
-      const winBefore = cpToWinPct(evBefore.whiteCp, sparSide);
-      const winAfter = cpToWinPct(evAfter.whiteCp, sparSide);
-      const loss = Math.max(0, winBefore - winAfter);
-      const cls = classifyMove({
-        isBook: false,
-        playedUci: move.uci,
-        bestUci: evBefore.bestMoveUci,
-        winPctLoss: loss,
-        winPctBefore: winBefore,
-        winPctAfter: winAfter,
-      });
-
-      const bestFig = uciToFigurine(fenBefore, evBefore.bestMoveUci);
-      const topPv = evBefore.lines[0]?.pvUci ?? (evBefore.bestMoveUci ? [evBefore.bestMoveUci] : []);
-      const isBad = cls === "blunder" || cls === "mistake" || cls === "inaccuracy";
-      const clsLabel = t.classifications[cls];
-
-      setSparCoach({
-        mood: cls === "blunder" ? "error" : isBad ? "warning" : "success",
-        eyebrow: clsLabel,
-        movePill: playedFig,
-        message: isBad
-          ? locale === "hu"
-            ? `A ${playedFig} lépés −${loss.toFixed(1)}% nyerési esélyt adott el. Stockfish a ${bestFig} lépést javasolta — nézd meg lent a folytatást vagy lépj vissza!`
-            : `${playedFig} dropped ${loss.toFixed(1)}% win chance. Stockfish preferred ${bestFig} — inspect the line below or retry!`
-          : locale === "hu"
-          ? `Erős lépés (${playedFig}), tartod a tervet.`
-          : `Strong move (${playedFig}), keeping full control.`,
-        classification: cls,
-        badgeSquare: m.to,
-        bestArrow:
-          isBad && evBefore.bestMoveUci.length >= 4
-            ? [{ orig: evBefore.bestMoveUci.slice(0, 2), dest: evBefore.bestMoveUci.slice(2, 4), brush: "green" }]
-            : [],
-        pvStartFen: fenBefore,
-        pvUci: topPv,
-      });
-
-      if (!next.isGameOver()) {
-        const replyUci = await getStockfish().getBestMoveForElo(next.fen(), sparElo);
-        if (replyUci) {
-          const afterBot = new Chess(next.fen());
-          const rm = afterBot.move({
-            from: replyUci.slice(0, 2),
-            to: replyUci.slice(2, 4),
-            promotion: replyUci.length > 4 ? replyUci[4] : undefined,
-          });
-          if (rm) {
-            setSparChess(afterBot);
-            setSparFen(afterBot.fen());
-            setSparLastMove([rm.from, rm.to]);
-            if (afterBot.isCheckmate()) {
-              playErrorSound();
-              const botFig = formatFigurine(rm.san, sparSide === "white" ? "black" : "white");
-              setSparCoach({
-                mood: "error",
-                eyebrow: t.openings.checkmateLoss,
-                movePill: `${botFig} #`,
-                message:
-                  locale === "hu"
-                    ? `A motor mattot adott (${botFig}). Kattints az Alaphelyzetre az újrakezdéshez!`
-                    : `Stockfish delivered checkmate (${botFig}). Click Reset to retry!`,
-              });
-            }
-          }
-        }
-      }
-    } finally {
-      setSparThinking(false);
-    }
-  };
-
-  const handleSparReset = () => {
-    if (activeEndgame) startEndgameDrill(activeEndgame);
-    else startOpeningSpar();
-  };
-
   const movePairs = useMemo(() => {
     const pairs: Array<{
       num: number;
@@ -644,7 +403,16 @@ export default function OpeningCourseStudioPage({
     { id: "structures", label: t.openings.structuresMode, count: structuresCount || undefined },
     { id: "tactics", label: t.openings.tacticsMode, count: puzzlesCount || undefined },
     { id: "models", label: t.openings.modelsMode, count: modelsCount || undefined },
-    { id: "spar", label: t.openings.sparMode, count: endgamesCount || undefined },
+    {
+      id: "spar",
+      label: locale === "hu" ? "Középjáték Spar" : "Middlegame Spar",
+      count: course.lines.length,
+    },
+    {
+      id: "endgame",
+      label: locale === "hu" ? "Végjátékok" : "Endgames",
+      count: endgamesCount || undefined,
+    },
   ];
 
   const keyIdeasList = pickList(course.keyIdeas, course.keyIdeasHu, locale);
@@ -743,13 +511,27 @@ export default function OpeningCourseStudioPage({
         />
       )}
 
-      {/* UNIFIED BOARD + DOCKED STUDIO WORKBENCH FOR LEARN, DRILL, ENDGAME & SPAR */}
-      {(mode === "learn" || mode === "drill" || mode === "spar") && (
+      {(mode === "spar" || mode === "endgame") && (
+        <SparringWorkbench
+          key={`${course.slug}:${mode}`}
+          course={course}
+          courseName={meta.name}
+          initialLineIdx={lineIdx}
+          initialCategory={mode === "endgame" ? "endgame" : "middlegame"}
+          boardTheme={boardTheme}
+          locale={locale}
+          classifications={t.classifications}
+          bestSequenceLabel={t.bots.bestSequence}
+          onXpEarned={refreshProfile}
+        />
+      )}
+
+      {/* UNIFIED BOARD + DOCKED STUDIO WORKBENCH FOR LEARN & DRILL */}
+      {(mode === "learn" || mode === "drill") && (
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
           {/* LEFT: HUGE BOARD */}
           <div className="mx-auto w-full max-w-[680px] lg:col-span-7">
             <div className="flex gap-2">
-              {mode === "spar" && <EvalBar whiteCp={sparEval} orientation={sparSide} />}
               <div className="flex-1">
                 {mode === "learn" && (
                   <InteractiveBoard
@@ -773,32 +555,6 @@ export default function OpeningCourseStudioPage({
                     flashState={drillFlash}
                     boardTheme={boardTheme}
                     onMove={handleDrillMove}
-                  />
-                )}
-                {mode === "spar" && (
-                  <InteractiveBoard
-                    fen={seqStep ? seqStep.fenAfter : sparFen}
-                    orientation={sparSide}
-                    interactive={!sparThinking && !sparChess.isGameOver() && !seqStep}
-                    allowedColor={sparSide}
-                    lastMove={seqStep ? [seqStep.from, seqStep.to] : sparLastMove}
-                    arrows={
-                      seqStep
-                        ? []
-                        : sparCoach?.bestArrow?.length
-                        ? sparCoach.bestArrow
-                        : !sparLastMove && activeEndgame?.arrows
-                        ? activeEndgame.arrows
-                        : []
-                    }
-                    highlights={!sparLastMove && activeEndgame?.highlights ? activeEndgame.highlights : []}
-                    moveBadge={
-                      !seqStep && sparCoach?.classification && sparCoach.badgeSquare
-                        ? { square: sparCoach.badgeSquare, classification: sparCoach.classification }
-                        : null
-                    }
-                    boardTheme={boardTheme}
-                    onMove={handleSparMove}
                   />
                 )}
               </div>
@@ -845,10 +601,7 @@ export default function OpeningCourseStudioPage({
                       </button>
                       <button
                         type="button"
-                        onClick={() => {
-                          setActiveEndgame(null);
-                          setMode("spar");
-                        }}
+                        onClick={() => setMode("spar")}
                         className="rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface-2)] px-3.5 py-2 text-xs font-bold text-[var(--ink)]"
                       >
                         {t.openings.sparMidgame}
@@ -877,22 +630,6 @@ export default function OpeningCourseStudioPage({
                   (locale === "hu"
                     ? `Húzd a betanult lépéseket a táblán (${course.side === "white" ? "Világos" : "Sötét"})!`
                     : `Play your repertoire moves on the board as ${course.side}.`)
-                }
-              />
-            )}
-
-            {mode === "spar" && sparCoach && (
-              <CoachBubble
-                fixedHeight="standard"
-                mood={sparCoach.mood}
-                eyebrow={sparCoach.eyebrow}
-                headline={activeEndgame ? pickText(activeEndgame.title, locale) : activeLineName}
-                movePill={sparCoach.movePill}
-                message={sparCoach.message}
-                subNote={
-                  activeEndgame
-                    ? activeEndgame.keyRules.map((r) => `• ${pickText(r, locale)}`).join("  ")
-                    : undefined
                 }
               />
             )}
@@ -1001,10 +738,7 @@ export default function OpeningCourseStudioPage({
                           )}
                           <button
                             type="button"
-                            onClick={() => {
-                              setActiveEndgame(null);
-                              setMode("spar");
-                            }}
+                            onClick={() => setMode("spar")}
                             className="rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-2 text-xs font-bold text-[var(--ink)]"
                           >
                             {t.openings.sparMidgame}
@@ -1022,65 +756,6 @@ export default function OpeningCourseStudioPage({
                   </div>
                 );
               })()}
-
-              {mode === "spar" && sparCoach && (
-                <>
-                  {sparCoach.pvStartFen && sparCoach.pvUci && sparCoach.pvUci.length > 0 && (
-                    <div className="border-b border-[var(--line)] p-3">
-                      <SequencePlayer
-                        startFen={sparCoach.pvStartFen}
-                        pvUci={sparCoach.pvUci}
-                        label={t.bots.bestSequence}
-                        isActive={seqStep !== null}
-                        activeStepIdx={seqIdx}
-                        onPreviewStep={(step, idx) => {
-                          setSeqStep(step);
-                          setSeqIdx(idx);
-                        }}
-                      />
-                    </div>
-                  )}
-
-                  {/* Characteristic Opening Endgames Launcher inside Spar & Endgame Tab */}
-                  {course.characteristicEndgames && course.characteristicEndgames.length > 0 && (
-                    <div className="border-b border-[var(--line)] p-3.5">
-                      <div className="mb-2 flex items-center justify-between">
-                        <span className="font-mono text-[11px] font-bold text-[var(--brass)] uppercase">
-                          {t.openings.endgameTitle} ({course.characteristicEndgames.length})
-                        </span>
-                        {activeEndgame && (
-                          <button
-                            type="button"
-                            onClick={startOpeningSpar}
-                            className="font-mono text-[11px] font-bold text-[var(--accent)] hover:underline"
-                          >
-                            ← {t.openings.openingSparTitle}
-                          </button>
-                        )}
-                      </div>
-                      <div className="divide-y divide-[var(--line)] border border-[var(--line)] bg-[var(--bg)]">
-                        {course.characteristicEndgames.map((eg) => (
-                          <button
-                            key={eg.id}
-                            type="button"
-                            onClick={() => startEndgameDrill(eg)}
-                            className={`flex w-full items-center justify-between gap-2 px-3 py-2 text-left text-xs transition ${
-                              activeEndgame?.id === eg.id
-                                ? "bg-[var(--accent-soft)] font-bold text-[var(--ink)]"
-                                : "text-[var(--ink-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]"
-                            }`}
-                          >
-                            <span className="truncate">{pickText(eg.title, locale)}</span>
-                            <span className="shrink-0 font-mono text-[10px] text-[var(--brass)]">
-                              {eg.recommendedElo} Elo
-                            </span>
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-                </>
-              )}
 
               {/* 2. Fixed-Height Two-Column Chess Scoresheet (Learn Mode) */}
               {mode === "learn" && (
@@ -1185,12 +860,9 @@ export default function OpeningCourseStudioPage({
                     <button
                       key={line.id}
                       type="button"
-                      onClick={() => {
-                        setActiveEndgame(null);
-                        setLineIdx(i);
-                      }}
+                      onClick={() => setLineIdx(i)}
                       className={`flex w-full items-start justify-between gap-3 px-3 py-2 text-left transition ${
-                        i === lineIdx && !activeEndgame
+                        i === lineIdx
                           ? "bg-[var(--accent-soft)] text-[var(--ink)]"
                           : "text-[var(--ink-muted)] hover:bg-[var(--surface-2)] hover:text-[var(--ink)]"
                       }`}
@@ -1332,31 +1004,6 @@ export default function OpeningCourseStudioPage({
                 </>
               )}
 
-              {mode === "spar" && (
-                <>
-                  <select
-                    value={sparElo}
-                    onChange={(e) => setSparElo(Number(e.target.value))}
-                    className="rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface)] px-2.5 py-1.5 font-mono text-xs font-bold text-[var(--ink)]"
-                  >
-                    {[600, 800, 1000, 1200, 1400, 1600, 1800, 2000, 2200].map((e) => (
-                      <option key={e} value={e}>
-                        Stockfish {e} Elo
-                      </option>
-                    ))}
-                  </select>
-                  <div className="flex gap-2">
-                    <button
-                      type="button"
-                      onClick={handleSparReset}
-                      className="inline-flex items-center gap-1 rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-bold text-[var(--ink)]"
-                    >
-                      <RotateCcw className="h-3.5 w-3.5" />
-                      {t.common.reset}
-                    </button>
-                  </div>
-                </>
-              )}
             </div>
           </div>
         </div>
