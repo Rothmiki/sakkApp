@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { awardXpForUser, dbAll, dbRun } from "@/lib/db";
+import { awardXpForUser, dbAll, dbRun, getStorageMode } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { STARTER_PUZZLES } from "@/data/puzzles/starter-puzzles";
 import type { ChessPuzzle } from "@/types/chess";
@@ -61,17 +61,29 @@ export async function POST(request: Request) {
     isPersonal?: boolean;
   };
 
+  const puzzleRating = Math.max(400, Math.min(3000, Math.round(Number(body.puzzleRating) || 1000)));
+  const oldRating = user.tactics_rating;
+  const expected = 1 / (1 + Math.pow(10, (puzzleRating - oldRating) / 400));
+  const actual = body.solved ? 1 : 0;
+  const delta = Math.round(28 * (actual - expected));
+  const newRating = Math.max(400, Math.min(2800, oldRating + delta));
+
+  // In hosted/multi-user mode, let guests solve puzzles freely without mutating the shared 'guest' row
+  if (!user.isAuthenticated && getStorageMode() !== "local") {
+    return NextResponse.json({ newRating, delta, saved: false });
+  }
+
   const now = new Date().toISOString();
 
   await dbRun(
     "INSERT INTO user_puzzle_attempts (user_id, puzzle_id, motif, rating, solved, time_ms, attempted_at) VALUES (?, ?, ?, ?, ?, ?, ?)",
     [
       user.id,
-      body.puzzleId,
-      body.motif || "general",
-      body.puzzleRating || 1000,
+      String(body.puzzleId || "").slice(0, 100),
+      String(body.motif || "general").slice(0, 60),
+      puzzleRating,
       body.solved ? 1 : 0,
-      body.timeMs ?? 0,
+      Math.max(0, Math.min(3_600_000, Math.round(Number(body.timeMs) || 0))),
       now,
     ]
   );
@@ -80,15 +92,9 @@ export async function POST(request: Request) {
     const nextDue = new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString();
     await dbRun(
       "UPDATE user_personal_puzzles SET solved_count = solved_count + 1, due_at = ? WHERE user_id = ? AND id = ?",
-      [nextDue, user.id, body.puzzleId]
+      [nextDue, user.id, String(body.puzzleId || "").slice(0, 100)]
     );
   }
-
-  const oldRating = user.tactics_rating;
-  const expected = 1 / (1 + Math.pow(10, ((body.puzzleRating || 1000) - oldRating) / 400));
-  const actual = body.solved ? 1 : 0;
-  const delta = Math.round(28 * (actual - expected));
-  const newRating = Math.max(400, Math.min(2800, oldRating + delta));
 
   await dbRun("UPDATE users SET tactics_rating = ? WHERE id = ?", [newRating, user.id]);
   if (body.solved) {

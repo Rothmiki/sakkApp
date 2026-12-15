@@ -43,9 +43,7 @@ export async function GET() {
       },
     });
   } catch (err) {
-    return NextResponse.json(
-      { error: "Failed to fetch Lichess Daily Puzzle", details: String(err) },
-      { status: 500 }
-    );
+    console.error("[lichess/daily] Fetch error:", err);
+    return NextResponse.json({ error: "Failed to fetch Lichess Daily Puzzle." }, { status: 500 });
   }
 }

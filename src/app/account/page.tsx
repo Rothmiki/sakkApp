@@ -273,12 +273,13 @@ export default function AccountPage() {
             </div>
             <div>
               <label className="mb-1.5 block text-xs font-bold text-[var(--ink-muted)] uppercase">
-                {locale === "hu" ? "Új jelszó (min. 6)" : "New Password (min 6)"}
+                {locale === "hu" ? "Új jelszó (min. 8)" : "New Password (min 8)"}
               </label>
               <input
                 type="password"
                 required
-                minLength={6}
+                minLength={8}
+                maxLength={128}
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 className="w-full rounded-[4px] border border-[var(--line-strong)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)]"

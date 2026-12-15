@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { awardXpForUser, dbAll, dbRun } from "@/lib/db";
+import { awardXpForUser, dbAll, dbRun, getStorageMode } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { extractPersonalBlunders } from "@/lib/stockfish/game-review";
 import { matchOpeningCourse } from "@/data/openings";
@@ -71,12 +71,27 @@ export async function GET(request: Request) {
 
 export async function POST(request: Request) {
   const user = await getCurrentUser();
+  if (!user.isAuthenticated && getStorageMode() !== "local") {
+    return NextResponse.json(
+      { error: "Please sign in to save game reviews." },
+      { status: 401 }
+    );
+  }
+
   const body = (await request.json()) as {
     gameUrl: string;
     review: GameReviewResult;
     userColor: ColorSide;
     saveBlunders?: boolean;
   };
+
+  if (typeof body.gameUrl !== "string" || body.gameUrl.length > 500 || !body.review) {
+    return NextResponse.json({ error: "Invalid review payload." }, { status: 400 });
+  }
+  const serializedReview = JSON.stringify(body.review);
+  if (serializedReview.length > 300_000) {
+    return NextResponse.json({ error: "Review payload too large." }, { status: 413 });
+  }
 
   const now = new Date().toISOString();
 
@@ -85,7 +100,7 @@ export async function POST(request: Request) {
      SET review_json = ?, white_accuracy = ?, black_accuracy = ?, eco_code = ?, opening_name = ?, analyzed_at = ?
      WHERE user_id = ? AND game_url = ?`,
     [
-      JSON.stringify(body.review),
+      serializedReview,
       body.review.whiteAccuracy,
       body.review.blackAccuracy,
       body.review.openingEco,

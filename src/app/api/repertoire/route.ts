@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { Chess } from "chess.js";
-import { awardXpForUser, dbAll, dbRun } from "@/lib/db";
+import { awardXpForUser, dbAll, dbRun, getStorageMode } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 
 export async function GET() {
@@ -14,19 +14,32 @@ export async function GET() {
 
 export async function POST(request: Request) {
   const user = await getCurrentUser();
+  if (!user.isAuthenticated && getStorageMode() !== "local") {
+    return NextResponse.json(
+      { error: "Please sign in to save custom repertoires." },
+      { status: 401 }
+    );
+  }
   const body = (await request.json()) as {
     name: string;
     side: "white" | "black";
     pgn: string;
   };
 
-  if (!body.name?.trim() || !body.pgn?.trim()) {
-    return NextResponse.json({ error: "Name and PGN are required" }, { status: 400 });
+  const name = typeof body.name === "string" ? body.name.trim() : "";
+  const pgn = typeof body.pgn === "string" ? body.pgn.trim() : "";
+  const side: "white" | "black" = body.side === "black" ? "black" : "white";
+
+  if (!name || !pgn || name.length > 80 || pgn.length > 50_000) {
+    return NextResponse.json(
+      { error: "Valid name (max 80 chars) and PGN (max 50 KB) are required." },
+      { status: 400 }
+    );
   }
 
   try {
     const chess = new Chess();
-    chess.loadPgn(body.pgn.trim());
+    chess.loadPgn(pgn);
     if (chess.history().length === 0) {
       return NextResponse.json({ error: "No valid moves found in PGN" }, { status: 400 });
     }
@@ -38,21 +51,24 @@ export async function POST(request: Request) {
   const createdAt = new Date().toISOString();
   await dbRun(
     "INSERT INTO user_repertoires (id, user_id, name, side, pgn, created_at) VALUES (?, ?, ?, ?, ?, ?)",
-    [id, user.id, body.name.trim(), body.side || "white", body.pgn.trim(), createdAt]
+    [id, user.id, name, side, pgn, createdAt]
   );
 
   await awardXpForUser(user.id, 20);
   return NextResponse.json({
     id,
-    name: body.name.trim(),
-    side: body.side,
-    pgn: body.pgn.trim(),
+    name,
+    side,
+    pgn,
     created_at: createdAt,
   });
 }
 
 export async function DELETE(request: Request) {
   const user = await getCurrentUser();
+  if (!user.isAuthenticated && getStorageMode() !== "local") {
+    return NextResponse.json({ error: "Not authenticated." }, { status: 401 });
+  }
   const { searchParams } = new URL(request.url);
   const id = searchParams.get("id");
   if (!id) return NextResponse.json({ error: "Missing id" }, { status: 400 });

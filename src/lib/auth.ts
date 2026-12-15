@@ -13,12 +13,25 @@ export function hashPassword(password: string): string {
 }
 
 export function verifyPassword(password: string, storedHash: string): boolean {
-  if (!storedHash || !storedHash.includes(":")) return false;
-  const [salt, originalHex] = storedHash.split(":");
-  const derived = crypto.scryptSync(password, salt, 64);
-  const original = Buffer.from(originalHex, "hex");
-  if (derived.length !== original.length) return false;
-  return crypto.timingSafeEqual(derived, original);
+  if (
+    typeof password !== "string" ||
+    password.length === 0 ||
+    password.length > 128 ||
+    !storedHash ||
+    !storedHash.includes(":")
+  ) {
+    return false;
+  }
+  try {
+    const [salt, originalHex] = storedHash.split(":");
+    if (!salt || !originalHex) return false;
+    const derived = crypto.scryptSync(password, salt, 64);
+    const original = Buffer.from(originalHex, "hex");
+    if (derived.length !== original.length) return false;
+    return crypto.timingSafeEqual(derived, original);
+  } catch {
+    return false;
+  }
 }
 
 function sha256(input: string): string {
@@ -50,13 +63,35 @@ export async function createSessionCookie(userId: string): Promise<string> {
   return rawToken;
 }
 
+export async function revokeAllUserSessions(
+  userId: string,
+  exceptRawToken?: string
+): Promise<void> {
+  if (exceptRawToken) {
+    await dbRun("DELETE FROM sessions WHERE user_id = ? AND token_hash != ?", [
+      userId,
+      sha256(exceptRawToken),
+    ]);
+  } else {
+    await dbRun("DELETE FROM sessions WHERE user_id = ?", [userId]);
+  }
+}
+
 export async function clearSessionCookie(): Promise<void> {
   const cookieStore = await cookies();
   const rawToken = cookieStore.get(SESSION_COOKIE_NAME)?.value;
   if (rawToken) {
     await dbRun("DELETE FROM sessions WHERE token_hash = ?", [sha256(rawToken)]);
   }
-  cookieStore.delete(SESSION_COOKIE_NAME);
+  const isHttpsProd =
+    process.env.VERCEL === "1" || process.env.COOKIE_SECURE === "true";
+  cookieStore.set(SESSION_COOKIE_NAME, "", {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: isHttpsProd,
+    path: "/",
+    maxAge: 0,
+  });
 }
 
 interface RawUserRow {
@@ -92,6 +127,9 @@ export async function getCurrentUser(): Promise<UserProfile> {
       if (sess && new Date(sess.expires_at).getTime() > Date.now()) {
         userId = sess.user_id;
         isAuthenticated = true;
+      } else if (sess) {
+        // Opportunistically clean up expired session tokens
+        await dbRun("DELETE FROM sessions WHERE token_hash = ?", [sha256(rawToken)]);
       }
     }
   } catch {

@@ -68,18 +68,53 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const readGuestPrefs = () => {
+    if (typeof window === "undefined") return null;
+    try {
+      const raw = window.localStorage.getItem("sakkmuhely_guest_prefs");
+      return raw
+        ? (JSON.parse(raw) as {
+            boardTheme?: BoardTheme;
+            uiTheme?: UiTheme;
+            locale?: Locale;
+            soundOn?: boolean;
+          })
+        : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const saveGuestPref = (patch: Partial<{ boardTheme: BoardTheme; uiTheme: UiTheme; locale: Locale; soundOn: boolean }>) => {
+    if (typeof window === "undefined") return;
+    try {
+      const prev = readGuestPrefs() ?? {};
+      window.localStorage.setItem("sakkmuhely_guest_prefs", JSON.stringify({ ...prev, ...patch }));
+    } catch {
+      // ignore storage quota / private mode
+    }
+  };
+
   const refreshProfile = async () => {
     try {
       const res = await fetch("/api/profile", { cache: "no-store" });
       if (res.ok) {
         const data = (await res.json()) as UserProfile;
         setProfile(data);
-        setBoardThemeState((data.board_theme as BoardTheme) || "emerald");
-        applyTheme(data.ui_theme === "light" ? "light" : "dark");
-        setLocaleState(data.locale === "en" ? "en" : "hu");
-        const enabled = Boolean(data.sound_enabled);
-        setSoundOn(enabled);
-        setSoundEnabled(enabled);
+        const gp = !data.isAuthenticated ? readGuestPrefs() : null;
+        const resolvedBoard = gp?.boardTheme ?? ((data.board_theme as BoardTheme) || "emerald");
+        const resolvedUi: UiTheme = gp?.uiTheme ?? (data.ui_theme === "light" ? "light" : "dark");
+        const resolvedLocale: Locale = gp?.locale ?? (data.locale === "en" ? "en" : "hu");
+        const resolvedSound = gp?.soundOn ?? Boolean(data.sound_enabled);
+
+        setBoardThemeState(resolvedBoard);
+        applyTheme(resolvedUi);
+        setLocaleState(resolvedLocale);
+        if (typeof document !== "undefined") {
+          document.documentElement.lang = resolvedLocale;
+        }
+        setSoundOn(resolvedSound);
+        setSoundEnabled(resolvedSound);
       }
     } catch {
       // fallback
@@ -93,6 +128,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   const setBoardTheme = async (theme: BoardTheme) => {
     setBoardThemeState(theme);
+    if (!profile?.isAuthenticated) saveGuestPref({ boardTheme: theme });
     fetch("/api/profile", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -103,6 +139,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const toggleUiTheme = async () => {
     const next: UiTheme = uiTheme === "dark" ? "light" : "dark";
     applyTheme(next);
+    if (!profile?.isAuthenticated) saveGuestPref({ uiTheme: next });
     fetch("/api/profile", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -115,6 +152,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     if (typeof document !== "undefined") {
       document.documentElement.lang = loc;
     }
+    if (!profile?.isAuthenticated) saveGuestPref({ locale: loc });
     fetch("/api/profile", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },
@@ -126,6 +164,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     const next = !soundOn;
     setSoundOn(next);
     setSoundEnabled(next);
+    if (!profile?.isAuthenticated) saveGuestPref({ soundOn: next });
     fetch("/api/profile", {
       method: "PATCH",
       headers: { "Content-Type": "application/json" },

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { awardXpForUser, dbAll, dbGet, dbRun } from "@/lib/db";
+import { awardXpForUser, dbAll, dbGet, dbRun, getStorageMode } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { scheduleFsrsCard, type FsrsRating } from "@/lib/fsrs";
 import type { FsrsCard } from "@/types/chess";
@@ -39,12 +39,28 @@ export async function POST(request: Request) {
     rating: FsrsRating;
   };
 
+  const rating = Number(body.rating);
+  if (
+    typeof body.cardId !== "string" ||
+    !body.cardId ||
+    body.cardId.length > 160 ||
+    ![1, 2, 3, 4].includes(rating)
+  ) {
+    return NextResponse.json({ error: "Invalid FSRS payload." }, { status: 400 });
+  }
+
+  // In hosted/multi-user mode, let guests drill freely without polluting the shared 'guest' row
+  if (!user.isAuthenticated && getStorageMode() !== "local") {
+    const next = scheduleFsrsCard(null, rating as FsrsRating);
+    return NextResponse.json({ card: { ...body, ...next }, saved: false });
+  }
+
   const existing = await dbGet<FsrsCard>(
     "SELECT * FROM user_fsrs_cards WHERE user_id = ? AND card_id = ?",
     [user.id, body.cardId]
   );
 
-  const next = scheduleFsrsCard(existing ?? null, body.rating);
+  const next = scheduleFsrsCard(existing ?? null, rating as FsrsRating);
 
   await dbRun(
     `INSERT INTO user_fsrs_cards (

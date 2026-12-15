@@ -6,7 +6,15 @@ import { createClient } from "@libsql/client/web";
 
 const EMAIL = (process.env.ADMIN_EMAIL || "admin@sakkmuhely.hu").trim().toLowerCase();
 const USERNAME = (process.env.ADMIN_USERNAME || "admin").trim();
-const PASSWORD = process.env.ADMIN_PASSWORD || "SakkAdmin2026!";
+const PASSWORD = (process.env.ADMIN_PASSWORD || "").trim();
+
+if (!PASSWORD || PASSWORD.length < 8) {
+  console.error(
+    "Error: ADMIN_PASSWORD environment variable is required (min. 8 characters).\n" +
+      'Example (PowerShell): $env:ADMIN_PASSWORD="YourStrongPassword123!"; node scripts/seed-admin.mjs'
+  );
+  process.exit(1);
+}
 
 function hashPassword(password) {
   const salt = crypto.randomBytes(16).toString("hex");

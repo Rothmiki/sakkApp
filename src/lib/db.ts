@@ -163,6 +163,11 @@ const SCHEMA_STATEMENTS = [
     accuracy INTEGER NOT NULL DEFAULT 100,
     played_at TEXT NOT NULL
   )`,
+  `CREATE TABLE IF NOT EXISTS rate_limits (
+    key TEXT PRIMARY KEY,
+    count INTEGER NOT NULL,
+    reset_at INTEGER NOT NULL
+  )`,
 ];
 
 async function initSchemaOnce(): Promise<void> {
@@ -208,7 +213,7 @@ async function initSchemaOnce(): Promise<void> {
 
   // Optional env-driven admin bootstrap (great for Vercel + Turso first boot!)
   const envAdminPass = process.env.ADMIN_PASSWORD?.trim();
-  if (envAdminPass && envAdminPass.length >= 6) {
+  if (envAdminPass && envAdminPass.length >= 8) {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const crypto = require("node:crypto") as typeof import("node:crypto");
     const adminEmail = (process.env.ADMIN_EMAIL || "admin@sakkmuhely.hu").trim().toLowerCase();

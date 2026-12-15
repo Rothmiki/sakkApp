@@ -347,8 +347,9 @@ export default function AdminPage() {
           <input
             type="password"
             required
-            minLength={6}
-            placeholder={locale === "hu" ? "Jelszó (min. 6)" : "Password (min 6)"}
+            minLength={8}
+            maxLength={128}
+            placeholder={locale === "hu" ? "Jelszó (min. 8)" : "Password (min 8)"}
             value={newPassword}
             onChange={(e) => setNewPassword(e.target.value)}
             className="rounded-[4px] border border-[var(--line-strong)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--ink)]"

@@ -147,7 +147,8 @@ export default function AuthPage() {
             <input
               type="password"
               required
-              minLength={6}
+              minLength={tab === "register" ? 8 : 1}
+              maxLength={128}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               className="w-full rounded-[4px] border border-[var(--line-strong)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"

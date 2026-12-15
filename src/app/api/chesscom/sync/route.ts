@@ -1,8 +1,15 @@
 import { NextResponse } from "next/server";
 import { Chess } from "chess.js";
-import { awardXpForUser, dbRun } from "@/lib/db";
+import { awardXpForUser, dbRun, getStorageMode } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 import { detectOpeningFromMoves } from "@/lib/eco";
+import {
+  checkRateLimit,
+  getClientIp,
+  isSafeChessComArchiveUrl,
+  isValidChessComUsername,
+  rateLimitExceededResponse,
+} from "@/lib/security";
 
 const CHESSCOM_HEADERS = {
   "User-Agent": "ChessForgeApp/2.0 (https://chessforge.vercel.app; study-platform)",
@@ -37,10 +44,30 @@ function normalizeResult(res: string): "win" | "loss" | "draw" {
 export async function POST(request: Request) {
   try {
     const user = await getCurrentUser();
+    if (!user.isAuthenticated && getStorageMode() !== "local") {
+      return NextResponse.json(
+        { error: "Jelentkezz be a Chess.com meccseid szinkronizálásához / Please sign in to sync Chess.com games." },
+        { status: 401 }
+      );
+    }
+
+    const ip = getClientIp(request);
+    const limit = await checkRateLimit({
+      key: `chesscom-sync:${user.isAuthenticated ? user.id : ip}`,
+      limit: 6,
+      windowMs: 10 * 60 * 1000,
+    });
+    if (!limit.allowed) {
+      return rateLimitExceededResponse(limit.retryAfterSec);
+    }
+
     const body = (await request.json()) as { username?: string };
-    const username = body.username?.trim().toLowerCase();
-    if (!username) {
-      return NextResponse.json({ error: "Chess.com username is required" }, { status: 400 });
+    const username = typeof body.username === "string" ? body.username.trim().toLowerCase() : "";
+    if (!username || !isValidChessComUsername(username)) {
+      return NextResponse.json(
+        { error: "Please enter a valid Chess.com username (3–25 letters, numbers, _, -)." },
+        { status: 400 }
+      );
     }
 
     const [profileRes, statsRes, archivesRes] = await Promise.all([
@@ -82,6 +109,7 @@ export async function POST(request: Request) {
 
     for (const url of archiveUrls) {
       if (collected.length >= 30) break;
+      if (!isSafeChessComArchiveUrl(url)) continue;
       const gRes = await fetch(url, { headers: CHESSCOM_HEADERS, cache: "no-store" });
       if (!gRes.ok) continue;
       const gData = (await gRes.json()) as { games?: ChessComRawGame[] };
@@ -169,9 +197,7 @@ export async function POST(request: Request) {
       totalFetched: collected.length,
     });
   } catch (err) {
-    return NextResponse.json(
-      { error: "Failed to sync with Chess.com API", details: String(err) },
-      { status: 500 }
-    );
+    console.error("[chesscom/sync] Error:", err);
+    return NextResponse.json({ error: "Failed to sync with Chess.com API." }, { status: 500 });
   }
 }

@@ -1,7 +1,8 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { dbAll, dbGet, dbRun, getStorageMode } from "@/lib/db";
-import { hashPassword, requireAdmin } from "@/lib/auth";
+import { hashPassword, requireAdmin, revokeAllUserSessions } from "@/lib/auth";
+import { isValidEmail, isValidUsername, PASSWORD_MIN_LENGTH, validatePassword } from "@/lib/security";
 import { ALL_OPENING_COURSES } from "@/data/openings";
 import { getCatalogEnhancements } from "@/lib/courses/loader";
 
@@ -81,9 +82,12 @@ export async function POST(request: Request) {
   const role: "user" | "admin" = body.role === "admin" ? "admin" : "user";
   const currentElo = Math.max(100, Math.min(3000, Number(body.currentElo || 600)));
 
-  if (!email.includes("@") || username.length < 2 || password.length < 6) {
+  const pwCheck = validatePassword(password);
+  if (!isValidEmail(email) || !isValidUsername(username) || !pwCheck.ok) {
     return NextResponse.json(
-      { error: "Érvényes email, legalább 2 karakteres felhasználónév és min. 6 karakteres jelszó szükséges." },
+      {
+        error: `Érvényes email, 2–32 karakteres felhasználónév és legalább ${PASSWORD_MIN_LENGTH} karakteres jelszó szükséges.`,
+      },
       { status: 400 }
     );
   }
@@ -134,16 +138,18 @@ export async function PATCH(request: Request) {
         { status: 400 }
       );
     }
-    await dbRun("UPDATE users SET role = ? WHERE id = ?", [
-      body.role === "admin" ? "admin" : "user",
-      body.userId,
-    ]);
+    const nextRole = body.role === "admin" ? "admin" : "user";
+    await dbRun("UPDATE users SET role = ? WHERE id = ?", [nextRole, body.userId]);
+    if (nextRole !== "admin") {
+      await revokeAllUserSessions(body.userId);
+    }
   }
 
   if (body.newPassword) {
-    if (body.newPassword.length < 6) {
+    const pwCheck = validatePassword(body.newPassword);
+    if (!pwCheck.ok) {
       return NextResponse.json(
-        { error: "Az új jelszónak legalább 6 karakternek kell lennie." },
+        { error: `Az új jelszónak legalább ${PASSWORD_MIN_LENGTH} (max. 128) karakternek kell lennie.` },
         { status: 400 }
       );
     }
@@ -151,6 +157,7 @@ export async function PATCH(request: Request) {
       hashPassword(body.newPassword),
       body.userId,
     ]);
+    await revokeAllUserSessions(body.userId);
   }
 
   return NextResponse.json({ ok: true });
