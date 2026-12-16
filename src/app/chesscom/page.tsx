@@ -51,6 +51,8 @@ interface StoredGame {
 
 interface OpeningStat {
   opening: string;
+  family?: string;
+  side?: ColorSide;
   eco: string;
   games: number;
   wins: number;
@@ -75,6 +77,14 @@ export default function ChessComPage() {
 
   const [username, setUsername] = useState("");
   const [activeFilterUser, setActiveFilterUser] = useState<string>("");
+  const [maxGames, setMaxGames] = useState<number>(100);
+  const [timeFilter, setTimeFilter] = useState<string>("all");
+  const [resultFilter, setResultFilter] = useState<string>("all");
+  const [openingFilter, setOpeningFilter] = useState<string>("");
+  const [totalCount, setTotalCount] = useState<number>(0);
+  const [filteredCount, setFilteredCount] = useState<number>(0);
+  const [hasMore, setHasMore] = useState<boolean>(false);
+  const [loadingMore, setLoadingMore] = useState<boolean>(false);
   const [syncing, setSyncing] = useState(false);
   const [syncMessage, setSyncMessage] = useState("");
   const [syncError, setSyncError] = useState("");
@@ -96,15 +106,40 @@ export default function ChessComPage() {
   const [seqStep, setSeqStep] = useState<SequenceStep | null>(null);
   const [seqIdx, setSeqIdx] = useState(-1);
 
-  const loadGames = async (user?: string): Promise<StoredGame[]> => {
-    const clean = user?.trim() || "";
-    const q = clean ? `?username=${encodeURIComponent(clean)}` : "";
-    setActiveFilterUser(clean);
-    const res = await fetch(`/api/chesscom/games${q}`);
+  const loadGames = async (
+    user?: string,
+    opts?: {
+      offset?: number;
+      append?: boolean;
+      timeClass?: string;
+      result?: string;
+      opening?: string;
+    }
+  ): Promise<StoredGame[]> => {
+    const clean = user !== undefined ? user.trim() : activeFilterUser;
+    const tc = opts?.timeClass ?? timeFilter;
+    const rf = opts?.result ?? resultFilter;
+    const op = opts?.opening ?? openingFilter;
+    const offset = opts?.offset ?? 0;
+
+    if (user !== undefined) setActiveFilterUser(clean);
+
+    const params = new URLSearchParams();
+    if (clean) params.set("username", clean);
+    if (tc && tc !== "all") params.set("timeClass", tc);
+    if (rf && rf !== "all") params.set("result", rf);
+    if (op) params.set("opening", op);
+    params.set("limit", "50");
+    params.set("offset", String(offset));
+
+    const res = await fetch(`/api/chesscom/games?${params.toString()}`);
     if (res.ok) {
       const data = await res.json();
       const loaded = (data.games || []) as StoredGame[];
-      setGames(loaded);
+      setGames((prev) => (opts?.append ? [...prev, ...loaded] : loaded));
+      setTotalCount(Number(data.totalCount ?? loaded.length));
+      setFilteredCount(Number(data.filteredCount ?? loaded.length));
+      setHasMore(Boolean(data.hasMore));
       setOpeningStats(data.openingStats || []);
       return loaded;
     }
@@ -161,7 +196,7 @@ export default function ChessComPage() {
       const res = await fetch("/api/chesscom/sync", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username: userToSync }),
+        body: JSON.stringify({ username: userToSync, maxGames }),
       });
       const data = await res.json();
       if (!res.ok) setSyncError(data.error || "Sync failed.");
@@ -173,10 +208,10 @@ export default function ChessComPage() {
         });
         setSyncMessage(
           locale === "hu"
-            ? `${data.totalFetched} friss parti szinkronizálva (${data.profile.username}).`
-            : `Synced ${data.totalFetched} recent games for ${data.profile.username}.`
+            ? `${data.totalFetched} parti lekérve (+${data.importedCount} új, összesen ${data.totalStored ?? data.totalFetched} mentve — ${data.profile.username}).`
+            : `Fetched ${data.totalFetched} games (+${data.importedCount} new, ${data.totalStored ?? data.totalFetched} stored for ${data.profile.username}).`
         );
-        await loadGames(userToSync);
+        await loadGames(userToSync, { offset: 0, append: false });
         refreshProfile();
       }
     } catch {
@@ -658,8 +693,20 @@ export default function ChessComPage() {
             value={username}
             onChange={(e) => setUsername(e.target.value)}
             placeholder={t.chesscom.usernamePlaceholder}
-            className="w-56 rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface)] px-3.5 py-2 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
+            className="w-48 rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
           />
+          <select
+            value={maxGames}
+            onChange={(e) => setMaxGames(Number(e.target.value))}
+            title={locale === "hu" ? "Szinkronizálandó partik száma" : "Games to sync"}
+            className="rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface)] px-2.5 py-2 font-mono text-xs font-bold text-[var(--ink)]"
+          >
+            {[30, 100, 250, 500].map((n) => (
+              <option key={n} value={n}>
+                {n} {locale === "hu" ? "parti" : "games"}
+              </option>
+            ))}
+          </select>
           <button
             type="submit"
             disabled={syncing || !username.trim()}
@@ -728,7 +775,7 @@ export default function ChessComPage() {
           {activeFilterUser && (
             <button
               type="button"
-              onClick={() => void loadGames()}
+              onClick={() => void loadGames("", { offset: 0, append: false })}
               className="rounded-[3px] border border-[var(--line-strong)] bg-[var(--surface-2)] px-2.5 py-1 text-[11px] font-bold text-[var(--ink-muted)] hover:text-[var(--ink)]"
             >
               {locale === "hu" ? "Összes mentett parti" : "All Saved Games"}
@@ -763,56 +810,135 @@ export default function ChessComPage() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="panel p-5 lg:col-span-8">
-          <h2 className="font-editorial mb-3 border-b border-[var(--line)] pb-2 text-xl font-semibold text-[var(--ink)]">
-            {t.chesscom.recentMatches} ({games.length})
-          </h2>
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] pb-2.5">
+            <h2 className="font-editorial text-xl font-semibold text-[var(--ink)]">
+              {t.chesscom.recentMatches} ({filteredCount}
+              {filteredCount !== totalCount ? ` / ${totalCount}` : ""})
+            </h2>
+
+            <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+              {(["all", "rapid", "blitz", "bullet"] as const).map((tc) => (
+                <button
+                  key={tc}
+                  type="button"
+                  onClick={() => {
+                    setTimeFilter(tc);
+                    void loadGames(undefined, { timeClass: tc, offset: 0, append: false });
+                  }}
+                  className={`rounded-[3px] px-2 py-1 font-bold uppercase ${
+                    timeFilter === tc
+                      ? "bg-[var(--accent)] text-[var(--accent-ink)]"
+                      : "bg-[var(--surface-2)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  }`}
+                >
+                  {tc === "all" ? t.common.all : tc}
+                </button>
+              ))}
+              <span className="mx-0.5 text-[var(--line-strong)]">|</span>
+              {(["all", "win", "draw", "loss"] as const).map((rf) => (
+                <button
+                  key={rf}
+                  type="button"
+                  onClick={() => {
+                    setResultFilter(rf);
+                    void loadGames(undefined, { result: rf, offset: 0, append: false });
+                  }}
+                  className={`rounded-[3px] px-2 py-1 font-bold uppercase ${
+                    resultFilter === rf
+                      ? "bg-[var(--surface-3)] text-[var(--ink)]"
+                      : "bg-[var(--surface-2)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  }`}
+                >
+                  {rf === "all" ? "W/D/L" : rf}
+                </button>
+              ))}
+              {openingFilter && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setOpeningFilter("");
+                    void loadGames(undefined, { opening: "", offset: 0, append: false });
+                  }}
+                  className="rounded-[3px] border border-[var(--brass)] bg-[var(--brass-soft)] px-2 py-1 font-bold text-[var(--brass)]"
+                >
+                  {openingFilter} ✕
+                </button>
+              )}
+            </div>
+          </div>
           {games.length === 0 ? (
             <p className="py-12 text-center text-sm text-[var(--ink-muted)]">{t.chesscom.subtitle}</p>
           ) : (
-            <div className="divide-y divide-[var(--line)]">
-              {games.map((g) => {
-                const myAcc = g.user_color === "white" ? g.white_accuracy : g.black_accuracy;
-                return (
-                  <button
-                    key={g.game_url}
-                    type="button"
-                    onClick={() => openGameReview(g)}
-                    className="group flex w-full flex-wrap items-center justify-between gap-3 py-3 text-left transition hover:bg-[var(--surface-2)] hover:px-2"
-                  >
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-2.5">
-                        <span
-                          className={`w-12 text-center font-mono text-[11px] font-bold uppercase ${
-                            g.result === "win"
-                              ? "text-[var(--accent)]"
-                              : g.result === "draw"
-                              ? "text-[var(--ink-muted)]"
-                              : "text-[var(--crimson)]"
-                          }`}
-                        >
-                          {g.result}
-                        </span>
-                        <span className="truncate text-sm font-bold text-[var(--ink)]">
-                          {g.white_user} ({g.white_elo}) — {g.black_user} ({g.black_elo})
-                        </span>
+            <>
+              <div className="divide-y divide-[var(--line)]">
+                {games.map((g) => {
+                  const myAcc = g.user_color === "white" ? g.white_accuracy : g.black_accuracy;
+                  return (
+                    <button
+                      key={g.game_url}
+                      type="button"
+                      onClick={() => openGameReview(g)}
+                      className="group flex w-full flex-wrap items-center justify-between gap-3 py-3 text-left transition hover:bg-[var(--surface-2)] hover:px-2"
+                    >
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-2.5">
+                          <span
+                            className={`w-12 text-center font-mono text-[11px] font-bold uppercase ${
+                              g.result === "win"
+                                ? "text-[var(--accent)]"
+                                : g.result === "draw"
+                                ? "text-[var(--ink-muted)]"
+                                : "text-[var(--crimson)]"
+                            }`}
+                          >
+                            {g.result}
+                          </span>
+                          <span className="truncate text-sm font-bold text-[var(--ink)]">
+                            {g.white_user} ({g.white_elo}) — {g.black_user} ({g.black_elo})
+                          </span>
+                        </div>
+                        <div className="mt-0.5 pl-14 font-mono text-xs text-[var(--ink-muted)]">
+                          {g.time_class} • {g.eco_code} • {g.opening_name}
+                        </div>
                       </div>
-                      <div className="mt-0.5 pl-14 font-mono text-xs text-[var(--ink-muted)]">
-                        {g.eco_code} • {g.opening_name}
-                      </div>
-                    </div>
 
-                    <div className="flex items-center gap-3 font-mono text-xs">
-                      {myAcc !== null && (
-                        <span className="font-bold text-[var(--brass)]">{myAcc}%</span>
-                      )}
-                      <span className="font-bold text-[var(--accent)] group-hover:underline">
-                        {t.chesscom.openReview} →
-                      </span>
-                    </div>
+                      <div className="flex items-center gap-3 font-mono text-xs">
+                        {myAcc !== null && (
+                          <span className="font-bold text-[var(--brass)]">{myAcc}%</span>
+                        )}
+                        <span className="font-bold text-[var(--accent)] group-hover:underline">
+                          {t.chesscom.openReview} →
+                        </span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {hasMore && (
+                <div className="mt-4 border-t border-[var(--line)] pt-3 text-center">
+                  <button
+                    type="button"
+                    disabled={loadingMore}
+                    onClick={async () => {
+                      setLoadingMore(true);
+                      try {
+                        await loadGames(undefined, { offset: games.length, append: true });
+                      } finally {
+                        setLoadingMore(false);
+                      }
+                    }}
+                    className="rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface-2)] px-4 py-2 font-mono text-xs font-bold text-[var(--ink)] transition hover:border-[var(--accent)] disabled:opacity-50"
+                  >
+                    {loadingMore
+                      ? t.common.loading
+                      : locale === "hu"
+                      ? `További 50 betöltése (${games.length} / ${filteredCount})`
+                      : `Load 50 more (${games.length} / ${filteredCount})`}
                   </button>
-                );
-              })}
-            </div>
+                </div>
+              )}
+            </>
           )}
         </div>
 
@@ -820,19 +946,27 @@ export default function ChessComPage() {
           <h2 className="font-editorial mb-3 border-b border-[var(--line)] pb-2 text-xl font-semibold text-[var(--ink)]">
             {t.chesscom.openingScoreboard}
           </h2>
-          <div className="divide-y divide-[var(--line)]">
-            {openingStats.slice(0, 10).map((st) => {
+          <div className="max-h-[600px] divide-y divide-[var(--line)] overflow-y-auto">
+            {openingStats.slice(0, 25).map((st) => {
               const winPct = Math.round(((st.wins + st.draws * 0.5) / st.games) * 100);
+              const family = st.family || st.opening.replace(/\s*\((White|Black)\)$/, "");
               return (
                 <div key={st.opening} className="flex items-center justify-between gap-2 py-2.5">
-                  <div className="min-w-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOpeningFilter(family);
+                      void loadGames(undefined, { opening: family, offset: 0, append: false });
+                    }}
+                    className="min-w-0 text-left hover:text-[var(--accent)]"
+                  >
                     <div className="truncate text-sm font-semibold text-[var(--ink)]">
                       {st.opening}
                     </div>
                     <div className="font-mono text-xs text-[var(--ink-muted)]">
                       {st.wins}W / {st.draws}D / {st.losses}L ({winPct}%)
                     </div>
-                  </div>
+                  </button>
                   {st.courseSlug && (
                     <Link
                       href={`/openings/${st.courseSlug}`}

@@ -117,7 +117,7 @@ export async function GET() {
            FROM user_chesscom_games
            WHERE user_id = ? AND LOWER(username) = ?
            ORDER BY end_time DESC
-           LIMIT 120`,
+           LIMIT 1000`,
           [user.id, savedChessCom]
         )
       : dbAll<ChessComRow>(
@@ -126,7 +126,7 @@ export async function GET() {
            FROM user_chesscom_games
            WHERE user_id = ?
            ORDER BY end_time DESC
-           LIMIT 120`,
+           LIMIT 1000`,
           [user.id]
         ),
   ]);

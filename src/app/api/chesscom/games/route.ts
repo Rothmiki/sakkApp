@@ -32,27 +32,45 @@ export async function GET(request: Request) {
   }
   const { searchParams } = new URL(request.url);
   const username = searchParams.get("username")?.trim().toLowerCase();
+  const timeClass = searchParams.get("timeClass")?.trim().toLowerCase() || "all";
+  const resultFilter = searchParams.get("result")?.trim().toLowerCase() || "all";
+  const openingFilter = searchParams.get("opening")?.trim().toLowerCase() || "";
+  const limit = Math.max(10, Math.min(500, parseInt(searchParams.get("limit") || "50", 10) || 50));
+  const offset = Math.max(0, parseInt(searchParams.get("offset") || "0", 10) || 0);
 
-  const games = username
+  const allGames = username
     ? await dbAll<StoredGameRow>(
-        "SELECT * FROM user_chesscom_games WHERE user_id = ? AND username = ? ORDER BY end_time DESC LIMIT 40",
+        "SELECT * FROM user_chesscom_games WHERE user_id = ? AND LOWER(username) = ? ORDER BY end_time DESC LIMIT 1000",
         [user.id, username]
       )
     : await dbAll<StoredGameRow>(
-        "SELECT * FROM user_chesscom_games WHERE user_id = ? ORDER BY end_time DESC LIMIT 40",
+        "SELECT * FROM user_chesscom_games WHERE user_id = ? ORDER BY end_time DESC LIMIT 1000",
         [user.id]
       );
 
+  // Opening scoreboard covers ALL synced games for this user (not truncated to 40!)
   const opMap = new Map<
     string,
-    { opening: string; eco: string; games: number; wins: number; draws: number; losses: number; courseSlug: string | null }
+    {
+      opening: string;
+      family: string;
+      side: ColorSide;
+      eco: string;
+      games: number;
+      wins: number;
+      draws: number;
+      losses: number;
+      courseSlug: string | null;
+    }
   >();
 
-  for (const g of games) {
+  for (const g of allGames) {
     const family = g.opening_name.split(":")[0].trim() || "Unknown";
     const key = `${g.user_color}:${family}`;
     const existing = opMap.get(key) ?? {
       opening: `${family} (${g.user_color === "white" ? "White" : "Black"})`,
+      family,
+      side: g.user_color,
       eco: g.eco_code,
       games: 0,
       wins: 0,
@@ -69,7 +87,22 @@ export async function GET(request: Request) {
 
   const openingStats = Array.from(opMap.values()).sort((a, b) => b.games - a.games);
 
-  return NextResponse.json({ games, openingStats });
+  const filteredGames = allGames.filter((g) => {
+    if (timeClass !== "all" && g.time_class.toLowerCase() !== timeClass) return false;
+    if (resultFilter !== "all" && g.result !== resultFilter) return false;
+    if (openingFilter && !g.opening_name.toLowerCase().includes(openingFilter)) return false;
+    return true;
+  });
+
+  const pagedGames = filteredGames.slice(offset, offset + limit);
+
+  return NextResponse.json({
+    games: pagedGames,
+    totalCount: allGames.length,
+    filteredCount: filteredGames.length,
+    hasMore: offset + limit < filteredGames.length,
+    openingStats,
+  });
 }
 
 export async function POST(request: Request) {

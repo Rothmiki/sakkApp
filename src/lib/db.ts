@@ -316,6 +316,53 @@ export async function dbRun(
   return { changes: Number(info.changes ?? 0) };
 }
 
+/**
+ * Executes many write statements in fast chunks (Turso client.batch / local SQLite transaction)
+ * so importing 250-500 Chess.com games finishes well under Vercel serverless limits.
+ */
+export async function dbBatch(
+  statements: Array<{ sql: string; args?: InValue[] }>
+): Promise<number> {
+  if (statements.length === 0) return 0;
+  await ensureDb();
+
+  if (getStorageMode() === "turso") {
+    const client = getTursoClient();
+    let totalChanges = 0;
+    const CHUNK = 80;
+    for (let i = 0; i < statements.length; i += CHUNK) {
+      const slice = statements.slice(i, i + CHUNK).map((s) => ({
+        sql: s.sql,
+        args: s.args ?? [],
+      }));
+      const results = await client.batch(slice, "write");
+      for (const r of results) {
+        totalChanges += Number(r.rowsAffected ?? 0);
+      }
+    }
+    return totalChanges;
+  }
+
+  const db = getLocalDb();
+  let totalChanges = 0;
+  db.exec("BEGIN");
+  try {
+    for (const s of statements) {
+      const info = db.prepare(s.sql).run(...(s.args ?? []));
+      totalChanges += Number(info.changes ?? 0);
+    }
+    db.exec("COMMIT");
+  } catch (err) {
+    try {
+      db.exec("ROLLBACK");
+    } catch {
+      // ignore
+    }
+    throw err;
+  }
+  return totalChanges;
+}
+
 export async function awardXpForUser(userId: string, amount: number): Promise<void> {
   if (amount <= 0) return;
   const today = new Date().toISOString().slice(0, 10);

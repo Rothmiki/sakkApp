@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { Chess } from "chess.js";
-import { awardXpForUser, dbRun } from "@/lib/db";
+import { awardXpForUser, dbAll, dbBatch, dbRun } from "@/lib/db";
 import { requireAuth } from "@/lib/auth";
 import { detectOpeningFromMoves } from "@/lib/eco";
 import {
@@ -40,26 +40,54 @@ function normalizeResult(res: string): "win" | "loss" | "draw" {
   return "loss";
 }
 
+/**
+ * Fast PGN header parser for Chess.com [ECO] and [ECOUrl] headers (~100x faster than chess.loadPgn).
+ * Falls back to full chess.js ECO detection only when headers are missing.
+ */
+function extractOpeningFast(pgn: string): { ecoCode: string; openingName: string } {
+  const ecoMatch = pgn.match(/^\[ECO\s+"([^"]+)"\]/m);
+  const urlMatch = pgn.match(/^\[ECOUrl\s+"https?:\/\/[^"]+\/openings\/([^"]+)"\]/m);
+  if (ecoMatch && urlMatch) {
+    const rawSlug = decodeURIComponent(urlMatch[1])
+      .replace(/-\d+\.\..*$/, "")
+      .replace(/-\d+\..*$/, "")
+      .replace(/-/g, " ")
+      .trim();
+    if (rawSlug) {
+      return { ecoCode: ecoMatch[1], openingName: rawSlug };
+    }
+  }
+
+  try {
+    const chess = new Chess();
+    chess.loadPgn(pgn);
+    const det = detectOpeningFromMoves(chess.history());
+    if (det.opening) {
+      return { ecoCode: det.opening.eco, openingName: det.opening.name };
+    }
+  } catch {
+    // fallback below
+  }
+  return { ecoCode: ecoMatch?.[1] || "A00", openingName: "Unclassified Opening" };
+}
+
 export async function POST(request: Request) {
   try {
     const user = await requireAuth();
     if (!user) {
-      return NextResponse.json(
-        { error: "Authentication required." },
-        { status: 401 }
-      );
+      return NextResponse.json({ error: "Authentication required." }, { status: 401 });
     }
 
     const limit = await checkRateLimit({
       key: `chesscom-sync:${user.id}`,
-      limit: 6,
+      limit: 10,
       windowMs: 10 * 60 * 1000,
     });
     if (!limit.allowed) {
       return rateLimitExceededResponse(limit.retryAfterSec);
     }
 
-    const body = (await request.json()) as { username?: string };
+    const body = (await request.json()) as { username?: string; maxGames?: number };
     const username = typeof body.username === "string" ? body.username.trim().toLowerCase() : "";
     if (!username || !isValidChessComUsername(username)) {
       return NextResponse.json(
@@ -68,7 +96,10 @@ export async function POST(request: Request) {
       );
     }
 
-    const [profileRes, statsRes, archivesRes] = await Promise.all([
+    const requestedMax = Number(body.maxGames) || 100;
+    const maxGames = Math.max(30, Math.min(500, Math.round(requestedMax)));
+
+    const [profileRes, statsRes, archivesRes, existingRows] = await Promise.all([
       fetch(`https://api.chess.com/pub/player/${encodeURIComponent(username)}`, {
         headers: CHESSCOM_HEADERS,
         cache: "no-store",
@@ -81,6 +112,10 @@ export async function POST(request: Request) {
         headers: CHESSCOM_HEADERS,
         cache: "no-store",
       }),
+      dbAll<{ game_url: string }>(
+        "SELECT game_url FROM user_chesscom_games WHERE user_id = ? AND LOWER(username) = ?",
+        [user.id, username]
+      ),
     ]);
 
     if (profileRes.status === 404) {
@@ -102,21 +137,34 @@ export async function POST(request: Request) {
       ? ((await archivesRes.json()) as { archives?: string[] })
       : { archives: [] };
 
-    const archiveUrls = (archivesData.archives || []).slice(-2).reverse();
-    const collected: ChessComRawGame[] = [];
+    const existingUrls = new Set(existingRows.map((r) => r.game_url));
 
-    for (const url of archiveUrls) {
-      if (collected.length >= 30) break;
-      if (!isSafeChessComArchiveUrl(url)) continue;
-      const gRes = await fetch(url, { headers: CHESSCOM_HEADERS, cache: "no-store" });
-      if (!gRes.ok) continue;
-      const gData = (await gRes.json()) as { games?: ChessComRawGame[] };
-      const stdGames = (gData.games || [])
-        .filter((g) => g.rules === "chess" && g.pgn)
-        .reverse();
-      for (const g of stdGames) {
-        collected.push(g);
-        if (collected.length >= 30) break;
+    // Fetch up to the latest 24 monthly archives in parallel chunks of 4 until we reach maxGames
+    const archiveUrls = (archivesData.archives || [])
+      .filter((u) => isSafeChessComArchiveUrl(u))
+      .slice(-24)
+      .reverse();
+
+    const collected: ChessComRawGame[] = [];
+    const CHUNK = 4;
+    for (let i = 0; i < archiveUrls.length && collected.length < maxGames; i += CHUNK) {
+      const batchUrls = archiveUrls.slice(i, i + CHUNK);
+      const responses = await Promise.all(
+        batchUrls.map((url) =>
+          fetch(url, { headers: CHESSCOM_HEADERS, cache: "no-store" })
+            .then((r) => (r.ok ? (r.json() as Promise<{ games?: ChessComRawGame[] }>) : null))
+            .catch(() => null)
+        )
+      );
+
+      for (const gData of responses) {
+        if (!gData?.games) continue;
+        const stdGames = gData.games.filter((g) => g.rules === "chess" && g.pgn).reverse();
+        for (const g of stdGames) {
+          collected.push(g);
+          if (collected.length >= maxGames) break;
+        }
+        if (collected.length >= maxGames) break;
       }
     }
 
@@ -139,34 +187,24 @@ export async function POST(request: Request) {
       }
     }
 
-    let importedCount = 0;
+    // Build batch INSERT statements only for games not yet in DB
+    const insertStatements: Array<{ sql: string; args: (string | number)[] }> = [];
     for (const g of collected) {
-      if (!g.pgn) continue;
+      if (!g.pgn || existingUrls.has(g.url)) continue;
+      existingUrls.add(g.url);
+
       const isWhite = g.white.username.toLowerCase() === username;
       const userColor = isWhite ? "white" : "black";
       const result = normalizeResult(isWhite ? g.white.result : g.black.result);
+      const { ecoCode, openingName } = extractOpeningFast(g.pgn);
 
-      let ecoCode = "A00";
-      let openingName = "Unclassified Opening";
-      try {
-        const chess = new Chess();
-        chess.loadPgn(g.pgn);
-        const det = detectOpeningFromMoves(chess.history());
-        if (det.opening) {
-          ecoCode = det.opening.eco;
-          openingName = det.opening.name;
-        }
-      } catch {
-        // fallback
-      }
-
-      const info = await dbRun(
-        `INSERT INTO user_chesscom_games (
+      insertStatements.push({
+        sql: `INSERT INTO user_chesscom_games (
           user_id, game_url, username, pgn, white_user, black_user, white_elo, black_elo,
           user_color, result, time_class, eco_code, opening_name, end_time
         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(user_id, game_url) DO NOTHING`,
-        [
+        args: [
           user.id,
           g.url,
           username,
@@ -181,10 +219,11 @@ export async function POST(request: Request) {
           ecoCode,
           openingName,
           g.end_time || 0,
-        ]
-      );
-      if (info.changes > 0) importedCount++;
+        ],
+      });
     }
+
+    const importedCount = await dbBatch(insertStatements);
 
     if (importedCount > 0) await awardXpForUser(user.id, 25);
 
@@ -198,6 +237,7 @@ export async function POST(request: Request) {
       },
       importedCount,
       totalFetched: collected.length,
+      totalStored: existingUrls.size,
     });
   } catch (err) {
     console.error("[chesscom/sync] Error:", err);
