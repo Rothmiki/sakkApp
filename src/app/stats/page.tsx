@@ -117,6 +117,15 @@ interface StockfishStatsPayload {
     recentMatches: RecentSparRow[];
   };
   chesscomReview: {
+    activeTimeClass: string;
+    timeClassCounts: {
+      live: number;
+      rapid: number;
+      blitz: number;
+      bullet: number;
+      daily: number;
+      all: number;
+    };
     overall: ChessComSummary;
     bySide: { white: ChessComSummary; black: ChessComSummary };
     byOpening: ChessComOpeningRow[];
@@ -148,22 +157,31 @@ export default function StockfishStatsPage() {
   const [loading, setLoading] = useState(true);
   const [section, setSection] = useState<"sparring" | "chesscom">("sparring");
   const [sideFilter, setSideFilter] = useState<"all" | ColorSide>("all");
+  const [ccTimeClass, setCcTimeClass] = useState<string>("live");
 
-  useEffect(() => {
-    fetch("/api/stats/stockfish", { cache: "no-store" })
+  const loadStats = (tc: string, initial = false) => {
+    fetch(`/api/stats/stockfish?timeClass=${encodeURIComponent(tc)}`, { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (d) {
-          setData(d as StockfishStatsPayload);
+          const payload = d as StockfishStatsPayload;
+          setData(payload);
           if (
-            (d as StockfishStatsPayload).sparring.overall.total === 0 &&
-            (d as StockfishStatsPayload).chesscomReview.overall.total > 0
+            initial &&
+            payload.sparring.overall.total === 0 &&
+            (payload.chesscomReview.timeClassCounts?.all ?? payload.chesscomReview.overall.total) > 0
           ) {
             setSection("chesscom");
           }
         }
       })
-      .finally(() => setLoading(false));
+      .finally(() => {
+        if (initial) setLoading(false);
+      });
+  };
+
+  useEffect(() => {
+    loadStats("live", true);
   }, []);
 
   if (loading) {
@@ -618,18 +636,60 @@ export default function StockfishStatsPage() {
       {/* ===================== SECTION 2: CHESS.COM × STOCKFISH 19 ===================== */}
       {section === "chesscom" && cc && (
         <div className="space-y-6">
+          {/* Online Game Mode Filter Strip */}
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-[4px] border border-[var(--line)] bg-[var(--surface)] px-4 py-2.5">
+            <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+              <span className="mr-1 font-bold text-[var(--ink-faint)] uppercase">
+                {isHu ? "Online játékmód:" : "Online Mode:"}
+              </span>
+              {(
+                [
+                  { id: "live", label: isHu ? "Élő online" : "Live", count: cc.timeClassCounts?.live ?? cc.overall.total },
+                  { id: "rapid", label: "Rapid", count: cc.timeClassCounts?.rapid ?? 0 },
+                  { id: "blitz", label: "Blitz", count: cc.timeClassCounts?.blitz ?? 0 },
+                  { id: "bullet", label: "Bullet", count: cc.timeClassCounts?.bullet ?? 0 },
+                  { id: "daily", label: "Daily", count: cc.timeClassCounts?.daily ?? 0 },
+                ] as const
+              ).map((tc) => (
+                <button
+                  key={tc.id}
+                  type="button"
+                  onClick={() => {
+                    setCcTimeClass(tc.id);
+                    loadStats(tc.id, false);
+                  }}
+                  className={`rounded-[3px] px-2.5 py-1 font-bold uppercase transition ${
+                    ccTimeClass === tc.id
+                      ? "bg-[var(--accent)] text-[var(--accent-ink)]"
+                      : "bg-[var(--surface-2)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  }`}
+                >
+                  {tc.label} ({tc.count})
+                </button>
+              ))}
+            </div>
+            {data?.chesscomUsername && (
+              <Link
+                href="/chesscom"
+                className="font-mono text-xs font-bold text-[var(--accent)] hover:underline"
+              >
+                {data.chesscomUsername} • {isHu ? "Szinkron →" : "Sync →"}
+              </Link>
+            )}
+          </div>
+
           {cc.overall.total === 0 ? (
             <div className="panel space-y-4 p-8 text-center">
               <BarChart3 className="mx-auto h-8 w-8 text-[var(--accent)]" />
               <h2 className="font-editorial text-2xl font-semibold text-[var(--ink)]">
                 {isHu
-                  ? "Még nincs szinkronizált Chess.com partid"
-                  : "No synced Chess.com games yet"}
+                  ? "Nincs szinkronizált parti ebben az online játékmódban"
+                  : "No synced games in this online mode"}
               </h2>
               <p className="mx-auto max-w-md text-sm text-[var(--ink-muted)]">
                 {isHu
-                  ? "Add meg a Chess.com nevedet a Fiókban vagy szinkronizáld a partijaidat — itt azonnal megkapod a Világos/Fekete és megnyitások szerinti Stockfish 19 pontosság-elemzést!"
-                  : "Set your Chess.com username in Account or sync your archive to unlock per-opening Stockfish 19 accuracy and leak analysis!"}
+                  ? "Válassz másik online játékmódot fent, vagy szinkronizálj több partit (100 / 250 / 500) a Chess.com oldalon!"
+                  : "Pick another online mode above, or sync more games (100 / 250 / 500) on the Chess.com page!"}
               </p>
               <Link
                 href="/chesscom"
@@ -641,18 +701,6 @@ export default function StockfishStatsPage() {
             </div>
           ) : (
             <>
-              {/* Linked Account Notice */}
-              {data?.chesscomUsername && (
-                <div className="flex items-center justify-between rounded-[4px] border border-[var(--line)] bg-[var(--surface)] px-4 py-2 font-mono text-xs text-[var(--ink-muted)]">
-                  <span>
-                    {isHu ? "Fiókra szűrve:" : "Filtered to linked Chess.com:"}{" "}
-                    <strong className="text-[var(--ink)]">{data.chesscomUsername}</strong>
-                  </span>
-                  <Link href="/chesscom" className="font-bold text-[var(--accent)] hover:underline">
-                    {isHu ? "Új partik szinkronizálása →" : "Sync new games →"}
-                  </Link>
-                </div>
-              )}
 
               {/* Overall KPI Strip */}
               <div className="grid grid-cols-2 border border-[var(--line)] bg-[var(--surface)] lg:grid-cols-4">

@@ -71,6 +71,17 @@ function extractOpeningFast(pgn: string): { ecoCode: string; openingName: string
   return { ecoCode: ecoMatch?.[1] || "A00", openingName: "Unclassified Opening" };
 }
 
+const ONLINE_TIME_CLASSES = new Set(["rapid", "blitz", "bullet", "daily"]);
+const LIVE_TIME_CLASSES = new Set(["rapid", "blitz", "bullet"]);
+
+function matchesRequestedTimeClass(tc: string | undefined, requested: string): boolean {
+  const norm = (tc || "").toLowerCase();
+  if (!ONLINE_TIME_CLASSES.has(norm)) return false;
+  if (requested === "all") return true;
+  if (requested === "live") return LIVE_TIME_CLASSES.has(norm);
+  return norm === requested;
+}
+
 export async function POST(request: Request) {
   try {
     const user = await requireAuth();
@@ -87,7 +98,11 @@ export async function POST(request: Request) {
       return rateLimitExceededResponse(limit.retryAfterSec);
     }
 
-    const body = (await request.json()) as { username?: string; maxGames?: number };
+    const body = (await request.json()) as {
+      username?: string;
+      maxGames?: number;
+      timeClass?: string;
+    };
     const username = typeof body.username === "string" ? body.username.trim().toLowerCase() : "";
     if (!username || !isValidChessComUsername(username)) {
       return NextResponse.json(
@@ -98,6 +113,11 @@ export async function POST(request: Request) {
 
     const requestedMax = Number(body.maxGames) || 100;
     const maxGames = Math.max(30, Math.min(500, Math.round(requestedMax)));
+    const reqTimeClass =
+      typeof body.timeClass === "string" &&
+      ["live", "rapid", "blitz", "bullet", "daily", "all"].includes(body.timeClass.toLowerCase())
+        ? body.timeClass.toLowerCase()
+        : "live";
 
     const [profileRes, statsRes, archivesRes, existingRows] = await Promise.all([
       fetch(`https://api.chess.com/pub/player/${encodeURIComponent(username)}`, {
@@ -139,10 +159,9 @@ export async function POST(request: Request) {
 
     const existingUrls = new Set(existingRows.map((r) => r.game_url));
 
-    // Fetch up to the latest 24 monthly archives in parallel chunks of 4 until we reach maxGames
+    // Walk all available monthly archives newest-first in parallel chunks of 4 until maxGames is reached
     const archiveUrls = (archivesData.archives || [])
       .filter((u) => isSafeChessComArchiveUrl(u))
-      .slice(-24)
       .reverse();
 
     const collected: ChessComRawGame[] = [];
@@ -159,7 +178,14 @@ export async function POST(request: Request) {
 
       for (const gData of responses) {
         if (!gData?.games) continue;
-        const stdGames = gData.games.filter((g) => g.rules === "chess" && g.pgn).reverse();
+        const stdGames = gData.games
+          .filter(
+            (g) =>
+              g.rules === "chess" &&
+              g.pgn &&
+              matchesRequestedTimeClass(g.time_class, reqTimeClass)
+          )
+          .reverse();
         for (const g of stdGames) {
           collected.push(g);
           if (collected.length >= maxGames) break;

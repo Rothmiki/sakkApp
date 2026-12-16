@@ -78,7 +78,15 @@ export default function ChessComPage() {
   const [username, setUsername] = useState("");
   const [activeFilterUser, setActiveFilterUser] = useState<string>("");
   const [maxGames, setMaxGames] = useState<number>(100);
-  const [timeFilter, setTimeFilter] = useState<string>("all");
+  const [timeFilter, setTimeFilter] = useState<string>("live");
+  const [timeClassCounts, setTimeClassCounts] = useState<{
+    live: number;
+    rapid: number;
+    blitz: number;
+    bullet: number;
+    daily: number;
+    all: number;
+  }>({ live: 0, rapid: 0, blitz: 0, bullet: 0, daily: 0, all: 0 });
   const [resultFilter, setResultFilter] = useState<string>("all");
   const [openingFilter, setOpeningFilter] = useState<string>("");
   const [totalCount, setTotalCount] = useState<number>(0);
@@ -126,7 +134,7 @@ export default function ChessComPage() {
 
     const params = new URLSearchParams();
     if (clean) params.set("username", clean);
-    if (tc && tc !== "all") params.set("timeClass", tc);
+    if (tc) params.set("timeClass", tc);
     if (rf && rf !== "all") params.set("result", rf);
     if (op) params.set("opening", op);
     params.set("limit", "50");
@@ -140,6 +148,7 @@ export default function ChessComPage() {
       setTotalCount(Number(data.totalCount ?? loaded.length));
       setFilteredCount(Number(data.filteredCount ?? loaded.length));
       setHasMore(Boolean(data.hasMore));
+      if (data.timeClassCounts) setTimeClassCounts(data.timeClassCounts);
       setOpeningStats(data.openingStats || []);
       return loaded;
     }
@@ -196,7 +205,7 @@ export default function ChessComPage() {
       const res = await fetch("/api/chesscom/sync", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username: userToSync, maxGames }),
+        body: JSON.stringify({ username: userToSync, maxGames, timeClass: timeFilter }),
       });
       const data = await res.json();
       if (!res.ok) setSyncError(data.error || "Sync failed.");
@@ -817,21 +826,29 @@ export default function ChessComPage() {
             </h2>
 
             <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
-              {(["all", "rapid", "blitz", "bullet"] as const).map((tc) => (
+              {(
+                [
+                  { id: "live", label: locale === "hu" ? "Élő online" : "Live", count: timeClassCounts.live },
+                  { id: "rapid", label: "Rapid", count: timeClassCounts.rapid },
+                  { id: "blitz", label: "Blitz", count: timeClassCounts.blitz },
+                  { id: "bullet", label: "Bullet", count: timeClassCounts.bullet },
+                  { id: "daily", label: "Daily", count: timeClassCounts.daily },
+                ] as const
+              ).map((tc) => (
                 <button
-                  key={tc}
+                  key={tc.id}
                   type="button"
                   onClick={() => {
-                    setTimeFilter(tc);
-                    void loadGames(undefined, { timeClass: tc, offset: 0, append: false });
+                    setTimeFilter(tc.id);
+                    void loadGames(undefined, { timeClass: tc.id, offset: 0, append: false });
                   }}
                   className={`rounded-[3px] px-2 py-1 font-bold uppercase ${
-                    timeFilter === tc
+                    timeFilter === tc.id
                       ? "bg-[var(--accent)] text-[var(--accent-ink)]"
                       : "bg-[var(--surface-2)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
                   }`}
                 >
-                  {tc === "all" ? t.common.all : tc}
+                  {tc.label} ({tc.count})
                 </button>
               ))}
               <span className="mx-0.5 text-[var(--line-strong)]">|</span>

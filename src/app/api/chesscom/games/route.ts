@@ -25,6 +25,17 @@ interface StoredGameRow {
   analyzed_at: string | null;
 }
 
+const LIVE_CLASSES = new Set(["rapid", "blitz", "bullet"]);
+const ONLINE_CLASSES = new Set(["rapid", "blitz", "bullet", "daily"]);
+
+function matchesTimeClass(tc: string, filter: string): boolean {
+  const norm = (tc || "").toLowerCase();
+  if (!ONLINE_CLASSES.has(norm)) return false;
+  if (filter === "all") return true;
+  if (filter === "live") return LIVE_CLASSES.has(norm);
+  return norm === filter;
+}
+
 export async function GET(request: Request) {
   const user = await requireAuth();
   if (!user) {
@@ -32,13 +43,13 @@ export async function GET(request: Request) {
   }
   const { searchParams } = new URL(request.url);
   const username = searchParams.get("username")?.trim().toLowerCase();
-  const timeClass = searchParams.get("timeClass")?.trim().toLowerCase() || "all";
+  const timeClass = searchParams.get("timeClass")?.trim().toLowerCase() || "live";
   const resultFilter = searchParams.get("result")?.trim().toLowerCase() || "all";
   const openingFilter = searchParams.get("opening")?.trim().toLowerCase() || "";
   const limit = Math.max(10, Math.min(500, parseInt(searchParams.get("limit") || "50", 10) || 50));
   const offset = Math.max(0, parseInt(searchParams.get("offset") || "0", 10) || 0);
 
-  const allGames = username
+  const rawGames = username
     ? await dbAll<StoredGameRow>(
         "SELECT * FROM user_chesscom_games WHERE user_id = ? AND LOWER(username) = ? ORDER BY end_time DESC LIMIT 1000",
         [user.id, username]
@@ -48,7 +59,36 @@ export async function GET(request: Request) {
         [user.id]
       );
 
-  // Opening scoreboard covers ALL synced games for this user (not truncated to 40!)
+  // Only online standard modes (rapid, blitz, bullet, daily)
+  const onlineGames = rawGames.filter((g) => ONLINE_CLASSES.has((g.time_class || "").toLowerCase()));
+
+  const timeClassCounts = {
+    live: 0,
+    rapid: 0,
+    blitz: 0,
+    bullet: 0,
+    daily: 0,
+    all: onlineGames.length,
+  };
+  for (const g of onlineGames) {
+    const tc = (g.time_class || "").toLowerCase();
+    if (tc === "rapid") {
+      timeClassCounts.rapid += 1;
+      timeClassCounts.live += 1;
+    } else if (tc === "blitz") {
+      timeClassCounts.blitz += 1;
+      timeClassCounts.live += 1;
+    } else if (tc === "bullet") {
+      timeClassCounts.bullet += 1;
+      timeClassCounts.live += 1;
+    } else if (tc === "daily") {
+      timeClassCounts.daily += 1;
+    }
+  }
+
+  const modeFilteredGames = onlineGames.filter((g) => matchesTimeClass(g.time_class, timeClass));
+
+  // Opening scoreboard covers ALL synced games matching the selected online game mode!
   const opMap = new Map<
     string,
     {
@@ -64,7 +104,7 @@ export async function GET(request: Request) {
     }
   >();
 
-  for (const g of allGames) {
+  for (const g of modeFilteredGames) {
     const family = g.opening_name.split(":")[0].trim() || "Unknown";
     const key = `${g.user_color}:${family}`;
     const existing = opMap.get(key) ?? {
@@ -87,8 +127,7 @@ export async function GET(request: Request) {
 
   const openingStats = Array.from(opMap.values()).sort((a, b) => b.games - a.games);
 
-  const filteredGames = allGames.filter((g) => {
-    if (timeClass !== "all" && g.time_class.toLowerCase() !== timeClass) return false;
+  const filteredGames = modeFilteredGames.filter((g) => {
     if (resultFilter !== "all" && g.result !== resultFilter) return false;
     if (openingFilter && !g.opening_name.toLowerCase().includes(openingFilter)) return false;
     return true;
@@ -98,9 +137,10 @@ export async function GET(request: Request) {
 
   return NextResponse.json({
     games: pagedGames,
-    totalCount: allGames.length,
+    totalCount: modeFilteredGames.length,
     filteredCount: filteredGames.length,
     hasMore: offset + limit < filteredGames.length,
+    timeClassCounts,
     openingStats,
   });
 }

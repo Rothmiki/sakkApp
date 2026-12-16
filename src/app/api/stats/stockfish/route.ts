@@ -28,12 +28,16 @@ interface ChessComRow {
   username: string;
   user_color: ColorSide;
   result: "win" | "loss" | "draw";
+  time_class: string;
   eco_code: string;
   opening_name: string;
   white_accuracy: number | null;
   black_accuracy: number | null;
   review_json: string | null;
 }
+
+const LIVE_CLASSES = new Set(["rapid", "blitz", "bullet"]);
+const ONLINE_CLASSES = new Set(["rapid", "blitz", "bullet", "daily"]);
 
 interface RotationRow {
   course_slug: string;
@@ -89,15 +93,17 @@ function summarizeSparRows(rows: SparringRow[]) {
   };
 }
 
-export async function GET() {
+export async function GET(request: Request) {
   const user = await requireAuth();
   if (!user) {
     return NextResponse.json({ error: "Authentication required." }, { status: 401 });
   }
 
+  const { searchParams } = new URL(request.url);
+  const timeClassFilter = (searchParams.get("timeClass") || "live").trim().toLowerCase();
   const savedChessCom = (user.chesscom_username || "").trim().toLowerCase();
 
-  const [sparRows, rotationRows, chesscomRows] = await Promise.all([
+  const [sparRows, rotationRows, rawChesscomRows] = await Promise.all([
     dbAll<SparringRow>(
       `SELECT id, source, course_slug, opening_name, variation_name, user_side, stockfish_elo,
               outcome, reason, plies, good_moves, inaccuracies, mistakes, blunders, played_at
@@ -112,7 +118,7 @@ export async function GET() {
     ),
     savedChessCom
       ? dbAll<ChessComRow>(
-          `SELECT game_url, username, user_color, result, eco_code, opening_name,
+          `SELECT game_url, username, user_color, result, time_class, eco_code, opening_name,
                   white_accuracy, black_accuracy, review_json
            FROM user_chesscom_games
            WHERE user_id = ? AND LOWER(username) = ?
@@ -121,7 +127,7 @@ export async function GET() {
           [user.id, savedChessCom]
         )
       : dbAll<ChessComRow>(
-          `SELECT game_url, username, user_color, result, eco_code, opening_name,
+          `SELECT game_url, username, user_color, result, time_class, eco_code, opening_name,
                   white_accuracy, black_accuracy, review_json
            FROM user_chesscom_games
            WHERE user_id = ?
@@ -130,6 +136,40 @@ export async function GET() {
           [user.id]
         ),
   ]);
+
+  const onlineCcRows = rawChesscomRows.filter((r) =>
+    ONLINE_CLASSES.has((r.time_class || "").toLowerCase())
+  );
+  const timeClassCounts = {
+    live: 0,
+    rapid: 0,
+    blitz: 0,
+    bullet: 0,
+    daily: 0,
+    all: onlineCcRows.length,
+  };
+  for (const r of onlineCcRows) {
+    const tc = (r.time_class || "").toLowerCase();
+    if (tc === "rapid") {
+      timeClassCounts.rapid += 1;
+      timeClassCounts.live += 1;
+    } else if (tc === "blitz") {
+      timeClassCounts.blitz += 1;
+      timeClassCounts.live += 1;
+    } else if (tc === "bullet") {
+      timeClassCounts.bullet += 1;
+      timeClassCounts.live += 1;
+    } else if (tc === "daily") {
+      timeClassCounts.daily += 1;
+    }
+  }
+
+  const chesscomRows = onlineCcRows.filter((r) => {
+    const tc = (r.time_class || "").toLowerCase();
+    if (timeClassFilter === "all") return true;
+    if (timeClassFilter === "live") return LIVE_CLASSES.has(tc);
+    return tc === timeClassFilter;
+  });
 
   const rotationBySlug = new Map(rotationRows.map((r) => [r.course_slug, r.status]));
 
@@ -315,6 +355,8 @@ export async function GET() {
       recentMatches: sparRows.slice(0, 12),
     },
     chesscomReview: {
+      activeTimeClass: timeClassFilter,
+      timeClassCounts,
       overall: ccOverall,
       bySide: ccBySide,
       byOpening: ccByOpening,
