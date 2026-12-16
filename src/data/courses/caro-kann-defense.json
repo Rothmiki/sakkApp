@@ -41,7 +41,7 @@
         {
           "san": "Bc4",
           "comment": "Very common between 600–1000 Elo! White dreams of Scholar's Mate or Italian ideas.",
-          "commentHu": "Rendkívül gyakori 600–1000 Élő között — Világos az Olasz nyitást vagy susztermattot játszik rutinból."
+          "commentHu": "Rendkívül gyakori 600–1000 Elo között — Világos az Olasz nyitást vagy susztermattot játszik rutinból."
         },
         {
           "san": "d5",
@@ -408,7 +408,7 @@
         {
           "san": "exd5",
           "comment": "The Exchange Variation — super popular from 1000 to 1600 Elo.",
-          "commentHu": "A Csereváltozat — nagyon népszerű 1000 és 1600 Élő között."
+          "commentHu": "A Csereváltozat — nagyon népszerű 1000 és 1600 Elo között."
         },
         {
           "san": "cxd5",
@@ -1267,7 +1267,7 @@
       "name": "Trap Defense: Never Fall for Nd6# Smothered Mate!",
       "nameHu": "Csapda-védelem: Soha ne ess bele a Nd6# fojtott mattba!",
       "subtitle": "The #1 tragic mistake Caro-Kann players make below 1500 Elo",
-      "subtitleHu": "Az 1. számú tragikus hiba 1500 Élő alatt — és hogyan kerüld el örökre",
+      "subtitleHu": "Az 1. számú tragikus hiba 1500 Elo alatt — és hogyan kerüld el örökre",
       "difficulty": "Beginner",
       "eloTier": "600–1000",
       "chapterType": "trap",

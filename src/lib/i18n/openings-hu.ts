@@ -7,7 +7,7 @@ const OPENING_HU_META: Record<
 > = {
   "italian-game": {
     name: "Olasz megnyitás",
-    tagline: "Klasszikus centrumjáték és közvetlen f7-támadás 600-tól 2200+ Élőig.",
+    tagline: "Klasszikus centrumjáték és közvetlen f7-támadás 600-tól 2200+ Elóig.",
   },
   "vienna-game": {
     name: "Bécsi játék és Bécsi csel",
@@ -111,7 +111,7 @@ const OPENING_HU_META: Record<
   },
   "caro-kann-defense": {
     name: "Caro-Kann védelem",
-    tagline: "A #1 ajánlott 1.e4 elleni védelem 600-tól 2000+ Élőig: stabil, csapdabiztos és erős végjátékban.",
+    tagline: "A #1 ajánlott 1.e4 elleni védelem 600-tól 2000+ Elóig: stabil, csapdabiztos és erős végjátékban.",
   },
   "scandinavian-defense": {
     name: "Skandináv védelem",
@@ -184,6 +184,14 @@ const OPENING_HU_META: Record<
   "englund-gambit-refutation": {
     name: "Englund-csel cáfolata (1.d4 e5?!)",
     tagline: "Többé nem esel bele a 4...Vb4+ csapdába — a 6.Hc3!! cáfolattal simán nyersz.",
+  },
+  "two-knights-e5-defense": {
+    name: "1...e5 Klasszikus Védelem (Olasz, Három Huszár & Bécsi ellen)",
+    tagline: "Teljes sötét fegyvertár a Giuoco Piano, Fried Liver, Három Huszár, Futónyitás és Bécsi ellen.",
+  },
+  "anti-flank-irregular": {
+    name: "Szélnyitások & Rendhagyó Rendszerek ellen (1.e3, 1.g3, London)",
+    tagline: "Zúzd szét a Van't Kruijs (1.e3), Magyar (1.g3), Zukertort, London és QGD Marshall csapdákat!",
   },
 };
 

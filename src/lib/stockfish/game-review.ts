@@ -236,6 +236,7 @@ export interface ExtractedBlunderPuzzle {
   fen: string;
   userMoveUci: string;
   bestMoveUci: string;
+  bestLineUci: string[];
   evalDropCp: number;
   phase: "opening" | "middlegame" | "endgame";
   classification: "mistake" | "blunder";
@@ -257,11 +258,17 @@ export function extractPersonalBlunders(
         ? Math.max(0, m.evalBeforeCp - m.evalAfterCp)
         : Math.max(0, m.evalAfterCp - m.evalBeforeCp);
 
+    const pv =
+      Array.isArray(m.bestLineUci) && m.bestLineUci.length > 0
+        ? m.bestLineUci.slice(0, 6)
+        : [m.bestMoveUci];
+
     puzzles.push({
       id: `${gameUrl}#ply-${m.ply}`,
       fen: m.fenBefore,
       userMoveUci: m.uci,
       bestMoveUci: m.bestMoveUci,
+      bestLineUci: pv,
       evalDropCp: Math.round(dropCp),
       phase: m.phase,
       classification: m.classification,

@@ -21,7 +21,7 @@
       "name": "Trap: 3...Nc6?? 4.Nb5! Instant c7 Fork!",
       "nameHu": "Csapda: 3...Nc6?? 4.Nb5! Azonnali c7 villa!",
       "subtitle": "The #1 Jobava London instant kill below 1400 Elo — win a rook on move 5!",
-      "subtitleHu": "Az 1. számú Jobava London villámgyőzelem 1400 Élő alatt — bástyanyerés az 5. lépésben!",
+      "subtitleHu": "Az 1. számú Jobava London villámgyőzelem 1400 Elo alatt — bástyanyerés az 5. lépésben!",
       "difficulty": "Beginner",
       "eloTier": "600–1000",
       "chapterType": "trap",
@@ -70,7 +70,7 @@
         {
           "san": "Nc6",
           "comment": "BLUNDER! Very common below 1300 Elo — leaves c7 completely defenseless!",
-          "commentHu": "SÚLYOS HIBA! Rendkívül gyakori 1300 Élő alatt — teljesen védtelenül hagyja c7-et!",
+          "commentHu": "SÚLYOS HIBA! Rendkívül gyakori 1300 Elo alatt — teljesen védtelenül hagyja c7-et!",
           "badge": "mistake"
         },
         {
@@ -630,7 +630,7 @@
         {
           "san": "c5",
           "comment": "Black's most principled reply above 1400 Elo — attacks d4 immediately!",
-          "commentHu": "Sötét legkomolyabb válasza 1400 Élő felett — azonnal támadja d4-et!"
+          "commentHu": "Sötét legkomolyabb válasza 1400 Elo felett — azonnal támadja d4-et!"
         },
         {
           "san": "e3",

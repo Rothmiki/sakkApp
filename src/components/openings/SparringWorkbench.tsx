@@ -284,7 +284,7 @@ export function SparringWorkbench({
             eyebrow: isHu ? "SAKK-MATT — GYŐZELEM!" : "CHECKMATE — VICTORY!",
             movePill: `${fig} #`,
             message: isHu
-              ? `Bravó! Sakk-mattot adtál a zárolt Stockfish (${lockedEloRef.current} Élő) ellen!`
+              ? `Bravó! Sakk-mattot adtál a zárolt Stockfish (${lockedEloRef.current} Elo) ellen!`
               : `Brilliant! You checkmated locked Stockfish (${lockedEloRef.current} Elo)!`,
           });
           awardMatchXp(40);
@@ -303,7 +303,7 @@ export function SparringWorkbench({
             eyebrow: isHu ? "SAKK-MATT — VERESÉG" : "CHECKMATE — DEFEAT",
             movePill: `${fig} #`,
             message: isHu
-              ? `Stockfish (${lockedEloRef.current} Élő) mattot adott a ${fig} lépéssel. Nyisd meg az elemzőben, hogy lásd a fordulópontot!`
+              ? `Stockfish (${lockedEloRef.current} Elo) mattot adott a ${fig} lépéssel. Nyisd meg az elemzőben, hogy lásd a fordulópontot!`
               : `Stockfish (${lockedEloRef.current} Elo) mated with ${fig}. Open the game in Analysis to spot the turning point!`,
           });
           awardMatchXp(10);
@@ -450,7 +450,7 @@ export function SparringWorkbench({
         nextLastMove = null;
         nextSide = course.side;
         introMsg = isHu
-          ? `Teljes parti az 1. lépéstől a zárolt Stockfish (${eloToLock} Élő) ellen! Használd a ${courseName} terveit.`
+          ? `Teljes parti az 1. lépéstől a zárolt Stockfish (${eloToLock} Elo) ellen! Használd a ${courseName} terveit.`
           : `Full game from move 1 against locked Stockfish (${eloToLock} Elo)! Play your ${courseName} repertoire.`;
       } else {
         const tab = computeLineTabiya(selectedLine);
@@ -462,7 +462,7 @@ export function SparringWorkbench({
         introMsg =
           plan ||
           (isHu
-            ? `A variáció könyvlépései véget értek — játszd tovább a középjátékot a zárolt Stockfish (${eloToLock} Élő) ellen!`
+            ? `A variáció könyvlépései véget értek — játszd tovább a középjátékot a zárolt Stockfish (${eloToLock} Elo) ellen!`
             : `Opening theory complete — play the middlegame against locked Stockfish (${eloToLock} Elo)!`);
       }
 
@@ -490,7 +490,7 @@ export function SparringWorkbench({
       setCoach({
         mood: "coach",
         eyebrow: isHu
-          ? `ZÁROLT MECCS • STOCKFISH ${eloToLock} ÉLŐ`
+          ? `ZÁROLT MECCS • STOCKFISH ${eloToLock} ELO`
           : `LOCKED MATCH • STOCKFISH ${eloToLock} ELO`,
         message: introMsg,
       });
@@ -572,6 +572,33 @@ export function SparringWorkbench({
               evBefore.lines[0]?.pvUci ?? (evBefore.bestMoveUci ? [evBefore.bestMoveUci] : []);
             const isBad = cls === "blunder" || cls === "mistake" || cls === "inaccuracy";
 
+            // Auto-save real sparring blunders into the user's Personal FSRS Blunder Bank!
+            if (cls === "blunder" && evBefore.bestMoveUci && evBefore.bestMoveUci !== move.uci) {
+              const dropCp =
+                pSide === "white"
+                  ? Math.max(0, evBefore.whiteCp - evAfter.whiteCp)
+                  : Math.max(0, evAfter.whiteCp - evBefore.whiteCp);
+              fetch("/api/puzzles/personal", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  action: "save-single",
+                  single: {
+                    fen: fenBefore,
+                    userMoveUci: move.uci,
+                    bestMoveUci: evBefore.bestMoveUci,
+                    bestLineUci: topPv.slice(0, 6),
+                    evalDropCp: Math.round(dropCp),
+                    phase: category === "endgame" ? "endgame" : "middlegame",
+                    classification: "blunder",
+                    openingName: course.name,
+                    opponent: `Stockfish ${lockedEloRef.current} Elo`,
+                    sourceType: "sparring",
+                  },
+                }),
+              }).catch(() => {});
+            }
+
             setCoach((prev) => {
               // Don't overwrite a final checkmate/draw banner
               if (matchTokenRef.current !== token) return prev;
@@ -584,7 +611,7 @@ export function SparringWorkbench({
                     ? `A ${playedFig} lépés −${loss.toFixed(1)}% nyerési esélyt adott el. Stockfish a ${bestFig} lépést javasolta — nézd meg lent a folytatást!`
                     : `${playedFig} dropped ${loss.toFixed(1)}% win chance. Stockfish preferred ${bestFig} — inspect the line below!`
                   : isHu
-                  ? `Pontos lépés (${playedFig}), tartod a tervet a ${lockedEloRef.current} Élős motor ellen.`
+                  ? `Pontos lépés (${playedFig}), tartod a tervet a ${lockedEloRef.current} Elo-s motor ellen.`
                   : `Solid move (${playedFig}), staying in control against Stockfish ${lockedEloRef.current}.`,
                 classification: cls,
                 badgeSquare: applied.to,
@@ -663,7 +690,7 @@ export function SparringWorkbench({
       mood: "error",
       eyebrow: isHu ? "FELADÁS — PARTI VÉGE" : "RESIGNED — GAME OVER",
       message: isHu
-        ? `A meccs véget ért a zárolt Stockfish (${lockedElo} Élő) ellen. Elemezd ki a partit, vagy kérj visszavágót!`
+        ? `A meccs véget ért a zárolt Stockfish (${lockedElo} Elo) ellen. Elemezd ki a partit, vagy kérj visszavágót!`
         : `Match finished against locked Stockfish (${lockedElo} Elo). Analyze the game or hit Rematch!`,
     });
     setPhase("finished");
@@ -1157,7 +1184,7 @@ export function SparringWorkbench({
                 <Play className="h-4 w-4 fill-current" />
                 <span>
                   {isHu
-                    ? `Sparring indítása • Stockfish ${selectedElo} Élő zárolása`
+                    ? `Sparring indítása • Stockfish ${selectedElo} Elo zárolása`
                     : `Start Sparring • Lock Stockfish ${selectedElo} Elo`}
                 </span>
               </button>
@@ -1421,7 +1448,7 @@ export function SparringWorkbench({
                     className="inline-flex items-center gap-1 rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-bold text-[var(--ink-muted)] hover:text-[var(--ink)]"
                   >
                     <Settings2 className="h-3.5 w-3.5" />
-                    {isHu ? "Beállítás / Élő" : "Setup / Elo"}
+                    {isHu ? "Beállítás / Elo" : "Setup / Elo"}
                   </button>
                 </>
               ) : (
@@ -1432,7 +1459,7 @@ export function SparringWorkbench({
                     className="inline-flex items-center gap-1.5 rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface)] px-3 py-1.5 text-xs font-bold text-[var(--ink)]"
                   >
                     <Settings2 className="h-3.5 w-3.5" />
-                    {isHu ? "Másik variáció / Élő választása" : "Pick Another Variation / Elo"}
+                    {isHu ? "Másik variáció / Elo választása" : "Pick Another Variation / Elo"}
                   </button>
                   <button
                     type="button"

@@ -963,9 +963,50 @@ export default function ChessComPage() {
           <h2 className="font-editorial mb-3 border-b border-[var(--line)] pb-2 text-xl font-semibold text-[var(--ink)]">
             {t.chesscom.openingScoreboard}
           </h2>
+          {(() => {
+            const leaks = openingStats.filter((st) => {
+              const scorePct = Math.round(((st.wins + st.draws * 0.5) / st.games) * 100);
+              return st.games >= 2 && scorePct <= 45;
+            });
+            if (leaks.length === 0) return null;
+            return (
+              <div className="mb-3 rounded-[4px] border border-[var(--crimson)]/40 bg-[var(--crimson-soft)] p-3">
+                <div className="mb-1.5 flex items-center gap-1.5 font-mono text-[11px] font-bold text-[var(--crimson)] uppercase">
+                  <AlertTriangle className="h-3.5 w-3.5" />
+                  {locale === "hu"
+                    ? `Nyitás-szivárgások (${leaks.length} gyenge pont ≤45%)`
+                    : `Opening Leaks (${leaks.length} weak spots ≤45%)`}
+                </div>
+                <div className="space-y-1.5">
+                  {leaks.slice(0, 6).map((lk) => {
+                    const pct = Math.round(((lk.wins + lk.draws * 0.5) / lk.games) * 100);
+                    return (
+                      <div key={lk.opening} className="flex items-center justify-between gap-2 text-xs">
+                        <span className="truncate font-medium text-[var(--ink)]">
+                          {lk.opening}{" "}
+                          <span className="font-mono text-[11px] text-[var(--crimson)]">
+                            ({pct}% • {lk.games}g)
+                          </span>
+                        </span>
+                        {lk.courseSlug && (
+                          <Link
+                            href={`/openings/${lk.courseSlug}`}
+                            className="shrink-0 font-mono text-[11px] font-bold text-[var(--accent)] hover:underline"
+                          >
+                            {locale === "hu" ? "Javítás →" : "Fix →"}
+                          </Link>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            );
+          })()}
           <div className="max-h-[600px] divide-y divide-[var(--line)] overflow-y-auto">
             {openingStats.slice(0, 25).map((st) => {
               const winPct = Math.round(((st.wins + st.draws * 0.5) / st.games) * 100);
+              const isLeak = st.games >= 2 && winPct <= 45;
               const family = st.family || st.opening.replace(/\s*\((White|Black)\)$/, "");
               return (
                 <div key={st.opening} className="flex items-center justify-between gap-2 py-2.5">
@@ -977,8 +1018,15 @@ export default function ChessComPage() {
                     }}
                     className="min-w-0 text-left hover:text-[var(--accent)]"
                   >
-                    <div className="truncate text-sm font-semibold text-[var(--ink)]">
-                      {st.opening}
+                    <div className="flex items-center gap-1.5">
+                      <span className="truncate text-sm font-semibold text-[var(--ink)]">
+                        {st.opening}
+                      </span>
+                      {isLeak && (
+                        <span className="shrink-0 rounded-[2px] border border-[var(--crimson)]/50 bg-[var(--crimson-soft)] px-1 py-0.5 font-mono text-[9px] font-bold text-[var(--crimson)] uppercase">
+                          LEAK
+                        </span>
+                      )}
                     </div>
                     <div className="font-mono text-xs text-[var(--ink-muted)]">
                       {st.wins}W / {st.draws}D / {st.losses}L ({winPct}%)

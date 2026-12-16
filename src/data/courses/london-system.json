@@ -1395,6 +1395,73 @@
           ]
         }
       ]
+    },
+    {
+      "id": "ls-1000-zukertort-chigorin",
+      "name": "1000–1400 Anti-Leak: Zukertort & Chigorin (1.d4 d5 2.Nf3 Nc6)",
+      "nameHu": "[1000–1400] Zukertort & Csigorin (1.d4 d5 2.Nf3 Nc6) — Világos nyerő terve",
+      "subtitle": "Punish Black blocking their c-pawn with 2...Nc6! Build a crushing London + c4 clamp.",
+      "subtitleHu": "Büntesd meg a c-gyalogot elzáró 2...Nc6-ot! A Bf4 + e3 + c4! terv azonnal térelőnyt ad.",
+      "difficulty": "Intermediate",
+      "eloTier": "1000–1400",
+      "chapterType": "response",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "Claims the center.",
+          "commentHu": "Centrumfoglalás."
+        },
+        {
+          "san": "d5",
+          "comment": "Black responds symmetrically.",
+          "commentHu": "Fekete szimmetrikusan válaszol."
+        },
+        {
+          "san": "Nf3",
+          "comment": "Zukertort move order — very flexible!",
+          "commentHu": "Zukertort lépéssorrend — rendkívül rugalmas!"
+        },
+        {
+          "san": "Nc6",
+          "comment": "Chigorin Defense! Blocks Black's own c7 pawn so Black can NEVER play ...c5 easily.",
+          "commentHu": "Csigorin-védelem! Fekete elzárja a saját c-gyalogját, így nem tud könnyen ...c5-tel ellentámadni."
+        },
+        {
+          "san": "Bf4",
+          "comment": "Develops the bishop actively before e3 — targeting c7 and controlling e5!",
+          "commentHu": "Aktívan kihozza a futót e3 előtt — c7-et nézi és uralja e5-öt!"
+        },
+        {
+          "san": "Nf6",
+          "comment": "Black develops.",
+          "commentHu": "Fekete fejlődik."
+        },
+        {
+          "san": "e3",
+          "comment": "Solid London pyramid.",
+          "commentHu": "Stabil London-piramis."
+        },
+        {
+          "san": "e6",
+          "comment": "Black opens the f8 bishop.",
+          "commentHu": "Fekete nyitja az f8 futót."
+        },
+        {
+          "san": "c4",
+          "comment": "KEY STRIKE! Because Black's knight blocks c7, c4 seizes massive space with zero counterplay!",
+          "commentHu": "KULCSCSAPÁS! Mivel Fekete huszárja blokkolja c7-et, a c4 hatalmas térelőnyt ad ellenjáték nélkül!"
+        },
+        {
+          "san": "Bb4+",
+          "comment": "Black checks to stay active.",
+          "commentHu": "Fekete sakkot ad."
+        },
+        {
+          "san": "Nc3",
+          "comment": "Develops smoothly and prepares Bd3, O-O, and Rc1 — clear White advantage!",
+          "commentHu": "Gördülékeny fejlődés, jön Bd3, O-O és Rc1 — egyértelmű fehér előny!"
+        }
+      ]
     }
   ],
   "pawnStructures": [

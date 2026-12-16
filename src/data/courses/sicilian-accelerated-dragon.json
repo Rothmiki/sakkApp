@@ -41,7 +41,7 @@
         {
           "san": "Bc4",
           "comment": "The Bowdler Attack — the #1 move under 1000 Elo! Misplaced because Black can blunt it with ...e6 and hit it with ...d5.",
-          "commentHu": "A Bowdler-támadás — 1000 Élő alatt a leggyakoribb lépés, de rossz helyen áll, mert ...e6-tal és ...d5-tel azonnal elűzhető."
+          "commentHu": "A Bowdler-támadás — 1000 Elo alatt a leggyakoribb lépés, de rossz helyen áll, mert ...e6-tal és ...d5-tel azonnal elűzhető."
         },
         {
           "san": "e6",
@@ -255,7 +255,7 @@
         {
           "san": "Nxc6",
           "comment": "Very frequent from 800 to 1500 Elo — White thinks doubled pawns hurt Black.",
-          "commentHu": "Nagyon gyakori 800–1500 Élő között — Világos azt hiszi, a kettős gyalog hátrány."
+          "commentHu": "Nagyon gyakori 800–1500 Elo között — Világos azt hiszi, a kettős gyalog hátrány."
         },
         {
           "san": "bxc6",
@@ -312,7 +312,7 @@
         {
           "san": "c3",
           "comment": "The Alapin Sicilian — hugely popular from 1000 to 1800 Elo.",
-          "commentHu": "Az Alapin-változat — rendkívül népszerű 1000–1800 Élő között."
+          "commentHu": "Az Alapin-változat — rendkívül népszerű 1000–1800 Elo között."
         },
         {
           "san": "d5",

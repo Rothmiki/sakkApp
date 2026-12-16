@@ -69,9 +69,9 @@ describe("Chess Content Integrity Validation (chess.js)", () => {
     expect(verifiedCount).toBeGreaterThan(30);
   });
 
-  it("validates ALL 45/45 12-Pillar Golden Standard courses, model games, quizzes, endgames, stats & 1648 opening puzzles", () => {
+  it("validates ALL 47/47 12-Pillar Golden Standard courses, model games, quizzes, endgames, stats & opening puzzles", () => {
     const enhancements = getCatalogEnhancements();
-    expect(ALL_OPENING_COURSES.length).toBe(45);
+    expect(ALL_OPENING_COURSES.length).toBe(47);
 
     let totalChapters = 0;
     let totalModelGames = 0;

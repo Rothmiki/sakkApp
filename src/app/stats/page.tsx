@@ -9,6 +9,13 @@ import {
   rotationStatusLabel,
   type RotationStatus,
 } from "@/components/openings/RotationStatusControl";
+import {
+  ChessComGraphicalAnalytics,
+  SparringGraphicalAnalytics,
+  type AccuracyPoint,
+  type RatingPoint,
+  type SparTrendPoint,
+} from "@/components/stats/StatsCharts";
 import type { ColorSide } from "@/types/chess";
 
 interface SparSummary {
@@ -115,6 +122,7 @@ interface StockfishStatsPayload {
     }>;
     byOpening: SparOpeningRow[];
     recentMatches: RecentSparRow[];
+    trendSeries?: SparTrendPoint[];
   };
   chesscomReview: {
     activeTimeClass: string;
@@ -129,6 +137,8 @@ interface StockfishStatsPayload {
     overall: ChessComSummary;
     bySide: { white: ChessComSummary; black: ChessComSummary };
     byOpening: ChessComOpeningRow[];
+    ratingSeries?: RatingPoint[];
+    accuracySeries?: AccuracyPoint[];
   };
 }
 
@@ -211,7 +221,7 @@ export default function StockfishStatsPage() {
           </h1>
           <p className="mt-1 max-w-2xl text-sm text-[var(--ink-muted)]">
             {isHu
-              ? "Összesített W/D/L mérleg, Világos vs. Fekete teljesítmény, Stockfish Élő-sávok, baki-mutatók és megnyitásokra bontott elemzés."
+              ? "Összesített W/D/L mérleg, Világos vs. Fekete teljesítmény, Stockfish Elo-sávok, baki-mutatók és megnyitásokra bontott elemzés."
               : "Overall W/D/L record, White vs. Black splits, Stockfish Elo brackets, blunder rates, and per-opening performance."}
           </p>
         </div>
@@ -257,7 +267,7 @@ export default function StockfishStatsPage() {
               </h2>
               <p className="mx-auto max-w-md text-sm text-[var(--ink-muted)]">
                 {isHu
-                  ? "Játssz le egy Középjáték Spar, Végjáték vagy Edző Bot meccset Stockfish ellen — a rendszer automatikusan rögzíti az eredményt, az Élőt, a megnyitást és a bakijaidat!"
+                  ? "Játssz le egy Középjáték Spar, Végjáték vagy Edző Bot meccset Stockfish ellen — a rendszer automatikusan rögzíti az eredményt, az Elót, a megnyitást és a bakijaidat!"
                   : "Finish any Middlegame Spar, Endgame Drill, or Coach Bot game against Stockfish — results, Elo, opening, and blunder counts are tracked automatically!"}
               </p>
               <div className="flex flex-wrap justify-center gap-3 pt-2">
@@ -379,7 +389,7 @@ export default function StockfishStatsPage() {
                         </div>
                         <div>
                           <div className="text-[10px] text-[var(--ink-muted)] uppercase">
-                            {isHu ? "Átl. Élő" : "Avg Elo"}
+                            {isHu ? "Átl. Elo" : "Avg Elo"}
                           </div>
                           <div className="font-bold text-[var(--ink)]">{s.avgElo || "—"}</div>
                         </div>
@@ -451,7 +461,7 @@ export default function StockfishStatsPage() {
 
                 <div className="panel p-5 lg:col-span-7">
                   <h2 className="font-editorial mb-3 border-b border-[var(--line)] pb-2 text-xl font-semibold text-[var(--ink)]">
-                    {isHu ? "Teljesítmény Stockfish Élő-sávonként" : "Performance by Stockfish Elo Bracket"}
+                    {isHu ? "Teljesítmény Stockfish Elo-sávonként" : "Performance by Stockfish Elo Bracket"}
                   </h2>
                   <div className="divide-y divide-[var(--line)]">
                     {sp.byEloBracket.map((b) => (
@@ -476,6 +486,13 @@ export default function StockfishStatsPage() {
                   </div>
                 </div>
               </div>
+
+              {/* Graphical Sparring Analytics */}
+              <SparringGraphicalAnalytics
+                trendSeries={sp.trendSeries ?? []}
+                byEloBracket={sp.byEloBracket}
+                isHu={isHu}
+              />
 
               {/* 4. Per-Opening Deep Table */}
               <div className="panel overflow-hidden">
@@ -753,11 +770,34 @@ export default function StockfishStatsPage() {
                   <div className="mt-1 font-mono text-2xl font-bold text-[var(--crimson)]">
                     {cc.overall.blunders} ??
                   </div>
-                  <div className="mt-1 font-mono text-xs text-[var(--ink-muted)]">
-                    {cc.overall.mistakes} ? • {cc.overall.inaccuracies} ?!
+                  <div className="mt-1 flex items-center justify-between gap-2 font-mono text-xs text-[var(--ink-muted)]">
+                    <span>
+                      {cc.overall.mistakes} ? • {cc.overall.inaccuracies} ?!
+                    </span>
+                    <Link
+                      href="/tactics?mode=personal"
+                      className="font-bold text-[var(--accent)] hover:underline"
+                    >
+                      {isHu ? "Bakik gyakorlása →" : "Drill blunders →"}
+                    </Link>
                   </div>
                 </div>
               </div>
+
+              {/* Graphical Chess.com Analytics (Elo Curve, Accuracy & Blunders, Top Openings) */}
+              <ChessComGraphicalAnalytics
+                ratingSeries={cc.ratingSeries ?? []}
+                accuracySeries={cc.accuracySeries ?? []}
+                topOpenings={cc.byOpening.slice(0, 10).map((o) => ({
+                  label: `${o.opening.slice(0, 18)}${o.opening.length > 18 ? "…" : ""} (${o.side === "white" ? "W" : "B"})`,
+                  scoreRate: o.scoreRate,
+                  games: o.games,
+                  wins: o.wins,
+                  draws: o.draws,
+                  losses: o.losses,
+                }))}
+                isHu={isHu}
+              />
 
               {/* White vs Black Split */}
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">

@@ -27,7 +27,7 @@
       "eloTier": "600–1000",
       "chapterType": "response",
       "planSummary": "Below 1400 Elo, most Sicilian players automatically play 2...Nc6?! allowing you to build an unchallenged d4+e4 center with 3.d4! cxd4 4.cxd4 d5 5.exd5 Qxd5 6.Nf3!",
-      "planSummaryHu": "1400 Élő alatt sokan rutinból 2...Nc6?!-ot lépnek. Azonnal 3.d4! cxd4 4.cxd4 — és szabad, aktív figurajátékkal uralod az egész táblát!",
+      "planSummaryHu": "1400 Elo alatt sokan rutinból 2...Nc6?!-ot lépnek. Azonnal 3.d4! cxd4 4.cxd4 — és szabad, aktív figurajátékkal uralod az egész táblát!",
       "moves": [
         {
           "san": "e4",
@@ -206,7 +206,7 @@
       "name": "Lethal Trap: The 7.Nc3! Bxf3? 8.Nxd5! Nc7+! Rook Fork!",
       "nameHu": "Halálos csapda: A 7.Nc3! Bxf3? 8.Nxd5! Nc7+! bástyanyerő villa!",
       "subtitle": "The #1 tactical knockout in the Alapin below 1600 Elo!",
-      "subtitleHu": "Az 1. számú Alapin taktikai kiütés 1600 Élő alatt!",
+      "subtitleHu": "Az 1. számú Alapin taktikai kiütés 1600 Elo alatt!",
       "difficulty": "Beginner",
       "eloTier": "600–1000",
       "chapterType": "trap",

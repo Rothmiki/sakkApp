@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "r1bqkbnr/pppp1ppp/2n5/4p3/4P3/5N2/PPPP1PPP/RNBQKB1R w KQkq - 2 3",
+  "tabiyaLabel": {
+    "hu": "1.e4 e5 2.Nf3 Nc6 után — Világos 3. lépései",
+    "en": "After 1.e4 e5 2.Nf3 Nc6 — White's 3rd Moves"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-16T23:15:28.444Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 46,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 9200000,
+        "note": {
+          "hu": "Olasz / Giuoco Piano — 3...Bc5 vagy 3...Nf6!",
+          "en": "Italian / Giuoco Piano — 3...Bc5 or 3...Nf6!"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 21,
+        "whiteWinPct": 46,
+        "drawPct": 7,
+        "blackWinPct": 47,
+        "games": 4100000,
+        "note": {
+          "hu": "Három Huszár — 3...Nf6 + 4...Nd4!",
+          "en": "Three Knights — 3...Nf6 + 4...Nd4!"
+        }
+      },
+      {
+        "san": "Bb5",
+        "uci": "f1b5",
+        "pct": 18,
+        "whiteWinPct": 50,
+        "drawPct": 8,
+        "blackWinPct": 42,
+        "games": 3600000,
+        "note": {
+          "hu": "Spanyol — Morphy 3...a6!",
+          "en": "Ruy Lopez — Morphy 3...a6!"
+        }
+      },
+      {
+        "san": "d4",
+        "uci": "d2d4",
+        "pct": 11,
+        "whiteWinPct": 48,
+        "drawPct": 6,
+        "blackWinPct": 46,
+        "games": 2200000,
+        "note": {
+          "hu": "Skót — 3...exd4 4.Nxd4 Bc5!",
+          "en": "Scotch — 3...exd4 4.Nxd4 Bc5!"
+        }
+      },
+      {
+        "san": "c3",
+        "uci": "c2c3",
+        "pct": 4,
+        "whiteWinPct": 47,
+        "drawPct": 6,
+        "blackWinPct": 47,
+        "games": 800000,
+        "note": {
+          "hu": "Ponziani — 3...Nf6! ellentámadás",
+          "en": "Ponziani — 3...Nf6! counterattack"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 46,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 9200000,
+        "note": {
+          "hu": "Olasz / Giuoco Piano — 3...Bc5 vagy 3...Nf6!",
+          "en": "Italian / Giuoco Piano — 3...Bc5 or 3...Nf6!"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 21,
+        "whiteWinPct": 46,
+        "drawPct": 7,
+        "blackWinPct": 47,
+        "games": 4100000,
+        "note": {
+          "hu": "Három Huszár — 3...Nf6 + 4...Nd4!",
+          "en": "Three Knights — 3...Nf6 + 4...Nd4!"
+        }
+      },
+      {
+        "san": "Bb5",
+        "uci": "f1b5",
+        "pct": 18,
+        "whiteWinPct": 50,
+        "drawPct": 8,
+        "blackWinPct": 42,
+        "games": 3600000,
+        "note": {
+          "hu": "Spanyol — Morphy 3...a6!",
+          "en": "Ruy Lopez — Morphy 3...a6!"
+        }
+      },
+      {
+        "san": "d4",
+        "uci": "d2d4",
+        "pct": 11,
+        "whiteWinPct": 48,
+        "drawPct": 6,
+        "blackWinPct": 46,
+        "games": 2200000,
+        "note": {
+          "hu": "Skót — 3...exd4 4.Nxd4 Bc5!",
+          "en": "Scotch — 3...exd4 4.Nxd4 Bc5!"
+        }
+      },
+      {
+        "san": "c3",
+        "uci": "c2c3",
+        "pct": 4,
+        "whiteWinPct": 47,
+        "drawPct": 6,
+        "blackWinPct": 47,
+        "games": 800000,
+        "note": {
+          "hu": "Ponziani — 3...Nf6! ellentámadás",
+          "en": "Ponziani — 3...Nf6! counterattack"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 46,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 9200000,
+        "note": {
+          "hu": "Olasz / Giuoco Piano — 3...Bc5 vagy 3...Nf6!",
+          "en": "Italian / Giuoco Piano — 3...Bc5 or 3...Nf6!"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 21,
+        "whiteWinPct": 46,
+        "drawPct": 7,
+        "blackWinPct": 47,
+        "games": 4100000,
+        "note": {
+          "hu": "Három Huszár — 3...Nf6 + 4...Nd4!",
+          "en": "Three Knights — 3...Nf6 + 4...Nd4!"
+        }
+      },
+      {
+        "san": "Bb5",
+        "uci": "f1b5",
+        "pct": 18,
+        "whiteWinPct": 50,
+        "drawPct": 8,
+        "blackWinPct": 42,
+        "games": 3600000,
+        "note": {
+          "hu": "Spanyol — Morphy 3...a6!",
+          "en": "Ruy Lopez — Morphy 3...a6!"
+        }
+      },
+      {
+        "san": "d4",
+        "uci": "d2d4",
+        "pct": 11,
+        "whiteWinPct": 48,
+        "drawPct": 6,
+        "blackWinPct": 46,
+        "games": 2200000,
+        "note": {
+          "hu": "Skót — 3...exd4 4.Nxd4 Bc5!",
+          "en": "Scotch — 3...exd4 4.Nxd4 Bc5!"
+        }
+      },
+      {
+        "san": "c3",
+        "uci": "c2c3",
+        "pct": 4,
+        "whiteWinPct": 47,
+        "drawPct": 6,
+        "blackWinPct": 47,
+        "games": 800000,
+        "note": {
+          "hu": "Ponziani — 3...Nf6! ellentámadás",
+          "en": "Ponziani — 3...Nf6! counterattack"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 46,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 9200000,
+        "note": {
+          "hu": "Olasz / Giuoco Piano — 3...Bc5 vagy 3...Nf6!",
+          "en": "Italian / Giuoco Piano — 3...Bc5 or 3...Nf6!"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 21,
+        "whiteWinPct": 46,
+        "drawPct": 7,
+        "blackWinPct": 47,
+        "games": 4100000,
+        "note": {
+          "hu": "Három Huszár — 3...Nf6 + 4...Nd4!",
+          "en": "Three Knights — 3...Nf6 + 4...Nd4!"
+        }
+      },
+      {
+        "san": "Bb5",
+        "uci": "f1b5",
+        "pct": 18,
+        "whiteWinPct": 50,
+        "drawPct": 8,
+        "blackWinPct": 42,
+        "games": 3600000,
+        "note": {
+          "hu": "Spanyol — Morphy 3...a6!",
+          "en": "Ruy Lopez — Morphy 3...a6!"
+        }
+      },
+      {
+        "san": "d4",
+        "uci": "d2d4",
+        "pct": 11,
+        "whiteWinPct": 48,
+        "drawPct": 6,
+        "blackWinPct": 46,
+        "games": 2200000,
+        "note": {
+          "hu": "Skót — 3...exd4 4.Nxd4 Bc5!",
+          "en": "Scotch — 3...exd4 4.Nxd4 Bc5!"
+        }
+      },
+      {
+        "san": "c3",
+        "uci": "c2c3",
+        "pct": 4,
+        "whiteWinPct": 47,
+        "drawPct": 6,
+        "blackWinPct": 47,
+        "games": 800000,
+        "note": {
+          "hu": "Ponziani — 3...Nf6! ellentámadás",
+          "en": "Ponziani — 3...Nf6! counterattack"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "Bc4",
+        "uci": "f1c4",
+        "pct": 46,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 9200000,
+        "note": {
+          "hu": "Olasz / Giuoco Piano — 3...Bc5 vagy 3...Nf6!",
+          "en": "Italian / Giuoco Piano — 3...Bc5 or 3...Nf6!"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 21,
+        "whiteWinPct": 46,
+        "drawPct": 7,
+        "blackWinPct": 47,
+        "games": 4100000,
+        "note": {
+          "hu": "Három Huszár — 3...Nf6 + 4...Nd4!",
+          "en": "Three Knights — 3...Nf6 + 4...Nd4!"
+        }
+      },
+      {
+        "san": "Bb5",
+        "uci": "f1b5",
+        "pct": 18,
+        "whiteWinPct": 50,
+        "drawPct": 8,
+        "blackWinPct": 42,
+        "games": 3600000,
+        "note": {
+          "hu": "Spanyol — Morphy 3...a6!",
+          "en": "Ruy Lopez — Morphy 3...a6!"
+        }
+      },
+      {
+        "san": "d4",
+        "uci": "d2d4",
+        "pct": 11,
+        "whiteWinPct": 48,
+        "drawPct": 6,
+        "blackWinPct": 46,
+        "games": 2200000,
+        "note": {
+          "hu": "Skót — 3...exd4 4.Nxd4 Bc5!",
+          "en": "Scotch — 3...exd4 4.Nxd4 Bc5!"
+        }
+      },
+      {
+        "san": "c3",
+        "uci": "c2c3",
+        "pct": 4,
+        "whiteWinPct": 47,
+        "drawPct": 6,
+        "blackWinPct": 47,
+        "games": 800000,
+        "note": {
+          "hu": "Ponziani — 3...Nf6! ellentámadás",
+          "en": "Ponziani — 3...Nf6! counterattack"
+        }
+      }
+    ]
+  }
+}

@@ -1,7 +1,7 @@
 {
   "slug": "ponziani-opening",
   "masterclassTier": "golden-12",
-  "overviewHu": "A Ponziani megnyitás (1.e4 e5 2.Nf3 Nc6 3.c3) a sakk egyik legveszélyesebb és legalulértékeltebb meglepetésfegyvere — még Magnus Carlsen is nyerte vele szupernagymesterek ellen! Egyetlen csendes lépéssel (3.c3) előkészíted a hatalmas d4+e4 centrumot, miközben az ellenfelek többsége 1800 Élő alatt belesétál a 3...Nf6 4.d4 Nxe4 5.d5! vagy a 3...d5 4.Qa4! halálos taktikáiba.",
+  "overviewHu": "A Ponziani megnyitás (1.e4 e5 2.Nf3 Nc6 3.c3) a sakk egyik legveszélyesebb és legalulértékeltebb meglepetésfegyvere — még Magnus Carlsen is nyerte vele szupernagymesterek ellen! Egyetlen csendes lépéssel (3.c3) előkészíted a hatalmas d4+e4 centrumot, miközben az ellenfelek többsége 1800 Elo alatt belesétál a 3...Nf6 4.d4 Nxe4 5.d5! vagy a 3...d5 4.Qa4! halálos taktikáiba.",
   "keyIdeasHu": [
     "3...Nf6 ellen ne félj e4-től: 4.d4! Nxe4 5.d5! elűzi a c6 huszárt, majd 6.Nxe5 és 7.Qd4! hatalmas előnyt ad!",
     "3...d5! ellen MINDIG 4.Qa4! a válasz: átköti c6-ot és kikényszeríti a gyengítő 4...f6-ot vagy a 4...Bd7 gyalogáldozatot.",
@@ -65,7 +65,7 @@
         {
           "san": "Bc5",
           "comment": "Very common below 1200 — Black ignores your d4 threat!",
-          "commentHu": "1200 Élő alatt nagyon gyakori: Sötét figyelmen kívül hagyja a d4 fenyegetést!",
+          "commentHu": "1200 Elo alatt nagyon gyakori: Sötét figyelmen kívül hagyja a d4 fenyegetést!",
           "badge": "mistake"
         },
         {

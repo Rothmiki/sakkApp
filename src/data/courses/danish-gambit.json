@@ -1,7 +1,7 @@
 {
   "slug": "danish-gambit",
   "masterclassTier": "golden-12",
-  "overviewHu": "A Dán csel (1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Bc4 cxb2 5.Bxb2) a legrobbanékonyabb támadófegyver rapid és blitz partikban! Két szélső gyalog feláldozásáért két lézerpontosságú futót kapsz, amelyek azonnal f7-re és g7-re céloznak — 1600 Élő alatt rengeteg ellenfél 15 lépésen belül összeomlik, míg 1800+ szinten a Schlechter- és Sørensen-védelmek ellen is izgalmas, aktív játékot kapsz.",
+  "overviewHu": "A Dán csel (1.e4 e5 2.d4 exd4 3.c3 dxc3 4.Bc4 cxb2 5.Bxb2) a legrobbanékonyabb támadófegyver rapid és blitz partikban! Két szélső gyalog feláldozásáért két lézerpontosságú futót kapsz, amelyek azonnal f7-re és g7-re céloznak — 1600 Elo alatt rengeteg ellenfél 15 lépésen belül összeomlik, míg 1800+ szinten a Schlechter- és Sørensen-védelmek ellen is izgalmas, aktív játékot kapsz.",
   "keyIdeasHu": [
     "4.Bc4! cxb2 5.Bxb2 után két megállíthatatlan futód egyszerre lő f7-re és g7-re.",
     "5...Bc5?? amatőr hibára azonnali 6.Bxf7+! Kxf7 7.Qd5+! (vagy 6.Bxg7!) azonnal nyer.",
@@ -22,7 +22,7 @@
       "name": "Attack Trap: Crushing 4...cxb2 5.Bxb2 Bc5?? with 6.Bxf7+!",
       "nameHu": "Támadó csapda: 4...cxb2 5.Bxb2 Bc5?? megsemmisítése 6.Bxf7+!-szel!",
       "subtitle": "The #1 instant tactical win in the Danish Gambit below 1300 Elo!",
-      "subtitleHu": "A Dán csel 1. számú azonnali taktikai győzelme 1300 Élő alatt!",
+      "subtitleHu": "A Dán csel 1. számú azonnali taktikai győzelme 1300 Elo alatt!",
       "difficulty": "Beginner",
       "eloTier": "600–1000",
       "chapterType": "trap",

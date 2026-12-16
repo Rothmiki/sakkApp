@@ -473,4 +473,48 @@ export const BLACK_VS_E4_COURSES: OpeningCourse[] = [
       },
     ],
   },
+  {
+    slug: "two-knights-e5-defense",
+    name: "1...e5 Classical Defense (vs Italian, Three Knights & Vienna)",
+    eco: "C50",
+    side: "black",
+    category: "Black vs 1.e4",
+    eloRange: "600 – 2200",
+    minElo: 600,
+    style: ["Beginner Friendly", "Solid", "Aggressive"],
+    tagline: "Complete Black 1...e5 survival & counterattack kit against Italian, Giuoco Piano, Fried Liver, Three Knights, Bishop's & Vienna!",
+    overview:
+      "Built directly to plug the #1 online leaks as Black after 1.e4 e5: neutralizes the Giuoco Piano, crushes the Fried Liver with 5...Na5!, solves the Three Knights with active piece play, and refutes the Vienna Gambit with 3...d5!.",
+    keyIdeas: [
+      "Against Wayward Queen (2.Qh5), defend e5 with 2...Nc6 FIRST before playing ...g6!",
+      "Against Fried Liver (4.Ng5 d5 5.exd5), play 5...Na5! — never 5...Nxd5??.",
+      "Against Giuoco Pianissimo, play ...a6 + ...Ba7 to keep your bishop alive on the a7-g1 diagonal.",
+      "Against Vienna Gambit (3.f4) and Bishop's Opening, strike the center with ...d5!.",
+    ],
+    commonTraps: [
+      "Fried Liver trap: 5...Nxd5?? allows 6.Nxf7! — always play 5...Na5! instead.",
+      "Wayward Queen trap: 2...g6?? drops the h8 rook to 3.Qxe5+ — always play 2...Nc6 first!",
+    ],
+    pawnStructure: "Classical open e5 center with timely ...d5 counter-breaks.",
+    lines: [
+      {
+        id: "e5-core-giuoco",
+        name: "Giuoco Piano & Two Knights Foundation",
+        subtitle: "Solid development with ...Bc5 / ...Nf6 and ...a6–...Ba7",
+        difficulty: "Beginner",
+        moves: [
+          { san: "e4", comment: "White opens e4." },
+          { san: "e5", comment: "Black mirrors classically." },
+          { san: "Nf3", comment: "White attacks e5." },
+          { san: "Nc6", comment: "Defends e5 cleanly." },
+          { san: "Bc4", comment: "Italian Game." },
+          { san: "Bc5", comment: "Giuoco Piano — active diagonal, zero Fried Liver traps!", badge: "key" },
+          { san: "c3", comment: "Prepares d4 or d3." },
+          { san: "Nf6", comment: "Pressures e4 immediately." },
+          { san: "d3", comment: "Giuoco Pianissimo." },
+          { san: "d6", comment: "Rock-solid center, ready for ...a6, ...Ba7, and ...O-O." },
+        ],
+      },
+    ],
+  },
 ];

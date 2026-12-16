@@ -37,38 +37,74 @@ import { pickBilingual, pickList } from "@/lib/i18n/localized";
 
 type StudioMode = "learn" | "drill" | "structures" | "tactics" | "models" | "spar" | "endgame";
 
-function pgnToCourse(rep: { id: string; name: string; side: ColorSide; pgn: string }): OpeningCourse {
-  const c = new Chess();
-  c.loadPgn(rep.pgn);
-  const sans = c.history();
+function pgnToCourse(rep: {
+  id: string;
+  name: string;
+  side: ColorSide;
+  pgn: string;
+  lines?: Array<{
+    id: string;
+    name: string;
+    pgn: string;
+    notes?: string;
+    moveComments?: Record<number, string>;
+  }>;
+}): OpeningCourse {
+  const sourceLines =
+    Array.isArray(rep.lines) && rep.lines.length > 0
+      ? rep.lines
+      : [{ id: `${rep.id}-main`, name: "Főváltozat / Main Line", pgn: rep.pgn, notes: "", moveComments: {} }];
+
+  const builtLines = sourceLines
+    .map((item, lineNum) => {
+      const c = new Chess();
+      try {
+        c.loadPgn(item.pgn);
+      } catch {
+        return null;
+      }
+      const sans = c.history();
+      if (sans.length === 0) return null;
+      return {
+        id: item.id || `${rep.id}-line-${lineNum + 1}`,
+        name: item.name || `Variáció #${lineNum + 1}`,
+        subtitle: item.notes || `${sans.length} fél-lépés • Saját repertoár`,
+        difficulty: "Intermediate" as const,
+        chapterType: (lineNum === 0 ? "mainline" : "response") as "mainline" | "response",
+        eloTier: "All Levels" as const,
+        moves: sans.map((san, idx) => {
+          const customNote = item.moveComments?.[idx];
+          return {
+            san,
+            comment: customNote || `Move #${idx + 1}: ${san}`,
+            commentHu: customNote || `${Math.floor(idx / 2) + 1}. lépés: ${san}`,
+          };
+        }),
+      };
+    })
+    .filter((x): x is NonNullable<typeof x> => x !== null);
+
   return {
     slug: rep.id,
     name: rep.name,
-    eco: "PGN",
+    eco: "CUSTOM",
     side: rep.side,
     category: rep.side === "white" ? "White 1.e4" : "Black vs 1.e4",
     eloRange: "Custom",
     minElo: 600,
     style: ["System"],
-    tagline: "Custom PGN repertoire.",
-    overview: "Practice your custom PGN line with FSRS spaced repetition and reactive Stockfish sparring.",
-    keyIdeas: ["Drill your repertoire line until you play every move accurately."],
-    commonTraps: ["Switch to Spar Mode to test middlegame plans against Stockfish."],
-    pawnStructure: "Custom opening structure.",
-    lines: [
-      {
-        id: `${rep.id}-main`,
-        name: "Imported Line",
-        subtitle: `${sans.length} plies`,
-        difficulty: "Intermediate",
-        chapterType: "mainline",
-        eloTier: "All Levels",
-        moves: sans.map((san, idx) => ({
-          san,
-          comment: `Move #${idx + 1}: ${san}`,
-        })),
-      },
+    tagline: "Saját egyéni repertoár — FSRS kikérdezéssel és Stockfish sparringgal.",
+    overview:
+      "Gyakorold a saját megnyitás-variációidat FSRS ismétlő kikérdezővel, majd teszteld őket élesben a zárolt Stockfish sparring módban!",
+    keyIdeas: [
+      "Ismételd át a saját variációidat FSRS kikérdezéssel, amíg minden lépés reflexből jön.",
+      "Válts Középjáték Spar módra, és játszd tovább a variációid végállásait Stockfish ellen!",
     ],
+    commonTraps: [
+      "Használd a Saját repertoár szerkesztőt, ha új ellenfél-válaszokkal szeretnéd bővíteni ezt a rendszert.",
+    ],
+    pawnStructure: "Saját repertoár struktúra.",
+    lines: builtLines,
   };
 }
 

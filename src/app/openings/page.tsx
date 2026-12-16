@@ -3,11 +3,15 @@
 import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { Chess } from "chess.js";
-import { CheckCircle2, RotateCcw, Search, Trash2 } from "lucide-react";
+import { CheckCircle2, RotateCcw, Search } from "lucide-react";
 import { ALL_OPENING_COURSES } from "@/data/openings";
 import type { ColorSide, EcoOpening, FsrsCard } from "@/types/chess";
 import { InteractiveBoard } from "@/components/chess/InteractiveBoard";
 import { MiniBoard } from "@/components/chess/MiniBoard";
+import {
+  CustomRepertoireBuilder,
+  type CustomRepertoireRow,
+} from "@/components/openings/CustomRepertoireBuilder";
 import {
   rotationBadgeClasses,
   rotationStatusLabel,
@@ -16,14 +20,6 @@ import {
 } from "@/components/openings/RotationStatusControl";
 import { useAppContext } from "@/components/layout/AppShell";
 import { localizeCategory, localizeCourseMeta, localizeStyle } from "@/lib/i18n/openings-hu";
-
-interface CustomRepertoireRow {
-  id: string;
-  name: string;
-  side: ColorSide;
-  pgn: string;
-  created_at: string;
-}
 
 export default function OpeningsPage() {
   const { boardTheme, locale, t, refreshProfile } = useAppContext();
@@ -71,13 +67,14 @@ export default function OpeningsPage() {
   const [selectedEco, setSelectedEco] = useState<EcoOpening | null>(null);
 
   const [customReps, setCustomReps] = useState<CustomRepertoireRow[]>([]);
-  const [newRepName, setNewRepName] = useState("");
-  const [newRepSide, setNewRepSide] = useState<ColorSide>("white");
-  const [newRepPgn, setNewRepPgn] = useState("");
-  const [repError, setRepError] = useState("");
-  const [repSaving, setRepSaving] = useState(false);
 
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      const tab = new URLSearchParams(window.location.search).get("tab");
+      if (tab === "custom" || tab === "eco" || tab === "courses") {
+        setActiveTab(tab);
+      }
+    }
     fetch("/api/fsrs")
       .then((r) => r.json())
       .then((d) => setFsrsCards(d.cards || []))
@@ -269,29 +266,6 @@ export default function OpeningsPage() {
       setCustomReps((prev) => [created, ...prev]);
       refreshProfile();
       setActiveTab("custom");
-    }
-  };
-
-  const handleCreateCustomRep = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setRepError("");
-    setRepSaving(true);
-    try {
-      const res = await fetch("/api/repertoire", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: newRepName, side: newRepSide, pgn: newRepPgn }),
-      });
-      const data = await res.json();
-      if (!res.ok) setRepError(data.error || "Failed to save PGN");
-      else {
-        setCustomReps((prev) => [data, ...prev]);
-        setNewRepName("");
-        setNewRepPgn("");
-        refreshProfile();
-      }
-    } finally {
-      setRepSaving(false);
     }
   };
 
@@ -734,112 +708,22 @@ export default function OpeningsPage() {
         </div>
       )}
 
-      {/* TAB 3: CUSTOM PGN REPERTOIRES */}
+      {/* TAB 3: CUSTOM REPERTOIRE STUDIO */}
       {activeTab === "custom" && (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <form onSubmit={handleCreateCustomRep} className="panel space-y-4 p-5 lg:col-span-5">
-            <h2 className="font-editorial text-xl font-semibold text-[var(--ink)]">
-              {t.openings.importTitle}
-            </h2>
-            <p className="text-sm text-[var(--ink-muted)]">{t.openings.importDesc}</p>
-            <div>
-              <label className="mb-1 block text-xs font-bold text-[var(--ink-muted)] uppercase">
-                {t.openings.repertoireName}
-              </label>
-              <input
-                type="text"
-                required
-                value={newRepName}
-                onChange={(e) => setNewRepName(e.target.value)}
-                className="w-full rounded-[4px] border border-[var(--line-strong)] bg-[var(--bg)] px-3 py-2 text-sm text-[var(--ink)]"
-              />
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-bold text-[var(--ink-muted)] uppercase">
-                {t.openings.sideYouPlay}
-              </label>
-              <div className="flex gap-2">
-                {(["white", "black"] as const).map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    onClick={() => setNewRepSide(s)}
-                    className={`flex-1 rounded-[4px] border py-2 text-xs font-bold ${
-                      newRepSide === s
-                        ? "border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--ink)]"
-                        : "border-[var(--line)] bg-[var(--bg)] text-[var(--ink-muted)]"
-                    }`}
-                  >
-                    {s === "white" ? t.common.white : t.common.black}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div>
-              <label className="mb-1 block text-xs font-bold text-[var(--ink-muted)] uppercase">
-                {t.openings.pgnMoves}
-              </label>
-              <textarea
-                required
-                rows={5}
-                value={newRepPgn}
-                onChange={(e) => setNewRepPgn(e.target.value)}
-                placeholder="1. e4 e5 2. Nc3 Nf6 3. f4 d5..."
-                className="w-full rounded-[4px] border border-[var(--line-strong)] bg-[var(--bg)] p-3 font-mono text-xs text-[var(--ink)]"
-              />
-            </div>
-            {repError && <p className="text-sm font-semibold text-[var(--crimson)]">{repError}</p>}
-            <button
-              type="submit"
-              disabled={repSaving}
-              className="w-full rounded-[4px] bg-[var(--accent)] py-2.5 text-sm font-bold text-[var(--accent-ink)]"
-            >
-              {t.openings.saveAndOpen}
-            </button>
-          </form>
-
-          <div className="space-y-3 lg:col-span-7">
-            {customReps.length === 0 ? (
-              <div className="panel p-10 text-center text-sm text-[var(--ink-muted)]">
-                {t.openings.noCustomReps}
-              </div>
-            ) : (
-              customReps.map((rep) => (
-                <div
-                  key={rep.id}
-                  className="panel flex items-center justify-between gap-4 p-4"
-                >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-bold text-[var(--brass)] uppercase">
-                        {rep.side === "white" ? t.common.white : t.common.black}
-                      </span>
-                      <span className="truncate font-semibold text-[var(--ink)]">{rep.name}</span>
-                    </div>
-                    <p className="mt-1 truncate font-mono text-xs text-[var(--ink-muted)]">
-                      {rep.pgn}
-                    </p>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-2">
-                    <Link
-                      href={`/openings/${rep.id}`}
-                      className="rounded-[4px] bg-[var(--accent)] px-3.5 py-2 text-xs font-bold text-[var(--accent-ink)]"
-                    >
-                      {t.openings.drillMode}
-                    </Link>
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteRep(rep.id)}
-                      className="rounded-[4px] border border-[var(--line)] p-2 text-[var(--ink-muted)] hover:text-[var(--crimson)]"
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </button>
-                  </div>
-                </div>
-              ))
-            )}
-          </div>
-        </div>
+        <CustomRepertoireBuilder
+          repertoires={customReps}
+          boardTheme={boardTheme}
+          locale={locale}
+          fsrsByCourse={cardStatsByCourse}
+          onCreated={(created) => {
+            setCustomReps((prev) => [created, ...prev]);
+            refreshProfile();
+          }}
+          onUpdated={(updated) => {
+            setCustomReps((prev) => prev.map((r) => (r.id === updated.id ? updated : r)));
+          }}
+          onDeleted={handleDeleteRep}
+        />
       )}
     </div>
   );

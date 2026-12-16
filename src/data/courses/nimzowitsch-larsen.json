@@ -12,7 +12,7 @@
   "commonTrapsHu": [
     "Csapda, amit mi állítunk: 1.b3 e5 2.Bb2 Nc6 3.e3 d5 4.Bb5 Bd6 5.f4! exf4?? 6.Bxg7! (6...Qh4+ 7.Kf1!) tisztán elnyeri a h8 bástyát!",
     "Csapda, amit kerülj el: 5.f4 Qh4+ 6.g3 Qe7 után SOHA ne üss 7.fxe5?-öt, mert 7...Bxe5 8.Bxe5 Qxe5! kettős támadással elviszi az a1 bástyádat — mindig 7.Nf3!.",
-    "600–1000 Élő között 1...e5 2.Bb2 Bc5?? után azonnal vedd le 3.Bxe5!-tel az ingyen centrumgyalogot!"
+    "600–1000 Elo között 1...e5 2.Bb2 Bc5?? után azonnal vedd le 3.Bxe5!-tel az ingyen centrumgyalogot!"
   ],
   "pawnStructureHu": "Három alapstruktúra: az e5 elleni f4! nagy-átlós roham (Bb2 + Bb5 + f4), az Angol–Larsen többlettempós Sün-fal (b3 + c4 + e3), és a 1...d5 elleni Fordított Nimzoindiai (Ne5 + f4!).",
   "lines": [
@@ -26,7 +26,7 @@
       "eloTier": "600–1000",
       "chapterType": "response",
       "planSummary": "Below 1000 Elo, opponents constantly ignore 2.Bb2 attacking e5 and develop ...Bc5?? or ...Nf6??. Snap up 3.Bxe5! immediately — you win a central pawn AND threaten Bxg7 hitting the h8 rook!",
-      "planSummaryHu": "1000 Élő alatt rengetegen nem veszik észre, hogy 2.Bb2 támadja e5-öt! Üsd le azonnal 3.Bxe5!-tel — ingyen centrumgyalogot nyersz ÉS máris Bxg7-tel fenyegeted a h8 bástyát!",
+      "planSummaryHu": "1000 Elo alatt rengetegen nem veszik észre, hogy 2.Bb2 támadja e5-öt! Üsd le azonnal 3.Bxe5!-tel — ingyen centrumgyalogot nyersz ÉS máris Bxg7-tel fenyegeted a h8 bástyát!",
       "moves": [
         {
           "san": "b3",

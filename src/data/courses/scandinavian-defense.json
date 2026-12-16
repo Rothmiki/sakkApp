@@ -26,7 +26,7 @@
       "eloTier": "600–1000",
       "chapterType": "response",
       "planSummary": "Below 1000 Elo, opponents often avoid 2.exd5 by pushing 2.e5?!. Immediately develop 2...Bf5! (or 2...c5!) BEFORE playing ...e6 — you get a dream French Defense without the bad bishop!",
-      "planSummaryHu": "1000 Élő alatt sokan kerülik a cserét és 2.e5?!-öt lépnek. Hozd ki azonnal a futódat 2...Bf5!-tel (vagy törj 2...c5!-tel!) még ...e6 előtt — álomállást kapsz!",
+      "planSummaryHu": "1000 Elo alatt sokan kerülik a cserét és 2.e5?!-öt lépnek. Hozd ki azonnal a futódat 2...Bf5!-tel (vagy törj 2...c5!-tel!) még ...e6 előtt — álomállást kapsz!",
       "moves": [
         {
           "san": "e4",
@@ -275,7 +275,7 @@
         {
           "san": "exd5",
           "comment": "White's #1 move across every Elo bracket.",
-          "commentHu": "Világos 1. számú válasza minden Élő-sávban."
+          "commentHu": "Világos 1. számú válasza minden Elo-sávban."
         },
         {
           "san": "Qxd5",

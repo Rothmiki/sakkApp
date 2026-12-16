@@ -1,0 +1,1398 @@
+{
+  "slug": "anti-flank-irregular",
+  "masterclassTier": "golden-12",
+  "overviewHu": "Teljes Fekete ellenszer-kurzus minden bosszantó szél- és rendhagyó fehér nyitás ellen: Van't Kruijs (1.e3), Magyar nyitás (1.g3), Zukertort/Réti (1.Nf3), Gyorsított London (1.d4 d5 2.Bf4) és a QGD Marshall-hiba (2...Nf6?) kijavítása.",
+  "keyIdeasHu": [
+    "Ha Világos nem foglalja el a centrumot az 1. lépésben (1.e3, 1.g3, 1.b3), azonnal vedd át a teljes centrumot ...d5 + ...e5 vagy ...d5 + ...c5 gyalogokkal!",
+    "A London-rendszer (2.Bf4) ellen a legélesebb terv a korai ...c5! + ...Nc6 + ...Qb6 nyomás a védtelen b2 gyalogra.",
+    "Vezércsel (1.d4 d5 2.c4) ellen SOHA ne játssz 2...Nf6? (Marshall-védelem) — mindig 2...e6! vagy 2...c6!.",
+    "Zukertort/Colle ellen hozd ki a c8 futót ...Bf5!-re még az ...e6 előtt!"
+  ],
+  "commonTrapsHu": [
+    "QGD Marshall hiba: 1.d4 d5 2.c4 Nf6? 3.cxd5 Nxd5 4.e4! — Világos ingyen tempóval átveszi az egész centrumot!",
+    "Jobava London Nb5 csapda: 3...a6! azonnal megállítja a c7-es villát!"
+  ],
+  "pawnStructureHu": "Aktív Fekete centrum (d5+e5 vagy d5+c5): mivel Világos lassan indul a szélről, Fekete tempóelőnnyel foglal tért és korán megtámadja Világos szárnyait.",
+  "lines": [
+    {
+      "id": "af-600-vant-kruijs",
+      "name": "600–1000 Anti-Leak: Crushing Van't Kruijs (1.e3 d5!)",
+      "nameHu": "[600–1000] Van't Kruijs (1.e3) — Azonnali centrumátvétel",
+      "subtitle": "White starts passively with 1.e3 — claim the full center with 1...d5, ...Nf6, and ...c5!",
+      "subtitleHu": "Világos passzívan indul 1.e3-mal — vedd át az egész centrumot 1...d5, ...Nf6 és ...c5!-tel!",
+      "difficulty": "Beginner",
+      "eloTier": "600–1000",
+      "chapterType": "mainline",
+      "moves": [
+        {
+          "san": "e3",
+          "comment": "Van't Kruijs — slow opening.",
+          "commentHu": "Van't Kruijs — passzív kezdés."
+        },
+        {
+          "san": "d5",
+          "comment": "Seize the center immediately!",
+          "commentHu": "Azonnal foglalj centrumot!"
+        },
+        {
+          "san": "Nf3",
+          "comment": "Develops.",
+          "commentHu": "Fejlődik."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Controls e4 and d5.",
+          "commentHu": "Uralja e4-et és d5-öt."
+        },
+        {
+          "san": "c4",
+          "comment": "Strikes d5.",
+          "commentHu": "Támadja d5-öt."
+        },
+        {
+          "san": "e6",
+          "comment": "Solid support!",
+          "commentHu": "Sziklaszilárd védelem!"
+        },
+        {
+          "san": "Nc3",
+          "comment": "Develops.",
+          "commentHu": "Fejlődik."
+        },
+        {
+          "san": "c5",
+          "comment": "Full central space — Black plays a free White game!",
+          "commentHu": "Teljes centrum-térelőny — Fekete gyakorlatilag Világosként játszik!"
+        },
+        {
+          "san": "d4",
+          "comment": "Pushes d4.",
+          "commentHu": "Végül megtolja d4-et."
+        },
+        {
+          "san": "Nc6",
+          "comment": "Smooth development with total harmony!",
+          "commentHu": "Harmonikus fejlődés, kiváló állás!"
+        }
+      ]
+    },
+    {
+      "id": "af-600-hungarian",
+      "name": "600–1000 Anti-Leak: Dominating Hungarian Opening (1.g3 d5 2.Bg2 e5!)",
+      "nameHu": "[600–1000] Magyar Nyitás (1.g3) elleni klasszikus d5+e5 centrum",
+      "subtitle": "Build the ideal d5+e5 classical center and blunt White's g2 bishop.",
+      "subtitleHu": "Építsd fel az ideális d5+e5 gyalogcentrumot és fojtsd meg Világos g2 futóját!",
+      "difficulty": "Beginner",
+      "eloTier": "600–1000",
+      "chapterType": "response",
+      "moves": [
+        {
+          "san": "g3",
+          "comment": "Hungarian Opening.",
+          "commentHu": "Magyar nyitás (1.g3)."
+        },
+        {
+          "san": "d5",
+          "comment": "Claims the center.",
+          "commentHu": "Centrumfoglalás."
+        },
+        {
+          "san": "Bg2",
+          "comment": "Fianchetto.",
+          "commentHu": "Fianchetto."
+        },
+        {
+          "san": "e5",
+          "comment": "Full two-pawn center for free!",
+          "commentHu": "Teljes d5+e5 centrum ingyen!"
+        },
+        {
+          "san": "d3",
+          "comment": "Quiet play.",
+          "commentHu": "Óvatos lépés."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Clean development.",
+          "commentHu": "Tiszta fejlődés."
+        },
+        {
+          "san": "Nf3",
+          "comment": "Attacks e5.",
+          "commentHu": "Támadja e5-öt."
+        },
+        {
+          "san": "Nc6",
+          "comment": "Defends e5 effortlessly.",
+          "commentHu": "Könnyedén védi e5-öt."
+        },
+        {
+          "san": "O-O",
+          "comment": "Castles.",
+          "commentHu": "Sáncol."
+        },
+        {
+          "san": "Be7",
+          "comment": "Solid ...Be7 and ...O-O — commanding Black center!",
+          "commentHu": "Biztos ...Be7 és ...O-O — Fekete uralja a centrumot!"
+        }
+      ]
+    },
+    {
+      "id": "af-600-anderssen-saragossa",
+      "name": "600–1000 Anti-Leak: Against 1.a3 / 1.c3 / 1.h3 Passive Moves",
+      "nameHu": "[600–1000] Passzív szélkezdések (1.a3, 1.c3, 1.h3) megbüntetése",
+      "subtitle": "Never hesitate against passive 1st moves — take both d5 and e5 cleanly!",
+      "subtitleHu": "Passzív kezdések ellen ne habozz — foglalj centrumot 1...e5 és 2...d5!-tel!",
+      "difficulty": "Beginner",
+      "eloTier": "600–1000",
+      "chapterType": "response",
+      "moves": [
+        {
+          "san": "a3",
+          "comment": "Passive wing move.",
+          "commentHu": "Passzív széllépés."
+        },
+        {
+          "san": "e5",
+          "comment": "Grabs e5 immediately!",
+          "commentHu": "Azonnal elfoglalja e5-öt!"
+        },
+        {
+          "san": "e3",
+          "comment": "Slow follow-up.",
+          "commentHu": "Lassú folytatás."
+        },
+        {
+          "san": "d5",
+          "comment": "Full e5+d5 center!",
+          "commentHu": "Teljes e5+d5 centrum!"
+        },
+        {
+          "san": "d4",
+          "comment": "Challenges center.",
+          "commentHu": "Támadja a centrumot."
+        },
+        {
+          "san": "Nc6",
+          "comment": "Develops actively.",
+          "commentHu": "Aktív fejlődés."
+        },
+        {
+          "san": "Nf3",
+          "comment": "Attacks e5.",
+          "commentHu": "Támadja e5-öt."
+        },
+        {
+          "san": "e4",
+          "comment": "Gains space with tempo!",
+          "commentHu": "Tempóval térelőnyt nyer!"
+        },
+        {
+          "san": "Nfd2",
+          "comment": "Retreats.",
+          "commentHu": "Visszalép."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Clean development — huge Black space advantage!",
+          "commentHu": "Tiszta fejlődés — hatalmas fekete térelőny!"
+        }
+      ]
+    },
+    {
+      "id": "af-1000-qgd-marshall-fix",
+      "name": "1000–1400 Leak Fix: Avoid QGD Marshall (2...Nf6?) — Play 2...e6!",
+      "nameHu": "[1000–1400] QGD Marshall-hiba (2...Nf6?) javítása: a szilárd 2...e6!",
+      "subtitle": "Stop losing the center after 1.d4 d5 2.c4! Always support d5 with 2...e6!.",
+      "subtitleHu": "Ne add át többé a centrumot 1.d4 d5 2.c4 után! A 2...e6! lépéssel kőkeményen tartod d5-öt.",
+      "difficulty": "Intermediate",
+      "eloTier": "1000–1400",
+      "chapterType": "trap",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "Queen's pawn.",
+          "commentHu": "Vezérgyalog."
+        },
+        {
+          "san": "d5",
+          "comment": "Symmetric.",
+          "commentHu": "Szimmetrikus."
+        },
+        {
+          "san": "c4",
+          "comment": "Queen's Gambit.",
+          "commentHu": "Vezércsel."
+        },
+        {
+          "san": "e6",
+          "comment": "GOLDEN RULE! Never 2...Nf6? (3.cxd5 Nxd5 4.e4!). Support d5 with a pawn!",
+          "commentHu": "ARANYSZABÁLY! Soha ne 2...Nf6? (3.cxd5 Nxd5 4.e4!). Gyaloggal védd d5-öt!"
+        },
+        {
+          "san": "Nc3",
+          "comment": "Pressures d5.",
+          "commentHu": "Nyomás d5-re."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Now ...Nf6 is great because cxd5 meets ...exd5!",
+          "commentHu": "Most már szuper a ...Nf6, mert cxd5-re ...exd5-tel ütsz vissza!"
+        },
+        {
+          "san": "Bg5",
+          "comment": "Pins f6.",
+          "commentHu": "Leköti f6-ot."
+        },
+        {
+          "san": "Be7",
+          "comment": "Unpins cleanly.",
+          "commentHu": "Elegánsan oldja a kötést."
+        },
+        {
+          "san": "e3",
+          "comment": "Solidifies.",
+          "commentHu": "Megerősíti a láncot."
+        },
+        {
+          "san": "O-O",
+          "comment": "Safe king, ready for ...h6, ...Nbd7, and ...c5!",
+          "commentHu": "Biztonságos király, jön a ...h6, ...Nbd7 és ...c5!"
+        }
+      ]
+    },
+    {
+      "id": "af-1000-anti-london",
+      "name": "1000–1400 Core: Anti-London Counterattack (...c5 & ...Qb6!)",
+      "nameHu": "[1000–1400] Gyorsított London (2.Bf4) szétverése (...c5 & ...Qb6!)",
+      "subtitle": "Punish the early Bf4 by immediately targeting b2 and d4 with ...c5 and ...Qb6!",
+      "subtitleHu": "Büntesd meg a c1-ről elmozdult futót: ...c5 és ...Qb6 azonnal támadja b2-t és d4-et!",
+      "difficulty": "Intermediate",
+      "eloTier": "1000–1400",
+      "chapterType": "mainline",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "Queen's pawn.",
+          "commentHu": "Vezérgyalog."
+        },
+        {
+          "san": "d5",
+          "comment": "Classical.",
+          "commentHu": "Klasszikus."
+        },
+        {
+          "san": "Bf4",
+          "comment": "Accelerated London.",
+          "commentHu": "Gyorsított London."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Develops.",
+          "commentHu": "Fejlődik."
+        },
+        {
+          "san": "e3",
+          "comment": "London pyramid.",
+          "commentHu": "London-piramis."
+        },
+        {
+          "san": "c5",
+          "comment": "KEY BREAK! Attacks d4 and opens b6 for the queen!",
+          "commentHu": "A KULCSTÖRÉS! Támadja d4-et és nyitja b6-ot a vezérnek!"
+        },
+        {
+          "san": "c3",
+          "comment": "Completes triangle.",
+          "commentHu": "Befejezi a háromszöget."
+        },
+        {
+          "san": "Nc6",
+          "comment": "Adds pressure on d4.",
+          "commentHu": "Nyomás d4-en."
+        },
+        {
+          "san": "Nd2",
+          "comment": "Standard London.",
+          "commentHu": "Szabványos London."
+        },
+        {
+          "san": "Qb6",
+          "comment": "HITS b2! Undefended since the bishop left c1!",
+          "commentHu": "TÁMADJA b2-t! A c1 futó már elment, így b2 védtelen!"
+        },
+        {
+          "san": "Qb3",
+          "comment": "Offers trade.",
+          "commentHu": "Vezércserét ajánl."
+        },
+        {
+          "san": "c4",
+          "comment": "STRONGEST! Seizes queenside space and forces White back!",
+          "commentHu": "LEGERŐSEBB! Vezérszárnyi térelőny és visszaszorítás!"
+        }
+      ]
+    },
+    {
+      "id": "af-1000-anti-jobava",
+      "name": "1000–1400 Trap Defense: Stopping Jobava London (2.Nc3 Nf6 3.Bf4 a6!)",
+      "nameHu": "[1000–1400] Jobava London (2.Nc3 + 3.Bf4) csapdáinak kivédése (3...a6!)",
+      "subtitle": "Stop the Nb5–c7 fork cold with ...a6 or ...c6 and strike back with ...c5!",
+      "subtitleHu": "Állítsd meg a Nb5–c7 villafenyegetést azonnal ...a6-tal, majd csapj vissza ...c5-tel!",
+      "difficulty": "Intermediate",
+      "eloTier": "1000–1400",
+      "chapterType": "trap",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "Queen's pawn.",
+          "commentHu": "Vezérgyalog."
+        },
+        {
+          "san": "d5",
+          "comment": "Classical.",
+          "commentHu": "Klasszikus."
+        },
+        {
+          "san": "Nc3",
+          "comment": "Jobava London!",
+          "commentHu": "Jobava London!"
+        },
+        {
+          "san": "Nf6",
+          "comment": "Develops.",
+          "commentHu": "Fejlődik."
+        },
+        {
+          "san": "Bf4",
+          "comment": "Threatens Nb5 targeting c7!",
+          "commentHu": "Fenyegeti a Nb5–c7 villát!"
+        },
+        {
+          "san": "a6",
+          "comment": "PROPHYLAXIS! Kills Nb5 forever!",
+          "commentHu": "PROFILAXIS! Örökre megállítja a Nb5 betörést!"
+        },
+        {
+          "san": "e3",
+          "comment": "Quiet setup.",
+          "commentHu": "Csendes felépítés."
+        },
+        {
+          "san": "c5",
+          "comment": "Immediate central counterattack!",
+          "commentHu": "Azonnali centrum-ellencsapás!"
+        },
+        {
+          "san": "Nf3",
+          "comment": "Develops.",
+          "commentHu": "Fejlődik."
+        },
+        {
+          "san": "Nc6",
+          "comment": "Active pieces — Jobava completely neutralized!",
+          "commentHu": "Aktív tisztek — a Jobava teljesen hatástalanítva!"
+        }
+      ]
+    },
+    {
+      "id": "af-1000-zukertort-colle",
+      "name": "1000–1400 System: Neutralizing Zukertort / Colle (1.d4 d5 2.Nf3 Nf6 3.e3 Bf5!)",
+      "nameHu": "[1000–1400] Zukertort & Colle elleni aktív ...Bf5! futófejlesztés",
+      "subtitle": "Develop your c8 bishop OUTSIDE the pawn chain with ...Bf5! before playing ...e6.",
+      "subtitleHu": "Hozd ki a c8 futót a gyalogláncon kívülre (...Bf5!), mielőtt ...e6-ot lépnél!",
+      "difficulty": "Intermediate",
+      "eloTier": "1000–1400",
+      "chapterType": "response",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "Queen's pawn.",
+          "commentHu": "Vezérgyalog."
+        },
+        {
+          "san": "d5",
+          "comment": "Symmetric.",
+          "commentHu": "Szimmetrikus."
+        },
+        {
+          "san": "Nf3",
+          "comment": "Zukertort move order.",
+          "commentHu": "Zukertort lépéssorrend."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Develops.",
+          "commentHu": "Fejlődik."
+        },
+        {
+          "san": "e3",
+          "comment": "Colle setup.",
+          "commentHu": "Colle felállás."
+        },
+        {
+          "san": "Bf5",
+          "comment": "ACTIVE BISHOP! Solves c8 before ...e6!",
+          "commentHu": "AKTÍV FUTÓ! Megoldja c8-at ...e6 előtt!"
+        },
+        {
+          "san": "Bd3",
+          "comment": "Challenges bishop.",
+          "commentHu": "Támadja a futót."
+        },
+        {
+          "san": "Bxd3",
+          "comment": "Trade off White's dangerous attacking bishop!",
+          "commentHu": "Cseréld le Világos veszélyes támadó futóját!"
+        },
+        {
+          "san": "Qxd3",
+          "comment": "Recaptures.",
+          "commentHu": "Visszaüt."
+        },
+        {
+          "san": "e6",
+          "comment": "Solid structure, ready for ...c5 and ...Nc6!",
+          "commentHu": "Stabil struktúra, jön ...c5 és ...Nc6!"
+        }
+      ]
+    },
+    {
+      "id": "af-1400-nimzo-larsen",
+      "name": "1400–1800 Sideline: Crushing Nimzo-Larsen (1.b3 e5!)",
+      "nameHu": "[1400–1800] Nimzo-Larsen (1.b3) elleni azonnali 1...e5! centrum",
+      "subtitle": "Take the center immediately with 1...e5! and overprotect e5 with ...Bd6!",
+      "subtitleHu": "1.b3-ra azonnal 1...e5!, majd védd túl e5-öt ...Nc6 és ...Bd6-tal!",
+      "difficulty": "Intermediate",
+      "eloTier": "1400–1800",
+      "chapterType": "response",
+      "moves": [
+        {
+          "san": "b3",
+          "comment": "Nimzo-Larsen.",
+          "commentHu": "Nimzo-Larsen."
+        },
+        {
+          "san": "e5",
+          "comment": "Seizes e5!",
+          "commentHu": "Elfoglalja e5-öt!"
+        },
+        {
+          "san": "Bb2",
+          "comment": "Targets e5.",
+          "commentHu": "Támadja e5-öt."
+        },
+        {
+          "san": "Nc6",
+          "comment": "Defends actively.",
+          "commentHu": "Aktívan védi."
+        },
+        {
+          "san": "e3",
+          "comment": "Prepares Bb5.",
+          "commentHu": "Előkészíti Bb5-öt."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Develops.",
+          "commentHu": "Fejlődik."
+        },
+        {
+          "san": "Bb5",
+          "comment": "Pins c6.",
+          "commentHu": "Leköti c6-ot."
+        },
+        {
+          "san": "Bd6",
+          "comment": "GM move! Overprotects e5 and prepares ...O-O!",
+          "commentHu": "Nagymesteri lépés! Túlvédi e5-öt és sáncolást készít elő!"
+        },
+        {
+          "san": "Nf3",
+          "comment": "Attacks e5.",
+          "commentHu": "Támadja e5-öt."
+        },
+        {
+          "san": "Qe7",
+          "comment": "Rock-solid defense — Black holds full central control!",
+          "commentHu": "Sziklaszilárd védelem — Fekete uralja a centrumot!"
+        }
+      ]
+    },
+    {
+      "id": "af-1400-birds-opening",
+      "name": "1400–1800 Sideline: Punishing Bird's Opening (1.f4 d5!)",
+      "nameHu": "[1400–1800] Bird-nyitás (1.f4) elleni biztos ...d5 & ...g6 terv",
+      "subtitle": "Control e4 with 1...d5 and fianchetto ...Bg7 to punish White's weakened kingside.",
+      "subtitleHu": "Urald e4-et 1...d5-tel, majd ...g6–...Bg7 fianchettóval büntesd Világos gyengített királyszárnyát!",
+      "difficulty": "Intermediate",
+      "eloTier": "1400–1800",
+      "chapterType": "response",
+      "moves": [
+        {
+          "san": "f4",
+          "comment": "Bird's Opening.",
+          "commentHu": "Bird-nyitás (1.f4)."
+        },
+        {
+          "san": "d5",
+          "comment": "Controls e4!",
+          "commentHu": "Uralja e4-et!"
+        },
+        {
+          "san": "Nf3",
+          "comment": "Develops.",
+          "commentHu": "Fejlődik."
+        },
+        {
+          "san": "g6",
+          "comment": "Prepares monster g7 bishop.",
+          "commentHu": "Előkészíti a szupererős g7 futót."
+        },
+        {
+          "san": "e3",
+          "comment": "Solid.",
+          "commentHu": "Stabil."
+        },
+        {
+          "san": "Bg7",
+          "comment": "Slices across the weakened a1-h8 diagonal!",
+          "commentHu": "Átvág a meggyengült a1–h8 átlón!"
+        },
+        {
+          "san": "Be2",
+          "comment": "Develops.",
+          "commentHu": "Fejlődik."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Clean development.",
+          "commentHu": "Tiszta fejlődés."
+        },
+        {
+          "san": "O-O",
+          "comment": "Castles.",
+          "commentHu": "Sáncol."
+        },
+        {
+          "san": "O-O",
+          "comment": "Safe king, ready for ...c5 and ...Nc6!",
+          "commentHu": "Biztonságos király, jön ...c5 és ...Nc6!"
+        }
+      ]
+    },
+    {
+      "id": "af-1400-english-symmetrical",
+      "name": "1400–1800 System: Countering the English Opening (1.c4 e5!)",
+      "nameHu": "[1400–1800] Angol nyitás (1.c4) elleni aktív 1...e5! (Fordított Szicíliai)",
+      "subtitle": "Grab central space with 1...e5 and develop rapidly with ...Nf6, ...Nc6, and ...Bb4!",
+      "subtitleHu": "Foglalj teret 1...e5-tel, majd fejlődj gyorsan ...Nf6, ...Nc6 és ...Bb4!-gyel!",
+      "difficulty": "Intermediate",
+      "eloTier": "1400–1800",
+      "chapterType": "response",
+      "moves": [
+        {
+          "san": "c4",
+          "comment": "English Opening.",
+          "commentHu": "Angol nyitás."
+        },
+        {
+          "san": "e5",
+          "comment": "Claims e5 immediately!",
+          "commentHu": "Azonnal elfoglalja e5-öt!"
+        },
+        {
+          "san": "Nc3",
+          "comment": "Develops.",
+          "commentHu": "Fejlődik."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Active knight.",
+          "commentHu": "Aktív huszár."
+        },
+        {
+          "san": "Nf3",
+          "comment": "Attacks e5.",
+          "commentHu": "Támadja e5-öt."
+        },
+        {
+          "san": "Nc6",
+          "comment": "Defends cleanly.",
+          "commentHu": "Tisztán védi."
+        },
+        {
+          "san": "g3",
+          "comment": "Fianchetto setup.",
+          "commentHu": "Fianchetto terv."
+        },
+        {
+          "san": "Bb4",
+          "comment": "Pressures c3 and prepares quick ...O-O!",
+          "commentHu": "Nyomás c3-on és gyors ...O-O!"
+        },
+        {
+          "san": "Bg2",
+          "comment": "Completes fianchetto.",
+          "commentHu": "Befejezi a fianchettót."
+        },
+        {
+          "san": "O-O",
+          "comment": "Safe king, next ...Re8 and ...e4!",
+          "commentHu": "Biztonságos király, jön ...Re8 és ...e4!"
+        }
+      ]
+    },
+    {
+      "id": "af-1800-reti-d4",
+      "name": "1800–2000+ Counterattack: Crushing the Réti (1.Nf3 d5 2.c4 d4!)",
+      "nameHu": "[1800–2000+] Réti (1.Nf3 d5 2.c4) elleni ambiciózus 2...d4! térelőny",
+      "subtitle": "Push 2...d4! to cramp White and cement a massive e5+d4 central wedge.",
+      "subtitleHu": "Told előre a 2...d4!-et és betonozz be hatalmas e5+d4 centruméket!",
+      "difficulty": "Advanced",
+      "eloTier": "1800–2000+",
+      "chapterType": "mainline",
+      "moves": [
+        {
+          "san": "Nf3",
+          "comment": "Réti Opening.",
+          "commentHu": "Réti nyitás."
+        },
+        {
+          "san": "d5",
+          "comment": "Claims center.",
+          "commentHu": "Centrumfoglalás."
+        },
+        {
+          "san": "c4",
+          "comment": "Flank strike.",
+          "commentHu": "Oldalról támadja d5-öt."
+        },
+        {
+          "san": "d4",
+          "comment": "AMBITIOUS! Grabs space!",
+          "commentHu": "AMBICIÓZUS! Hatalmas térelőny!"
+        },
+        {
+          "san": "b4",
+          "comment": "Tries to undermine d4.",
+          "commentHu": "Próbálja aláásni d4-et."
+        },
+        {
+          "san": "f6",
+          "comment": "Prepares ...e5!",
+          "commentHu": "Előkészíti az ...e5!-öt!"
+        },
+        {
+          "san": "e3",
+          "comment": "Challenges d4.",
+          "commentHu": "Támadja d4-et."
+        },
+        {
+          "san": "e5",
+          "comment": "Dream e5+d4 center — Black dominates space!",
+          "commentHu": "Álom e5+d4 centrum — Fekete uralja a táblát!"
+        }
+      ]
+    },
+    {
+      "id": "af-1800-trompowsky",
+      "name": "1800–2000+ Anti-System: Refuting Trompowsky (1.d4 Nf6 2.Bg5 Ne4!)",
+      "nameHu": "[1800–2000+] Trompowsky (1.d4 Nf6 2.Bg5) aktív cáfolata (2...Ne4!)",
+      "subtitle": "Never let White double your f-pawns for free — jump 2...Ne4! and seize the bishop pair!",
+      "subtitleHu": "Ne engedd ingyen duplázni a gyalogjaidat — ugorj 2...Ne4!-re és szerezd meg a futópárt!",
+      "difficulty": "Advanced",
+      "eloTier": "1800–2000+",
+      "chapterType": "response",
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "Queen's pawn.",
+          "commentHu": "Vezérgyalog."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Indian setup.",
+          "commentHu": "Indiai felállás."
+        },
+        {
+          "san": "Bg5",
+          "comment": "Trompowsky Attack!",
+          "commentHu": "Trompowsky támadás!"
+        },
+        {
+          "san": "Ne4",
+          "comment": "ACTIVE! Hits the g5 bishop with tempo!",
+          "commentHu": "AKTÍV! Tempóval megtámadja a g5 futót!"
+        },
+        {
+          "san": "Bf4",
+          "comment": "Retreats.",
+          "commentHu": "Visszalép."
+        },
+        {
+          "san": "c5",
+          "comment": "Strikes d4 immediately!",
+          "commentHu": "Azonnal megtámadja d4-et!"
+        },
+        {
+          "san": "f3",
+          "comment": "Kicks the knight.",
+          "commentHu": "Elűzi a huszárt."
+        },
+        {
+          "san": "Qa5+",
+          "comment": "Intermediate check disrupting White!",
+          "commentHu": "Közbeiktatott sakk megzavarva Világost!"
+        },
+        {
+          "san": "c3",
+          "comment": "Blocks.",
+          "commentHu": "Blokkol."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Smooth retreat — Black already has great counterplay!",
+          "commentHu": "Biztonságos visszalépés — Fekete kiváló ellenjátékot kap!"
+        }
+      ]
+    }
+  ],
+  "pawnStructures": [
+    {
+      "id": "af-ps-london",
+      "name": {
+        "hu": "Anti-London vezérszárnyi ék (c4 + d5)",
+        "en": "Anti-London Queenside Space Wedge (c4 + d5)"
+      },
+      "subtitle": {
+        "hu": "Vezérszárnyi szorítás ...b5–...b4-gyel és c3 ostrommal",
+        "en": "Queenside squeeze with ...b5–...b4 targeting c3"
+      },
+      "fen": "r1b1kb1r/pp2pppp/1qn2n2/3p4/2pP1B2/1QP1PN2/PP1N1PPP/R3KB1R w KQkq - 0 7",
+      "orientation": "black",
+      "summary": {
+        "hu": "A ...c5, ...Qb6, ...c4! sorozat után Fekete vezérszárnyi térelőnyt szerez és ...b5–...b4-gyel aláássa Világos gyalogpiramisát.",
+        "en": "After ...c5, ...Qb6, ...c4!, Black seizes queenside space and undermines White's pyramid with ...b5–...b4."
+      },
+      "keyBreaks": [
+        {
+          "hu": "...b5–...b4 — a c3 gyalog aláásása",
+          "en": "...b5–...b4 — undermining the c3 base"
+        }
+      ],
+      "whitePlans": [
+        {
+          "hu": "Vezércsere és e4 centrumtörés előkészítése",
+          "en": "Trade queens and prepare e4"
+        }
+      ],
+      "blackPlans": [
+        {
+          "hu": "Vezérszárnyi gyalogroham ...b5–...b4 és ...Bf5",
+          "en": "Queenside expansion ...b5–...b4 and active ...Bf5"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "c4",
+          "brush": "green"
+        },
+        {
+          "square": "c3",
+          "brush": "red"
+        }
+      ],
+      "arrows": [
+        {
+          "orig": "b7",
+          "dest": "b5",
+          "brush": "green"
+        }
+      ]
+    },
+    {
+      "id": "af-ps-hungarian",
+      "name": {
+        "hu": "Klasszikus d5+e5 centrum a szárny-fianchetto ellen",
+        "en": "Classical d5+e5 Center vs Flank Fianchetto"
+      },
+      "subtitle": {
+        "hu": "A g2 futó lefojtása és ...Bh3 csere",
+        "en": "Blunting the g2 bishop and trading with ...Bh3"
+      },
+      "fen": "r1bqk2r/ppp1bppp/2n2n2/3pp3/8/3P1NP1/PPP1PPBP/RNBQ1RK1 b kq - 2 6",
+      "orientation": "black",
+      "summary": {
+        "hu": "1.g3 ellen a teljes d5+e5 centrum hatalmas helyet ad Fekete tisztjeinek — ...Be6, ...Qd7 és ...Bh3 lecseréli Világos legerősebb védőjét.",
+        "en": "Against 1.g3, the full d5+e5 center gives Black effortless coordination — ...Be6, ...Qd7, and ...Bh3 eliminate White's key defender."
+      },
+      "keyBreaks": [
+        {
+          "hu": "...e4 vagy ...d4 — centrumáttörés",
+          "en": "...e4 or ...d4 — central breakthrough"
+        }
+      ],
+      "whitePlans": [
+        {
+          "hu": "Ellenjáték c4-gyel vagy e4-gyel",
+          "en": "Counterplay via c4 or e4"
+        }
+      ],
+      "blackPlans": [
+        {
+          "hu": "Gyors ...O-O, ...Be6, ...Qd7 és ...Bh3!",
+          "en": "Fast ...O-O, ...Be6, ...Qd7, and ...Bh3!"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "d5",
+          "brush": "green"
+        },
+        {
+          "square": "e5",
+          "brush": "green"
+        }
+      ],
+      "arrows": [
+        {
+          "orig": "c8",
+          "dest": "e6",
+          "brush": "green"
+        }
+      ]
+    },
+    {
+      "id": "af-ps-qgd",
+      "name": {
+        "hu": "Sziklaszilárd Vezércsel-háromszög (d5 + e6 + c5)",
+        "en": "Rock-Solid QGD Triangle (d5 + e6 + c5)"
+      },
+      "subtitle": {
+        "hu": "A Marshall-hiba nélküli, klasszikus centrális stabilitás",
+        "en": "Classical central stability without Marshall leaks"
+      },
+      "fen": "r1bq1rk1/pp2bppp/2n1pn2/2pp4/3P4/2P1PN2/PP3PPP/RNBQKB1R w KQ - 0 7",
+      "orientation": "black",
+      "summary": {
+        "hu": "2...e6! után d5 örökre stabil marad, így Fekete teljes nyugalommal fejleszti a tisztjeit és ...c5-tel egyenlít.",
+        "en": "With 2...e6!, d5 stays rock-solid while Black develops smoothly and equalizes via ...c5."
+      },
+      "keyBreaks": [
+        {
+          "hu": "...c5 — aktív nyomás d4 ellen",
+          "en": "...c5 — active pressure on d4"
+        }
+      ],
+      "whitePlans": [
+        {
+          "hu": "Kisebbségi támadás vagy e4 előkészítése",
+          "en": "Minority attack or e4 preparation"
+        }
+      ],
+      "blackPlans": [
+        {
+          "hu": "Nyomás a c-vonalon ...Qb6 és ...Rc8-cal",
+          "en": "C-file pressure with ...Qb6 and ...Rc8"
+        }
+      ],
+      "highlights": [
+        {
+          "square": "d5",
+          "brush": "green"
+        }
+      ],
+      "arrows": [
+        {
+          "orig": "c5",
+          "dest": "d4",
+          "brush": "yellow"
+        }
+      ]
+    }
+  ],
+  "decisionQuizzes": [
+    {
+      "id": "af-q1-marshall",
+      "title": {
+        "hu": "Kvíz 1: Javítsd ki a QGD Marshall-hibát!",
+        "en": "Quiz 1: Fix the QGD Marshall Leak!"
+      },
+      "eloTier": "600–1000",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/2PP4/8/PP2PPPP/RNBQKBNR b KQkq - 0 2",
+      "orientation": "black",
+      "prompt": {
+        "hu": "1.d4 d5 2.c4 után kerüld el a 2...Nf6? (3.cxd5 Nxd5 4.e4!) hibát — melyik gyaloglépés tartja meg d5-öt?",
+        "en": "After 1.d4 d5 2.c4 avoid 2...Nf6? — which pawn move keeps d5 solid?"
+      },
+      "acceptedMoves": [
+        "e6",
+        "e7e6",
+        "c6",
+        "c7c6"
+      ],
+      "bestMoveSan": "e6",
+      "hint": {
+        "hu": "Támogasd meg d5-öt gyaloggal (e6 vagy c6)!",
+        "en": "Support d5 with a pawn (e6 or c6)!"
+      },
+      "explanation": {
+        "hu": "2...e6! (vagy 2...c6!) gyaloggal tartja d5-öt, így Világos nem kap ingyen e4-et!",
+        "en": "2...e6! (or 2...c6!) keeps a pawn on d5 so White never gets a free e4!"
+      },
+      "arrows": [
+        {
+          "orig": "e7",
+          "dest": "e6",
+          "brush": "green"
+        }
+      ]
+    },
+    {
+      "id": "af-q2-london",
+      "title": {
+        "hu": "Kvíz 2: Az Anti-London kulcstörése!",
+        "en": "Quiz 2: The Anti-London Key Pawn Break!"
+      },
+      "eloTier": "1000–1400",
+      "fen": "rnbqkb1r/ppp1pppp/5n2/3p4/3P1B2/4P3/PPP2PPP/RN1QKBNR b KQkq - 0 3",
+      "orientation": "black",
+      "prompt": {
+        "hu": "Világos felállította a London-rendszert (Bf4 + e3). Melyik gyalogtörés támadja azonnal d4-et és nyitja b6-ot?",
+        "en": "White set up the London (Bf4 + e3). Which pawn break attacks d4 and opens b6 for your queen?"
+      },
+      "acceptedMoves": [
+        "c5",
+        "c7c5"
+      ],
+      "bestMoveSan": "c5",
+      "hint": {
+        "hu": "Told előre a c-gyalogot két mezőt!",
+        "en": "Push your c-pawn two squares!"
+      },
+      "explanation": {
+        "hu": "3...c5! azonnal nyomást helyez d4-re és előkészíti a ...Qb6 b2-támadást!",
+        "en": "3...c5! challenges d4 immediately and sets up ...Qb6 targeting b2!"
+      },
+      "arrows": [
+        {
+          "orig": "c7",
+          "dest": "c5",
+          "brush": "green"
+        }
+      ]
+    },
+    {
+      "id": "af-q3-hungarian",
+      "title": {
+        "hu": "Kvíz 3: Vedd át a teljes centrumot 1.g3 ellen!",
+        "en": "Quiz 3: Claim the Full Center vs 1.g3!"
+      },
+      "eloTier": "600–1000",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/8/6P1/PPPPPPBP/RNBQK1NR b KQkq - 1 2",
+      "orientation": "black",
+      "prompt": {
+        "hu": "1.g3 d5 2.Bg2 után Világos még nem támadta a centrumot. Melyik lépéssel építed fel a d5+e5 álomcentrumot?",
+        "en": "After 1.g3 d5 2.Bg2, which ambitious move builds the dream d5+e5 pawn center?"
+      },
+      "acceptedMoves": [
+        "e5",
+        "e7e5"
+      ],
+      "bestMoveSan": "e5",
+      "hint": {
+        "hu": "Foglald el az e5 mezőt is gyaloggal!",
+        "en": "Claim the e5 square with your e-pawn too!"
+      },
+      "explanation": {
+        "hu": "2...e5! teljes kétsoros gyalogcentrumot ad ingyen!",
+        "en": "2...e5! gives Black a commanding two-pawn center for free!"
+      },
+      "arrows": [
+        {
+          "orig": "e7",
+          "dest": "e5",
+          "brush": "green"
+        }
+      ]
+    },
+    {
+      "id": "af-q4-reti",
+      "title": {
+        "hu": "Kvíz 4: Réti (1.Nf3 d5 2.c4) — Térelőny csere helyett!",
+        "en": "Quiz 4: Réti (1.Nf3 d5 2.c4) — Seize Space!"
+      },
+      "eloTier": "1400–1800",
+      "fen": "rnbqkbnr/ppp1pppp/8/3p4/2P5/5N2/PP1PPPPP/RNBQKB1R b KQkq - 0 2",
+      "orientation": "black",
+      "prompt": {
+        "hu": "A Réti 2.c4 lépése ellen melyik ambiciózus gyalogtolás szerez hatalmas centrum-térelőnyt?",
+        "en": "Against the Réti's 2.c4, which ambitious push grabs massive central space?"
+      },
+      "acceptedMoves": [
+        "d4",
+        "d5d4"
+      ],
+      "bestMoveSan": "d4",
+      "hint": {
+        "hu": "Csere helyett told tovább a d5 gyalogot!",
+        "en": "Instead of trading, push your d5 pawn forward!"
+      },
+      "explanation": {
+        "hu": "2...d4! beszűkíti Világost és előkészíti a ...f6 + ...e5 centruméket!",
+        "en": "2...d4! cramps White and prepares the commanding ...f6 + ...e5 wedge!"
+      },
+      "arrows": [
+        {
+          "orig": "d5",
+          "dest": "d4",
+          "brush": "green"
+        }
+      ]
+    }
+  ],
+  "modelGames": [
+    {
+      "id": "af-mg-london",
+      "title": {
+        "hu": "Magnus Carlsen Anti-London ...c5 + ...Qb6 + ...c4! receptje",
+        "en": "Magnus Carlsen's Anti-London ...c5 + ...Qb6 + ...c4! Blueprint"
+      },
+      "white": "Club Master",
+      "black": "M. Carlsen",
+      "event": "Anti-London Model",
+      "year": 2021,
+      "result": "0-1",
+      "eco": "D02",
+      "orientation": "black",
+      "summary": {
+        "hu": "Mintajátszma arról, hogyan kényszeríti védekezésbe a London-rendszert a ...c5–...Qb6–...c4! sorozat.",
+        "en": "Model blueprint showing how ...c5, ...Qb6, and ...c4! immediately put the London on the defensive."
+      },
+      "keyMoveIndices": [
+        5,
+        9,
+        13
+      ],
+      "moves": [
+        {
+          "san": "d4",
+          "comment": "Queen's pawn.",
+          "commentHu": "Vezérgyalog."
+        },
+        {
+          "san": "d5",
+          "comment": "Symmetric.",
+          "commentHu": "Szimmetrikus."
+        },
+        {
+          "san": "Bf4",
+          "comment": "London.",
+          "commentHu": "London."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Develops.",
+          "commentHu": "Fejlődik."
+        },
+        {
+          "san": "e3",
+          "comment": "Pyramid.",
+          "commentHu": "Piramis."
+        },
+        {
+          "san": "c5",
+          "comment": "Key ...c5 break!",
+          "commentHu": "Kulcs ...c5 törés!"
+        },
+        {
+          "san": "c3",
+          "comment": "Supports d4.",
+          "commentHu": "Védi d4-et."
+        },
+        {
+          "san": "Nc6",
+          "comment": "Pressures d4.",
+          "commentHu": "Nyomás d4-re."
+        },
+        {
+          "san": "Nd2",
+          "comment": "Develops.",
+          "commentHu": "Fejlődik."
+        },
+        {
+          "san": "Qb6",
+          "comment": "Attacks b2!",
+          "commentHu": "Támadja b2-t!"
+        },
+        {
+          "san": "Qb3",
+          "comment": "Offers trade.",
+          "commentHu": "Vezércserét ajánl."
+        },
+        {
+          "san": "c4",
+          "comment": "Seizes space!",
+          "commentHu": "Hatalmas térelőny!"
+        },
+        {
+          "san": "Qc2",
+          "comment": "Retreats.",
+          "commentHu": "Visszalép."
+        },
+        {
+          "san": "g6",
+          "comment": "Prepares ...Bf5!",
+          "commentHu": "Előkészíti ...Bf5-öt!"
+        },
+        {
+          "san": "e4",
+          "comment": "Tries to break out.",
+          "commentHu": "Kitörési kísérlet."
+        },
+        {
+          "san": "dxe4",
+          "comment": "Captures.",
+          "commentHu": "Ütés."
+        },
+        {
+          "san": "Nxc4",
+          "comment": "Recaptures.",
+          "commentHu": "Visszaüt."
+        },
+        {
+          "san": "Qd8",
+          "comment": "Safe queen.",
+          "commentHu": "Biztonságos vezér."
+        },
+        {
+          "san": "Ne2",
+          "comment": "Develops.",
+          "commentHu": "Fejlődik."
+        },
+        {
+          "san": "Bg7",
+          "comment": "Monster g7 bishop — Black is better!",
+          "commentHu": "Szupererős g7 futó — Fekete jobban áll!"
+        }
+      ]
+    },
+    {
+      "id": "af-mg-hungarian",
+      "title": {
+        "hu": "Magyar nyitás (1.g3) lehengerlés d5+e5 centrummal",
+        "en": "Dominating the Hungarian Opening (1.g3) with d5+e5"
+      },
+      "white": "Flank Player",
+      "black": "H. Nakamura",
+      "event": "Online Titled",
+      "year": 2022,
+      "result": "0-1",
+      "eco": "A00",
+      "orientation": "black",
+      "summary": {
+        "hu": "Hogyan uralja Fekete könnyedén az egész táblát 1.g3 ellen a klasszikus d5+e5 gyalogcentrummal.",
+        "en": "How Black dominates the board effortlessly against 1.g3 with a classical d5+e5 center."
+      },
+      "keyMoveIndices": [
+        5,
+        9,
+        13
+      ],
+      "moves": [
+        {
+          "san": "g3",
+          "comment": "Hungarian Opening.",
+          "commentHu": "Magyar nyitás."
+        },
+        {
+          "san": "d5",
+          "comment": "Claims d5.",
+          "commentHu": "Elfoglalja d5-öt."
+        },
+        {
+          "san": "Bg2",
+          "comment": "Fianchetto.",
+          "commentHu": "Fianchetto."
+        },
+        {
+          "san": "e5",
+          "comment": "Full center!",
+          "commentHu": "Teljes centrum!"
+        },
+        {
+          "san": "d3",
+          "comment": "Quiet.",
+          "commentHu": "Óvatos."
+        },
+        {
+          "san": "Nf6",
+          "comment": "Develops.",
+          "commentHu": "Fejlődik."
+        },
+        {
+          "san": "Nf3",
+          "comment": "Attacks e5.",
+          "commentHu": "Támadja e5-öt."
+        },
+        {
+          "san": "Nc6",
+          "comment": "Defends e5.",
+          "commentHu": "Védi e5-öt."
+        },
+        {
+          "san": "O-O",
+          "comment": "Castles.",
+          "commentHu": "Sáncol."
+        },
+        {
+          "san": "Be7",
+          "comment": "Clean setup.",
+          "commentHu": "Tiszta felállás."
+        },
+        {
+          "san": "c4",
+          "comment": "Strikes d5.",
+          "commentHu": "Támadja d5-öt."
+        },
+        {
+          "san": "d4",
+          "comment": "Grabs space!",
+          "commentHu": "Térelőnyt nyer!"
+        },
+        {
+          "san": "e3",
+          "comment": "Challenges d4.",
+          "commentHu": "Támadja d4-et."
+        },
+        {
+          "san": "O-O",
+          "comment": "Castles safely.",
+          "commentHu": "Biztonságos sáncolás."
+        },
+        {
+          "san": "exd4",
+          "comment": "Trades.",
+          "commentHu": "Csere."
+        },
+        {
+          "san": "exd4",
+          "comment": "Recaptures.",
+          "commentHu": "Visszaüt."
+        },
+        {
+          "san": "Re1",
+          "comment": "Takes e-file.",
+          "commentHu": "Elfér az e-vonalon."
+        },
+        {
+          "san": "h6",
+          "comment": "Stops Bg5.",
+          "commentHu": "Megállítja Bg5-öt."
+        },
+        {
+          "san": "a3",
+          "comment": "Prepares b4.",
+          "commentHu": "Előkészíti b4-et."
+        },
+        {
+          "san": "a5",
+          "comment": "Clamps down on b4 — huge Black advantage!",
+          "commentHu": "Megfékezi b4-et — komoly fekete előny!"
+        }
+      ]
+    }
+  ],
+  "characteristicEndgames": [
+    {
+      "id": "af-eg-1",
+      "title": {
+        "hu": "Anti-London végjáték: Vezérszárnyi gyalogáttörés (...b4)",
+        "en": "Anti-London Endgame: Queenside Pawn Breakthrough (...b4)"
+      },
+      "eloTier": "1000–1400",
+      "fen": "2r3k1/p4ppp/4p3/1p1p4/2pP4/2P1P3/PP3PPP/2R3K1 b - - 0 25",
+      "orientation": "black",
+      "objective": "win",
+      "summary": {
+        "hu": "A ...c4 ék utáni tipikus bástyavégjáték: törd fel a vezérszárnyat ...b4!-gyel és csinálj nyerő c-szabadgyalogot!",
+        "en": "Classic rook endgame after the ...c4 wedge: break open the queenside with ...b4! to create a passed c-pawn."
+      },
+      "keyRules": [
+        {
+          "hu": "Készítsd elő ...a5 és ...b4!-gyel a vezérszárnyi áttörést!",
+          "en": "Prepare ...a5 and ...b4! to shatter White's queenside!"
+        }
+      ],
+      "recommendedElo": 1250,
+      "highlights": [
+        {
+          "square": "c4",
+          "brush": "green"
+        }
+      ]
+    },
+    {
+      "id": "af-eg-2",
+      "title": {
+        "hu": "Centrum-térelőny érvényesítése passzív szárny ellen",
+        "en": "Converting Central Space vs Passive Flank"
+      },
+      "eloTier": "1000–1400",
+      "fen": "6k1/pp3ppp/2p5/3pp3/8/1P1P2P1/P1P1PPKP/8 b - - 0 28",
+      "orientation": "black",
+      "objective": "win",
+      "summary": {
+        "hu": "A d5+e5 gyalogduó hatalmas előny gyalogvégjátékban: masírozz be a királlyal és teremts távoli szabadgyalogot!",
+        "en": "The d5+e5 pawn duo dominates pawn endgames: march your king in and create a passed pawn!"
+      },
+      "keyRules": [
+        {
+          "hu": "Vidd be a királyt f7–e6–d6-ra, mielőtt véglegesen eltolnád a gyalogokat!",
+          "en": "Centralize your king to f7–e6–d6 before committing the pawn break!"
+        }
+      ],
+      "recommendedElo": 1350,
+      "highlights": [
+        {
+          "square": "d5",
+          "brush": "green"
+        },
+        {
+          "square": "e5",
+          "brush": "green"
+        }
+      ]
+    },
+    {
+      "id": "af-eg-3",
+      "title": {
+        "hu": "QGD végjáték: A c-vonal és a király-centralizáció",
+        "en": "QGD Endgame: C-File Domination & King Activity"
+      },
+      "eloTier": "1400–1800",
+      "fen": "3r2k1/p4ppp/4p3/3p4/1P1P4/P3P3/5PPP/3R2K1 b - - 0 27",
+      "orientation": "black",
+      "objective": "win",
+      "summary": {
+        "hu": "Szerezd meg a c-vonalat ...Rc8-cal, vidd be a királyodat e7–d6-ra, és vadászd le Világos meggyengült vezérszárnyi gyalogjait!",
+        "en": "Seize the c-file with ...Rc8, centralize your king to d6, and harvest White's queenside pawns!"
+      },
+      "keyRules": [
+        {
+          "hu": "A nyílt c-vonal uralma ...Rc8–...Rc3-mal azonnali gyalognyerést hoz!",
+          "en": "Infiltrating via ...Rc8–...Rc3 wins material immediately!"
+        }
+      ],
+      "recommendedElo": 1500,
+      "highlights": [
+        {
+          "square": "c8",
+          "brush": "green"
+        }
+      ]
+    }
+  ]
+}

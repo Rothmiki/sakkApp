@@ -1,7 +1,7 @@
 {
   "slug": "vienna-game",
   "masterclassTier": "golden-12",
-  "overviewHu": "A Bécsi nyitás (1.e4 e5 2.Nc3) a legveszélyesebb praktikus 1.e4 fegyver 600-tól 2200 Élőig. Azzal, hogy 2.Nf3 helyett előbb 2.Nc3-mal véded e4-et, szabadon hagyod az f-gyalogodat: 2...Nf6 ellen azonnal jön a halálos Bécsi csel (3.f4!) vagy a Copycat-csapda (3.Bc4 Nxe4 4.Qh5!), míg 2...Nc6 ellen a Max Lange f5-satuval és g4–g5 matt-rohammal zúzod szét Sötétet.",
+  "overviewHu": "A Bécsi nyitás (1.e4 e5 2.Nc3) a legveszélyesebb praktikus 1.e4 fegyver 600-tól 2200 Elóig. Azzal, hogy 2.Nf3 helyett előbb 2.Nc3-mal véded e4-et, szabadon hagyod az f-gyalogodat: 2...Nf6 ellen azonnal jön a halálos Bécsi csel (3.f4!) vagy a Copycat-csapda (3.Bc4 Nxe4 4.Qh5!), míg 2...Nc6 ellen a Max Lange f5-satuval és g4–g5 matt-rohammal zúzod szét Sötétet.",
   "keyIdeasHu": [
     "A 2.Nc3 szabadon hagyja az f2 gyalogot a pusztító f2–f4 támadáshoz és a nyílt f-vonal megszerzéséhez.",
     "2...Nf6 3.f4 exf4? ellen azonnali 4.e5! visszakergeti Sötét huszárját g8-ra.",
@@ -22,7 +22,7 @@
       "name": "Attack Trap: Copycat Variation (3.Bc4 Nxe4?! 4.Qh5!)",
       "nameHu": "Támadó csapda: Copycat változat (3.Bc4 Nxe4?! 4.Qh5!)",
       "subtitle": "The #1 instant-win trap in the Vienna Game up to 1500 Elo!",
-      "subtitleHu": "A Bécsi nyitás 1. számú azonnali nyerő csapdája egészen 1500 Élőig!",
+      "subtitleHu": "A Bécsi nyitás 1. számú azonnali nyerő csapdája egészen 1500 Elóig!",
       "difficulty": "Beginner",
       "eloTier": "600–1000",
       "chapterType": "trap",
@@ -964,7 +964,7 @@
       "eloTier": "1800–2000+",
       "chapterType": "mainline",
       "planSummary": "Above 1800 Elo, strong players answer 5.Qf3 with 5...f5! anchoring the e4 knight. Reply 6.d3! Nxc3 7.bxc3 d4 8.Qg3! eyeing g7 and seizing dark-square control.",
-      "planSummaryHu": "1800 Élő felett a legjobb válasz 5.Qf3-ra az 5...f5! Erre 6.d3! Nxc3 7.bxc3 d4 8.Qg3! megakadályozza Sötét kényelmes fejlődését és célba veszi a gyenge sötét mezőket.",
+      "planSummaryHu": "1800 Elo felett a legjobb válasz 5.Qf3-ra az 5...f5! Erre 6.d3! Nxc3 7.bxc3 d4 8.Qg3! megakadályozza Sötét kényelmes fejlődését és célba veszi a gyenge sötét mezőket.",
       "moves": [
         {
           "san": "e4",

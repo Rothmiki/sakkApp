@@ -137,9 +137,9 @@ export function LandingPage() {
   const methodPillars = [
     {
       num: "01",
-      title: isHu ? "Élő-sávos repertoár (600 → 2000+)" : "Elo-Tiered Repertoire (600 → 2000+)",
+      title: isHu ? "Elo-sávos repertoár (600 → 2000+)" : "Elo-Tiered Repertoire (600 → 2000+)",
       body: isHu
-        ? "Külön fejezetek a 600–1000-es amatőr trükkökre (korai Qh5, Bowdler, Fried Liver) és a 1800–2000+ elvi főváltozatokra — valós Élő-sávos ellenfél-statisztikákkal."
+        ? "Külön fejezetek a 600–1000-es amatőr trükkökre (korai Qh5, Bowdler, Fried Liver) és a 1800–2000+ elvi főváltozatokra — valós Elo-sávos ellenfél-statisztikákkal."
         : "Dedicated chapters for 600–1000 amateur sidelines (early Qh5, Bowdler, Fried Liver) all the way to 1800–2000+ mainlines, backed by Elo-bracket opponent statistics.",
     },
     {
@@ -173,7 +173,7 @@ export function LandingPage() {
         ? "Karakterisztikus Végjátékok & Stockfish 19"
         : "Characteristic Endgames & Stockfish 19",
       body: isHu
-        ? "135 nyitásból születő végjáték-állás és 600–2250 Élő adaptív botok, böngészőben futó Stockfish 19 WASM motorral és élő lépésértékeléssel."
+        ? "135 nyitásból születő végjáték-állás és 600–2250 Elo adaptív botok, böngészőben futó Stockfish 19 WASM motorral és élő lépésértékeléssel."
         : "135 opening-specific endgame positions and adaptive 600–2250 Elo sparring bots powered by local in-browser Stockfish 19 WASM.",
     },
     {
@@ -222,7 +222,7 @@ export function LandingPage() {
     {
       q: isHu ? "Miért kell fiók a használathoz?" : "Why do I need an account to enter?",
       a: isHu
-        ? "Minden tanulási haladásod — az FSRS memória-kikérdezések, a taktikai Élő-pontszámod, a Chess.com partijaid és a saját baki-gyűjteményed — személyes fiókhoz kötötten, biztonságosan tárolódik."
+        ? "Minden tanulási haladásod — az FSRS memória-kikérdezések, a taktikai Elo-pontszámod, a Chess.com partijaid és a saját baki-gyűjteményed — személyes fiókhoz kötötten, biztonságosan tárolódik."
         : "Your entire study state — FSRS spaced-repetition schedules, tactics rating, synced Chess.com games, and personal blunder puzzles — is privately tied to your account.",
     },
     {
@@ -247,7 +247,7 @@ export function LandingPage() {
           <div className="inline-flex items-center gap-2 rounded-[3px] border border-[var(--line-strong)] bg-[var(--surface)] px-2.5 py-1 font-mono text-[11px] font-semibold tracking-wider text-[var(--brass)] uppercase">
             <Lock className="h-3 w-3" />
             {isHu
-              ? "Privát Sakk-Munkaasztal • 600 → 2000+ Élő"
+              ? "Privát Sakk-Munkaasztal • 600 → 2000+ Elo"
               : "Members-Only Chess Workbench • 600 → 2000+ Elo"}
           </div>
 
@@ -255,7 +255,7 @@ export function LandingPage() {
             {isHu ? (
               <>
                 Minden megnyitás, taktika és végjáték —{" "}
-                <span className="italic text-[var(--brass)]">600-tól 2000+ Élőig.</span>
+                <span className="italic text-[var(--brass)]">600-tól 2000+ Elóig.</span>
               </>
             ) : (
               <>
@@ -267,7 +267,7 @@ export function LandingPage() {
 
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--ink-muted)] [text-wrap:pretty] sm:text-lg">
             {isHu
-              ? "Nem felszínes 8 lépéses videókivonatok: 45 teljes, 12-pillérű mesterkurzus, 608 Élő-sávos fejezet, Flores Rios gyalogstruktúrák, 2 081 valódi Lichess feladvány, 90 mesterjátszma és böngészőben futó Stockfish 19 — egyetlen, reklámmentes műhelyben."
+              ? "Nem felszínes 8 lépéses videókivonatok: 45 teljes, 12-pillérű mesterkurzus, 608 Elo-sávos fejezet, Flores Rios gyalogstruktúrák, 2 081 valódi Lichess feladvány, 90 mesterjátszma és böngészőben futó Stockfish 19 — egyetlen, reklámmentes műhelyben."
               : "Beyond shallow 8-move summaries: 45 complete 12-pillar masterclasses, 608 Elo-tiered chapters, Flores Rios pawn structures, 2,081 real Lichess tactics, 90 full model games, and in-browser Stockfish 19 — in one calm, distraction-free studio."}
           </p>
 
@@ -384,7 +384,7 @@ export function LandingPage() {
             },
             {
               value: "608",
-              label: isHu ? "Élő-sávos Fejezet" : "Elo-Tiered Chapters",
+              label: isHu ? "Elo-sávos Fejezet" : "Elo-Tiered Chapters",
               sub: isHu ? "8 626 kommentált lépés" : "8,626 annotated plies",
             },
             {
@@ -523,7 +523,7 @@ export function LandingPage() {
             {isHu ? "Strukturált fejlődés" : "Structured Progression"}
           </p>
           <h2 className="font-editorial mt-1 text-3xl font-semibold text-[var(--ink)]">
-            {isHu ? "Útiterv 600-tól 2000+ Élőig" : "Your Roadmap from 600 to 2000+ Elo"}
+            {isHu ? "Útiterv 600-tól 2000+ Elóig" : "Your Roadmap from 600 to 2000+ Elo"}
           </h2>
         </div>
 
@@ -580,7 +580,7 @@ export function LandingPage() {
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-[var(--ink-muted)] [text-wrap:pretty]">
               {isHu
-                ? "Hozz létre fiókot 20 másodperc alatt, állítsd be a jelenlegi Élő-szintedet, és azonnal megnyílik mind a 45 kurzus, a 2 081 taktika és a Stockfish 19 elemző."
+                ? "Hozz létre fiókot 20 másodperc alatt, állítsd be a jelenlegi Elo-szintedet, és azonnal megnyílik mind a 45 kurzus, a 2 081 taktika és a Stockfish 19 elemző."
                 : "Create your account in 20 seconds, set your current Elo, and unlock all 45 masterclasses, 2,081 tactics, and Stockfish 19 analysis immediately."}
             </p>
           </div>

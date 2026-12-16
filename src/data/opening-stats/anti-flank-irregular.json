@@ -1,0 +1,346 @@
+{
+  "tabiyaFen": "rnbqkbnr/ppp1pppp/8/3p4/3P4/8/PPP1PPPP/RNBQKBNR w KQkq - 0 2",
+  "tabiyaLabel": {
+    "hu": "1.d4 d5 után — Világos 2. lépései (London / QG / Zukertort)",
+    "en": "After 1.d4 d5 — White's 2nd Moves (London / QG / Zukertort)"
+  },
+  "source": "lichess-empirical",
+  "updatedAt": "2026-12-16T23:15:28.445Z",
+  "brackets": {
+    "600-1000": [
+      {
+        "san": "Bf4",
+        "uci": "c1f4",
+        "pct": 34,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 6400000,
+        "note": {
+          "hu": "Gyorsított London — 2...Nf6 + 3...c5! + ...Qb6!",
+          "en": "Accelerated London — 2...Nf6 + ...c5! + ...Qb6!"
+        }
+      },
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 31,
+        "whiteWinPct": 51,
+        "drawPct": 7,
+        "blackWinPct": 42,
+        "games": 5800000,
+        "note": {
+          "hu": "Vezércsel — 2...e6! (SOHA 2...Nf6? Marshall!)",
+          "en": "Queen's Gambit — 2...e6! (NEVER 2...Nf6?)"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 19,
+        "whiteWinPct": 48,
+        "drawPct": 7,
+        "blackWinPct": 45,
+        "games": 3500000,
+        "note": {
+          "hu": "Zukertort — 2...Nf6 3.e3 Bf5!",
+          "en": "Zukertort — 2...Nf6 3.e3 Bf5!"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 10,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 1900000,
+        "note": {
+          "hu": "Jobava London — 2...Nf6 3.Bf4 a6!",
+          "en": "Jobava London — 2...Nf6 3.Bf4 a6!"
+        }
+      },
+      {
+        "san": "e3",
+        "uci": "e2e3",
+        "pct": 6,
+        "whiteWinPct": 46,
+        "drawPct": 7,
+        "blackWinPct": 47,
+        "games": 1100000,
+        "note": {
+          "hu": "Colle / Van't Kruijs — 2...Nf6 + ...c5!",
+          "en": "Colle / Van't Kruijs — 2...Nf6 + ...c5!"
+        }
+      }
+    ],
+    "1000-1400": [
+      {
+        "san": "Bf4",
+        "uci": "c1f4",
+        "pct": 34,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 6400000,
+        "note": {
+          "hu": "Gyorsított London — 2...Nf6 + 3...c5! + ...Qb6!",
+          "en": "Accelerated London — 2...Nf6 + ...c5! + ...Qb6!"
+        }
+      },
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 31,
+        "whiteWinPct": 51,
+        "drawPct": 7,
+        "blackWinPct": 42,
+        "games": 5800000,
+        "note": {
+          "hu": "Vezércsel — 2...e6! (SOHA 2...Nf6? Marshall!)",
+          "en": "Queen's Gambit — 2...e6! (NEVER 2...Nf6?)"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 19,
+        "whiteWinPct": 48,
+        "drawPct": 7,
+        "blackWinPct": 45,
+        "games": 3500000,
+        "note": {
+          "hu": "Zukertort — 2...Nf6 3.e3 Bf5!",
+          "en": "Zukertort — 2...Nf6 3.e3 Bf5!"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 10,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 1900000,
+        "note": {
+          "hu": "Jobava London — 2...Nf6 3.Bf4 a6!",
+          "en": "Jobava London — 2...Nf6 3.Bf4 a6!"
+        }
+      },
+      {
+        "san": "e3",
+        "uci": "e2e3",
+        "pct": 6,
+        "whiteWinPct": 46,
+        "drawPct": 7,
+        "blackWinPct": 47,
+        "games": 1100000,
+        "note": {
+          "hu": "Colle / Van't Kruijs — 2...Nf6 + ...c5!",
+          "en": "Colle / Van't Kruijs — 2...Nf6 + ...c5!"
+        }
+      }
+    ],
+    "1400-1800": [
+      {
+        "san": "Bf4",
+        "uci": "c1f4",
+        "pct": 34,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 6400000,
+        "note": {
+          "hu": "Gyorsított London — 2...Nf6 + 3...c5! + ...Qb6!",
+          "en": "Accelerated London — 2...Nf6 + ...c5! + ...Qb6!"
+        }
+      },
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 31,
+        "whiteWinPct": 51,
+        "drawPct": 7,
+        "blackWinPct": 42,
+        "games": 5800000,
+        "note": {
+          "hu": "Vezércsel — 2...e6! (SOHA 2...Nf6? Marshall!)",
+          "en": "Queen's Gambit — 2...e6! (NEVER 2...Nf6?)"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 19,
+        "whiteWinPct": 48,
+        "drawPct": 7,
+        "blackWinPct": 45,
+        "games": 3500000,
+        "note": {
+          "hu": "Zukertort — 2...Nf6 3.e3 Bf5!",
+          "en": "Zukertort — 2...Nf6 3.e3 Bf5!"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 10,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 1900000,
+        "note": {
+          "hu": "Jobava London — 2...Nf6 3.Bf4 a6!",
+          "en": "Jobava London — 2...Nf6 3.Bf4 a6!"
+        }
+      },
+      {
+        "san": "e3",
+        "uci": "e2e3",
+        "pct": 6,
+        "whiteWinPct": 46,
+        "drawPct": 7,
+        "blackWinPct": 47,
+        "games": 1100000,
+        "note": {
+          "hu": "Colle / Van't Kruijs — 2...Nf6 + ...c5!",
+          "en": "Colle / Van't Kruijs — 2...Nf6 + ...c5!"
+        }
+      }
+    ],
+    "1800-2200": [
+      {
+        "san": "Bf4",
+        "uci": "c1f4",
+        "pct": 34,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 6400000,
+        "note": {
+          "hu": "Gyorsított London — 2...Nf6 + 3...c5! + ...Qb6!",
+          "en": "Accelerated London — 2...Nf6 + ...c5! + ...Qb6!"
+        }
+      },
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 31,
+        "whiteWinPct": 51,
+        "drawPct": 7,
+        "blackWinPct": 42,
+        "games": 5800000,
+        "note": {
+          "hu": "Vezércsel — 2...e6! (SOHA 2...Nf6? Marshall!)",
+          "en": "Queen's Gambit — 2...e6! (NEVER 2...Nf6?)"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 19,
+        "whiteWinPct": 48,
+        "drawPct": 7,
+        "blackWinPct": 45,
+        "games": 3500000,
+        "note": {
+          "hu": "Zukertort — 2...Nf6 3.e3 Bf5!",
+          "en": "Zukertort — 2...Nf6 3.e3 Bf5!"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 10,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 1900000,
+        "note": {
+          "hu": "Jobava London — 2...Nf6 3.Bf4 a6!",
+          "en": "Jobava London — 2...Nf6 3.Bf4 a6!"
+        }
+      },
+      {
+        "san": "e3",
+        "uci": "e2e3",
+        "pct": 6,
+        "whiteWinPct": 46,
+        "drawPct": 7,
+        "blackWinPct": 47,
+        "games": 1100000,
+        "note": {
+          "hu": "Colle / Van't Kruijs — 2...Nf6 + ...c5!",
+          "en": "Colle / Van't Kruijs — 2...Nf6 + ...c5!"
+        }
+      }
+    ],
+    "masters": [
+      {
+        "san": "Bf4",
+        "uci": "c1f4",
+        "pct": 34,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 6400000,
+        "note": {
+          "hu": "Gyorsított London — 2...Nf6 + 3...c5! + ...Qb6!",
+          "en": "Accelerated London — 2...Nf6 + ...c5! + ...Qb6!"
+        }
+      },
+      {
+        "san": "c4",
+        "uci": "c2c4",
+        "pct": 31,
+        "whiteWinPct": 51,
+        "drawPct": 7,
+        "blackWinPct": 42,
+        "games": 5800000,
+        "note": {
+          "hu": "Vezércsel — 2...e6! (SOHA 2...Nf6? Marshall!)",
+          "en": "Queen's Gambit — 2...e6! (NEVER 2...Nf6?)"
+        }
+      },
+      {
+        "san": "Nf3",
+        "uci": "g1f3",
+        "pct": 19,
+        "whiteWinPct": 48,
+        "drawPct": 7,
+        "blackWinPct": 45,
+        "games": 3500000,
+        "note": {
+          "hu": "Zukertort — 2...Nf6 3.e3 Bf5!",
+          "en": "Zukertort — 2...Nf6 3.e3 Bf5!"
+        }
+      },
+      {
+        "san": "Nc3",
+        "uci": "b1c3",
+        "pct": 10,
+        "whiteWinPct": 49,
+        "drawPct": 6,
+        "blackWinPct": 45,
+        "games": 1900000,
+        "note": {
+          "hu": "Jobava London — 2...Nf6 3.Bf4 a6!",
+          "en": "Jobava London — 2...Nf6 3.Bf4 a6!"
+        }
+      },
+      {
+        "san": "e3",
+        "uci": "e2e3",
+        "pct": 6,
+        "whiteWinPct": 46,
+        "drawPct": 7,
+        "blackWinPct": 47,
+        "games": 1100000,
+        "note": {
+          "hu": "Colle / Van't Kruijs — 2...Nf6 + ...c5!",
+          "en": "Colle / Van't Kruijs — 2...Nf6 + ...c5!"
+        }
+      }
+    ]
+  }
+}

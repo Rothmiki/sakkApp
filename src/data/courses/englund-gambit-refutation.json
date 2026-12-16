@@ -1,7 +1,7 @@
 {
   "slug": "englund-gambit-refutation",
   "masterclassTier": "golden-12",
-  "overviewHu": "Az Englund-csel (1.d4 e5?!) az egyik leggyakoribb csapdanyitás 600 és 1500 Élő között — de ha ismered ezt a 100%-os cáfolatot, minden egyes Englund-játékos ingyen Élő-pontot jelent! A 2.dxe5 Nc6 3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2! Qxb2 6.Nc3!! aranylépéssel (SOHA ne 6.Bc3??!) azonnali +3.5 nyerő előnyt szerzel, és minden mellékváltozatot (2...d6, 2...f6, 2...Bc5 Szúnyog-csapda, 3...f6) higgadtan megsemmisítesz!",
+  "overviewHu": "Az Englund-csel (1.d4 e5?!) az egyik leggyakoribb csapdanyitás 600 és 1500 Elo között — de ha ismered ezt a 100%-os cáfolatot, minden egyes Englund-játékos ingyen Elo-pontot jelent! A 2.dxe5 Nc6 3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2! Qxb2 6.Nc3!! aranylépéssel (SOHA ne 6.Bc3??!) azonnali +3.5 nyerő előnyt szerzel, és minden mellékváltozatot (2...d6, 2...f6, 2...Bc5 Szúnyog-csapda, 3...f6) higgadtan megsemmisítesz!",
   "keyIdeasHu": [
     "A fő csapda 100%-os cáfolata: 1.d4 e5 2.dxe5 Nc6 3.Nf3 Qe7 4.Bf4 Qb4+ 5.Bd2! Qxb2 6.Nc3!! (SOHA ne 6.Bc3??!).",
     "6...Bb4 ellen 7.Rb1! Qa3 után MINDHÁROM nagymesteri csapás nyer: 8.Nd5!!, 8.Nb5!! és a klinikai 8.Rb3! Qa5 9.a3!.",
@@ -21,7 +21,7 @@
       "name": "Core Refutation: 4.Bf4 Qb4+ 5.Bd2! Qxb2 6.Nc3!!",
       "nameHu": "Fő cáfolat: 4.Bf4 Qb4+ 5.Bd2! Qxb2 6.Nc3!!",
       "subtitle": "The #1 move sequence every 1.d4 player MUST memorize — turn Englund tricks into free Elo!",
-      "subtitleHu": "Az 1. számú kötelező 1.d4-es cáfolat — váltsd ingyen Élő-pontokra az Englund-trükköket!",
+      "subtitleHu": "Az 1. számú kötelező 1.d4-es cáfolat — váltsd ingyen Elo-pontokra az Englund-trükköket!",
       "difficulty": "Beginner",
       "eloTier": "600–1000",
       "chapterType": "mainline",

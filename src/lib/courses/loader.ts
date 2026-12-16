@@ -3,7 +3,7 @@ import path from "node:path";
 import { getOpeningCourseBySlug } from "@/data/openings";
 import type {
   ChessPuzzle,
-  EloBracketStats,
+ EloBracketStats,
   OpeningCourse,
   OpeningCourseExtension,
 } from "@/types/chess";

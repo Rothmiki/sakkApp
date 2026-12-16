@@ -248,7 +248,7 @@ export default function AdminPage() {
               <tr>
                 <th className="px-4 py-2.5">{locale === "hu" ? "Felhasználó" : "User"}</th>
                 <th className="px-4 py-2.5">{locale === "hu" ? "Szerepkör" : "Role"}</th>
-                <th className="px-4 py-2.5">Élő / Taktika</th>
+                <th className="px-4 py-2.5">Elo / Taktika</th>
                 <th className="px-4 py-2.5">XP</th>
                 <th className="px-4 py-2.5 text-right">{locale === "hu" ? "Műveletek" : "Actions"}</th>
               </tr>

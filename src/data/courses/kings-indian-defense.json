@@ -41,7 +41,7 @@
         {
           "san": "Bf4",
           "comment": "The London System — the #1 weapon between 600 and 1400 Elo.",
-          "commentHu": "A London-rendszer — 600 és 1400 Élő között a leggyakoribb fehér fegyver."
+          "commentHu": "A London-rendszer — 600 és 1400 Elo között a leggyakoribb fehér fegyver."
         },
         {
           "san": "g6",
@@ -200,7 +200,7 @@
       "eloTier": "600–1000",
       "chapterType": "trap",
       "planSummary": "Under 1000 Elo, opponents play Bc4 and Ng5 hunting f7. Castle cleanly, and when e4 is left undefended, smash the center with ...Nxe4! and ...d5!",
-      "planSummaryHu": "1000 Élő alatt sokan Bc4-gyel és Ng5-tel támadják f7-et. Sáncolj nyugodtan, majd ...Nxe4! és ...d5! villával azonnal nyerő előnybe kerülsz!",
+      "planSummaryHu": "1000 Elo alatt sokan Bc4-gyel és Ng5-tel támadják f7-et. Sáncolj nyugodtan, majd ...Nxe4! és ...d5! villával azonnal nyerő előnybe kerülsz!",
       "moves": [
         {
           "san": "d4",
@@ -215,7 +215,7 @@
         {
           "san": "Nc3",
           "comment": "White omits c4 (very common under 1000 Elo).",
-          "commentHu": "Világos kihagyja a c4-et (rendkívül gyakori 1000 Élő alatt)."
+          "commentHu": "Világos kihagyja a c4-et (rendkívül gyakori 1000 Elo alatt)."
         },
         {
           "san": "g6",

@@ -338,4 +338,44 @@ export const BLACK_VS_D4_COURSES: OpeningCourse[] = [
       },
     ],
   },
+  {
+    slug: "anti-flank-irregular",
+    name: "Anti-Flank & Irregular Systems (vs 1.e3, 1.g3, 1.Nf3 & London)",
+    eco: "A00",
+    side: "black",
+    category: "Black vs 1.d4",
+    eloRange: "600 – 2000+",
+    minElo: 600,
+    style: ["Beginner Friendly", "Solid", "Positional"],
+    tagline: "Punish Van't Kruijs (1.e3), Hungarian (1.g3), Zukertort (1.Nf3), Accelerated London & fix the QGD Marshall trap!",
+    overview:
+      "Every online player runs into weird flank openings (1.e3, 1.g3, 1.b3, 1.Nf3) and the Accelerated London. This Black masterclass turns passive White openings into free central dominance (...d5 + ...e5 / ...c5) and eliminates early QGD Marshall blunders.",
+    keyIdeas: [
+      "Against passive 1st moves (1.e3, 1.g3, 1.b3), immediately claim the full center with ...d5 and ...e5 or ...c5!",
+      "Against the Accelerated London (1.d4 d5 2.Bf4), counterattack b2 and d4 with ...c5, ...Nc6, and ...Qb6!",
+      "Against Queen's Gambit (1.d4 d5 2.c4), always support d5 with 2...e6! — never play 2...Nf6? (Marshall trap).",
+    ],
+    commonTraps: [
+      "QGD Marshall trap: 1.d4 d5 2.c4 Nf6? 3.cxd5 Nxd5 4.e4! hands White the entire center for free.",
+    ],
+    pawnStructure: "Active Black central duo (d5+e5 or d5+c5) dominating flank setups.",
+    lines: [
+      {
+        id: "af-core-anti-london",
+        name: "Anti-London & Anti-Flank Foundation",
+        subtitle: "Claim the center with ...d5 and counterattack with ...c5 + ...Qb6!",
+        difficulty: "Beginner",
+        moves: [
+          { san: "d4", comment: "White opens d4." },
+          { san: "d5", comment: "Claim d5 immediately." },
+          { san: "Bf4", comment: "Accelerated London System." },
+          { san: "Nf6", comment: "Solid development." },
+          { san: "e3", comment: "London triangle." },
+          { san: "c5", comment: "Strike d4 right away!", badge: "key" },
+          { san: "c3", comment: "White supports d4." },
+          { san: "Nc6", comment: "Prepares ...Qb6 hitting b2!" },
+        ],
+      },
+    ],
+  },
 ];

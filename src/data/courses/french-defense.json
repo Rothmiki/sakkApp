@@ -1,7 +1,7 @@
 {
   "slug": "french-defense",
   "masterclassTier": "golden-12",
-  "overviewHu": "A Francia védelem (1.e4 e6) a dinamikus ellentámadás iskolája 600-tól 2000+ Élőig. Bár a c8-as futó az elején a gyaloglánc mögött marad, cserébe sziklaszilárd d5 centrumot, azonnali ...c5 és ...f6 gyalogáttöréseket, és világbajnoki színvonalú (Botvinnik, Korcsnoj, Uhlmann) nyerő ellenjátékot kapsz minden fehér válasz ellen.",
+  "overviewHu": "A Francia védelem (1.e4 e6) a dinamikus ellentámadás iskolája 600-tól 2000+ Elóig. Bár a c8-as futó az elején a gyaloglánc mögött marad, cserébe sziklaszilárd d5 centrumot, azonnali ...c5 és ...f6 gyalogáttöréseket, és világbajnoki színvonalú (Botvinnik, Korcsnoj, Uhlmann) nyerő ellenjátékot kapsz minden fehér válasz ellen.",
   "keyIdeasHu": [
     "A 3.e5 Előretörés ellen MINDIG 3...c5!-tel támadd meg a d4 gyaloglánc-bázist, majd ...Nc6 és ...Qb6!",
     "A „rossz” c8 futót két lépésben megoldod: ...Bd7 és ...Bb5! lecseréli Világos legjobb d3 futóját.",
@@ -354,7 +354,7 @@
         {
           "san": "exd5",
           "comment": "The Exchange French — super common at 1000–1600 Elo.",
-          "commentHu": "A Csereváltozat — nagyon gyakori 1000–1600 Élő között."
+          "commentHu": "A Csereváltozat — nagyon gyakori 1000–1600 Elo között."
         },
         {
           "san": "exd5",

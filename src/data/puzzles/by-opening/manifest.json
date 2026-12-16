@@ -43,5 +43,7 @@
   "nimzo-indian-defense": 36,
   "grunfeld-defense": 36,
   "dutch-defense": 36,
-  "benoni-benko": 36
+  "benoni-benko": 36,
+  "two-knights-e5-defense": 36,
+  "anti-flank-irregular": 36
 }

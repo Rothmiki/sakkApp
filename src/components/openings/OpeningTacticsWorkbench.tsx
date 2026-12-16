@@ -141,7 +141,7 @@ export function OpeningTacticsWorkbench({
           movePill: `${playedFig} ★`,
           text:
             locale === "hu"
-              ? `Taktika megoldva! (${puzzle.rating} Élő Lichess nyitás-feladvány)`
+              ? `Taktika megoldva! (${puzzle.rating} Elo Lichess nyitás-feladvány)`
               : `Tactic solved! (${puzzle.rating} Elo Lichess opening puzzle)`,
         });
       } else {
@@ -268,7 +268,7 @@ export function OpeningTacticsWorkbench({
         <div className="border-b border-[var(--line)] p-3.5">
           <div className="mb-2 flex items-center justify-between font-mono text-xs">
             <span className="font-bold text-[var(--ink-muted)] uppercase">
-              {locale === "hu" ? "Élő-sáv szűrő" : "Rating Filter"}
+              {locale === "hu" ? "Elo-sáv szűrő" : "Rating Filter"}
             </span>
             <span className="font-bold text-[var(--accent)]">
               {solvedIds.size} / {puzzles.length} {locale === "hu" ? "megoldva" : "solved"}

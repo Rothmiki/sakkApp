@@ -1,7 +1,7 @@
 {
   "slug": "anti-caro-kann",
   "masterclassTier": "golden-12",
-  "overviewHu": "Az Anti-Caro-Kann repertoár (1.e4 c6) minden Élő-szinten éles, proaktív fegyvereket ad Világos kezébe a sziklaszilárd Caro-Kann megtörésére. Akár a Short-rendszer pozíciós szorítását (4.Nf3), akár a Tal-változat gyilkos 4.h4! támadását, akár a Két Huszár, a Fantasy (3.f3) vagy a Panov–Botvinnik (4.c4) dinamizmusát választod, Sötét kénytelen pontosan védekezni az 1. lépéstől kezdve!",
+  "overviewHu": "Az Anti-Caro-Kann repertoár (1.e4 c6) minden Elo-szinten éles, proaktív fegyvereket ad Világos kezébe a sziklaszilárd Caro-Kann megtörésére. Akár a Short-rendszer pozíciós szorítását (4.Nf3), akár a Tal-változat gyilkos 4.h4! támadását, akár a Két Huszár, a Fantasy (3.f3) vagy a Panov–Botvinnik (4.c4) dinamizmusát választod, Sötét kénytelen pontosan védekezni az 1. lépéstől kezdve!",
   "keyIdeasHu": [
     "Az Előretörés változatban (3.e5) a 4.Nf3 Short-rendszer szilárd térelőnyt, a 4.h4 Tal-változat pedig azonnali királyszárnyi csapdákat ad.",
     "A Tal 4.h4 elleni 4...e6?? amatőr hibát azonnali 5.g4! Be4 6.f3 Bg6 7.h5! futóbezárással bünteted.",
@@ -107,7 +107,7 @@
       "name": "Trap: Tal Variation 4.h4 e6?? 5.g4! (Trapped Bishop!)",
       "nameHu": "Csapda: Tal-változat 4.h4 e6?? 5.g4! (Bezárt futó!)",
       "subtitle": "The #1 Caro-Kann killer trap below 1500 Elo — win a piece on move 5!",
-      "subtitleHu": "Az 1. számú Caro-Kann gyilkos csapda 1500 Élő alatt — nyerj tisztet az 5. lépésben!",
+      "subtitleHu": "Az 1. számú Caro-Kann gyilkos csapda 1500 Elo alatt — nyerj tisztet az 5. lépésben!",
       "difficulty": "Beginner",
       "eloTier": "600–1000",
       "chapterType": "trap",
@@ -1097,7 +1097,7 @@
         {
           "san": "c5",
           "comment": "The Botvinnik–Carls surprise — very common above 1800 Elo!",
-          "commentHu": "A Botvinnik–Carls meglepetés — rendkívül gyakori 1800 Élő felett!"
+          "commentHu": "A Botvinnik–Carls meglepetés — rendkívül gyakori 1800 Elo felett!"
         },
         {
           "san": "dxc5",

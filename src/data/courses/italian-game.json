@@ -1,7 +1,7 @@
 {
   "slug": "italian-game",
   "masterclassTier": "golden-12",
-  "overviewHu": "Az Olasz nyitás (1.e4 e5 2.Nf3 Nc6 3.Bc4) a klasszikus sakkiskola arany standardja 600-as Élőtől egészen a világbajnoki döntőkig. Villámgyorsan fejleszted a figuráidat, nyomás alatt tartod a gyenge f7 mezőt, és minden ellenfél ellen választhatsz az éles Fried Liver / Møller támadások vagy a modern, kőkemény Giuoco Pianissimo (Nbd2–f1–g3–f5) pozíciós szorítás között.",
+  "overviewHu": "Az Olasz nyitás (1.e4 e5 2.Nf3 Nc6 3.Bc4) a klasszikus sakkiskola arany standardja 600-as Elótól egészen a világbajnoki döntőkig. Villámgyorsan fejleszted a figuráidat, nyomás alatt tartod a gyenge f7 mezőt, és minden ellenfél ellen választhatsz az éles Fried Liver / Møller támadások vagy a modern, kőkemény Giuoco Pianissimo (Nbd2–f1–g3–f5) pozíciós szorítás között.",
   "keyIdeasHu": [
     "A 3.Bc4 futó már a 3. lépésben célba veszi Sötét leggyengébb pontját (f7) és gyors sáncolást biztosít.",
     "Amatőr 3...h6, 3...Be7 és 3...f5 ellen azonnali 4.d4! centrumrobbantással büntess.",
@@ -64,7 +64,7 @@
         {
           "san": "h6",
           "comment": "Very common at 600–1100 — Black wastes a precious opening tempo stopping a non-existent threat!",
-          "commentHu": "Rendkívül gyakori 600–1100 Élő között — Sötét értékes nyitástempót pazarol egy még nem is létező fenyegetésre!",
+          "commentHu": "Rendkívül gyakori 600–1100 Elo között — Sötét értékes nyitástempót pazarol egy még nem is létező fenyegetésre!",
           "badge": "mistake"
         },
         {
@@ -353,7 +353,7 @@
         {
           "san": "Nxd5",
           "comment": "BLUNDER! Below 1400 Elo this is played constantly — walking straight into the Fried Liver!",
-          "commentHu": "SÚLYOS HIBA! 1400 Élő alatt rengetegen lépik gépiesen — egyenesen a Fried Liver csapdába!",
+          "commentHu": "SÚLYOS HIBA! 1400 Elo alatt rengetegen lépik gépiesen — egyenesen a Fried Liver csapdába!",
           "badge": "mistake"
         },
         {

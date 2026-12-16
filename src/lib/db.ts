@@ -102,7 +102,9 @@ const SCHEMA_STATEMENTS = [
     name TEXT NOT NULL,
     side TEXT NOT NULL DEFAULT 'white',
     pgn TEXT NOT NULL,
-    created_at TEXT NOT NULL
+    lines_json TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    updated_at TEXT NOT NULL DEFAULT ''
   )`,
   `CREATE TABLE IF NOT EXISTS user_puzzle_attempts (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -152,6 +154,15 @@ const SCHEMA_STATEMENTS = [
     eval_drop_cp INTEGER NOT NULL,
     phase TEXT NOT NULL DEFAULT 'middlegame',
     classification TEXT NOT NULL DEFAULT 'blunder',
+    opening_name TEXT NOT NULL DEFAULT '',
+    opponent TEXT NOT NULL DEFAULT '',
+    source_type TEXT NOT NULL DEFAULT 'chesscom',
+    best_line_uci TEXT NOT NULL DEFAULT '',
+    stability REAL NOT NULL DEFAULT 0.4,
+    difficulty REAL NOT NULL DEFAULT 5.0,
+    reps INTEGER NOT NULL DEFAULT 0,
+    lapses INTEGER NOT NULL DEFAULT 0,
+    state TEXT NOT NULL DEFAULT 'new',
     solved_count INTEGER NOT NULL DEFAULT 0,
     due_at TEXT NOT NULL,
     PRIMARY KEY (user_id, id)
@@ -197,6 +208,21 @@ const SCHEMA_STATEMENTS = [
   )`,
 ];
 
+const ALTER_MIGRATIONS = [
+  "ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'user'",
+  "ALTER TABLE user_repertoires ADD COLUMN lines_json TEXT NOT NULL DEFAULT ''",
+  "ALTER TABLE user_repertoires ADD COLUMN updated_at TEXT NOT NULL DEFAULT ''",
+  "ALTER TABLE user_personal_puzzles ADD COLUMN opening_name TEXT NOT NULL DEFAULT ''",
+  "ALTER TABLE user_personal_puzzles ADD COLUMN opponent TEXT NOT NULL DEFAULT ''",
+  "ALTER TABLE user_personal_puzzles ADD COLUMN source_type TEXT NOT NULL DEFAULT 'chesscom'",
+  "ALTER TABLE user_personal_puzzles ADD COLUMN best_line_uci TEXT NOT NULL DEFAULT ''",
+  "ALTER TABLE user_personal_puzzles ADD COLUMN stability REAL NOT NULL DEFAULT 0.4",
+  "ALTER TABLE user_personal_puzzles ADD COLUMN difficulty REAL NOT NULL DEFAULT 5.0",
+  "ALTER TABLE user_personal_puzzles ADD COLUMN reps INTEGER NOT NULL DEFAULT 0",
+  "ALTER TABLE user_personal_puzzles ADD COLUMN lapses INTEGER NOT NULL DEFAULT 0",
+  "ALTER TABLE user_personal_puzzles ADD COLUMN state TEXT NOT NULL DEFAULT 'new'",
+];
+
 async function initSchemaOnce(): Promise<void> {
   const mode = getStorageMode();
   const today = new Date().toISOString().slice(0, 10);
@@ -207,10 +233,12 @@ async function initSchemaOnce(): Promise<void> {
     for (const stmt of SCHEMA_STATEMENTS) {
       await client.execute(stmt);
     }
-    try {
-      await client.execute("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'user'");
-    } catch {
-      // Column already exists
+    for (const alter of ALTER_MIGRATIONS) {
+      try {
+        await client.execute(alter);
+      } catch {
+        // Column already exists
+      }
     }
     await client.execute({
       sql: `INSERT OR IGNORE INTO users (
@@ -225,10 +253,12 @@ async function initSchemaOnce(): Promise<void> {
     for (const stmt of SCHEMA_STATEMENTS) {
       db.exec(stmt);
     }
-    try {
-      db.exec("ALTER TABLE users ADD COLUMN role TEXT NOT NULL DEFAULT 'user'");
-    } catch {
-      // Column already exists
+    for (const alter of ALTER_MIGRATIONS) {
+      try {
+        db.exec(alter);
+      } catch {
+        // Column already exists
+      }
     }
     db.prepare(
       `INSERT OR IGNORE INTO users (

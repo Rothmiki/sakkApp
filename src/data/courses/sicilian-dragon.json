@@ -41,7 +41,7 @@
         {
           "san": "Bc4",
           "comment": "Very popular under 1000 Elo, but completely misplaced against ...e6!",
-          "commentHu": "Nagyon gyakori 1000 Élő alatt, de ...e6 ellen teljesen hatástalan!"
+          "commentHu": "Nagyon gyakori 1000 Elo alatt, de ...e6 ellen teljesen hatástalan!"
         },
         {
           "san": "e6",
@@ -1511,7 +1511,7 @@
       "name": "Trap to Avoid: Never Play 6...Bg7?? Against 6.f4!",
       "nameHu": "Csapda, amit kerülni kell: Soha ne lépj 6...Bg7??-et 6.f4 ellen!",
       "subtitle": "The #1 Dragon move-order blunder under 1600 Elo — and how 6...Nc6! crushes it",
-      "subtitleHu": "Az 1. számú Sárkány lépéssorrend-hiba 1600 Élő alatt — és a biztos 6...Nc6! megoldás",
+      "subtitleHu": "Az 1. számú Sárkány lépéssorrend-hiba 1600 Elo alatt — és a biztos 6...Nc6! megoldás",
       "difficulty": "Beginner",
       "eloTier": "1000–1400",
       "chapterType": "trap",

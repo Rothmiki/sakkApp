@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { Chess } from "chess.js";
 import {
   BarChart3,
+  BookMarked,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -11,6 +13,7 @@ import {
   Cpu,
   FlipVertical,
   RotateCcw,
+  Target,
 } from "lucide-react";
 import type { BoardArrow, ColorSide, GameReviewResult, MoveClassification } from "@/types/chess";
 import { InteractiveBoard } from "@/components/chess/InteractiveBoard";
@@ -62,6 +65,8 @@ export default function AnalysisBoardPage() {
   const [importInput, setImportInput] = useState("");
   const [importError, setImportError] = useState("");
   const [copiedFen, setCopiedFen] = useState(false);
+  const [savedBlundersMsg, setSavedBlundersMsg] = useState("");
+  const [savedRepMsg, setSavedRepMsg] = useState("");
 
   // Auto-load imported sparring / endgame match from sessionStorage
   useEffect(() => {
@@ -161,11 +166,61 @@ export default function AnalysisBoardPage() {
         onProgress: (current, total) => setReviewProgress({ current, total }),
       });
       setReview(res);
+      setSavedBlundersMsg("");
     } catch (err) {
       console.error("[Analysis] Full review error:", err);
     } finally {
       setReviewing(false);
       setReviewProgress(null);
+    }
+  };
+
+  const handleSaveBlundersToBank = async () => {
+    if (!review) return;
+    const res = await fetch("/api/puzzles/personal", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "save-review",
+        review,
+        userColor: orientation,
+        sourceType: importedMeta ? "sparring" : "analysis",
+        openingName: importedMeta?.title || review.openingName,
+        opponent: importedMeta?.subtitle || "Stockfish 19",
+      }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      setSavedBlundersMsg(
+        isHu
+          ? `${data.savedBlunders} hiba elmentve a Saját Bakik (FSRS) bankba!`
+          : `Saved ${data.savedBlunders} blunders to your Personal FSRS Bank!`
+      );
+    }
+  };
+
+  const handleSaveLineToRepertoire = async () => {
+    if (moves.length === 0 || baseFen) return;
+    const c = new Chess();
+    for (const san of moves.slice(0, Math.max(plyIdx, 2))) c.move(san);
+    const title =
+      importedMeta?.title ||
+      openingInfo?.opening?.name ||
+      (isHu ? "Elemzésből mentett vonal" : "Saved Analysis Line");
+    const res = await fetch("/api/repertoire", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: title.slice(0, 75),
+        side: orientation,
+        pgn: c.pgn(),
+      }),
+    });
+    if (res.ok) {
+      setSavedRepMsg(
+        isHu ? "Mentve a Saját Repertoárba!" : "Saved to Custom Repertoire!"
+      );
+      setTimeout(() => setSavedRepMsg(""), 4000);
     }
   };
 
@@ -330,23 +385,61 @@ export default function AnalysisBoardPage() {
         <div className="panel flex flex-col overflow-hidden lg:col-span-5">
           {/* Full Game Review Accuracy Banner (when run) */}
           {review && (
-            <div className="grid grid-cols-2 divide-x divide-[var(--line)] border-b border-[var(--line)] bg-[var(--surface-2)] text-center font-mono">
-              <div className="p-3">
-                <div className="text-[10px] text-[var(--ink-muted)] uppercase">
-                  {isHu ? "Világos pontosság" : "White Accuracy"}
+            <div className="border-b border-[var(--line)] bg-[var(--surface-2)]">
+              <div className="grid grid-cols-2 divide-x divide-[var(--line)] text-center font-mono">
+                <div className="p-3">
+                  <div className="text-[10px] text-[var(--ink-muted)] uppercase">
+                    {isHu ? "Világos pontosság" : "White Accuracy"}
+                  </div>
+                  <div className="mt-0.5 text-lg font-bold text-[var(--ink)]">
+                    {review.whiteAccuracy.toFixed(1)}%
+                  </div>
                 </div>
-                <div className="mt-0.5 text-lg font-bold text-[var(--ink)]">
-                  {review.whiteAccuracy.toFixed(1)}%
+                <div className="p-3">
+                  <div className="text-[10px] text-[var(--ink-muted)] uppercase">
+                    {isHu ? "Fekete pontosság" : "Black Accuracy"}
+                  </div>
+                  <div className="mt-0.5 text-lg font-bold text-[var(--ink)]">
+                    {review.blackAccuracy.toFixed(1)}%
+                  </div>
                 </div>
               </div>
-              <div className="p-3">
-                <div className="text-[10px] text-[var(--ink-muted)] uppercase">
-                  {isHu ? "Fekete pontosság" : "Black Accuracy"}
-                </div>
-                <div className="mt-0.5 text-lg font-bold text-[var(--ink)]">
-                  {review.blackAccuracy.toFixed(1)}%
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line)] px-3 py-2 font-mono text-[11px]">
+                <button
+                  type="button"
+                  onClick={handleSaveBlundersToBank}
+                  className="inline-flex items-center gap-1 rounded-[3px] border border-[var(--brass)] bg-[var(--brass-soft)] px-2.5 py-1 font-bold text-[var(--brass)] hover:brightness-110"
+                >
+                  <Target className="h-3 w-3" />
+                  {isHu ? "Bakik mentése FSRS bankba" : "Save Blunders to FSRS Bank"}
+                </button>
+                <div className="flex items-center gap-2">
+                  {savedBlundersMsg && (
+                    <Link
+                      href="/tactics?mode=personal"
+                      className="font-bold text-[var(--accent)] hover:underline"
+                    >
+                      {savedBlundersMsg} →
+                    </Link>
+                  )}
                 </div>
               </div>
+            </div>
+          )}
+
+          {moves.length > 0 && !baseFen && (
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] bg-[var(--surface)] px-3 py-1.5 font-mono text-[11px]">
+              <button
+                type="button"
+                onClick={handleSaveLineToRepertoire}
+                className="inline-flex items-center gap-1 text-[var(--ink-muted)] hover:text-[var(--accent)]"
+              >
+                <BookMarked className="h-3 w-3" />
+                {isHu
+                  ? `Aktuális vonal mentése Saját Repertoárba (${orientation === "white" ? "Világos" : "Fekete"})`
+                  : `Save current line to Custom Repertoire (${orientation})`}
+              </button>
+              {savedRepMsg && <span className="font-bold text-[var(--accent)]">{savedRepMsg}</span>}
             </div>
           )}
 

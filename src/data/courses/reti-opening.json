@@ -96,7 +96,7 @@
       "eloTier": "600–1000",
       "chapterType": "response",
       "planSummary": "You will win dozens of games below 1100 Elo when opponents premove 1...e5??! Take 2.Nxe5! calmly, retreat cleanly when attacked, develop d4 + Nf3 + e4/Bd3, and cruise to victory.",
-      "planSummaryHu": "1100 Élő alatt rengetegen előre beállítják az 1...e5??-öt! Üsd le nyugodtan 2.Nxe5!-tel, majd d4, Nc3 és gyors fejlesztéssel magabiztosan nyerd meg a gyalogelőnyös partit!",
+      "planSummaryHu": "1100 Elo alatt rengetegen előre beállítják az 1...e5??-öt! Üsd le nyugodtan 2.Nxe5!-tel, majd d4, Nc3 és gyors fejlesztéssel magabiztosan nyerd meg a gyalogelőnyös partit!",
       "moves": [
         {
           "san": "Nf3",

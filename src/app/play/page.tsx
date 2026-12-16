@@ -177,7 +177,7 @@ export default function PlayBotsPage() {
         mood: "brilliant",
         eyebrow: t.openings.checkmateWin,
         movePill: `${playedFig} #`,
-        message: locale === "hu" ? `Matt! Legyőzted ${bot.name} (${bot.elo} Élő) botot.` : `Checkmate! You defeated ${bot.name} (${bot.elo} Elo).`,
+        message: locale === "hu" ? `Matt! Legyőzted ${bot.name} (${bot.elo} Elo) botot.` : `Checkmate! You defeated ${bot.name} (${bot.elo} Elo).`,
       });
       recordBotMatch(next, "win", "checkmate");
       return;
@@ -223,6 +223,33 @@ export default function PlayBotsPage() {
         const bestFig = uciToFigurine(fenBefore, evBefore.bestMoveUci);
         const isBad = cls === "blunder" || cls === "mistake" || cls === "inaccuracy";
         const pv = evBefore.lines[0]?.pvUci ?? (evBefore.bestMoveUci ? [evBefore.bestMoveUci] : []);
+
+        if (cls === "blunder" && evBefore.bestMoveUci && evBefore.bestMoveUci !== move.uci) {
+          const dropCp =
+            userSide === "white"
+              ? Math.max(0, evBefore.whiteCp - evAfter.whiteCp)
+              : Math.max(0, evAfter.whiteCp - evBefore.whiteCp);
+          const det = detectOpeningFromMoves(next.history());
+          fetch("/api/puzzles/personal", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              action: "save-single",
+              single: {
+                fen: fenBefore,
+                userMoveUci: move.uci,
+                bestMoveUci: evBefore.bestMoveUci,
+                bestLineUci: pv.slice(0, 6),
+                evalDropCp: Math.round(dropCp),
+                phase: next.history().length <= 16 ? "opening" : "middlegame",
+                classification: "blunder",
+                openingName: det.opening?.name || "Bot Sparring",
+                opponent: `${bot.name} (${bot.elo} Elo)`,
+                sourceType: "sparring",
+              },
+            }),
+          }).catch(() => {});
+        }
 
         if (isBad && evBefore.bestMoveUci.length >= 4) {
           setHintArrows([{ orig: evBefore.bestMoveUci.slice(0, 2), dest: evBefore.bestMoveUci.slice(2, 4), brush: "green" }]);
@@ -510,7 +537,7 @@ export default function PlayBotsPage() {
                       eyebrow: locale === "hu" ? "FELADÁS" : "RESIGNED",
                       message:
                         locale === "hu"
-                          ? `Feladtad a partit ${bot.name} (${bot.elo} Élő) ellen — rögzítve a Statisztikában.`
+                          ? `Feladtad a partit ${bot.name} (${bot.elo} Elo) ellen — rögzítve a Statisztikában.`
                           : `You resigned against ${bot.name} (${bot.elo} Elo) — recorded in Analytics.`,
                     });
                   }}

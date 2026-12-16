@@ -199,7 +199,7 @@
         {
           "san": "d5",
           "comment": "Black's #1 move across all Elo levels.",
-          "commentHu": "Sötét 1. számú válasza minden Élő-sávban."
+          "commentHu": "Sötét 1. számú válasza minden Elo-sávban."
         },
         {
           "san": "Nf3",

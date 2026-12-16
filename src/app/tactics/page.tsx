@@ -1,8 +1,19 @@
 "use client";
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { Chess } from "chess.js";
-import { Eye, HelpCircle, RotateCcw, Timer, XCircle } from "lucide-react";
+import {
+  CheckCircle2,
+  ExternalLink,
+  Eye,
+  HelpCircle,
+  RefreshCw,
+  RotateCcw,
+  Timer,
+  Trash2,
+  XCircle,
+} from "lucide-react";
 import type { BoardArrow, ChessPuzzle, ColorSide } from "@/types/chess";
 import { InteractiveBoard } from "@/components/chess/InteractiveBoard";
 import { CoachBubble, type CoachMood } from "@/components/chess/CoachBubble";
@@ -21,7 +32,17 @@ interface PersonalPuzzleRow {
   eval_drop_cp: number;
   phase: string;
   classification: string;
+  opening_name: string;
+  opponent: string;
+  source_type: string;
+  best_line_uci: string;
+  stability: number;
+  difficulty: number;
+  reps: number;
+  lapses: number;
+  state: string;
   solved_count: number;
+  due_at: string;
 }
 
 const MOTIF_IDS = [
@@ -45,20 +66,59 @@ const MOTIF_IDS = [
   "opening",
 ];
 
+function getLocalTodayStartIso(): string {
+  const now = new Date();
+  return new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString();
+}
+
+function formatDueBadge(dueAtIso: string, stability: number, reps: number, isHu: boolean): {
+  label: string;
+  isDue: boolean;
+  isMastered: boolean;
+} {
+  const dueMs = new Date(dueAtIso).getTime();
+  const nowMs = Date.now();
+  const isDue = Number.isNaN(dueMs) || dueMs <= nowMs;
+  const isMastered = stability >= 5 && reps >= 2;
+  if (isDue) {
+    return { label: isHu ? "Esedékes" : "Due now", isDue: true, isMastered };
+  }
+  const diffHours = Math.max(1, Math.round((dueMs - nowMs) / (1000 * 60 * 60)));
+  if (diffHours < 24) {
+    return {
+      label: isHu ? `${diffHours} óra múlva` : `in ${diffHours}h`,
+      isDue: false,
+      isMastered,
+    };
+  }
+  const diffDays = Math.round(diffHours / 24);
+  return {
+    label: isHu ? `${diffDays} nap múlva` : `in ${diffDays}d`,
+    isDue: false,
+    isMastered,
+  };
+}
+
 export default function TacticsDojoPage() {
   const { boardTheme, locale, t, refreshProfile } = useAppContext();
+  const isHu = locale === "hu";
 
   const [mode, setMode] = useState<"rated" | "motif" | "rush" | "daily" | "personal">("rated");
   const [selectedMotif, setSelectedMotif] = useState("all");
+  const [personalPhaseFilter, setPersonalPhaseFilter] = useState<"all" | "opening" | "middlegame" | "endgame">("all");
   const [puzzles, setPuzzles] = useState<ChessPuzzle[]>([]);
   const [personalPuzzles, setPersonalPuzzles] = useState<PersonalPuzzleRow[]>([]);
+  const [backfillBusy, setBackfillBusy] = useState(false);
+  const [backfillMsg, setBackfillMsg] = useState("");
   const [tacticsRating, setTacticsRating] = useState(650);
   const [lastDelta, setLastDelta] = useState<number | null>(null);
-  const [sessionSolved, setSessionSolved] = useState(0);
+  const [solvedToday, setSolvedToday] = useState(0);
 
   const seenIdsRef = useRef<Set<string>>(new Set());
+  const seenPersonalIdsRef = useRef<Set<string>>(new Set());
 
   const [currentPuzzle, setCurrentPuzzle] = useState<ChessPuzzle | null>(null);
+  const [currentPersonalRow, setCurrentPersonalRow] = useState<PersonalPuzzleRow | null>(null);
   const [puzzleStartFen, setPuzzleStartFen] = useState(() => new Chess().fen());
   const [fen, setFen] = useState(() => new Chess().fen());
   const [orientation, setOrientation] = useState<ColorSide>("white");
@@ -109,6 +169,7 @@ export default function TacticsDojoPage() {
 
       seenIdsRef.current.add(pz.id);
       setCurrentPuzzle(pz);
+      setCurrentPersonalRow(null);
       setPuzzleStartFen(startFen);
       setFen(startFen);
       setOrientation(turnSide);
@@ -136,16 +197,23 @@ export default function TacticsDojoPage() {
       const c = new Chess(row.fen);
       const side: ColorSide = c.turn() === "w" ? "white" : "black";
       const badFig = uciToFigurine(row.fen, row.user_move_uci);
+      const pvMoves = row.best_line_uci
+        ? row.best_line_uci.trim().split(/\s+/).filter(Boolean)
+        : [row.best_move_uci];
+      // For interactive solving, the user solves their single critical move (moves[1]),
+      // while SequencePlayer plays the full Stockfish refutation PV when revealed/solved!
       const pz: ChessPuzzle = {
         id: row.id,
-        title: `Chess.com ${row.classification}`,
+        title: row.opening_name || `Chess.com ${row.classification}`,
         fen: row.fen,
         moves: ["", row.best_move_uci],
-        rating: 1100,
+        rating: Math.min(2000, Math.max(850, 950 + Math.round(row.eval_drop_cp / 3))),
         themes: [row.phase, "personalBlunder"],
         source: "personal",
       };
-      setCurrentPuzzle(pz);
+      seenPersonalIdsRef.current.add(row.id);
+      setCurrentPuzzle({ ...pz, moves: ["", pvMoves[0] || row.best_move_uci] });
+      setCurrentPersonalRow(row);
       setPuzzleStartFen(row.fen);
       setFen(row.fen);
       setOrientation(side);
@@ -159,34 +227,78 @@ export default function TacticsDojoPage() {
       setSeqIdx(-1);
       setCoachMood("warning");
       setCoachMovePill(badFig);
+      const sourceLabel =
+        row.source_type === "sparring"
+          ? isHu
+            ? "Stockfish sparring partidon"
+            : "Stockfish sparring game"
+          : row.source_type === "analysis"
+          ? isHu
+            ? "elemzett partidon"
+            : "analyzed game"
+          : row.opponent
+          ? isHu
+            ? `${row.opponent} elleni Chess.com meccseden`
+            : `Chess.com game vs ${row.opponent}`
+          : isHu
+          ? "valódi Chess.com meccseden"
+          : "Chess.com game";
       setCoachMessage(
-        locale === "hu"
-          ? `A valódi Chess.com meccseden ${badFig} lépést húztál (−${(row.eval_drop_cp / 100).toFixed(1)}). Találd meg helyette a nyerő lépést!`
-          : `In your Chess.com game you played ${badFig} (−${(row.eval_drop_cp / 100).toFixed(1)}). Find the winning move instead!`
+        isHu
+          ? `A ${sourceLabel} a ${badFig} lépést húztad (−${(row.eval_drop_cp / 100).toFixed(1)}). Találd meg helyette a Stockfish nyerő lépését!`
+          : `In your ${sourceLabel} you played ${badFig} (−${(row.eval_drop_cp / 100).toFixed(1)}). Find Stockfish's winning move instead!`
       );
     },
-    [locale]
+    [isHu]
   );
 
+  const fetchPersonalPuzzles = useCallback(async (): Promise<PersonalPuzzleRow[]> => {
+    try {
+      const res = await fetch("/api/puzzles/personal", { cache: "no-store" });
+      if (!res.ok) return [];
+      const data = await res.json();
+      const rows = (data.personalPuzzles || []) as PersonalPuzzleRow[];
+      setPersonalPuzzles(rows);
+      return rows;
+    } catch {
+      return [];
+    }
+  }, []);
+
   useEffect(() => {
-    fetch("/api/puzzles")
-      .then((r) => r.json())
-      .then((d) => {
+    const todayStart = getLocalTodayStartIso();
+    const urlMode =
+      typeof window !== "undefined"
+        ? new URLSearchParams(window.location.search).get("mode")
+        : null;
+
+    Promise.all([
+      fetch(`/api/puzzles?todayStart=${encodeURIComponent(todayStart)}`, { cache: "no-store" }).then((r) => r.json()),
+      fetchPersonalPuzzles(),
+    ])
+      .then(([d, personalRows]) => {
         const list: ChessPuzzle[] = d.puzzles || [];
         const rating = d.tacticsRating || 650;
         setPuzzles(list);
         setTacticsRating(rating);
+        if (typeof d.solvedToday === "number") {
+          setSolvedToday(d.solvedToday);
+        }
+
+        if (urlMode === "personal") {
+          setMode("personal");
+          if (personalRows.length > 0) {
+            loadPersonalPuzzle(personalRows[0]);
+            return;
+          }
+        }
+
         if (list.length > 0 && !currentPuzzle) {
           const band = list.filter((p) => Math.abs(p.rating - rating) <= 220);
           const source = band.length > 0 ? band : list;
           loadPuzzle(source[Math.floor(Math.random() * source.length)]);
         }
       })
-      .catch(() => {});
-
-    fetch("/api/puzzles?source=personal")
-      .then((r) => r.json())
-      .then((d) => setPersonalPuzzles(d.personalPuzzles || []))
       .catch(() => {});
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -205,12 +317,35 @@ export default function TacticsDojoPage() {
     return () => clearInterval(id);
   }, [rushActive]);
 
+  const filteredPersonalPuzzles = useMemo(() => {
+    if (personalPhaseFilter === "all") return personalPuzzles;
+    return personalPuzzles.filter((p) => p.phase === personalPhaseFilter);
+  }, [personalPuzzles, personalPhaseFilter]);
+
+  const personalStats = useMemo(() => {
+    const nowMs = Date.now();
+    const due = personalPuzzles.filter((p) => new Date(p.due_at).getTime() <= nowMs).length;
+    const mastered = personalPuzzles.filter((p) => Number(p.stability) >= 5 && Number(p.reps) >= 2).length;
+    return { total: personalPuzzles.length, due, mastered };
+  }, [personalPuzzles]);
+
   const pickNextPuzzle = useCallback(
     (targetMode = mode, motif = selectedMotif) => {
       if (targetMode === "personal") {
-        if (personalPuzzles.length > 0) {
-          loadPersonalPuzzle(personalPuzzles[Math.floor(Math.random() * personalPuzzles.length)]);
+        const pool = filteredPersonalPuzzles.length > 0 ? filteredPersonalPuzzles : personalPuzzles;
+        if (pool.length === 0) return;
+
+        // Prioritize due-now unseen blunders first (real FSRS queue!)
+        const nowMs = Date.now();
+        const duePool = pool.filter((p) => new Date(p.due_at).getTime() <= nowMs);
+        const preferred = duePool.length > 0 ? duePool : pool;
+        let unseen = preferred.filter((p) => !seenPersonalIdsRef.current.has(p.id) && p.id !== currentPersonalRow?.id);
+        if (unseen.length === 0) {
+          seenPersonalIdsRef.current.clear();
+          unseen = preferred.filter((p) => p.id !== currentPersonalRow?.id);
         }
+        const nextRow = unseen[0] ?? preferred[0];
+        if (nextRow) loadPersonalPuzzle(nextRow);
         return;
       }
 
@@ -242,8 +377,56 @@ export default function TacticsDojoPage() {
         loadPuzzle(unseen[Math.floor(Math.random() * unseen.length)]);
       }
     },
-    [mode, selectedMotif, puzzles, personalPuzzles, currentPuzzle?.id, tacticsRating, rushScore, loadPuzzle, loadPersonalPuzzle]
+    [
+      mode,
+      selectedMotif,
+      filteredPersonalPuzzles,
+      personalPuzzles,
+      currentPersonalRow?.id,
+      puzzles,
+      currentPuzzle?.id,
+      tacticsRating,
+      rushScore,
+      loadPuzzle,
+      loadPersonalPuzzle,
+    ]
   );
+
+  const handleBackfillBlunders = async () => {
+    setBackfillBusy(true);
+    setBackfillMsg("");
+    try {
+      const res = await fetch("/api/puzzles/personal", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ action: "backfill" }),
+      });
+      if (res.ok) {
+        const data = await res.json();
+        const rows = await fetchPersonalPuzzles();
+        setBackfillMsg(
+          isHu
+            ? `${data.scannedGames} elemzett parti átnézve — ${rows.length} saját baki a bankban.`
+            : `Scanned ${data.scannedGames} reviewed games — ${rows.length} personal blunders in bank.`
+        );
+        if (rows.length > 0 && !currentPersonalRow) {
+          loadPersonalPuzzle(rows[0]);
+        }
+      }
+    } finally {
+      setBackfillBusy(false);
+    }
+  };
+
+  const handleDeletePersonal = async (id: string) => {
+    await fetch(`/api/puzzles/personal?id=${encodeURIComponent(id)}`, { method: "DELETE" });
+    const next = personalPuzzles.filter((p) => p.id !== id);
+    setPersonalPuzzles(next);
+    if (currentPersonalRow?.id === id) {
+      if (next.length > 0) loadPersonalPuzzle(next[0]);
+      else setCurrentPersonalRow(null);
+    }
+  };
 
   const fetchLichessDaily = async () => {
     setDailyLoading(true);
@@ -269,7 +452,7 @@ export default function TacticsDojoPage() {
     if (src.length > 0) loadPuzzle(src[Math.floor(Math.random() * src.length)]);
   };
 
-  const reportAttempt = async (solved: boolean) => {
+  const reportAttempt = async (solved: boolean, opts?: { countOnly?: boolean; fsrsRating?: 1 | 2 | 3 | 4 }) => {
     if (!currentPuzzle) return;
     try {
       const res = await fetch("/api/puzzles", {
@@ -281,12 +464,52 @@ export default function TacticsDojoPage() {
           puzzleRating: currentPuzzle.rating,
           solved,
           isPersonal: currentPuzzle.source === "personal",
+          countOnly: opts?.countOnly ?? false,
+          fsrsRating: opts?.fsrsRating,
+          todayStart: getLocalTodayStartIso(),
         }),
       });
       if (res.ok) {
         const data = await res.json();
-        setTacticsRating(data.newRating);
-        setLastDelta(data.delta);
+        if (!opts?.countOnly) {
+          setTacticsRating(data.newRating);
+          setLastDelta(data.delta);
+        }
+        if (typeof data.solvedToday === "number") {
+          setSolvedToday(data.solvedToday);
+        }
+        if (currentPuzzle.source === "personal" && data.fsrs) {
+          setPersonalPuzzles((prev) =>
+            prev.map((row) =>
+              row.id === currentPuzzle.id
+                ? {
+                    ...row,
+                    solved_count: row.solved_count + (solved ? 1 : 0),
+                    stability: data.fsrs.stability,
+                    difficulty: data.fsrs.difficulty,
+                    reps: data.fsrs.reps,
+                    lapses: data.fsrs.lapses,
+                    state: data.fsrs.state,
+                    due_at: data.fsrs.due_at,
+                  }
+                : row
+            )
+          );
+          setCurrentPersonalRow((prev) =>
+            prev && prev.id === currentPuzzle.id
+              ? {
+                  ...prev,
+                  solved_count: prev.solved_count + (solved ? 1 : 0),
+                  stability: data.fsrs.stability,
+                  difficulty: data.fsrs.difficulty,
+                  reps: data.fsrs.reps,
+                  lapses: data.fsrs.lapses,
+                  state: data.fsrs.state,
+                  due_at: data.fsrs.due_at,
+                }
+              : prev
+          );
+        }
         refreshProfile();
       }
     } catch {
@@ -315,15 +538,24 @@ export default function TacticsDojoPage() {
       if (nextOppIdx >= currentPuzzle.moves.length || c.isCheckmate()) {
         setStatus("solved");
         setShowSolutionSeq(true);
-        setSessionSolved((n) => n + 1);
+        setSolvedToday((n) => n + 1);
         setCoachMood("success");
         setCoachMovePill(`${playedFig} ★`);
         setCoachMessage(
-          locale === "hu"
-            ? `Megoldva! A ${playedFig} befejezi a kombinációt.`
+          isHu
+            ? currentPuzzle.source === "personal"
+              ? `Kijavítva! A ${playedFig} lépéssel befoltoztad ezt a meccsbakit — az FSRS beütemezte a következő ismétlést.`
+              : `Megoldva! A ${playedFig} befejezi a kombinációt.`
+            : currentPuzzle.source === "personal"
+            ? `Fixed! ${playedFig} patches this real-game blunder — FSRS scheduled your next review.`
             : `Solved! ${playedFig} finishes the tactic.`
         );
-        if (!hadWrongAttempt) reportAttempt(true);
+        if (!hadWrongAttempt) {
+          void reportAttempt(true, { fsrsRating: 3 });
+        } else {
+          // Persist solvedToday count cleanly without inflating Elo after a miss
+          void reportAttempt(true, { countOnly: true, fsrsRating: 2 });
+        }
         if (mode === "rush" && rushActive) {
           setRushScore((s) => s + 1);
           setTimeout(() => pickNextPuzzle("rush"), 500);
@@ -331,7 +563,7 @@ export default function TacticsDojoPage() {
       } else {
         setCoachMood("success");
         setCoachMovePill(`${playedFig} ✓`);
-        setCoachMessage(locale === "hu" ? "Jó lépés! Folytasd a számítást..." : "Good move! Keep calculating...");
+        setCoachMessage(isHu ? "Jó lépés! Folytasd a számítást..." : "Good move! Keep calculating...");
         setTimeout(() => {
           const oppUci = currentPuzzle.moves[nextOppIdx];
           const afterOpp = new Chess(c.fen());
@@ -348,7 +580,7 @@ export default function TacticsDojoPage() {
             setCoachMood("coach");
             setCoachMovePill(oppFig);
             setCoachMessage(
-              locale === "hu"
+              isHu
                 ? `Az ellenfél válasza: ${oppFig}. Mi a folytatás?`
                 : `Opponent replied ${oppFig}. Find the follow-up.`
             );
@@ -361,13 +593,13 @@ export default function TacticsDojoPage() {
       setCoachMood("error");
       setCoachMovePill(`${playedFig} ✗`);
       setCoachMessage(
-        locale === "hu"
+        isHu
           ? `${playedFig} nem a legjobb — próbálj másik lépést, vagy kérj tippet!`
           : `${playedFig} misses the tactic — try another move or ask for a hint.`
       );
       if (!hadWrongAttempt) {
         setHadWrongAttempt(true);
-        reportAttempt(false);
+        void reportAttempt(false, { fsrsRating: 1 });
       }
       if (mode === "rush" && rushActive) {
         const nextStrikes = rushStrikes + 1;
@@ -385,7 +617,7 @@ export default function TacticsDojoPage() {
       setHintArrows([{ orig: expected.slice(0, 2), dest: expected.slice(2, 4), brush: "yellow" }]);
       setCoachMood("warning");
       setCoachMessage(
-        locale === "hu"
+        isHu
           ? `Tipp: Figyeld a ${expected.slice(0, 2).toUpperCase()} mezőn álló bábut!`
           : `Hint: Focus on the piece on ${expected.slice(0, 2).toUpperCase()}.`
       );
@@ -398,13 +630,13 @@ export default function TacticsDojoPage() {
     setStatus("solved");
     if (!hadWrongAttempt) {
       setHadWrongAttempt(true);
-      reportAttempt(false);
+      void reportAttempt(false, { fsrsRating: 1 });
     }
     const firstAns = uciToFigurine(puzzleStartFen, currentPuzzle.moves[1] || "");
     setCoachMood("warning");
     setCoachMovePill(firstAns);
     setCoachMessage(
-      locale === "hu"
+      isHu
         ? `A helyes folytatás ${firstAns} lépéssel indul. Kattints alul a „Vonal lejátszása” gombra!`
         : `The winning sequence starts with ${firstAns}. Click "Play Line" below to step through it.`
     );
@@ -416,6 +648,15 @@ export default function TacticsDojoPage() {
     return `${m}:${s.toString().padStart(2, "0")}`;
   }, [rushSeconds]);
 
+  const activeSolutionPv = useMemo(() => {
+    if (!currentPuzzle) return [];
+    if (currentPuzzle.source === "personal" && currentPersonalRow?.best_line_uci) {
+      const pv = currentPersonalRow.best_line_uci.trim().split(/\s+/).filter(Boolean);
+      if (pv.length > 0) return pv;
+    }
+    return currentPuzzle.moves.slice(1);
+  }, [currentPuzzle, currentPersonalRow]);
+
   return (
     <div className="space-y-4">
       {/* Header & Mode Switch */}
@@ -426,7 +667,7 @@ export default function TacticsDojoPage() {
           </h1>
           <div className="flex items-center gap-2 font-mono text-xs text-[var(--ink-muted)]">
             <span>
-              Élő: <strong className="text-sm text-[var(--ink)]">{tacticsRating}</strong>
+              Elo: <strong className="text-sm text-[var(--ink)]">{tacticsRating}</strong>
             </span>
             {lastDelta !== null && (
               <span className={lastDelta >= 0 ? "text-[var(--accent)]" : "text-[var(--crimson)]"}>
@@ -439,7 +680,7 @@ export default function TacticsDojoPage() {
             </span>
             <span>•</span>
             <span>
-              {sessionSolved} {t.tactics.solvedToday}
+              <strong className="text-[var(--ink)]">{solvedToday}</strong> {t.tactics.solvedToday}
             </span>
           </div>
         </div>
@@ -451,7 +692,10 @@ export default function TacticsDojoPage() {
               { id: "motif", label: t.tactics.byMotif },
               { id: "rush", label: t.tactics.rush },
               { id: "daily", label: t.tactics.daily },
-              { id: "personal", label: `${t.tactics.myBlunders} (${personalPuzzles.length})` },
+              {
+                id: "personal",
+                label: `${t.tactics.myBlunders} (${personalStats.due > 0 ? `${personalStats.due} / ` : ""}${personalStats.total})`,
+              },
             ] as const
           ).map((tab) => (
             <button
@@ -463,7 +707,8 @@ export default function TacticsDojoPage() {
                 else if (tab.id === "personal") {
                   setMode("personal");
                   setRushActive(false);
-                  if (personalPuzzles[0]) loadPersonalPuzzle(personalPuzzles[0]);
+                  const pool = filteredPersonalPuzzles.length > 0 ? filteredPersonalPuzzles : personalPuzzles;
+                  if (pool[0]) loadPersonalPuzzle(pool[0]);
                 } else {
                   setMode(tab.id);
                   setRushActive(false);
@@ -504,6 +749,74 @@ export default function TacticsDojoPage() {
         </div>
       )}
 
+      {/* Personal Blunder Bank Toolbar */}
+      {mode === "personal" && (
+        <div className="panel flex flex-wrap items-center justify-between gap-3 px-4 py-3">
+          <div className="flex flex-wrap items-center gap-4 font-mono text-xs">
+            <span>
+              {isHu ? "Esedékes (FSRS):" : "Due (FSRS):"}{" "}
+              <strong className="text-[var(--crimson)]">{personalStats.due}</strong>
+            </span>
+            <span>
+              {isHu ? "Összes baki:" : "Total blunders:"}{" "}
+              <strong className="text-[var(--ink)]">{personalStats.total}</strong>
+            </span>
+            <span>
+              {isHu ? "Rögzítve:" : "Mastered:"}{" "}
+              <strong className="text-[var(--accent)]">{personalStats.mastered}</strong>
+            </span>
+            <span className="text-[var(--line-strong)]">|</span>
+            <div className="flex items-center gap-1">
+              {(
+                [
+                  { id: "all", label: isHu ? "Mind" : "All" },
+                  { id: "opening", label: isHu ? "Nyitás" : "Opening" },
+                  { id: "middlegame", label: isHu ? "Középjáték" : "Middlegame" },
+                  { id: "endgame", label: isHu ? "Végjáték" : "Endgame" },
+                ] as const
+              ).map((ph) => (
+                <button
+                  key={ph.id}
+                  type="button"
+                  onClick={() => {
+                    setPersonalPhaseFilter(ph.id);
+                    const nextPool =
+                      ph.id === "all"
+                        ? personalPuzzles
+                        : personalPuzzles.filter((p) => p.phase === ph.id);
+                    if (nextPool[0]) loadPersonalPuzzle(nextPool[0]);
+                  }}
+                  className={`rounded-[3px] px-2 py-1 text-[11px] font-bold ${
+                    personalPhaseFilter === ph.id
+                      ? "bg-[var(--accent)] text-[var(--accent-ink)]"
+                      : "bg-[var(--surface-2)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  }`}
+                >
+                  {ph.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2">
+            {backfillMsg && (
+              <span className="font-mono text-[11px] font-semibold text-[var(--accent)]">
+                {backfillMsg}
+              </span>
+            )}
+            <button
+              type="button"
+              disabled={backfillBusy}
+              onClick={handleBackfillBlunders}
+              className="inline-flex items-center gap-1.5 rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface-2)] px-3 py-1.5 font-mono text-xs font-bold text-[var(--ink)] transition hover:border-[var(--accent)] disabled:opacity-50"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${backfillBusy ? "animate-spin" : ""}`} />
+              {isHu ? "Bakik kinyerése elemzett meccsekből" : "Extract from Reviewed Games"}
+            </button>
+          </div>
+        </div>
+      )}
+
       {mode === "rush" && (
         <div className="panel flex flex-wrap items-center justify-between gap-4 border-[var(--brass)] px-5 py-3">
           <div className="flex items-center gap-6 font-mono">
@@ -538,13 +851,30 @@ export default function TacticsDojoPage() {
       )}
 
       {mode === "personal" && personalPuzzles.length === 0 ? (
-        <div className="panel p-14 text-center">
+        <div className="panel space-y-4 p-12 text-center">
           <h2 className="font-editorial text-2xl font-semibold text-[var(--ink)]">
             {t.tactics.noPersonalTitle}
           </h2>
-          <p className="mx-auto mt-2 max-w-lg text-sm text-[var(--ink-muted)]">
+          <p className="mx-auto max-w-lg text-sm text-[var(--ink-muted)]">
             {t.tactics.noPersonalDesc}
           </p>
+          <div className="flex flex-wrap justify-center gap-3 pt-2">
+            <button
+              type="button"
+              disabled={backfillBusy}
+              onClick={handleBackfillBlunders}
+              className="inline-flex items-center gap-1.5 rounded-[4px] bg-[var(--accent)] px-4 py-2 text-xs font-bold text-[var(--accent-ink)]"
+            >
+              <RefreshCw className={`h-3.5 w-3.5 ${backfillBusy ? "animate-spin" : ""}`} />
+              {isHu ? "Kinyerés az eddigi elemzéseimből" : "Scan My Reviewed Games"}
+            </button>
+            <Link
+              href="/chesscom"
+              className="rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface-2)] px-4 py-2 text-xs font-bold text-[var(--ink)]"
+            >
+              {isHu ? "Chess.com meccsek elemzése →" : "Review Chess.com Games →"}
+            </Link>
+          </div>
         </div>
       ) : (
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
@@ -570,7 +900,11 @@ export default function TacticsDojoPage() {
               </span>
               {currentPuzzle && (
                 <span className="font-bold text-[var(--brass)]">
-                  {dailyLoading ? t.common.loading : `Rating ${currentPuzzle.rating}`}
+                  {dailyLoading
+                    ? t.common.loading
+                    : currentPersonalRow
+                    ? `−${(currentPersonalRow.eval_drop_cp / 100).toFixed(1)} • ${currentPersonalRow.classification.toUpperCase()}`
+                    : `Elo ${currentPuzzle.rating}`}
                 </span>
               )}
             </div>
@@ -578,7 +912,13 @@ export default function TacticsDojoPage() {
             <CoachBubble
               fixedHeight="tall"
               mood={coachMood}
-              eyebrow={status === "solved" ? t.tactics.tacticMastered : t.tactics.title}
+              eyebrow={
+                currentPersonalRow
+                  ? `${currentPersonalRow.opening_name || (isHu ? "Saját meccsbaki" : "Personal Blunder")}`
+                  : status === "solved"
+                  ? t.tactics.tacticMastered
+                  : t.tactics.title
+              }
               headline={status === "solved" ? t.tactics.tacticMastered : t.tactics.findWinning}
               movePill={coachMovePill}
               message={coachMessage}
@@ -617,11 +957,8 @@ export default function TacticsDojoPage() {
                     <button
                       type="button"
                       onClick={() =>
-                        currentPuzzle.source === "personal"
-                          ? loadPersonalPuzzle(
-                              personalPuzzles.find((p) => p.id === currentPuzzle.id) ??
-                                personalPuzzles[0]
-                            )
+                        currentPuzzle.source === "personal" && currentPersonalRow
+                          ? loadPersonalPuzzle(currentPersonalRow)
                           : loadPuzzle(currentPuzzle)
                       }
                       className="inline-flex items-center gap-1 rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface-2)] px-3.5 py-2 text-xs font-bold text-[var(--ink)]"
@@ -634,11 +971,11 @@ export default function TacticsDojoPage() {
               }
             />
 
-            {showSolutionSeq && currentPuzzle && currentPuzzle.moves.length > 1 && (
-              <div className="border-b border-[var(--line)] p-4">
+            {showSolutionSeq && activeSolutionPv.length > 0 && (
+              <div className="shrink-0 border-b border-[var(--line)] p-3.5">
                 <SequencePlayer
                   startFen={puzzleStartFen}
-                  pvUci={currentPuzzle.moves.slice(1)}
+                  pvUci={activeSolutionPv}
                   label={t.tactics.winningSequence}
                   isActive={seqStep !== null}
                   activeStepIdx={seqIdx}
@@ -650,25 +987,123 @@ export default function TacticsDojoPage() {
               </div>
             )}
 
-            <div className="p-4">
-              <div className="mb-2 font-mono text-[11px] font-bold text-[var(--ink-muted)] uppercase">
-                {status === "solved" ? t.tactics.motifsRevealed : t.tactics.motifsHidden}
-              </div>
-              {status === "solved" && currentPuzzle ? (
-                <div className="flex flex-wrap gap-1.5">
-                  {currentPuzzle.themes.map((th) => (
-                    <span
-                      key={th}
-                      className="rounded-[3px] border border-[var(--line-strong)] bg-[var(--surface-2)] px-2 py-0.5 font-mono text-xs text-[var(--ink)]"
-                    >
-                      {translateMotif(th, locale)}
-                    </span>
-                  ))}
+            {/* Personal Blunder Bank List OR Motif Box */}
+            {mode === "personal" ? (
+              <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+                {currentPersonalRow && (
+                  <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] bg-[var(--surface-2)] px-4 py-2 font-mono text-[11px]">
+                    <div className="flex items-center gap-2 text-[var(--ink-muted)]">
+                      <span>
+                        FSRS: <strong className="text-[var(--ink)]">{currentPersonalRow.reps}x</strong>
+                      </span>
+                      <span>•</span>
+                      <span>
+                        {
+                          formatDueBadge(
+                            currentPersonalRow.due_at,
+                            currentPersonalRow.stability,
+                            currentPersonalRow.reps,
+                            isHu
+                          ).label
+                        }
+                      </span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      {currentPersonalRow.source_game_url.startsWith("http") && (
+                        <a
+                          href={currentPersonalRow.source_game_url}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="inline-flex items-center gap-1 font-bold text-[var(--accent)] hover:underline"
+                        >
+                          Chess.com <ExternalLink className="h-3 w-3" />
+                        </a>
+                      )}
+                      <button
+                        type="button"
+                        onClick={() => handleDeletePersonal(currentPersonalRow.id)}
+                        title={isHu ? "Eltávolítás a bankból" : "Remove from bank"}
+                        className="text-[var(--ink-muted)] hover:text-[var(--crimson)]"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                )}
+
+                <div className="min-h-0 flex-1 divide-y divide-[var(--line)] overflow-y-auto">
+                  {filteredPersonalPuzzles.map((row) => {
+                    const dueInfo = formatDueBadge(row.due_at, row.stability, row.reps, isHu);
+                    const isActive = currentPersonalRow?.id === row.id;
+                    return (
+                      <button
+                        key={row.id}
+                        type="button"
+                        onClick={() => loadPersonalPuzzle(row)}
+                        className={`flex w-full items-center justify-between gap-2 px-4 py-2.5 text-left transition ${
+                          isActive
+                            ? "bg-[var(--accent-soft)]"
+                            : "hover:bg-[var(--surface-2)]"
+                        }`}
+                      >
+                        <div className="min-w-0">
+                          <div className="flex items-center gap-2">
+                            <span
+                              className={`font-mono text-[10px] font-bold uppercase ${
+                                row.classification === "blunder"
+                                  ? "text-[var(--crimson)]"
+                                  : "text-[var(--brass)]"
+                              }`}
+                            >
+                              −{(row.eval_drop_cp / 100).toFixed(1)}
+                            </span>
+                            <span className="truncate text-xs font-semibold text-[var(--ink)]">
+                              {row.opening_name || (row.opponent ? `vs ${row.opponent}` : row.phase)}
+                            </span>
+                          </div>
+                          <div className="mt-0.5 font-mono text-[10px] text-[var(--ink-muted)]">
+                            {row.opponent ? `vs ${row.opponent} • ` : ""}
+                            {translateMotif(row.phase, locale)} • {row.solved_count}✓
+                          </div>
+                        </div>
+                        <span
+                          className={`shrink-0 rounded-[2px] border px-1.5 py-0.5 font-mono text-[10px] font-bold ${
+                            dueInfo.isMastered
+                              ? "border-[var(--accent)]/50 bg-[var(--accent-soft)] text-[var(--accent)]"
+                              : dueInfo.isDue
+                              ? "border-[var(--crimson)]/50 bg-[var(--crimson-soft)] text-[var(--crimson)]"
+                              : "border-[var(--line-strong)] bg-[var(--surface-2)] text-[var(--ink-muted)]"
+                          }`}
+                        >
+                          {dueInfo.isMastered && <CheckCircle2 className="mr-1 inline h-2.5 w-2.5" />}
+                          {dueInfo.label}
+                        </span>
+                      </button>
+                    );
+                  })}
                 </div>
-              ) : (
-                <p className="text-sm text-[var(--ink-muted)]">{t.tactics.hiddenHelp}</p>
-              )}
-            </div>
+              </div>
+            ) : (
+              <div className="p-4">
+                <div className="mb-2 font-mono text-[11px] font-bold text-[var(--ink-muted)] uppercase">
+                  {status === "solved" ? t.tactics.motifsRevealed : t.tactics.motifsHidden}
+                </div>
+                {status === "solved" && currentPuzzle ? (
+                  <div className="flex flex-wrap gap-1.5">
+                    {currentPuzzle.themes.map((th) => (
+                      <span
+                        key={th}
+                        className="rounded-[3px] border border-[var(--line-strong)] bg-[var(--surface-2)] px-2 py-0.5 font-mono text-xs text-[var(--ink)]"
+                      >
+                        {translateMotif(th, locale)}
+                      </span>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-sm text-[var(--ink-muted)]">{t.tactics.hiddenHelp}</p>
+                )}
+              </div>
+            )}
           </div>
         </div>
       )}

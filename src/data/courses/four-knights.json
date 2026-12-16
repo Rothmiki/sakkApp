@@ -57,7 +57,7 @@
         {
           "san": "Bc5",
           "comment": "Very common below 1200 Elo, but tactically premature!",
-          "commentHu": "1200 Élő alatt nagyon gyakori, de taktikailag elhamarkodott!",
+          "commentHu": "1200 Elo alatt nagyon gyakori, de taktikailag elhamarkodott!",
           "badge": "mistake"
         },
         {
@@ -1409,6 +1409,83 @@
               "brush": "yellow"
             }
           ]
+        }
+      ]
+    },
+    {
+      "id": "fk-1000-three-knights-white",
+      "name": "1000–1400 Anti-Leak: Crushing the Three Knights (3.Nc3 Bb4 / 3...Bc5)",
+      "nameHu": "[1000–1400] Három Huszár (3.Nc3) Világossal — Gyors d4 & Nd5 támadás",
+      "subtitle": "When Black skips 3...Nf6, strike the center with 4.Nxe5! or 4.Bb5 and dominate.",
+      "subtitleHu": "Ha Fekete kihagyja a 3...Nf6-ot, a 4.Nxe5! centrumvillával vagy 4.Bb5-tel rögtön előnyt szerzel.",
+      "difficulty": "Intermediate",
+      "eloTier": "1000–1400",
+      "chapterType": "response",
+      "moves": [
+        {
+          "san": "e4",
+          "comment": "Central pawn.",
+          "commentHu": "Centrumgyalog."
+        },
+        {
+          "san": "e5",
+          "comment": "Symmetric.",
+          "commentHu": "Szimmetrikus."
+        },
+        {
+          "san": "Nf3",
+          "comment": "Attacks e5.",
+          "commentHu": "Támadja e5-öt."
+        },
+        {
+          "san": "Nc6",
+          "comment": "Defends e5.",
+          "commentHu": "Védi e5-öt."
+        },
+        {
+          "san": "Nc3",
+          "comment": "Three Knights Opening.",
+          "commentHu": "Három Huszár nyitás."
+        },
+        {
+          "san": "Bc5",
+          "comment": "Common club deviation avoiding Four Knights.",
+          "commentHu": "Gyakori klubszintű eltérés."
+        },
+        {
+          "san": "Nxe5",
+          "comment": "CENTER FORK TRICK! Wins the center immediately because 4...Nxe5 runs into 5.d4!",
+          "commentHu": "CENTRUMVILLA-TRÜKK! Azonnal megnyeri a centrumot, mert 4...Nxe5-re jön az 5.d4!"
+        },
+        {
+          "san": "Nxe5",
+          "comment": "Black recaptures the knight.",
+          "commentHu": "Fekete visszaüti a huszárt."
+        },
+        {
+          "san": "d4",
+          "comment": "Forks the c5 bishop and e5 knight!",
+          "commentHu": "Villa a c5 futóra és az e5 huszárra!"
+        },
+        {
+          "san": "Bd6",
+          "comment": "Best retreat.",
+          "commentHu": "A legjobb visszalépés."
+        },
+        {
+          "san": "dxe5",
+          "comment": "Wins back the piece with a huge central lead.",
+          "commentHu": "Visszanyeri a tisztet hatalmas centrumelőnnyel."
+        },
+        {
+          "san": "Bxe5",
+          "comment": "Black recaptures.",
+          "commentHu": "Fekete visszaüt."
+        },
+        {
+          "san": "Bd3",
+          "comment": "Clean development preparing O-O and f4 — White is clearly better!",
+          "commentHu": "Tiszta fejlődés, jön O-O és f4 — Világos egyértelműen jobban áll!"
         }
       ]
     }

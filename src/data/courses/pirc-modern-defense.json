@@ -26,7 +26,7 @@
       "eloTier": "600–1000",
       "chapterType": "trap",
       "planSummary": "Under 1200 Elo, players blindly play Bc4 + Nf3 + O-O against the Pirc, leaving e4 loose! The instant White castles, smash them with ...Nxe4! Nxe4 ...d5! forking bishop and knight!",
-      "planSummaryHu": "1200 Élő alatt rengetegen vakon Bc4 + Nf3 + O-O-t játszanak a Pirc ellen! Amint Világos sáncol, csapj le ...Nxe4! Nxe4 ...d5! középvillával és vedd át a centrumot!",
+      "planSummaryHu": "1200 Elo alatt rengetegen vakon Bc4 + Nf3 + O-O-t játszanak a Pirc ellen! Amint Világos sáncol, csapj le ...Nxe4! Nxe4 ...d5! középvillával és vedd át a centrumot!",
       "moves": [
         {
           "san": "e4",

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { awardXpForUser, dbAll, dbRun } from "@/lib/db";
+import { awardXpForUser, dbAll, dbGet, dbRun } from "@/lib/db";
 import { requireAuth } from "@/lib/auth";
 import { extractPersonalBlunders } from "@/lib/stockfish/game-review";
 import { matchOpeningCourse } from "@/data/openings";
@@ -186,12 +186,30 @@ export async function POST(request: Request) {
 
   let savedBlunders = 0;
   if (body.saveBlunders !== false) {
+    const gameMeta = await dbGet<{ white_user: string; black_user: string; opening_name: string }>(
+      "SELECT white_user, black_user, opening_name FROM user_chesscom_games WHERE user_id = ? AND game_url = ?",
+      [user.id, body.gameUrl]
+    );
+    const opponent = gameMeta
+      ? body.userColor === "white"
+        ? gameMeta.black_user
+        : gameMeta.white_user
+      : "";
+    const openingName = (body.review.openingName || gameMeta?.opening_name || "").slice(0, 120);
+
     const blunders = extractPersonalBlunders(body.gameUrl, body.review, body.userColor);
     for (const b of blunders) {
       await dbRun(
-        `INSERT OR REPLACE INTO user_personal_puzzles (
-          user_id, id, source_game_url, fen, user_move_uci, best_move_uci, eval_drop_cp, phase, classification, solved_count, due_at
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)`,
+        `INSERT INTO user_personal_puzzles (
+          user_id, id, source_game_url, fen, user_move_uci, best_move_uci, eval_drop_cp,
+          phase, classification, opening_name, opponent, source_type, best_line_uci,
+          stability, difficulty, reps, lapses, state, solved_count, due_at
+        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'chesscom', ?, 0.4, 5.0, 0, 0, 'new', 0, ?)
+        ON CONFLICT(user_id, id) DO UPDATE SET
+          opening_name = excluded.opening_name,
+          opponent = excluded.opponent,
+          best_line_uci = excluded.best_line_uci,
+          eval_drop_cp = excluded.eval_drop_cp`,
         [
           user.id,
           b.id,
@@ -202,6 +220,9 @@ export async function POST(request: Request) {
           b.evalDropCp,
           b.phase,
           b.classification,
+          openingName,
+          opponent.slice(0, 80),
+          b.bestLineUci.join(" "),
           now,
         ]
       );

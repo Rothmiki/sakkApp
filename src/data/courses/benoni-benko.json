@@ -26,7 +26,7 @@
       "eloTier": "600–1000",
       "chapterType": "response",
       "planSummary": "Under 1200 Elo, many players forget 3.d5 and play 3.e3 or 3.Nf3. Capture 3...cxd4 4.exd4 and strike immediately with 4...d5! — instant equality and active piece play!",
-      "planSummaryHu": "1200 Élő alatt sokan elfelejtik a 3.d5-öt és 3.e3-at lépnek. Üsd le 3...cxd4 4.exd4, majd 4...d5! azonnal kiegyenlít és felszabadítja a tiszteket!",
+      "planSummaryHu": "1200 Elo alatt sokan elfelejtik a 3.d5-öt és 3.e3-at lépnek. Üsd le 3...cxd4 4.exd4, majd 4...d5! azonnal kiegyenlít és felszabadítja a tiszteket!",
       "moves": [
         {
           "san": "d4",

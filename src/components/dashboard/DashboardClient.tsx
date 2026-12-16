@@ -115,7 +115,7 @@ export function DashboardClient() {
       title: t.dashboard.q4Title,
       meta:
         locale === "hu"
-          ? "600–2250 Élő botok élő lépés-értékeléssel és visszalépéssel"
+          ? "600–2250 Elo botok élő lépés-értékeléssel és visszalépéssel"
           : "600–2250 Elo bots with live move grading & instant retry",
       href: "/play",
       cta: t.dashboard.q4Cta,

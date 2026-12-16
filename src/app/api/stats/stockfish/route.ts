@@ -27,6 +27,9 @@ interface ChessComRow {
   game_url: string;
   username: string;
   user_color: ColorSide;
+  white_elo: number;
+  black_elo: number;
+  end_time: number;
   result: "win" | "loss" | "draw";
   time_class: string;
   eco_code: string;
@@ -118,7 +121,7 @@ export async function GET(request: Request) {
     ),
     savedChessCom
       ? dbAll<ChessComRow>(
-          `SELECT game_url, username, user_color, result, time_class, eco_code, opening_name,
+          `SELECT game_url, username, user_color, white_elo, black_elo, end_time, result, time_class, eco_code, opening_name,
                   white_accuracy, black_accuracy, review_json
            FROM user_chesscom_games
            WHERE user_id = ? AND LOWER(username) = ?
@@ -127,7 +130,7 @@ export async function GET(request: Request) {
           [user.id, savedChessCom]
         )
       : dbAll<ChessComRow>(
-          `SELECT game_url, username, user_color, result, time_class, eco_code, opening_name,
+          `SELECT game_url, username, user_color, white_elo, black_elo, end_time, result, time_class, eco_code, opening_name,
                   white_accuracy, black_accuracy, review_json
            FROM user_chesscom_games
            WHERE user_id = ?
@@ -344,6 +347,77 @@ export async function GET(request: Request) {
     })
     .sort((a, b) => b.games - a.games);
 
+  // 3. Time-Series Datasets for Graphical Analytics
+  const chronologicalCc = [...chesscomRows].reverse();
+  const ratingSeries = chronologicalCc
+    .map((r, idx) => {
+      const myElo = Number(r.user_color === "white" ? r.white_elo : r.black_elo) || 0;
+      const d = r.end_time ? new Date(Number(r.end_time) * 1000) : null;
+      const date = d && !Number.isNaN(d.getTime()) ? d.toISOString().slice(5, 10) : `#${idx + 1}`;
+      return {
+        idx: idx + 1,
+        date,
+        elo: myElo,
+        timeClass: r.time_class,
+        result: r.result,
+        opening: (r.opening_name || "").split(":")[0].trim(),
+      };
+    })
+    .filter((p) => p.elo > 0)
+    .slice(-120);
+
+  const accuracySeries = chronologicalCc
+    .map((r, idx) => {
+      const myAcc = r.user_color === "white" ? r.white_accuracy : r.black_accuracy;
+      if (myAcc === null || !Number.isFinite(Number(myAcc))) return null;
+      let blunders = 0;
+      let mistakes = 0;
+      if (r.review_json) {
+        try {
+          const parsed = JSON.parse(r.review_json) as GameReviewResult;
+          const sum = parsed.summary?.[r.user_color];
+          if (sum) {
+            blunders = sum.blunder || 0;
+            mistakes = sum.mistake || 0;
+          }
+        } catch {
+          // ignore
+        }
+      }
+      const d = r.end_time ? new Date(Number(r.end_time) * 1000) : null;
+      const date = d && !Number.isNaN(d.getTime()) ? d.toISOString().slice(5, 10) : `#${idx + 1}`;
+      return {
+        idx: idx + 1,
+        date,
+        accuracy: Number(Number(myAcc).toFixed(1)),
+        blunders,
+        mistakes,
+        result: r.result,
+        opening: (r.opening_name || "").split(":")[0].trim(),
+      };
+    })
+    .filter((p): p is NonNullable<typeof p> => p !== null)
+    .slice(-60);
+
+  let runPts = 0;
+  const sparringTrendSeries = [...sparRows]
+    .reverse()
+    .slice(-60)
+    .map((r, idx) => {
+      runPts += r.outcome === "win" ? 1 : r.outcome === "draw" ? 0.5 : 0;
+      const date = r.played_at ? r.played_at.slice(5, 10) : `#${idx + 1}`;
+      return {
+        idx: idx + 1,
+        date,
+        elo: Number(r.stockfish_elo) || 0,
+        blunders: Number(r.blunders) || 0,
+        mistakes: Number(r.mistakes) || 0,
+        outcome: r.outcome,
+        opening: (r.opening_name || "Free Play").split(":")[0].trim(),
+        runningScorePct: Math.round((runPts / (idx + 1)) * 100),
+      };
+    });
+
   return NextResponse.json({
     chesscomUsername: user.chesscom_username || "",
     sparring: {
@@ -353,6 +427,7 @@ export async function GET(request: Request) {
       byEloBracket: sparByEloBracket,
       byOpening: sparByOpening,
       recentMatches: sparRows.slice(0, 12),
+      trendSeries: sparringTrendSeries,
     },
     chesscomReview: {
       activeTimeClass: timeClassFilter,
@@ -360,6 +435,8 @@ export async function GET(request: Request) {
       overall: ccOverall,
       bySide: ccBySide,
       byOpening: ccByOpening,
+      ratingSeries,
+      accuracySeries,
     },
   });
 }
