@@ -226,6 +226,7 @@ export function AppShell({
     { href: "/openings", label: t.nav.masterclasses },
     { href: "/tactics", label: t.nav.tactics },
     { href: "/chesscom", label: t.nav.chesscom },
+    { href: "/stats", label: t.nav.stats },
     { href: "/vision", label: t.nav.vision },
     { href: "/play", label: t.nav.bots },
     { href: "/analysis", label: t.nav.analysis },

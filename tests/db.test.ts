@@ -65,4 +65,52 @@ describe("Dual-Mode SQLite Persistence & Auth Security", () => {
     expect(admin?.role).toBe("admin");
     expect(verifyPassword("SuperStrongAdmin2026!", admin?.password_hash || "")).toBe(true);
   });
+
+  it("persists opening rotation statuses and Stockfish sparring match records", async () => {
+    process.env.CHESSFORGE_DB_PATH = ":memory:";
+    await ensureDb();
+
+    const now = new Date().toISOString();
+    await dbRun(
+      "INSERT INTO user_opening_rotation (user_id, course_slug, side, status, updated_at) VALUES (?, ?, ?, ?, ?)",
+      ["usr_rot_1", "caro-kann-defense", "black", "active", now]
+    );
+    const rot = await dbGet<{ status: string; side: string }>(
+      "SELECT status, side FROM user_opening_rotation WHERE user_id = ? AND course_slug = ?",
+      ["usr_rot_1", "caro-kann-defense"]
+    );
+    expect(rot?.status).toBe("active");
+    expect(rot?.side).toBe("black");
+
+    await dbRun(
+      `INSERT INTO user_sparring_matches (
+        id, user_id, source, course_slug, opening_name, variation_name, user_side,
+        stockfish_elo, outcome, reason, plies, good_moves, inaccuracies, mistakes, blunders, played_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+      [
+        "spar_test_1",
+        "usr_rot_1",
+        "opening-spar",
+        "caro-kann-defense",
+        "Caro-Kann Defense",
+        "Advance Variation",
+        "black",
+        1200,
+        "win",
+        "checkmate",
+        42,
+        18,
+        2,
+        1,
+        0,
+        now,
+      ]
+    );
+    const match = await dbGet<{ outcome: string; stockfish_elo: number }>(
+      "SELECT outcome, stockfish_elo FROM user_sparring_matches WHERE id = ?",
+      ["spar_test_1"]
+    );
+    expect(match?.outcome).toBe("win");
+    expect(match?.stockfish_elo).toBe(1200);
+  });
 });

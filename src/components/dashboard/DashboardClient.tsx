@@ -5,8 +5,22 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { useAppContext } from "@/components/layout/AppShell";
 import { MiniBoard } from "@/components/chess/MiniBoard";
-import { ALL_OPENING_COURSES } from "@/data/openings";
+import { ALL_OPENING_COURSES, getOpeningCourseBySlug } from "@/data/openings";
 import { localizeCourseMeta } from "@/lib/i18n/openings-hu";
+import {
+  rotationBadgeClasses,
+  rotationStatusLabel,
+  type RotationStatus,
+} from "@/components/openings/RotationStatusControl";
+
+interface RotationItem {
+  course_slug: string;
+  side: "white" | "black";
+  status: RotationStatus;
+  completedChapters: number;
+  totalChapters: number;
+  progressPct: number;
+}
 
 interface DashboardData {
   profile: {
@@ -37,6 +51,7 @@ interface DashboardData {
 export function DashboardClient() {
   const { t, locale, profile } = useAppContext();
   const [data, setData] = useState<DashboardData | null>(null);
+  const [rotationItems, setRotationItems] = useState<RotationItem[]>([]);
 
   useEffect(() => {
     if (!profile?.isAuthenticated) return;
@@ -44,6 +59,12 @@ export function DashboardClient() {
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (d) setData(d);
+      })
+      .catch(() => {});
+    fetch("/api/openings/rotation", { cache: "no-store" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (d?.items) setRotationItems(d.items as RotationItem[]);
       })
       .catch(() => {});
   }, [profile?.id, profile?.isAuthenticated]);
@@ -206,28 +227,111 @@ export function DashboardClient() {
           </div>
 
           {/* Quick Secondary Links */}
-          <div className="mt-5 grid grid-cols-2 gap-3">
+          <div className="mt-5 grid grid-cols-3 gap-2.5">
+            <Link
+              href="/stats"
+              className="panel flex items-center justify-between px-3.5 py-3 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--accent)] hover:bg-[var(--surface-2)]"
+            >
+              <span>{locale === "hu" ? "Statisztika" : "Analytics"}</span>
+              <span className="font-mono text-xs text-[var(--accent)]">SF 19</span>
+            </Link>
             <Link
               href="/vision"
-              className="panel flex items-center justify-between px-4 py-3 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--line-strong)] hover:bg-[var(--surface-2)]"
+              className="panel flex items-center justify-between px-3.5 py-3 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--line-strong)] hover:bg-[var(--surface-2)]"
             >
               <span>{t.nav.vision}</span>
               <span className="font-mono text-xs text-[var(--ink-muted)]">
-                {t.vision.best}: {data?.counts.visionBest ?? 0}
+                {data?.counts.visionBest ?? 0}
               </span>
             </Link>
             <Link
               href="/analysis"
-              className="panel flex items-center justify-between px-4 py-3 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--line-strong)] hover:bg-[var(--surface-2)]"
+              className="panel flex items-center justify-between px-3.5 py-3 text-sm font-semibold text-[var(--ink)] transition hover:border-[var(--line-strong)] hover:bg-[var(--surface-2)]"
             >
               <span>{t.nav.analysis}</span>
-              <span className="font-mono text-xs text-[var(--ink-muted)]">Stockfish 19</span>
+              <span className="font-mono text-xs text-[var(--ink-muted)]">Multi-PV</span>
             </Link>
           </div>
         </section>
 
-        {/* Right: Featured Masterclasses with Real SVG Chessboard Plates! */}
-        <section className="lg:col-span-6">
+        {/* Right: Current Opening Rotation (White & Black) + Featured Masterclasses */}
+        <section className="space-y-6 lg:col-span-6">
+          {/* Active Opening Rotation Widget */}
+          <div className="panel overflow-hidden">
+            <div className="flex items-baseline justify-between border-b border-[var(--line)] bg-[var(--surface-2)] px-4 py-2.5">
+              <h2 className="font-editorial text-lg font-semibold text-[var(--ink)]">
+                {locale === "hu" ? "Aktív Nyitás-Rotációm" : "My Opening Rotation"}
+              </h2>
+              <Link
+                href="/openings"
+                className="font-mono text-xs font-bold text-[var(--accent)] hover:underline"
+              >
+                {locale === "hu" ? "Kezelés →" : "Manage →"}
+              </Link>
+            </div>
+            {rotationItems.length === 0 ? (
+              <div className="px-4 py-4 text-xs text-[var(--ink-muted)]">
+                {locale === "hu"
+                  ? "Még nincs nyitás beállítva. A Mesterkurzusokban jelöld meg, melyik nyitásokat használod Világossal és Feketével!"
+                  : "No openings tracked yet. Tag your White & Black openings in Masterclasses as Learning, Active, or Mastered!"}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 divide-y divide-[var(--line)] sm:grid-cols-2 sm:divide-x sm:divide-y-0">
+                {(["white", "black"] as const).map((side) => {
+                  const list = rotationItems.filter((i) => i.side === side);
+                  return (
+                    <div key={side} className="p-3">
+                      <div className="mb-2 font-mono text-[10px] font-bold text-[var(--ink-muted)] uppercase">
+                        {side === "white" ? `♔ ${t.common.white}` : `♚ ${t.common.black}`}
+                      </div>
+                      {list.length === 0 ? (
+                        <p className="font-mono text-[11px] text-[var(--ink-faint)]">—</p>
+                      ) : (
+                        <div className="space-y-1.5">
+                          {list.slice(0, 4).map((item) => {
+                            const c = getOpeningCourseBySlug(item.course_slug);
+                            if (!c) return null;
+                            const m = localizeCourseMeta(c, locale);
+                            return (
+                              <Link
+                                key={item.course_slug}
+                                href={`/openings/${item.course_slug}`}
+                                className="block rounded-[4px] border border-[var(--line)] bg-[var(--bg)] px-2.5 py-1.5 transition hover:border-[var(--accent)]"
+                              >
+                                <div className="flex items-center justify-between gap-1.5">
+                                  <span className="truncate text-xs font-bold text-[var(--ink)]">
+                                    {m.name}
+                                  </span>
+                                  <span
+                                    className={`shrink-0 rounded-[2px] border px-1 py-0.5 font-mono text-[9px] font-bold uppercase ${rotationBadgeClasses(item.status)}`}
+                                  >
+                                    {rotationStatusLabel(item.status, locale)}
+                                  </span>
+                                </div>
+                                <div className="mt-1 flex items-center gap-1.5">
+                                  <div className="h-1 flex-1 overflow-hidden bg-[var(--surface-2)]">
+                                    <div
+                                      className="h-full bg-[var(--accent)]"
+                                      style={{ width: `${item.progressPct}%` }}
+                                    />
+                                  </div>
+                                  <span className="font-mono text-[10px] text-[var(--ink-faint)]">
+                                    {item.completedChapters}/{item.totalChapters}
+                                  </span>
+                                </div>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          <div>
           <div className="mb-3 flex items-baseline justify-between border-b border-[var(--line)] pb-2">
             <h2 className="font-editorial text-2xl font-semibold text-[var(--ink)]">
               {t.nav.masterclasses}
@@ -275,6 +379,7 @@ export function DashboardClient() {
                 </Link>
               );
             })}
+          </div>
           </div>
         </section>
       </div>

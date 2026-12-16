@@ -124,14 +124,19 @@ export async function POST(request: Request) {
     const blitzRating = statsData?.chess_blitz?.last?.rating;
     const bestCurrentElo = rapidRating || blitzRating;
 
-    if (bestCurrentElo) {
-      await dbRun("UPDATE users SET chesscom_username = ?, current_elo = ? WHERE id = ?", [
-        username,
-        bestCurrentElo,
-        user.id,
-      ]);
-    } else {
-      await dbRun("UPDATE users SET chesscom_username = ? WHERE id = ?", [username, user.id]);
+    // Only auto-save chesscom_username & Elo if user hasn't set one yet OR is syncing their own saved account
+    const savedHandle = (user.chesscom_username || "").trim().toLowerCase();
+    const isOwnAccount = !savedHandle || savedHandle === username;
+    if (isOwnAccount) {
+      if (bestCurrentElo) {
+        await dbRun("UPDATE users SET chesscom_username = ?, current_elo = ? WHERE id = ?", [
+          username,
+          bestCurrentElo,
+          user.id,
+        ]);
+      } else if (!savedHandle) {
+        await dbRun("UPDATE users SET chesscom_username = ? WHERE id = ?", [username, user.id]);
+      }
     }
 
     let importedCount = 0;

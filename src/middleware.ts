@@ -9,6 +9,7 @@ const PROTECTED_PREFIXES = [
   "/vision",
   "/play",
   "/analysis",
+  "/stats",
   "/account",
   "/admin",
 ];
@@ -43,6 +44,7 @@ export const config = {
     "/vision/:path*",
     "/play/:path*",
     "/analysis/:path*",
+    "/stats/:path*",
     "/account/:path*",
     "/admin/:path*",
   ],

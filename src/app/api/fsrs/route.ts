@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { awardXpForUser, dbAll, dbGet, dbRun } from "@/lib/db";
 import { requireAuth } from "@/lib/auth";
 import { scheduleFsrsCard, type FsrsRating } from "@/lib/fsrs";
+import { getOpeningCourseBySlug } from "@/data/openings";
 import type { FsrsCard } from "@/types/chess";
 
 export async function GET(request: Request) {
@@ -89,8 +90,18 @@ export async function POST(request: Request) {
     ]
   );
 
-  if (body.rating >= 3) {
+  if (rating >= 3) {
     await awardXpForUser(user.id, 10);
+  }
+
+  // Auto-track any drilled opening course as 'learning' in the user's rotation if not already tracked
+  const baseCourse = getOpeningCourseBySlug(body.courseId);
+  if (baseCourse) {
+    await dbRun(
+      `INSERT OR IGNORE INTO user_opening_rotation (user_id, course_slug, side, status, updated_at)
+       VALUES (?, ?, ?, 'learning', ?)`,
+      [user.id, baseCourse.slug, baseCourse.side, new Date().toISOString()]
+    );
   }
 
   return NextResponse.json({ card: { ...body, ...next } });

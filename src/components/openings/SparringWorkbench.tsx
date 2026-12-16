@@ -169,6 +169,8 @@ export function SparringWorkbench({
   const allSansRef = useRef<string[]>([]);
   const lockedEloRef = useRef<number>(1100);
   const playerSideRef = useRef<ColorSide>(course.side);
+  const mistakeCountsRef = useRef({ good: 0, inaccuracy: 0, mistake: 0, blunder: 0 });
+  const recordedMatchTokenRef = useRef<number>(-1);
 
   const selectedLine = course.lines[selectedLineIdx] ?? course.lines[0];
   const selectedEndgame: CharacteristicEndgame | null =
@@ -231,6 +233,36 @@ export function SparringWorkbench({
     [onXpEarned]
   );
 
+  const recordMatchStats = useCallback(
+    (outcome: "win" | "loss" | "draw", reason: string) => {
+      const tok = matchTokenRef.current;
+      if (recordedMatchTokenRef.current === tok) return;
+      recordedMatchTokenRef.current = tok;
+      const mc = mistakeCountsRef.current;
+      const pliesPlayed = Math.max(0, allSansRef.current.length - bookPliesCount);
+      fetch("/api/stats/stockfish", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: category === "endgame" ? "endgame-spar" : "opening-spar",
+          courseSlug: course.slug,
+          openingName: course.name,
+          variationName: activeTitle,
+          userSide: playerSideRef.current,
+          stockfishElo: lockedEloRef.current,
+          outcome,
+          reason,
+          plies: pliesPlayed,
+          goodMoves: mc.good,
+          inaccuracies: mc.inaccuracy,
+          mistakes: mc.mistake,
+          blunders: mc.blunder,
+        }),
+      }).catch(() => {});
+    },
+    [activeTitle, bookPliesCount, category, course.name, course.slug]
+  );
+
   const finalizeIfGameOver = useCallback(
     (chess: Chess, lastMover: ColorSide, lastSan: string): boolean => {
       const pSide = playerSideRef.current;
@@ -256,6 +288,7 @@ export function SparringWorkbench({
               : `Brilliant! You checkmated locked Stockfish (${lockedEloRef.current} Elo)!`,
           });
           awardMatchXp(40);
+          recordMatchStats("win", "checkmate");
         } else {
           playErrorSound();
           setEvalCp(pSide === "white" ? -1500 : 1500);
@@ -274,6 +307,7 @@ export function SparringWorkbench({
               : `Stockfish (${lockedEloRef.current} Elo) mated with ${fig}. Open the game in Analysis to spot the turning point!`,
           });
           awardMatchXp(10);
+          recordMatchStats("loss", "checkmate");
         }
         setPhase("finished");
         return true;
@@ -289,15 +323,19 @@ export function SparringWorkbench({
         setEvalCp(0);
         let reasonHu = "Döntetlen (50 lépéses szabály).";
         let reasonEn = "Draw (50-move rule).";
+        let reasonKey = "50-move";
         if (chess.isStalemate()) {
           reasonHu = `Patt a ${fig} lépés után — döntetlen.`;
           reasonEn = `Stalemate after ${fig} — draw.`;
+          reasonKey = "stalemate";
         } else if (chess.isThreefoldRepetition()) {
           reasonHu = "Döntetlen háromszoros állásismétléssel.";
           reasonEn = "Draw by threefold repetition.";
+          reasonKey = "repetition";
         } else if (chess.isInsufficientMaterial()) {
           reasonHu = "Döntetlen elégtelen mattadó anyag miatt.";
           reasonEn = "Draw by insufficient mating material.";
+          reasonKey = "insufficient";
         }
         setResult({
           outcome: "draw",
@@ -312,13 +350,14 @@ export function SparringWorkbench({
           message: isHu ? reasonHu : reasonEn,
         });
         awardMatchXp(20);
+        recordMatchStats("draw", reasonKey);
         setPhase("finished");
         return true;
       }
 
       return false;
     },
-    [awardMatchXp, isHu]
+    [awardMatchXp, isHu, recordMatchStats]
   );
 
   const runBotMove = useCallback(
@@ -444,6 +483,7 @@ export function SparringWorkbench({
       setResult(null);
       setSeqStep(null);
       setSeqIdx(-1);
+      mistakeCountsRef.current = { good: 0, inaccuracy: 0, mistake: 0, blunder: 0 };
       setMistakeCounts({ good: 0, inaccuracy: 0, mistake: 0, blunder: 0 });
       setBotThinking(false);
       setPhase("playing");
@@ -516,12 +556,16 @@ export function SparringWorkbench({
               winPctAfter: winAfter,
             });
 
-            setMistakeCounts((prev) => ({
-              good: prev.good + (cls === "best" || cls === "good" || cls === "brilliant" || cls === "great" || cls === "book" ? 1 : 0),
-              inaccuracy: prev.inaccuracy + (cls === "inaccuracy" ? 1 : 0),
-              mistake: prev.mistake + (cls === "mistake" ? 1 : 0),
-              blunder: prev.blunder + (cls === "blunder" ? 1 : 0),
-            }));
+            setMistakeCounts((prev) => {
+              const next = {
+                good: prev.good + (cls === "best" || cls === "good" || cls === "brilliant" || cls === "great" || cls === "book" ? 1 : 0),
+                inaccuracy: prev.inaccuracy + (cls === "inaccuracy" ? 1 : 0),
+                mistake: prev.mistake + (cls === "mistake" ? 1 : 0),
+                blunder: prev.blunder + (cls === "blunder" ? 1 : 0),
+              };
+              mistakeCountsRef.current = next;
+              return next;
+            });
 
             const bestFig = uciToFigurine(fenBefore, evBefore.bestMoveUci);
             const topPv =
@@ -605,6 +649,7 @@ export function SparringWorkbench({
 
   const handleResign = () => {
     if (phase !== "playing") return;
+    recordMatchStats("loss", "resign");
     matchTokenRef.current += 1;
     setBotThinking(false);
     playErrorSound();

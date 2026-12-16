@@ -8,6 +8,12 @@ import { ALL_OPENING_COURSES } from "@/data/openings";
 import type { ColorSide, EcoOpening, FsrsCard } from "@/types/chess";
 import { InteractiveBoard } from "@/components/chess/InteractiveBoard";
 import { MiniBoard } from "@/components/chess/MiniBoard";
+import {
+  rotationBadgeClasses,
+  rotationStatusLabel,
+  RotationStatusSelector,
+  type RotationStatus,
+} from "@/components/openings/RotationStatusControl";
 import { useAppContext } from "@/components/layout/AppShell";
 import { localizeCategory, localizeCourseMeta, localizeStyle } from "@/lib/i18n/openings-hu";
 
@@ -25,9 +31,24 @@ export default function OpeningsPage() {
 
   const [search, setSearch] = useState("");
   const [sideFilter, setSideFilter] = useState<"all" | ColorSide>("all");
+  const [rotationFilter, setRotationFilter] = useState<"all" | "any" | RotationStatus>("all");
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [styleFilter, setStyleFilter] = useState<string>("all");
   const [fsrsCards, setFsrsCards] = useState<FsrsCard[]>([]);
+  const [rotationMap, setRotationMap] = useState<Record<string, RotationStatus>>({});
+  const [progressBySlug, setProgressBySlug] = useState<
+    Record<
+      string,
+      {
+        completedChapters: number;
+        totalChapters: number;
+        progressPct: number;
+        learnedCards: number;
+        dueCards: number;
+      }
+    >
+  >({});
+  const [rotationBusySlug, setRotationBusySlug] = useState<string | null>(null);
   const [catalogEnh, setCatalogEnh] = useState<
     Record<
       string,
@@ -69,7 +90,40 @@ export default function OpeningsPage() {
       .then((r) => r.json())
       .then((d) => setCatalogEnh(d.enhancements || {}))
       .catch(() => {});
+    fetch("/api/openings/rotation")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (!d) return;
+        const map: Record<string, RotationStatus> = {};
+        for (const item of (d.items || []) as Array<{ course_slug: string; status: RotationStatus }>) {
+          map[item.course_slug] = item.status;
+        }
+        setRotationMap(map);
+        setProgressBySlug(d.progressBySlug || {});
+      })
+      .catch(() => {});
   }, []);
+
+  const handleSetRotation = async (courseSlug: string, next: RotationStatus | "none") => {
+    setRotationBusySlug(courseSlug);
+    try {
+      const res = await fetch("/api/openings/rotation", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ courseSlug, status: next }),
+      });
+      if (res.ok) {
+        setRotationMap((prev) => {
+          const copy = { ...prev };
+          if (next === "none") delete copy[courseSlug];
+          else copy[courseSlug] = next;
+          return copy;
+        });
+      }
+    } finally {
+      setRotationBusySlug(null);
+    }
+  };
 
   useEffect(() => {
     if (activeTab !== "eco") return;
@@ -110,6 +164,15 @@ export default function OpeningsPage() {
     const q = search.trim().toLowerCase();
     return ALL_OPENING_COURSES.filter((c) => {
       if (sideFilter !== "all" && c.side !== sideFilter) return false;
+      const rot = rotationMap[c.slug];
+      if (rotationFilter === "any" && !rot) return false;
+      if (
+        rotationFilter !== "all" &&
+        rotationFilter !== "any" &&
+        rot !== rotationFilter
+      ) {
+        return false;
+      }
       if (categoryFilter !== "all" && c.category !== categoryFilter) return false;
       if (styleFilter !== "all" && !c.style.includes(styleFilter as never)) return false;
       const hu = localizeCourseMeta(c, "hu");
@@ -125,15 +188,41 @@ export default function OpeningsPage() {
       }
       return true;
     }).sort((a, b) => {
+      const rotScore = (slug: string) => {
+        const s = rotationMap[slug];
+        if (s === "active") return 3000;
+        if (s === "learning") return 2000;
+        if (s === "mastered") return 1500;
+        return 0;
+      };
       const rank = (slug: string, baseLen: number) => {
         const enh = catalogEnh[slug];
-        if (enh?.tier === "golden-12") return 1000 + enh.chaptersCount;
-        if (enh?.tier === "masterclass" || baseLen >= 5) return 100 + baseLen;
-        return baseLen;
+        const base =
+          enh?.tier === "golden-12"
+            ? 1000 + enh.chaptersCount
+            : enh?.tier === "masterclass" || baseLen >= 5
+            ? 100 + baseLen
+            : baseLen;
+        return rotScore(slug) + base;
       };
       return rank(b.slug, b.lines.length) - rank(a.slug, a.lines.length);
     });
-  }, [search, sideFilter, categoryFilter, styleFilter, catalogEnh]);
+  }, [search, sideFilter, rotationFilter, categoryFilter, styleFilter, catalogEnh, rotationMap]);
+
+  const rotationEntries = useMemo(() => {
+    const entries = ALL_OPENING_COURSES.filter((c) => Boolean(rotationMap[c.slug])).map((c) => ({
+      course: c,
+      status: rotationMap[c.slug],
+      progress: progressBySlug[c.slug],
+    }));
+    const order: Record<RotationStatus, number> = { active: 0, learning: 1, mastered: 2 };
+    entries.sort((a, b) => order[a.status] - order[b.status]);
+    return {
+      white: entries.filter((e) => e.course.side === "white"),
+      black: entries.filter((e) => e.course.side === "black"),
+      total: entries.length,
+    };
+  }, [rotationMap, progressBySlug]);
 
   const cardStatsByCourse = useMemo(() => {
     const map = new Map<string, { learned: number; due: number }>();
@@ -247,69 +336,199 @@ export default function OpeningsPage() {
       {/* TAB 1: ILLUSTRATED MASTERCLASSES CATALOG */}
       {activeTab === "courses" && (
         <div className="space-y-5">
-          {/* Crisp Filter Bar */}
-          <div className="panel flex flex-wrap items-center gap-3 p-3.5">
-            <div className="relative min-w-[220px] flex-1">
-              <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[var(--ink-faint)]" />
-              <input
-                type="search"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder={t.openings.searchPlaceholder}
-                className="w-full rounded-[4px] border border-[var(--line)] bg-[var(--bg)] py-2 pr-3 pl-9 text-sm text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-[var(--accent)] focus:outline-none"
-              />
+          {/* CURRENT OPENING ROTATION BOARD (White & Black) */}
+          <div className="panel overflow-hidden">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] bg-[var(--surface-2)] px-4 py-2.5">
+              <div className="flex items-center gap-2 font-mono text-xs font-bold text-[var(--ink)] uppercase">
+                <span>
+                  {locale === "hu"
+                    ? "Aktív Nyitás-Rotációm (Világos & Fekete)"
+                    : "Current Opening Rotation (White & Black)"}
+                </span>
+                <span className="rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface)] px-1.5 py-0.5 text-[10px] text-[var(--brass)]">
+                  {rotationEntries.total}
+                </span>
+              </div>
+              <span className="font-mono text-[11px] text-[var(--ink-muted)]">
+                {locale === "hu"
+                  ? "Jelöld be lent a kártyákon: Tanulom / Aktív / Kész — szinkronban a Mesterkurzus haladásoddal"
+                  : "Tag courses below as Learning / Active / Mastered — synced live with your FSRS mastery"}
+              </span>
             </div>
 
-            <div className="flex overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs font-bold">
-              {(["all", "white", "black"] as const).map((s) => (
+            {rotationEntries.total === 0 ? (
+              <div className="px-4 py-4 text-xs text-[var(--ink-muted)]">
+                {locale === "hu"
+                  ? "Még nincs nyitás a rotációdban. Kattints bármelyik kurzuskártyán a Tanulom / Aktív / Kész gombra, vagy indíts el egy kikérdezést!"
+                  : "No openings in your rotation yet. Click Learning / Active / Mastered on any course card below, or start a drill!"}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 divide-y divide-[var(--line)] md:grid-cols-2 md:divide-x md:divide-y-0">
+                {(["white", "black"] as const).map((side) => {
+                  const list = side === "white" ? rotationEntries.white : rotationEntries.black;
+                  return (
+                    <div key={side} className="p-3.5">
+                      <div className="mb-2 flex items-center justify-between font-mono text-[11px] font-bold text-[var(--ink-muted)] uppercase">
+                        <span>
+                          {side === "white" ? `♔ ${t.common.white}` : `♚ ${t.common.black}`} ({list.length})
+                        </span>
+                      </div>
+                      {list.length === 0 ? (
+                        <p className="py-2 font-mono text-xs text-[var(--ink-faint)]">
+                          {locale === "hu"
+                            ? "Még nincs kiválasztva erre a színre."
+                            : "None selected for this side yet."}
+                        </p>
+                      ) : (
+                        <div className="space-y-2">
+                          {list.map(({ course, status, progress }) => {
+                            const m = localizeCourseMeta(course, locale);
+                            const chTotal =
+                              progress?.totalChapters ||
+                              catalogEnh[course.slug]?.chaptersCount ||
+                              course.lines.length;
+                            const chDone = progress?.completedChapters ?? 0;
+                            const pct = chTotal > 0 ? Math.round((chDone / chTotal) * 100) : 0;
+                            return (
+                              <Link
+                                key={course.slug}
+                                href={`/openings/${course.slug}`}
+                                className="flex items-center justify-between gap-3 rounded-[4px] border border-[var(--line)] bg-[var(--bg)] px-3 py-2 transition hover:border-[var(--accent)]"
+                              >
+                                <div className="min-w-0 flex-1">
+                                  <div className="flex flex-wrap items-center gap-1.5">
+                                    <span className="truncate text-sm font-bold text-[var(--ink)]">
+                                      {m.name}
+                                    </span>
+                                    <span
+                                      className={`rounded-[2px] border px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase ${rotationBadgeClasses(status)}`}
+                                    >
+                                      {rotationStatusLabel(status, locale)}
+                                    </span>
+                                  </div>
+                                  <div className="mt-1.5 flex items-center gap-2">
+                                    <div className="h-1.5 flex-1 overflow-hidden rounded-[2px] bg-[var(--surface-2)]">
+                                      <div
+                                        className="h-full bg-[var(--accent)]"
+                                        style={{ width: `${pct}%` }}
+                                      />
+                                    </div>
+                                    <span className="shrink-0 font-mono text-[10px] text-[var(--ink-muted)]">
+                                      {chDone}/{chTotal} {locale === "hu" ? "fej." : "ch."}
+                                    </span>
+                                  </div>
+                                </div>
+                                <span className="font-mono text-xs font-bold text-[var(--accent)]">
+                                  →
+                                </span>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </div>
+
+          {/* Crisp Filter Bar */}
+          <div className="panel space-y-3 p-3.5">
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="relative min-w-[220px] flex-1">
+                <Search className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[var(--ink-faint)]" />
+                <input
+                  type="search"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder={t.openings.searchPlaceholder}
+                  className="w-full rounded-[4px] border border-[var(--line)] bg-[var(--bg)] py-2 pr-3 pl-9 text-sm text-[var(--ink)] placeholder:text-[var(--ink-faint)] focus:border-[var(--accent)] focus:outline-none"
+                />
+              </div>
+
+              <div className="flex overflow-hidden rounded-[4px] border border-[var(--line)] bg-[var(--bg)] text-xs font-bold">
+                {(["all", "white", "black"] as const).map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => setSideFilter(s)}
+                    className={`px-3 py-2 transition ${
+                      sideFilter === s
+                        ? "bg-[var(--surface-3)] text-[var(--ink)]"
+                        : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                    }`}
+                  >
+                    {s === "all" ? t.common.bothSides : s === "white" ? t.common.white : t.common.black}
+                  </button>
+                ))}
+              </div>
+
+              <select
+                value={categoryFilter}
+                onChange={(e) => setCategoryFilter(e.target.value)}
+                className="rounded-[4px] border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-xs font-semibold text-[var(--ink)]"
+              >
+                <option value="all">{t.openings.allCategories}</option>
+                {categories.map((cat) => (
+                  <option key={cat} value={cat}>
+                    {localizeCategory(cat, locale)}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                value={styleFilter}
+                onChange={(e) => setStyleFilter(e.target.value)}
+                className="rounded-[4px] border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-xs font-semibold text-[var(--ink)]"
+              >
+                <option value="all">{t.openings.allStyles}</option>
+                {["Beginner Friendly", "Solid", "Aggressive", "Gambit", "System", "Sharp", "Positional"].map(
+                  (st) => (
+                    <option key={st} value={st}>
+                      {localizeStyle(st, locale)}
+                    </option>
+                  )
+                )}
+              </select>
+            </div>
+
+            {/* Rotation Status Filter Chips */}
+            <div className="flex flex-wrap items-center gap-1.5 border-t border-[var(--line)] pt-2.5 font-mono text-[11px]">
+              <span className="mr-1 font-bold text-[var(--ink-faint)] uppercase">
+                {locale === "hu" ? "Rotáció:" : "Rotation:"}
+              </span>
+              {(
+                [
+                  { id: "all", label: locale === "hu" ? "Mind (45)" : "All (45)" },
+                  { id: "any", label: locale === "hu" ? `Követett (${rotationEntries.total})` : `Tracked (${rotationEntries.total})` },
+                  { id: "active", label: locale === "hu" ? "Aktív rotáció" : "Active Rotation" },
+                  { id: "learning", label: locale === "hu" ? "Tanulás alatt" : "Learning" },
+                  { id: "mastered", label: locale === "hu" ? "Megtanulva" : "Mastered" },
+                ] as const
+              ).map((chip) => (
                 <button
-                  key={s}
+                  key={chip.id}
                   type="button"
-                  onClick={() => setSideFilter(s)}
-                  className={`px-3 py-2 transition ${
-                    sideFilter === s
-                      ? "bg-[var(--surface-3)] text-[var(--ink)]"
-                      : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  onClick={() => setRotationFilter(chip.id)}
+                  className={`rounded-[3px] px-2.5 py-1 font-bold transition ${
+                    rotationFilter === chip.id
+                      ? "bg-[var(--accent)] text-[var(--accent-ink)]"
+                      : "bg-[var(--surface-2)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
                   }`}
                 >
-                  {s === "all" ? t.common.bothSides : s === "white" ? t.common.white : t.common.black}
+                  {chip.label}
                 </button>
               ))}
             </div>
-
-            <select
-              value={categoryFilter}
-              onChange={(e) => setCategoryFilter(e.target.value)}
-              className="rounded-[4px] border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-xs font-semibold text-[var(--ink)]"
-            >
-              <option value="all">{t.openings.allCategories}</option>
-              {categories.map((cat) => (
-                <option key={cat} value={cat}>
-                  {localizeCategory(cat, locale)}
-                </option>
-              ))}
-            </select>
-
-            <select
-              value={styleFilter}
-              onChange={(e) => setStyleFilter(e.target.value)}
-              className="rounded-[4px] border border-[var(--line)] bg-[var(--bg)] px-3 py-2 text-xs font-semibold text-[var(--ink)]"
-            >
-              <option value="all">{t.openings.allStyles}</option>
-              {["Beginner Friendly", "Solid", "Aggressive", "Gambit", "System", "Sharp", "Positional"].map(
-                (st) => (
-                  <option key={st} value={st}>
-                    {localizeStyle(st, locale)}
-                  </option>
-                )
-              )}
-            </select>
           </div>
 
           {/* Illustrated Masterclass Grid with SVG MiniBoards! */}
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
             {filteredCourses.map((course) => {
               const stats = cardStatsByCourse.get(course.slug);
+              const prog = progressBySlug[course.slug];
+              const rotStatus = rotationMap[course.slug] ?? null;
               const meta = localizeCourseMeta(course, locale);
               const previewMoves = course.lines[0]?.moves.slice(0, 8).map((m) => m.san) ?? [];
               const enh = catalogEnh[course.slug];
@@ -317,37 +536,39 @@ export default function OpeningsPage() {
               const chaptersCount = enh?.chaptersCount ?? course.lines.length;
               const puzzlesCount = enh?.puzzlesCount ?? 0;
               const isDeep = isGolden || chaptersCount >= 5;
+              const completedCh = prog?.completedChapters ?? 0;
+              const progressPct = chaptersCount > 0 ? Math.round((completedCh / chaptersCount) * 100) : 0;
 
               return (
                 <Link
                   key={course.slug}
                   href={`/openings/${course.slug}`}
-                  className="panel group flex gap-4 p-4 transition hover:border-[var(--accent)]"
+                  className="panel group flex flex-col justify-between gap-3 p-4 transition hover:border-[var(--accent)]"
                 >
-                  <div className="w-24 shrink-0">
-                    <MiniBoard moves={previewMoves} orientation={course.side} />
-                  </div>
-
-                  <div className="flex min-w-0 flex-1 flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[var(--ink-muted)]">
-                        <span>
-                          {course.side === "white" ? "♔" : "♚"}{" "}
-                          {course.side === "white" ? t.common.white : t.common.black} • {course.eco}
-                        </span>
-                        <span>{course.eloRange}</span>
-                      </div>
-
-                      <h2 className="font-editorial mt-1 text-xl font-semibold leading-snug text-[var(--ink)] group-hover:text-[var(--accent)]">
-                        {meta.name}
-                      </h2>
-                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--ink-muted)]">
-                        {meta.tagline}
-                      </p>
+                  <div className="flex gap-4">
+                    <div className="w-24 shrink-0">
+                      <MiniBoard moves={previewMoves} orientation={course.side} />
                     </div>
 
-                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line)] pt-2.5 font-mono text-xs">
-                      <div className="flex flex-wrap items-center gap-1.5">
+                    <div className="flex min-w-0 flex-1 flex-col justify-between">
+                      <div>
+                        <div className="flex items-center justify-between gap-2 font-mono text-[11px] text-[var(--ink-muted)]">
+                          <span>
+                            {course.side === "white" ? "♔" : "♚"}{" "}
+                            {course.side === "white" ? t.common.white : t.common.black} • {course.eco}
+                          </span>
+                          <span>{course.eloRange}</span>
+                        </div>
+
+                        <h2 className="font-editorial mt-1 text-xl font-semibold leading-snug text-[var(--ink)] group-hover:text-[var(--accent)]">
+                          {meta.name}
+                        </h2>
+                        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--ink-muted)]">
+                          {meta.tagline}
+                        </p>
+                      </div>
+
+                      <div className="mt-2 flex flex-wrap items-center gap-1.5 font-mono text-xs">
                         <span className="font-bold text-[var(--ink)]">
                           {chaptersCount} {t.common.chapters.toLowerCase()}
                         </span>
@@ -366,11 +587,24 @@ export default function OpeningsPage() {
                           </span>
                         ) : null}
                       </div>
+                    </div>
+                  </div>
 
-                      {stats && stats.learned > 0 ? (
+                  {/* Bottom Synced Mastery + Quick Rotation Toggle Strip */}
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line)] pt-2.5">
+                    <RotationStatusSelector
+                      status={rotStatus}
+                      locale={locale}
+                      busy={rotationBusySlug === course.slug}
+                      compact
+                      onChange={(next) => handleSetRotation(course.slug, next)}
+                    />
+
+                    <div className="flex items-center gap-2 font-mono text-xs">
+                      {completedCh > 0 || (stats && stats.learned > 0) ? (
                         <span className="inline-flex items-center gap-1 font-bold text-[var(--accent)]">
                           <CheckCircle2 className="h-3.5 w-3.5" />
-                          {stats.learned}
+                          {completedCh}/{chaptersCount} ({progressPct}%)
                         </span>
                       ) : (
                         <span className="text-[var(--ink-muted)] group-hover:text-[var(--accent)]">

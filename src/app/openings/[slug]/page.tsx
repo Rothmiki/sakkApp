@@ -25,6 +25,10 @@ import { OpeningTacticsWorkbench } from "@/components/openings/OpeningTacticsWor
 import { StructuresQuizWorkbench } from "@/components/openings/StructuresQuizWorkbench";
 import { ModelGamesWorkbench } from "@/components/openings/ModelGamesWorkbench";
 import { SparringWorkbench } from "@/components/openings/SparringWorkbench";
+import {
+  RotationStatusSelector,
+  type RotationStatus,
+} from "@/components/openings/RotationStatusControl";
 import { useAppContext } from "@/components/layout/AppShell";
 import { playChapterCompleteSound, playErrorSound, playSuccessSound } from "@/lib/sound";
 import { formatFigurine } from "@/lib/notation";
@@ -95,6 +99,8 @@ export default function OpeningCourseStudioPage({
   const [drillAttemptsOnCurrent, setDrillAttemptsOnCurrent] = useState(0);
   const [completedLineIds, setCompletedLineIds] = useState<Set<string>>(() => new Set());
   const drillCompletedAnnouncedRef = React.useRef<string | null>(null);
+  const [rotationStatus, setRotationStatus] = useState<RotationStatus | null>(null);
+  const [rotationBusy, setRotationBusy] = useState(false);
 
   // Hydrate enriched 12-Pillar Golden course (lazy-loaded on server via /api/openings/[slug])
   useEffect(() => {
@@ -157,10 +163,39 @@ export default function OpeningCourseStudioPage({
         setCompletedLineIds((prev) => new Set([...prev, ...done]));
       })
       .catch(() => {});
+
+    fetch("/api/openings/rotation")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((d) => {
+        if (cancelled || !Array.isArray(d?.items)) return;
+        const found = (d.items as Array<{ course_slug: string; status: RotationStatus }>).find(
+          (x) => x.course_slug === course.slug
+        );
+        setRotationStatus(found?.status ?? null);
+      })
+      .catch(() => {});
+
     return () => {
       cancelled = true;
     };
   }, [course]);
+
+  const handleRotationChange = async (next: RotationStatus | "none") => {
+    if (!course || rotationBusy) return;
+    setRotationBusy(true);
+    try {
+      const res = await fetch("/api/openings/rotation", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ courseSlug: course.slug, status: next }),
+      });
+      if (res.ok) {
+        setRotationStatus(next === "none" ? null : next);
+      }
+    } finally {
+      setRotationBusy(false);
+    }
+  };
 
   const activeLine = course?.lines[lineIdx] ?? course?.lines[0] ?? null;
 
@@ -324,7 +359,10 @@ export default function OpeningCourseStudioPage({
           rating,
         }),
       })
-        .then(() => refreshProfile())
+        .then(() => {
+          setRotationStatus((prev) => prev ?? "learning");
+          refreshProfile();
+        })
         .catch(() => {});
 
       const nextPly = drillPly + 1;
@@ -445,8 +483,22 @@ export default function OpeningCourseStudioPage({
                   {t.openings.goldenBadge}
                 </span>
               )}
+              <span className="font-mono text-[11px] font-bold text-[var(--accent)]">
+                ✓ {completedLineIds.size}/{course.lines.length}
+              </span>
             </div>
-            <h1 className="font-editorial text-2xl font-semibold text-[var(--ink)]">{meta.name}</h1>
+            <div className="mt-0.5 flex flex-wrap items-center gap-3">
+              <h1 className="font-editorial text-2xl font-semibold text-[var(--ink)]">{meta.name}</h1>
+              {course.eco !== "PGN" && (
+                <RotationStatusSelector
+                  status={rotationStatus}
+                  locale={locale}
+                  busy={rotationBusy}
+                  compact
+                  onChange={handleRotationChange}
+                />
+              )}
+            </div>
           </div>
         </div>
 

@@ -185,6 +185,8 @@ export async function DELETE(request: Request) {
   await dbRun("DELETE FROM user_chesscom_games WHERE user_id = ?", [userId]);
   await dbRun("DELETE FROM user_personal_puzzles WHERE user_id = ?", [userId]);
   await dbRun("DELETE FROM user_vision_scores WHERE user_id = ?", [userId]);
+  await dbRun("DELETE FROM user_opening_rotation WHERE user_id = ?", [userId]);
+  await dbRun("DELETE FROM user_sparring_matches WHERE user_id = ?", [userId]);
   await dbRun("DELETE FROM users WHERE id = ?", [userId]);
 
   return NextResponse.json({ ok: true });

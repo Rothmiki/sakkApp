@@ -74,10 +74,12 @@ export default function ChessComPage() {
   const { profile, boardTheme, locale, t, refreshProfile } = useAppContext();
 
   const [username, setUsername] = useState("");
+  const [activeFilterUser, setActiveFilterUser] = useState<string>("");
   const [syncing, setSyncing] = useState(false);
   const [syncMessage, setSyncMessage] = useState("");
   const [syncError, setSyncError] = useState("");
   const [ratings, setRatings] = useState<{ rapid: number | null; blitz: number | null; bullet: number | null } | null>(null);
+  const autoSyncedHandleRef = React.useRef<string | null>(null);
 
   const [games, setGames] = useState<StoredGame[]>([]);
   const [openingStats, setOpeningStats] = useState<OpeningStat[]>([]);
@@ -94,19 +96,34 @@ export default function ChessComPage() {
   const [seqStep, setSeqStep] = useState<SequenceStep | null>(null);
   const [seqIdx, setSeqIdx] = useState(-1);
 
-  const loadGames = async (user?: string) => {
-    const q = user ? `?username=${encodeURIComponent(user)}` : "";
+  const loadGames = async (user?: string): Promise<StoredGame[]> => {
+    const clean = user?.trim() || "";
+    const q = clean ? `?username=${encodeURIComponent(clean)}` : "";
+    setActiveFilterUser(clean);
     const res = await fetch(`/api/chesscom/games${q}`);
     if (res.ok) {
       const data = await res.json();
-      setGames(data.games || []);
+      const loaded = (data.games || []) as StoredGame[];
+      setGames(loaded);
       setOpeningStats(data.openingStats || []);
+      return loaded;
     }
+    return [];
   };
 
   useEffect(() => {
-    if (profile?.chesscom_username && !username) setUsername(profile.chesscom_username);
-    loadGames();
+    const savedHandle = profile?.chesscom_username?.trim() || "";
+    if (savedHandle) {
+      setUsername(savedHandle);
+      loadGames(savedHandle).then((loaded) => {
+        if (loaded.length === 0 && autoSyncedHandleRef.current !== savedHandle.toLowerCase()) {
+          autoSyncedHandleRef.current = savedHandle.toLowerCase();
+          void handleSync(savedHandle);
+        }
+      });
+    } else {
+      void loadGames();
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [profile?.chesscom_username, profile?.id]);
 
@@ -664,6 +681,67 @@ export default function ChessComPage() {
 
       {syncMessage && <p className="font-mono text-xs font-bold text-[var(--accent)]">{syncMessage}</p>}
       {syncError && <p className="font-mono text-xs font-bold text-[var(--crimson)]">{syncError}</p>}
+
+      {/* Account Auto-Filter & Quick Switch Strip */}
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[4px] border border-[var(--line)] bg-[var(--surface)] px-3.5 py-2 font-mono text-xs">
+        <div className="flex flex-wrap items-center gap-2 text-[var(--ink-muted)]">
+          {profile?.chesscom_username ? (
+            <>
+              <span>
+                {locale === "hu" ? "Fiókhoz kötött Chess.com:" : "Linked account:"}{" "}
+                <strong className="text-[var(--ink)]">{profile.chesscom_username}</strong>
+              </span>
+              {activeFilterUser &&
+                activeFilterUser.toLowerCase() !== profile.chesscom_username.toLowerCase() && (
+                  <span className="rounded-[2px] border border-[var(--brass)]/50 bg-[var(--brass-soft)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--brass)]">
+                    {locale === "hu"
+                      ? `Keresett: ${activeFilterUser}`
+                      : `Viewing: ${activeFilterUser}`}
+                  </span>
+                )}
+            </>
+          ) : (
+            <span>
+              {locale === "hu"
+                ? "Nincs alapértelmezett Chess.com név mentve a fiókodban."
+                : "No default Chess.com handle saved in your account yet."}
+            </span>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          {profile?.chesscom_username &&
+            activeFilterUser.toLowerCase() !== profile.chesscom_username.toLowerCase() && (
+              <button
+                type="button"
+                onClick={() => {
+                  setUsername(profile.chesscom_username);
+                  void loadGames(profile.chesscom_username);
+                }}
+                className="rounded-[3px] border border-[var(--accent)] bg-[var(--accent-soft)] px-2.5 py-1 text-[11px] font-bold text-[var(--accent)]"
+              >
+                {locale === "hu"
+                  ? `Saját fiókom (${profile.chesscom_username})`
+                  : `My Account (${profile.chesscom_username})`}
+              </button>
+            )}
+          {activeFilterUser && (
+            <button
+              type="button"
+              onClick={() => void loadGames()}
+              className="rounded-[3px] border border-[var(--line-strong)] bg-[var(--surface-2)] px-2.5 py-1 text-[11px] font-bold text-[var(--ink-muted)] hover:text-[var(--ink)]"
+            >
+              {locale === "hu" ? "Összes mentett parti" : "All Saved Games"}
+            </button>
+          )}
+          <Link
+            href="/account"
+            className="text-[11px] font-bold text-[var(--ink-muted)] underline underline-offset-2 hover:text-[var(--ink)]"
+          >
+            {locale === "hu" ? "Fiók beállítás →" : "Account settings →"}
+          </Link>
+        </div>
+      </div>
 
       {ratings && (
         <div className="flex flex-wrap gap-3 font-mono text-xs">

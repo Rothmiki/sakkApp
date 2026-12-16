@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Chess } from "chess.js";
-import { Copy, HelpCircle, RotateCcw, Undo2 } from "lucide-react";
+import { Copy, Flag, HelpCircle, RotateCcw, Undo2 } from "lucide-react";
 import type { BoardArrow, ColorSide, MoveClassification } from "@/types/chess";
 import { InteractiveBoard } from "@/components/chess/InteractiveBoard";
 import { EvalBar } from "@/components/chess/EvalBar";
@@ -12,6 +12,8 @@ import { SequencePlayer } from "@/components/chess/SequencePlayer";
 import { useAppContext } from "@/components/layout/AppShell";
 import { getStockfish } from "@/lib/stockfish/engine";
 import { classifyMove, cpToWinPct } from "@/lib/stockfish/game-review";
+import { detectOpeningFromMoves } from "@/lib/eco";
+import { matchOpeningCourse } from "@/data/openings";
 import { formatFigurine, uciToFigurine, type SequenceStep } from "@/lib/notation";
 
 const BOTS = [
@@ -57,11 +59,52 @@ export default function PlayBotsPage() {
 
   const [seqStep, setSeqStep] = useState<SequenceStep | null>(null);
   const [seqIdx, setSeqIdx] = useState(-1);
+  const [resigned, setResigned] = useState(false);
+
+  const mistakeCountsRef = useRef({ good: 0, inaccuracy: 0, mistake: 0, blunder: 0 });
+  const recordedGameRef = useRef(false);
 
   const bot = BOTS.find((b) => b.id === botId) ?? BOTS[0];
 
+  const recordBotMatch = (
+    finishedChess: Chess,
+    outcome: "win" | "loss" | "draw",
+    reason: string
+  ) => {
+    if (recordedGameRef.current) return;
+    recordedGameRef.current = true;
+    const movesHist = finishedChess.history();
+    const detected = detectOpeningFromMoves(movesHist);
+    const openingName = detected.opening?.name || "Free Play";
+    const matched = detected.opening ? matchOpeningCourse(openingName, userSide) : null;
+    const mc = mistakeCountsRef.current;
+
+    fetch("/api/stats/stockfish", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        source: "bot-play",
+        courseSlug: matched?.slug ?? "",
+        openingName,
+        variationName: `${bot.name} (${bot.elo} Elo)`,
+        userSide,
+        stockfishElo: bot.elo,
+        outcome,
+        reason,
+        plies: movesHist.length,
+        goodMoves: mc.good,
+        inaccuracies: mc.inaccuracy,
+        mistakes: mc.mistake,
+        blunders: mc.blunder,
+      }),
+    }).catch(() => {});
+  };
+
   const resetGame = (newSide = userSide) => {
     const c = new Chess();
+    mistakeCountsRef.current = { good: 0, inaccuracy: 0, mistake: 0, blunder: 0 };
+    recordedGameRef.current = false;
+    setResigned(false);
     setUserSide(newSide);
     setChess(c);
     setFen(c.fen());
@@ -136,6 +179,18 @@ export default function PlayBotsPage() {
         movePill: `${playedFig} #`,
         message: locale === "hu" ? `Matt! Legyőzted ${bot.name} (${bot.elo} Élő) botot.` : `Checkmate! You defeated ${bot.name} (${bot.elo} Elo).`,
       });
+      recordBotMatch(next, "win", "checkmate");
+      return;
+    }
+    if (next.isDraw() || next.isStalemate()) {
+      setEvalCp(0);
+      setCoachFeedback({
+        mood: "warning",
+        eyebrow: next.isStalemate() ? t.openings.stalemate : t.openings.draw,
+        movePill: playedFig,
+        message: locale === "hu" ? "A parti döntetlennel zárult." : "Game ended in a draw.",
+      });
+      recordBotMatch(next, "draw", next.isStalemate() ? "stalemate" : "draw");
       return;
     }
 
@@ -160,6 +215,10 @@ export default function PlayBotsPage() {
           winPctBefore: winBefore,
           winPctAfter: winAfter,
         });
+        if (cls === "blunder") mistakeCountsRef.current.blunder += 1;
+        else if (cls === "mistake") mistakeCountsRef.current.mistake += 1;
+        else if (cls === "inaccuracy") mistakeCountsRef.current.inaccuracy += 1;
+        else mistakeCountsRef.current.good += 1;
 
         const bestFig = uciToFigurine(fenBefore, evBefore.bestMoveUci);
         const isBad = cls === "blunder" || cls === "mistake" || cls === "inaccuracy";
@@ -207,6 +266,14 @@ export default function PlayBotsPage() {
                 eyebrow: t.openings.checkmateLoss,
                 message: locale === "hu" ? `${bot.name} mattot adott.` : `${bot.name} delivered checkmate.`,
               });
+              recordBotMatch(afterBot, "loss", "checkmate");
+            } else if (afterBot.isDraw() || afterBot.isStalemate()) {
+              setCoachFeedback({
+                mood: "warning",
+                eyebrow: afterBot.isStalemate() ? t.openings.stalemate : t.openings.draw,
+                message: locale === "hu" ? "A parti döntetlennel zárult." : "Game ended in a draw.",
+              });
+              recordBotMatch(afterBot, "draw", afterBot.isStalemate() ? "stalemate" : "draw");
             }
           }
         }
@@ -320,7 +387,7 @@ export default function PlayBotsPage() {
                   <InteractiveBoard
                     fen={activeFen}
                     orientation={userSide}
-                    interactive={!thinking && !chess.isGameOver() && !seqStep}
+                    interactive={!thinking && !resigned && !chess.isGameOver() && !seqStep}
                     allowedColor={userSide}
                     lastMove={seqStep ? [seqStep.from, seqStep.to] : lastMove}
                     arrows={seqStep ? [] : hintArrows}
@@ -425,11 +492,33 @@ export default function PlayBotsPage() {
                 <button
                   type="button"
                   onClick={handleHint}
-                  disabled={thinking || chess.isGameOver()}
+                  disabled={thinking || resigned || chess.isGameOver()}
                   className="inline-flex items-center gap-1 rounded-[4px] border border-[var(--brass)] bg-[var(--brass-soft)] px-3 py-1.5 text-xs font-bold text-[var(--brass)] disabled:opacity-40"
                 >
                   <HelpCircle className="h-3.5 w-3.5" />
                   {t.common.hint}
+                </button>
+              )}
+              {!resigned && !chess.isGameOver() && hist.length >= 2 && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setResigned(true);
+                    recordBotMatch(chess, "loss", "resign");
+                    setCoachFeedback({
+                      mood: "error",
+                      eyebrow: locale === "hu" ? "FELADÁS" : "RESIGNED",
+                      message:
+                        locale === "hu"
+                          ? `Feladtad a partit ${bot.name} (${bot.elo} Élő) ellen — rögzítve a Statisztikában.`
+                          : `You resigned against ${bot.name} (${bot.elo} Elo) — recorded in Analytics.`,
+                    });
+                  }}
+                  disabled={thinking}
+                  className="inline-flex items-center gap-1 rounded-[4px] border border-[var(--crimson)]/50 bg-[var(--crimson-soft)] px-3 py-1.5 text-xs font-bold text-[var(--crimson)] disabled:opacity-40"
+                >
+                  <Flag className="h-3.5 w-3.5" />
+                  {locale === "hu" ? "Feladás" : "Resign"}
                 </button>
               )}
               <button

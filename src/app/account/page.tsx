@@ -170,6 +170,11 @@ export default function AccountPage() {
               placeholder="pl. GothamChess"
               className="w-full rounded-[4px] border border-[var(--line-strong)] bg-[var(--bg)] px-3.5 py-2.5 text-sm text-[var(--ink)] focus:border-[var(--accent)] focus:outline-none"
             />
+            <p className="mt-1 font-mono text-[11px] text-[var(--ink-faint)]">
+              {locale === "hu"
+                ? "A Chess.com elemző és a Statisztika oldal automatikusan erre szűr."
+                : "Chess.com Review & Analytics auto-filter to this handle."}
+            </p>
           </div>
           <div>
             <label className="mb-1.5 block text-xs font-bold text-[var(--ink-muted)] uppercase">

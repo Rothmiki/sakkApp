@@ -169,6 +169,32 @@ const SCHEMA_STATEMENTS = [
     count INTEGER NOT NULL,
     reset_at INTEGER NOT NULL
   )`,
+  `CREATE TABLE IF NOT EXISTS user_opening_rotation (
+    user_id TEXT NOT NULL,
+    course_slug TEXT NOT NULL,
+    side TEXT NOT NULL,
+    status TEXT NOT NULL DEFAULT 'learning',
+    updated_at TEXT NOT NULL,
+    PRIMARY KEY (user_id, course_slug)
+  )`,
+  `CREATE TABLE IF NOT EXISTS user_sparring_matches (
+    id TEXT PRIMARY KEY,
+    user_id TEXT NOT NULL,
+    source TEXT NOT NULL,
+    course_slug TEXT NOT NULL DEFAULT '',
+    opening_name TEXT NOT NULL DEFAULT '',
+    variation_name TEXT NOT NULL DEFAULT '',
+    user_side TEXT NOT NULL,
+    stockfish_elo INTEGER NOT NULL,
+    outcome TEXT NOT NULL,
+    reason TEXT NOT NULL DEFAULT '',
+    plies INTEGER NOT NULL DEFAULT 0,
+    good_moves INTEGER NOT NULL DEFAULT 0,
+    inaccuracies INTEGER NOT NULL DEFAULT 0,
+    mistakes INTEGER NOT NULL DEFAULT 0,
+    blunders INTEGER NOT NULL DEFAULT 0,
+    played_at TEXT NOT NULL
+  )`,
 ];
 
 async function initSchemaOnce(): Promise<void> {
