@@ -580,6 +580,7 @@ export default function OpeningCourseStudioPage({
           boardTheme={boardTheme}
           locale={locale}
           courseName={meta.name}
+          courseSlug={course.slug}
           emptyLabel={t.openings.tacticsEmpty}
         />
       )}

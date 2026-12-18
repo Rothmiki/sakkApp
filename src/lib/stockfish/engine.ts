@@ -112,6 +112,10 @@ class StockfishEngineManager {
 
       const pvMap = new Map<number, EngineLine>();
 
+      w.postMessage("setoption name UCI_LimitStrength value false");
+      w.postMessage(`setoption name MultiPV value ${multiPv}`);
+      await this.waitReady(w);
+
       return new Promise<EngineEvalResult>((resolve) => {
         let settled = false;
         const finish = (bestMoveUci: string) => {
@@ -178,8 +182,6 @@ class StockfishEngineManager {
         };
 
         this.listeners.add(listener);
-        w.postMessage("setoption name UCI_LimitStrength value false");
-        w.postMessage(`setoption name MultiPV value ${multiPv}`);
         w.postMessage(`position fen ${fen}`);
         if (movetime) {
           w.postMessage(`go movetime ${movetime}`);
@@ -190,10 +192,68 @@ class StockfishEngineManager {
     });
   }
 
+  private waitReady(w: Worker, timeoutMs = 1500): Promise<void> {
+    return new Promise<void>((resolve) => {
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        this.listeners.delete(onLine);
+        resolve();
+      };
+      const timer = setTimeout(finish, timeoutMs);
+      const onLine = (line: string) => {
+        if (line.includes("readyok")) finish();
+      };
+      this.listeners.add(onLine);
+      w.postMessage("isready");
+    });
+  }
+
   /**
-   * Calibrated bot move from 600 to 2400 Elo.
-   * Stockfish's built-in UCI_Elo minimum is ~1320, so for 600-1250 Elo we combine MultiPV
-   * candidate selection with realistic Elo-scaled human imprecision.
+   * Calibrated Chess.com-equivalent Elo -> Stockfish 19 UCI_Elo & movetime.
+   * Stockfish 19's raw UCI_Elo (1320..3190) injects heavy MultiPV=4 noise at 2000
+   * (~Skill Level 4.5/20), causing unrealistic +5.0 tactical throws. Mapping onto
+   * the empirically verified curve makes 1500/1800/2000/2250 feel genuinely sharp.
+   */
+  private calibrateStockfishParams(targetElo: number): {
+    fullStrength: boolean;
+    uciElo: number;
+    movetime: number;
+  } {
+    if (targetElo >= 2400) {
+      return { fullStrength: true, uciElo: 3190, movetime: 1250 };
+    }
+    const anchors: Array<[number, number, number]> = [
+      [1300, 1550, 650],
+      [1500, 1850, 750],
+      [1800, 2250, 900],
+      [2000, 2550, 1050],
+      [2250, 2850, 1200],
+      [2400, 3150, 1250],
+    ];
+    const clamped = Math.max(1300, Math.min(2400, targetElo));
+    for (let i = 0; i < anchors.length - 1; i++) {
+      const [e0, u0, m0] = anchors[i];
+      const [e1, u1, m1] = anchors[i + 1];
+      if (clamped >= e0 && clamped <= e1) {
+        const ratio = (clamped - e0) / (e1 - e0);
+        return {
+          fullStrength: false,
+          uciElo: Math.round(u0 + ratio * (u1 - u0)),
+          movetime: Math.round(m0 + ratio * (m1 - m0)),
+        };
+      }
+    }
+    return { fullStrength: false, uciElo: 2550, movetime: 1050 };
+  }
+
+  /**
+   * Calibrated bot move from 600 to 2400+ Chess.com-equivalent Elo.
+   * For 600-1299 Elo we combine MultiPV candidate selection with realistic human imprecision.
+   * For 1300-2399 Elo we synchronize UCI_LimitStrength + calibrated UCI_Elo via isready.
+   * For 2400+ Elo we unleash full-strength Stockfish 19.
    */
   public getBestMoveForElo(fen: string, targetElo: number): Promise<string> {
     return this.enqueue(async () => {
@@ -205,23 +265,29 @@ class StockfishEngineManager {
         return legal[0].from + legal[0].to + (legal[0].promotion || "");
       }
 
-      // Low-Elo human-like calibration (600 - 1250)
-      if (targetElo < 1320) {
-        const res = await this.evaluatePositionInternal(fen, 8, Math.min(5, legal.length));
+      // Low-Elo human-like calibration (600 - 1299)
+      if (targetElo < 1300) {
+        const res = await this.evaluatePositionInternal(fen, 9, Math.min(5, legal.length));
         const candidates = res.lines.map((l) => l.pvUci[0]).filter(Boolean);
         if (candidates.length === 0) {
           const pick = legal[Math.floor(Math.random() * legal.length)];
           return pick.from + pick.to + (pick.promotion || "");
         }
 
-        // At 600 Elo: ~45% top move, ~30% 2nd/3rd move, ~25% random legal move
-        // At 1200 Elo: ~80% top move, ~18% 2nd/3rd move, ~2% random move
-        const t = Math.max(0, Math.min(1, (targetElo - 600) / 650));
-        const roll = Math.random();
-        if (roll < 0.42 + t * 0.4) {
+        // Always punish mate-in-1 at 1000+ Elo so club bots don't miss trivial mates
+        const topLine = res.lines[0];
+        if (targetElo >= 1000 && topLine && topLine.mateWhite !== null && Math.abs(topLine.mateWhite) === 1) {
           return candidates[0];
         }
-        if (roll < 0.75 + t * 0.22 && candidates.length > 1) {
+
+        // At 600 Elo: ~45% top move, ~32% 2nd/3rd move, ~23% random legal move
+        // At 1250 Elo: ~84% top move, ~15% 2nd/3rd move, ~1% random move
+        const t = Math.max(0, Math.min(1, (targetElo - 600) / 650));
+        const roll = Math.random();
+        if (roll < 0.44 + t * 0.4) {
+          return candidates[0];
+        }
+        if (roll < 0.77 + t * 0.22 && candidates.length > 1) {
           const idx = Math.min(candidates.length - 1, 1 + Math.floor(Math.random() * 2));
           return candidates[idx];
         }
@@ -229,40 +295,47 @@ class StockfishEngineManager {
         return pick.from + pick.to + (pick.promotion || "");
       }
 
-      // Standard Stockfish UCI_LimitStrength for 1320 - 2400
+      // Calibrated Stockfish 19 for 1300 - 2400+ Elo
       const w = this.worker!;
-      const clampedElo = Math.max(1320, Math.min(2800, Math.round(targetElo)));
+      const { fullStrength, uciElo, movetime } = this.calibrateStockfishParams(targetElo);
       const fallbackLegal = legal[0].from + legal[0].to + (legal[0].promotion || "");
+
+      w.postMessage("setoption name MultiPV value 1");
+      if (fullStrength) {
+        w.postMessage("setoption name UCI_LimitStrength value false");
+      } else {
+        w.postMessage("setoption name UCI_LimitStrength value true");
+        w.postMessage(`setoption name UCI_Elo value ${uciElo}`);
+      }
+      await this.waitReady(w);
 
       return new Promise<string>((resolve) => {
         let settled = false;
+        let lastPvMove = "";
         const finish = (uci: string) => {
           if (settled) return;
           settled = true;
           clearTimeout(softTimeout);
           clearTimeout(hardTimeout);
           this.listeners.delete(listener);
-          if (!uci || uci === "(none)" || uci.length < 4) {
-            resolve(fallbackLegal);
-            return;
-          }
-          resolve(uci);
+          const chosen = uci && uci !== "(none)" && uci.length >= 4 ? uci : lastPvMove;
+          resolve(chosen && chosen.length >= 4 ? chosen : fallbackLegal);
         };
 
-        const softTimeout = setTimeout(() => w.postMessage("stop"), 3500);
-        const hardTimeout = setTimeout(() => finish(fallbackLegal), 5000);
+        const softTimeout = setTimeout(() => w.postMessage("stop"), movetime + 3000);
+        const hardTimeout = setTimeout(() => finish(lastPvMove || fallbackLegal), movetime + 4800);
 
         const listener = (line: string) => {
-          if (line.startsWith("bestmove ")) {
+          if (line.startsWith("info ") && line.includes(" pv ")) {
+            const pvMatch = line.match(/\bpv ([a-h][1-8][a-h][1-8][qrbn]?)/);
+            if (pvMatch) lastPvMove = pvMatch[1];
+          } else if (line.startsWith("bestmove ")) {
             finish(line.split(/\s+/)[1] || "");
           }
         };
         this.listeners.add(listener);
-        w.postMessage("setoption name MultiPV value 1");
-        w.postMessage("setoption name UCI_LimitStrength value true");
-        w.postMessage(`setoption name UCI_Elo value ${clampedElo}`);
         w.postMessage(`position fen ${fen}`);
-        w.postMessage("go movetime 550");
+        w.postMessage(`go movetime ${movetime}`);
       });
     });
   }

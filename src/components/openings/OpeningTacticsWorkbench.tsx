@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { Chess } from "chess.js";
-import { ChevronRight, Eye, HelpCircle, RotateCcw } from "lucide-react";
+import { ChevronRight, Crown, Eye, HelpCircle, RotateCcw } from "lucide-react";
 import type { BoardArrow, ChessPuzzle, ColorSide } from "@/types/chess";
 import { InteractiveBoard } from "@/components/chess/InteractiveBoard";
 import { CoachBubble, type CoachMood } from "@/components/chess/CoachBubble";
@@ -18,12 +19,14 @@ export function OpeningTacticsWorkbench({
   boardTheme,
   locale,
   courseName,
+  courseSlug,
   emptyLabel,
 }: {
   puzzles: ChessPuzzle[];
   boardTheme: "blue" | "emerald" | "brown" | "slate";
   locale: Locale;
   courseName: string;
+  courseSlug?: string;
   emptyLabel: string;
 }) {
   const [band, setBand] = useState<RatingBand>("all");
@@ -329,6 +332,19 @@ export function OpeningTacticsWorkbench({
               ))}
             </div>
           )}
+        </div>
+
+        {/* Link to GM Brilliancies */}
+        <div className="border-t border-[var(--line)] bg-[var(--surface-2)]/60 px-4 py-2.5">
+          <Link
+            href={courseSlug ? `/tactics?mode=masters&course=${encodeURIComponent(courseSlug)}` : "/tactics?mode=masters"}
+            className="inline-flex items-center gap-1.5 font-mono text-[11px] font-bold text-[var(--brass)] hover:underline"
+          >
+            <Crown className="h-3.5 w-3.5" />
+            {locale === "hu"
+              ? "Nagymesteri Briliánsok (!!) & Horizont-taktikák →"
+              : "GM Brilliancies (!!) & Horizon Tactics →"}
+          </Link>
         </div>
 
         {/* Docked Controls */}

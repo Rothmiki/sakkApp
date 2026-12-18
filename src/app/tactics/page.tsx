@@ -5,16 +5,19 @@ import Link from "next/link";
 import { Chess } from "chess.js";
 import {
   CheckCircle2,
+  Crown,
   ExternalLink,
   Eye,
   HelpCircle,
   RefreshCw,
   RotateCcw,
+  Sparkles,
   Timer,
   Trash2,
   XCircle,
 } from "lucide-react";
-import type { BoardArrow, ChessPuzzle, ColorSide } from "@/types/chess";
+import type { BoardArrow, ChessPuzzle, ColorSide, MoveClassification } from "@/types/chess";
+import type { BrilliancyType, GmBrilliancyPuzzle } from "@/lib/puzzles/gm-brilliancies";
 import { InteractiveBoard } from "@/components/chess/InteractiveBoard";
 import { CoachBubble, type CoachMood } from "@/components/chess/CoachBubble";
 import { SequencePlayer } from "@/components/chess/SequencePlayer";
@@ -66,6 +69,17 @@ const MOTIF_IDS = [
   "opening",
 ];
 
+const BRILLIANCY_LABELS: Record<BrilliancyType | "all", { hu: string; en: string }> = {
+  all: { hu: "Mind", en: "All" },
+  queen_sac: { hu: "Vezéráldozat !!", en: "Queen Sac !!" },
+  rook_sac: { hu: "Bástyaáldozat !!", en: "Rook Sac !!" },
+  exchange_sac: { hu: "Minőségáldozat !!", en: "Exchange Sac !!" },
+  piece_sac: { hu: "Tisztáldozat !!", en: "Piece Sac !!" },
+  quiet_killer: { hu: "Csendes gyilkos !!", en: "Quiet Killer !!" },
+  mating_net: { hu: "Mattkombináció", en: "Mating Net" },
+  deep_tactic: { hu: "Mély taktika", en: "Deep Tactic" },
+};
+
 function getLocalTodayStartIso(): string {
   const now = new Date();
   return new Date(now.getFullYear(), now.getMonth(), now.getDate()).toISOString();
@@ -99,15 +113,32 @@ function formatDueBadge(dueAtIso: string, stability: number, reps: number, isHu:
   };
 }
 
+function formatCpEval(cp: number): string {
+  if (Math.abs(cp) >= 10000) return cp > 0 ? "+M" : "-M";
+  const val = cp / 100;
+  return `${val >= 0 ? "+" : ""}${val.toFixed(1)}`;
+}
+
 export default function TacticsDojoPage() {
   const { boardTheme, locale, t, refreshProfile } = useAppContext();
   const isHu = locale === "hu";
 
-  const [mode, setMode] = useState<"rated" | "motif" | "rush" | "daily" | "personal">("rated");
+  const [mode, setMode] = useState<"rated" | "motif" | "rush" | "daily" | "masters" | "personal">("rated");
   const [selectedMotif, setSelectedMotif] = useState("all");
   const [personalPhaseFilter, setPersonalPhaseFilter] = useState<"all" | "opening" | "middlegame" | "endgame">("all");
   const [puzzles, setPuzzles] = useState<ChessPuzzle[]>([]);
   const [personalPuzzles, setPersonalPuzzles] = useState<PersonalPuzzleRow[]>([]);
+
+  // GM Brilliancies state
+  const [gmPuzzles, setGmPuzzles] = useState<GmBrilliancyPuzzle[]>([]);
+  const [gmPlayers, setGmPlayers] = useState<Array<{ name: string; count: number }>>([]);
+  const [gmSolvedIds, setGmSolvedIds] = useState<Set<string>>(() => new Set());
+  const [gmPlayerFilter, setGmPlayerFilter] = useState<string>("all");
+  const [gmTypeFilter, setGmTypeFilter] = useState<BrilliancyType | "all">("all");
+  const [gmHorizonOnly, setGmHorizonOnly] = useState<boolean>(false);
+  const [gmCourseFilter, setGmCourseFilter] = useState<string>("");
+  const [currentGmRow, setCurrentGmRow] = useState<GmBrilliancyPuzzle | null>(null);
+
   const [backfillBusy, setBackfillBusy] = useState(false);
   const [backfillMsg, setBackfillMsg] = useState("");
   const [tacticsRating, setTacticsRating] = useState(650);
@@ -116,6 +147,7 @@ export default function TacticsDojoPage() {
 
   const seenIdsRef = useRef<Set<string>>(new Set());
   const seenPersonalIdsRef = useRef<Set<string>>(new Set());
+  const seenGmIdsRef = useRef<Set<string>>(new Set());
 
   const [currentPuzzle, setCurrentPuzzle] = useState<ChessPuzzle | null>(null);
   const [currentPersonalRow, setCurrentPersonalRow] = useState<PersonalPuzzleRow | null>(null);
@@ -170,6 +202,7 @@ export default function TacticsDojoPage() {
       seenIdsRef.current.add(pz.id);
       setCurrentPuzzle(pz);
       setCurrentPersonalRow(null);
+      setCurrentGmRow(null);
       setPuzzleStartFen(startFen);
       setFen(startFen);
       setOrientation(turnSide);
@@ -192,6 +225,66 @@ export default function TacticsDojoPage() {
     [locale]
   );
 
+  const loadGmPuzzle = useCallback(
+    (gm: GmBrilliancyPuzzle) => {
+      const c = new Chess(gm.fen);
+      const setup = gm.moves[0];
+      let setupLast: [string, string] | null = null;
+      let setupFig = "";
+      if (setup && setup.length >= 4) {
+        const m = c.move({
+          from: setup.slice(0, 2),
+          to: setup.slice(2, 4),
+          promotion: setup.length > 4 ? setup[4] : undefined,
+        });
+        if (m) {
+          setupLast = [m.from, m.to];
+          setupFig = formatFigurine(m.san, m.color === "w" ? "white" : "black");
+        }
+      }
+      const turnSide: ColorSide = c.turn() === "w" ? "white" : "black";
+      const startFen = c.fen();
+
+      const pz: ChessPuzzle = {
+        id: gm.id,
+        title: `${gm.heroPlayer} (${gm.year})`,
+        fen: gm.fen,
+        moves: gm.moves,
+        rating: gm.rating,
+        themes: gm.themes,
+        source: "bundled",
+      };
+
+      seenGmIdsRef.current.add(gm.id);
+      setCurrentPuzzle(pz);
+      setCurrentPersonalRow(null);
+      setCurrentGmRow(gm);
+      setPuzzleStartFen(startFen);
+      setFen(startFen);
+      setOrientation(turnSide);
+      setMoveIdx(1);
+      setLastMove(setupLast);
+      setHintArrows([]);
+      setStatus("solving");
+      setHadWrongAttempt(false);
+      setShowSolutionSeq(false);
+      setSeqStep(null);
+      setSeqIdx(-1);
+      setCoachMood("coach");
+      setCoachMovePill(setupFig || undefined);
+      setCoachMessage(
+        isHu
+          ? `${gm.heroPlayer} (${gm.heroSide === "white" ? "Világos" : "Sötét"}) itt talált meg egy ${
+              gm.badge === "brilliant" ? "briliáns (!!)" : "erős taktikai (!)"
+            } lépést${gm.isHorizonEffect ? ", amit a felszínes számolás elsőre nem is látott" : ""}. Megtalálod te is?`
+          : `${gm.heroPlayer} (${gm.heroSide}) unleashed a ${
+              gm.badge === "brilliant" ? "brilliant (!!)" : "sharp tactical (!)"
+            } move here${gm.isHorizonEffect ? " that shallow search missed on first glance" : ""}. Can you find it?`
+      );
+    },
+    [isHu]
+  );
+
   const loadPersonalPuzzle = useCallback(
     (row: PersonalPuzzleRow) => {
       const c = new Chess(row.fen);
@@ -200,20 +293,19 @@ export default function TacticsDojoPage() {
       const pvMoves = row.best_line_uci
         ? row.best_line_uci.trim().split(/\s+/).filter(Boolean)
         : [row.best_move_uci];
-      // For interactive solving, the user solves their single critical move (moves[1]),
-      // while SequencePlayer plays the full Stockfish refutation PV when revealed/solved!
       const pz: ChessPuzzle = {
         id: row.id,
         title: row.opening_name || `Chess.com ${row.classification}`,
         fen: row.fen,
-        moves: ["", row.best_move_uci],
+        moves: ["", pvMoves[0] || row.best_move_uci],
         rating: Math.min(2000, Math.max(850, 950 + Math.round(row.eval_drop_cp / 3))),
         themes: [row.phase, "personalBlunder"],
         source: "personal",
       };
       seenPersonalIdsRef.current.add(row.id);
-      setCurrentPuzzle({ ...pz, moves: ["", pvMoves[0] || row.best_move_uci] });
+      setCurrentPuzzle(pz);
       setCurrentPersonalRow(row);
+      setCurrentGmRow(null);
       setPuzzleStartFen(row.fen);
       setFen(row.fen);
       setOrientation(side);
@@ -265,24 +357,55 @@ export default function TacticsDojoPage() {
     }
   }, []);
 
+  const fetchGmBrilliancies = useCallback(async (): Promise<GmBrilliancyPuzzle[]> => {
+    try {
+      const res = await fetch("/api/puzzles/masters", { cache: "no-store" });
+      if (!res.ok) return [];
+      const data = await res.json();
+      const rows = (data.puzzles || []) as GmBrilliancyPuzzle[];
+      setGmPuzzles(rows);
+      setGmPlayers(data.players || []);
+      setGmSolvedIds(new Set<string>(data.solvedIds || []));
+      return rows;
+    } catch {
+      return [];
+    }
+  }, []);
+
   useEffect(() => {
     const todayStart = getLocalTodayStartIso();
-    const urlMode =
-      typeof window !== "undefined"
-        ? new URLSearchParams(window.location.search).get("mode")
-        : null;
+    const params =
+      typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+    const urlMode = params?.get("mode");
+    const urlCourse = params?.get("course") || "";
+    if (urlCourse) setGmCourseFilter(urlCourse);
 
     Promise.all([
       fetch(`/api/puzzles?todayStart=${encodeURIComponent(todayStart)}`, { cache: "no-store" }).then((r) => r.json()),
       fetchPersonalPuzzles(),
+      fetchGmBrilliancies(),
     ])
-      .then(([d, personalRows]) => {
+      .then(([d, personalRows, gmRows]) => {
         const list: ChessPuzzle[] = d.puzzles || [];
         const rating = d.tacticsRating || 650;
         setPuzzles(list);
         setTacticsRating(rating);
         if (typeof d.solvedToday === "number") {
           setSolvedToday(d.solvedToday);
+        }
+
+        if (urlMode === "masters") {
+          setMode("masters");
+          const matching = urlCourse
+            ? gmRows.filter((g) => g.courseSlug === urlCourse)
+            : gmRows;
+          if (matching.length > 0) {
+            loadGmPuzzle(matching[0]);
+            return;
+          } else if (gmRows.length > 0) {
+            loadGmPuzzle(gmRows[0]);
+            return;
+          }
         }
 
         if (urlMode === "personal") {
@@ -322,6 +445,16 @@ export default function TacticsDojoPage() {
     return personalPuzzles.filter((p) => p.phase === personalPhaseFilter);
   }, [personalPuzzles, personalPhaseFilter]);
 
+  const filteredGmPuzzles = useMemo(() => {
+    return gmPuzzles.filter((g) => {
+      if (gmPlayerFilter !== "all" && g.heroPlayer !== gmPlayerFilter) return false;
+      if (gmTypeFilter !== "all" && g.brilliancyType !== gmTypeFilter) return false;
+      if (gmHorizonOnly && !g.isHorizonEffect) return false;
+      if (gmCourseFilter && g.courseSlug !== gmCourseFilter) return false;
+      return true;
+    });
+  }, [gmPuzzles, gmPlayerFilter, gmTypeFilter, gmHorizonOnly, gmCourseFilter]);
+
   const personalStats = useMemo(() => {
     const nowMs = Date.now();
     const due = personalPuzzles.filter((p) => new Date(p.due_at).getTime() <= nowMs).length;
@@ -331,11 +464,25 @@ export default function TacticsDojoPage() {
 
   const pickNextPuzzle = useCallback(
     (targetMode = mode, motif = selectedMotif) => {
+      if (targetMode === "masters") {
+        const pool = filteredGmPuzzles.length > 0 ? filteredGmPuzzles : gmPuzzles;
+        if (pool.length === 0) return;
+        const unsolved = pool.filter((g) => !gmSolvedIds.has(g.id) && !seenGmIdsRef.current.has(g.id));
+        const unseen = pool.filter((g) => !seenGmIdsRef.current.has(g.id) && g.id !== currentGmRow?.id);
+        let nextRow = unsolved[0] ?? unseen[0];
+        if (!nextRow) {
+          seenGmIdsRef.current.clear();
+          const curIdx = pool.findIndex((g) => g.id === currentGmRow?.id);
+          nextRow = pool[(curIdx + 1) % pool.length] ?? pool[0];
+        }
+        if (nextRow) loadGmPuzzle(nextRow);
+        return;
+      }
+
       if (targetMode === "personal") {
         const pool = filteredPersonalPuzzles.length > 0 ? filteredPersonalPuzzles : personalPuzzles;
         if (pool.length === 0) return;
 
-        // Prioritize due-now unseen blunders first (real FSRS queue!)
         const nowMs = Date.now();
         const duePool = pool.filter((p) => new Date(p.due_at).getTime() <= nowMs);
         const preferred = duePool.length > 0 ? duePool : pool;
@@ -380,6 +527,10 @@ export default function TacticsDojoPage() {
     [
       mode,
       selectedMotif,
+      filteredGmPuzzles,
+      gmPuzzles,
+      gmSolvedIds,
+      currentGmRow?.id,
       filteredPersonalPuzzles,
       personalPuzzles,
       currentPersonalRow?.id,
@@ -389,6 +540,7 @@ export default function TacticsDojoPage() {
       rushScore,
       loadPuzzle,
       loadPersonalPuzzle,
+      loadGmPuzzle,
     ]
   );
 
@@ -478,6 +630,9 @@ export default function TacticsDojoPage() {
         if (typeof data.solvedToday === "number") {
           setSolvedToday(data.solvedToday);
         }
+        if (solved && currentGmRow) {
+          setGmSolvedIds((prev) => new Set(prev).add(currentGmRow.id));
+        }
         if (currentPuzzle.source === "personal" && data.fsrs) {
           setPersonalPuzzles((prev) =>
             prev.map((row) =>
@@ -539,10 +694,18 @@ export default function TacticsDojoPage() {
         setStatus("solved");
         setShowSolutionSeq(true);
         setSolvedToday((n) => n + 1);
-        setCoachMood("success");
-        setCoachMovePill(`${playedFig} ★`);
+        setCoachMood(currentGmRow?.badge === "brilliant" ? "brilliant" : "success");
+        setCoachMovePill(
+          currentGmRow
+            ? `${playedFig} ${currentGmRow.badge === "brilliant" ? "!!" : "!"}`
+            : `${playedFig} ★`
+        );
         setCoachMessage(
-          isHu
+          currentGmRow
+            ? isHu
+              ? currentGmRow.horizonNoteHu
+              : currentGmRow.horizonNoteEn
+            : isHu
             ? currentPuzzle.source === "personal"
               ? `Kijavítva! A ${playedFig} lépéssel befoltoztad ezt a meccsbakit — az FSRS beütemezte a következő ismétlést.`
               : `Megoldva! A ${playedFig} befejezi a kombinációt.`
@@ -553,7 +716,6 @@ export default function TacticsDojoPage() {
         if (!hadWrongAttempt) {
           void reportAttempt(true, { fsrsRating: 3 });
         } else {
-          // Persist solvedToday count cleanly without inflating Elo after a miss
           void reportAttempt(true, { countOnly: true, fsrsRating: 2 });
         }
         if (mode === "rush" && rushActive) {
@@ -561,9 +723,13 @@ export default function TacticsDojoPage() {
           setTimeout(() => pickNextPuzzle("rush"), 500);
         }
       } else {
-        setCoachMood("success");
-        setCoachMovePill(`${playedFig} ✓`);
-        setCoachMessage(isHu ? "Jó lépés! Folytasd a számítást..." : "Good move! Keep calculating...");
+        setCoachMood(currentGmRow && moveIdx === 1 ? "brilliant" : "success");
+        setCoachMovePill(
+          currentGmRow && moveIdx === 1
+            ? `${playedFig} ${currentGmRow.badge === "brilliant" ? "!!" : "!"}`
+            : `${playedFig} ✓`
+        );
+        setCoachMessage(isHu ? "Briliáns! Folytasd a kényszerítő számítást..." : "Brilliant! Keep calculating the forcing line...");
         setTimeout(() => {
           const oppUci = currentPuzzle.moves[nextOppIdx];
           const afterOpp = new Chess(c.fen());
@@ -594,8 +760,8 @@ export default function TacticsDojoPage() {
       setCoachMovePill(`${playedFig} ✗`);
       setCoachMessage(
         isHu
-          ? `${playedFig} nem a legjobb — próbálj másik lépést, vagy kérj tippet!`
-          : `${playedFig} misses the tactic — try another move or ask for a hint.`
+          ? `${playedFig} nem a legjobb — gondolkozz mélyebbre (áldozat, csendes lépés, közbeiktatott sakk?), vagy kérj tippet!`
+          : `${playedFig} misses the tactic — look deeper (sacrifice, quiet killer, intermediate check?) or ask for a hint.`
       );
       if (!hadWrongAttempt) {
         setHadWrongAttempt(true);
@@ -633,10 +799,18 @@ export default function TacticsDojoPage() {
       void reportAttempt(false, { fsrsRating: 1 });
     }
     const firstAns = uciToFigurine(puzzleStartFen, currentPuzzle.moves[1] || "");
-    setCoachMood("warning");
-    setCoachMovePill(firstAns);
+    setCoachMood(currentGmRow?.badge === "brilliant" ? "brilliant" : "warning");
+    setCoachMovePill(
+      currentGmRow
+        ? `${firstAns} ${currentGmRow.badge === "brilliant" ? "!!" : "!"}`
+        : firstAns
+    );
     setCoachMessage(
-      isHu
+      currentGmRow
+        ? isHu
+          ? currentGmRow.horizonNoteHu
+          : currentGmRow.horizonNoteEn
+        : isHu
         ? `A helyes folytatás ${firstAns} lépéssel indul. Kattints alul a „Vonal lejátszása” gombra!`
         : `The winning sequence starts with ${firstAns}. Click "Play Line" below to step through it.`
     );
@@ -650,12 +824,20 @@ export default function TacticsDojoPage() {
 
   const activeSolutionPv = useMemo(() => {
     if (!currentPuzzle) return [];
+    if (currentGmRow && currentGmRow.fullPvUci.length > 0) {
+      return currentGmRow.fullPvUci;
+    }
     if (currentPuzzle.source === "personal" && currentPersonalRow?.best_line_uci) {
       const pv = currentPersonalRow.best_line_uci.trim().split(/\s+/).filter(Boolean);
       if (pv.length > 0) return pv;
     }
     return currentPuzzle.moves.slice(1);
-  }, [currentPuzzle, currentPersonalRow]);
+  }, [currentPuzzle, currentGmRow, currentPersonalRow]);
+
+  const activeMoveBadge: { square: string; classification: MoveClassification } | null =
+    !seqStep && status === "solved" && currentGmRow && lastMove
+      ? { square: lastMove[1], classification: currentGmRow.badge }
+      : null;
 
   return (
     <div className="space-y-4">
@@ -690,6 +872,10 @@ export default function TacticsDojoPage() {
             [
               { id: "rated", label: t.tactics.rated },
               { id: "motif", label: t.tactics.byMotif },
+              {
+                id: "masters",
+                label: `${isHu ? "Nagymesteri !!" : "GM Brilliancies !!"} (${gmPuzzles.length})`,
+              },
               { id: "rush", label: t.tactics.rush },
               { id: "daily", label: t.tactics.daily },
               {
@@ -704,7 +890,12 @@ export default function TacticsDojoPage() {
               onClick={() => {
                 if (tab.id === "rush") startRush();
                 else if (tab.id === "daily") fetchLichessDaily();
-                else if (tab.id === "personal") {
+                else if (tab.id === "masters") {
+                  setMode("masters");
+                  setRushActive(false);
+                  const pool = filteredGmPuzzles.length > 0 ? filteredGmPuzzles : gmPuzzles;
+                  if (pool[0]) loadGmPuzzle(pool[0]);
+                } else if (tab.id === "personal") {
                   setMode("personal");
                   setRushActive(false);
                   const pool = filteredPersonalPuzzles.length > 0 ? filteredPersonalPuzzles : personalPuzzles;
@@ -718,6 +909,8 @@ export default function TacticsDojoPage() {
               className={`px-3 py-2 transition ${
                 mode === tab.id
                   ? "bg-[var(--accent)] text-[var(--accent-ink)]"
+                  : tab.id === "masters"
+                  ? "text-[var(--brass)] hover:text-[var(--ink)]"
                   : "text-[var(--ink-muted)] hover:text-[var(--ink)]"
               }`}
             >
@@ -746,6 +939,143 @@ export default function TacticsDojoPage() {
               {translateMotif(m, locale)}
             </button>
           ))}
+        </div>
+      )}
+
+      {/* GM Brilliancies Filter Bar */}
+      {mode === "masters" && (
+        <div className="panel space-y-2.5 px-4 py-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
+              <Crown className="h-4 w-4 text-[var(--brass)]" />
+              <span className="font-bold text-[var(--ink)]">
+                {isHu
+                  ? "Top Nagymesterek Valódi Briliánsai & Horizont-Taktikái"
+                  : "Top GM Real-Game Brilliancies & Horizon Tactics"}
+              </span>
+              <span className="text-[var(--ink-muted)]">•</span>
+              <span className="text-[var(--accent)]">
+                {gmSolvedIds.size} / {gmPuzzles.length}{" "}
+                {isHu ? "megoldva" : "solved"}
+              </span>
+              {gmCourseFilter && (
+                <button
+                  type="button"
+                  onClick={() => setGmCourseFilter("")}
+                  className="rounded-[3px] border border-[var(--brass)] bg-[var(--brass-soft)] px-2 py-0.5 text-[11px] font-bold text-[var(--brass)]"
+                >
+                  {gmCourseFilter} ✕
+                </button>
+              )}
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                const next = !gmHorizonOnly;
+                setGmHorizonOnly(next);
+                const pool = gmPuzzles.filter(
+                  (g) =>
+                    (gmPlayerFilter === "all" || g.heroPlayer === gmPlayerFilter) &&
+                    (gmTypeFilter === "all" || g.brilliancyType === gmTypeFilter) &&
+                    (!next || g.isHorizonEffect)
+                );
+                if (pool[0]) loadGmPuzzle(pool[0]);
+              }}
+              className={`inline-flex items-center gap-1.5 rounded-[3px] border px-2.5 py-1 font-mono text-[11px] font-bold transition ${
+                gmHorizonOnly
+                  ? "border-[var(--brass)] bg-[var(--brass-soft)] text-[var(--brass)]"
+                  : "border-[var(--line-strong)] bg-[var(--surface-2)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+              }`}
+            >
+              <Sparkles className="h-3.5 w-3.5" />
+              {isHu
+                ? "Csak Horizont-taktikák (amit a sekély gép benézett)"
+                : "Horizon Brilliancies Only (missed at low depth)"}
+            </button>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
+            <button
+              type="button"
+              onClick={() => {
+                setGmPlayerFilter("all");
+                if (gmPuzzles[0]) loadGmPuzzle(gmPuzzles[0]);
+              }}
+              className={`rounded-[3px] px-2 py-1 font-bold ${
+                gmPlayerFilter === "all"
+                  ? "bg-[var(--accent)] text-[var(--accent-ink)]"
+                  : "bg-[var(--surface-2)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+              }`}
+            >
+              {isHu ? "Minden GM" : "All GMs"} ({gmPuzzles.length})
+            </button>
+            {gmPlayers.map((pl) => (
+              <button
+                key={pl.name}
+                type="button"
+                onClick={() => {
+                  setGmPlayerFilter(pl.name);
+                  const first = gmPuzzles.find(
+                    (g) =>
+                      g.heroPlayer === pl.name &&
+                      (gmTypeFilter === "all" || g.brilliancyType === gmTypeFilter)
+                  );
+                  if (first) loadGmPuzzle(first);
+                }}
+                className={`rounded-[3px] px-2 py-1 font-semibold ${
+                  gmPlayerFilter === pl.name
+                    ? "bg-[var(--accent)] text-[var(--accent-ink)]"
+                    : "bg-[var(--surface-2)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                }`}
+              >
+                {pl.name} ({pl.count})
+              </button>
+            ))}
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 border-t border-[var(--line)] pt-2 font-mono text-[11px]">
+            {(
+              [
+                "all",
+                "queen_sac",
+                "rook_sac",
+                "exchange_sac",
+                "piece_sac",
+                "quiet_killer",
+                "mating_net",
+                "deep_tactic",
+              ] as const
+            ).map((bt) => {
+              const count =
+                bt === "all"
+                  ? gmPuzzles.length
+                  : gmPuzzles.filter((g) => g.brilliancyType === bt).length;
+              if (bt !== "all" && count === 0) return null;
+              return (
+                <button
+                  key={bt}
+                  type="button"
+                  onClick={() => {
+                    setGmTypeFilter(bt);
+                    const first = gmPuzzles.find(
+                      (g) =>
+                        (gmPlayerFilter === "all" || g.heroPlayer === gmPlayerFilter) &&
+                        (bt === "all" || g.brilliancyType === bt)
+                    );
+                    if (first) loadGmPuzzle(first);
+                  }}
+                  className={`rounded-[3px] px-2 py-0.5 font-bold ${
+                    gmTypeFilter === bt
+                      ? "bg-[var(--brass)] text-[#14120f]"
+                      : "bg-[var(--surface-2)] text-[var(--ink-muted)] hover:text-[var(--ink)]"
+                  }`}
+                >
+                  {isHu ? BRILLIANCY_LABELS[bt].hu : BRILLIANCY_LABELS[bt].en} ({count})
+                </button>
+              );
+            })}
+          </div>
         </div>
       )}
 
@@ -876,6 +1206,28 @@ export default function TacticsDojoPage() {
             </Link>
           </div>
         </div>
+      ) : mode === "masters" && filteredGmPuzzles.length === 0 ? (
+        <div className="panel space-y-3 p-12 text-center">
+          <Crown className="mx-auto h-7 w-7 text-[var(--brass)]" />
+          <p className="text-sm text-[var(--ink-muted)]">
+            {isHu
+              ? "Nincs a jelenlegi szűrőnek megfelelő nagymesteri feladvány — állítsd vissza a szűrőket!"
+              : "No GM brilliancies match your active filters — reset filters to see all."}
+          </p>
+          <button
+            type="button"
+            onClick={() => {
+              setGmPlayerFilter("all");
+              setGmTypeFilter("all");
+              setGmHorizonOnly(false);
+              setGmCourseFilter("");
+              if (gmPuzzles[0]) loadGmPuzzle(gmPuzzles[0]);
+            }}
+            className="rounded-[4px] bg-[var(--accent)] px-4 py-2 text-xs font-bold text-[var(--accent-ink)]"
+          >
+            {isHu ? "Szűrők törlése" : "Reset Filters"}
+          </button>
+        </div>
       ) : (
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
           <div className="mx-auto w-full max-w-[680px] lg:col-span-7">
@@ -886,6 +1238,7 @@ export default function TacticsDojoPage() {
               allowedColor={orientation}
               lastMove={seqStep ? [seqStep.from, seqStep.to] : lastMove}
               arrows={seqStep ? [] : hintArrows}
+              moveBadge={activeMoveBadge}
               flashState={flashState}
               boardTheme={boardTheme}
               onMove={handleMove}
@@ -902,6 +1255,8 @@ export default function TacticsDojoPage() {
                 <span className="font-bold text-[var(--brass)]">
                   {dailyLoading
                     ? t.common.loading
+                    : currentGmRow
+                    ? `${currentGmRow.badge === "brilliant" ? "!! BRILIÁNS" : "! TAKTIKA"} • Elo ${currentGmRow.rating}`
                     : currentPersonalRow
                     ? `−${(currentPersonalRow.eval_drop_cp / 100).toFixed(1)} • ${currentPersonalRow.classification.toUpperCase()}`
                     : `Elo ${currentPuzzle.rating}`}
@@ -909,17 +1264,78 @@ export default function TacticsDojoPage() {
               )}
             </div>
 
+            {/* GM Match Context Strip */}
+            {mode === "masters" && currentGmRow && (
+              <div className="shrink-0 border-b border-[var(--line)] bg-[var(--bg)] px-4 py-2.5 font-mono text-[11px]">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-bold text-[var(--ink)]">
+                    ♔ {currentGmRow.white} ({currentGmRow.whiteElo}) vs ♚ {currentGmRow.black} ({currentGmRow.blackElo})
+                  </span>
+                  <span className="text-[var(--brass)]">{currentGmRow.year}</span>
+                </div>
+                <div className="mt-1 flex flex-wrap items-center justify-between gap-2 text-[var(--ink-muted)]">
+                  <span className="truncate">
+                    {currentGmRow.eco} • {currentGmRow.openingName}
+                  </span>
+                  <div className="flex shrink-0 items-center gap-2">
+                    {currentGmRow.courseSlug && (
+                      <Link
+                        href={`/openings/${currentGmRow.courseSlug}`}
+                        className="font-bold text-[var(--accent)] hover:underline"
+                      >
+                        {isHu ? "Mesterkurzus →" : "Course →"}
+                      </Link>
+                    )}
+                    {currentGmRow.sourceUrl.startsWith("http") && (
+                      <a
+                        href={currentGmRow.sourceUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-0.5 hover:text-[var(--ink)]"
+                      >
+                        Meccs <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+                {status === "solved" && currentGmRow.isHorizonEffect && (
+                  <div className="mt-1.5 flex items-center gap-2 rounded-[3px] border border-[var(--brass)]/40 bg-[var(--brass-soft)] px-2 py-1 text-[10px] font-bold text-[var(--brass)]">
+                    <Sparkles className="h-3 w-3 shrink-0" />
+                    <span>
+                      {isHu
+                        ? `HORIZONT-EFFEKTUS: Sekély gép (d5): ${formatCpEval(currentGmRow.shallowEvalCp)} → Mély Stockfish 19: ${formatCpEval(currentGmRow.deepEvalCp)}`
+                        : `HORIZON EFFECT: Shallow (d5): ${formatCpEval(currentGmRow.shallowEvalCp)} → Deep SF19: ${formatCpEval(currentGmRow.deepEvalCp)}`}
+                    </span>
+                  </div>
+                )}
+              </div>
+            )}
+
             <CoachBubble
               fixedHeight="tall"
               mood={coachMood}
               eyebrow={
-                currentPersonalRow
+                currentGmRow
+                  ? `${currentGmRow.heroPlayer} • ${isHu ? BRILLIANCY_LABELS[currentGmRow.brilliancyType].hu : BRILLIANCY_LABELS[currentGmRow.brilliancyType].en}`
+                  : currentPersonalRow
                   ? `${currentPersonalRow.opening_name || (isHu ? "Saját meccsbaki" : "Personal Blunder")}`
                   : status === "solved"
                   ? t.tactics.tacticMastered
                   : t.tactics.title
               }
-              headline={status === "solved" ? t.tactics.tacticMastered : t.tactics.findWinning}
+              headline={
+                status === "solved"
+                  ? currentGmRow
+                    ? isHu
+                      ? `Nagymesteri lépés megtalálva! (${currentGmRow.badge === "brilliant" ? "!!" : "!"})`
+                      : `Grandmaster Move Found! (${currentGmRow.badge === "brilliant" ? "!!" : "!"})`
+                    : t.tactics.tacticMastered
+                  : currentGmRow
+                  ? isHu
+                    ? `Játssz úgy, mint ${currentGmRow.heroPlayer}!`
+                    : `Play like ${currentGmRow.heroPlayer}!`
+                  : t.tactics.findWinning
+              }
               movePill={coachMovePill}
               message={coachMessage}
               actions={
@@ -957,7 +1373,9 @@ export default function TacticsDojoPage() {
                     <button
                       type="button"
                       onClick={() =>
-                        currentPuzzle.source === "personal" && currentPersonalRow
+                        currentGmRow
+                          ? loadGmPuzzle(currentGmRow)
+                          : currentPuzzle.source === "personal" && currentPersonalRow
                           ? loadPersonalPuzzle(currentPersonalRow)
                           : loadPuzzle(currentPuzzle)
                       }
@@ -987,8 +1405,56 @@ export default function TacticsDojoPage() {
               </div>
             )}
 
-            {/* Personal Blunder Bank List OR Motif Box */}
-            {mode === "personal" ? (
+            {/* GM Brilliancies Directory List */}
+            {mode === "masters" ? (
+              <div className="min-h-0 flex-1 divide-y divide-[var(--line)] overflow-y-auto">
+                {filteredGmPuzzles.map((gm) => {
+                  const isActive = currentGmRow?.id === gm.id;
+                  const isSolved = gmSolvedIds.has(gm.id);
+                  return (
+                    <button
+                      key={gm.id}
+                      type="button"
+                      onClick={() => loadGmPuzzle(gm)}
+                      className={`flex w-full items-center justify-between gap-2 px-4 py-2 text-left transition ${
+                        isActive ? "bg-[var(--accent-soft)]" : "hover:bg-[var(--surface-2)]"
+                      }`}
+                    >
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <span
+                            className={`rounded-[2px] px-1 py-0.5 font-mono text-[10px] font-bold ${
+                              gm.badge === "brilliant"
+                                ? "bg-[var(--brass-soft)] text-[var(--brass)]"
+                                : "bg-[var(--accent-soft)] text-[var(--accent)]"
+                            }`}
+                          >
+                            {gm.badge === "brilliant" ? "!!" : "!"}
+                          </span>
+                          <span className="truncate text-xs font-semibold text-[var(--ink)]">
+                            {gm.heroPlayer}
+                          </span>
+                          {gm.isHorizonEffect && (
+                            <span className="font-mono text-[9px] text-[var(--brass)] uppercase">
+                              HORIZON
+                            </span>
+                          )}
+                        </div>
+                        <div className="mt-0.5 truncate font-mono text-[10px] text-[var(--ink-muted)]">
+                          {isHu
+                            ? BRILLIANCY_LABELS[gm.brilliancyType].hu
+                            : BRILLIANCY_LABELS[gm.brilliancyType].en}{" "}
+                          • {gm.openingName} • Elo {gm.rating}
+                        </div>
+                      </div>
+                      {isSolved && (
+                        <CheckCircle2 className="h-4 w-4 shrink-0 text-[var(--accent)]" />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : mode === "personal" ? (
               <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
                 {currentPersonalRow && (
                   <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] bg-[var(--surface-2)] px-4 py-2 font-mono text-[11px]">

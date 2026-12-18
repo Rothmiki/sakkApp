@@ -82,8 +82,9 @@ const ELO_PRESETS: Array<{ elo: number; hu: string; en: string }> = [
   { elo: 1400, hu: "Erős klub", en: "Strong Club" },
   { elo: 1600, hu: "Haladó", en: "Advanced" },
   { elo: 1800, hu: "Szakértő", en: "Expert" },
-  { elo: 2000, hu: "Jelölt", en: "Candidate" },
-  { elo: 2200, hu: "Mester", en: "Master" },
+  { elo: 2000, hu: "Mester", en: "Master" },
+  { elo: 2200, hu: "IM", en: "IM" },
+  { elo: 2400, hu: "GM Max", en: "GM Full" },
 ];
 
 function computeLineTabiya(line: OpeningLine): { fen: string; sans: string[]; lastMove: [string, string] | null } {

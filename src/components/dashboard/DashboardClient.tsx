@@ -84,8 +84,8 @@ export function DashboardClient() {
       title: t.dashboard.q1Title,
       meta:
         locale === "hu"
-          ? `45 arany mesterkurzus • 608 fejezet • ${data?.counts.fsrsDue ?? 0} esedékes ismétlés`
-          : `45 Golden masterclasses • 608 chapters • ${data?.counts.fsrsDue ?? 0} FSRS due`,
+          ? `${ALL_OPENING_COURSES.length} arany mesterkurzus • Saját repertoár • ${data?.counts.fsrsDue ?? 0} esedékes ismétlés`
+          : `${ALL_OPENING_COURSES.length} Golden masterclasses • Custom repertoire • ${data?.counts.fsrsDue ?? 0} FSRS due`,
       href: "/openings",
       cta: t.dashboard.q1Cta,
     },
@@ -94,29 +94,42 @@ export function DashboardClient() {
       title: t.dashboard.q2Title,
       meta:
         locale === "hu"
-          ? `${(data?.counts.verifiedPuzzles ?? 433) + 1648} Lichess feladvány • ${data?.counts.personalBlunders ?? 0} saját Chess.com baki`
-          : `${(data?.counts.verifiedPuzzles ?? 433) + 1648} Lichess puzzles • ${data?.counts.personalBlunders ?? 0} personal blunders`,
+          ? `${(data?.counts.verifiedPuzzles ?? 433) + 1720} Lichess feladvány • ${data?.counts.personalBlunders ?? 0} saját FSRS baki`
+          : `${(data?.counts.verifiedPuzzles ?? 433) + 1720} Lichess puzzles • ${data?.counts.personalBlunders ?? 0} personal FSRS blunders`,
       href: "/tactics",
       cta: t.dashboard.q2Cta,
     },
     {
       num: "03",
+      title:
+        locale === "hu"
+          ? "Nagymesteri Briliánsok (!!)"
+          : "GM Brilliancies & Horizon Tactics (!!)",
+      meta:
+        locale === "hu"
+          ? "Carlsen, Nakamura, Firouzja, Dubov valódi áldozatai és horizont-taktikái (Stockfish 19)"
+          : "Real sacrifices, quiet killers & horizon tactics from Carlsen, Nakamura, Firouzja & Dubov",
+      href: "/tactics?mode=masters",
+      cta: locale === "hu" ? "Megoldás →" : "Solve !!",
+    },
+    {
+      num: "04",
       title: t.dashboard.q3Title,
       meta: data?.profile.chesscom_username
         ? `${data.profile.chesscom_username} • ${data.counts.gamesReviewed} ${locale === "hu" ? "elemzett parti" : "reviewed games"}`
         : locale === "hu"
-        ? "Stockfish 19 pontosság, előny-görbe és baki-export"
-        : "Stockfish 19 accuracy, eval graph & blunder export",
+        ? "Stockfish 19 pontosság, grafikus Elo-görbe és nyitás-szivárgások"
+        : "Stockfish 19 accuracy, graphical Elo trend & opening leaks",
       href: "/chesscom",
       cta: t.dashboard.q3Cta,
     },
     {
-      num: "04",
+      num: "05",
       title: t.dashboard.q4Title,
       meta:
         locale === "hu"
-          ? "600–2250 Elo botok élő lépés-értékeléssel és visszalépéssel"
-          : "600–2250 Elo bots with live move grading & instant retry",
+          ? "600–2400 Elo újrakalibrált Stockfish 19 botok élő edzővel"
+          : "600–2400 Elo recalibrated Stockfish 19 bots with live coach",
       href: "/play",
       cta: t.dashboard.q4Cta,
     },

@@ -24,7 +24,8 @@ const BOTS = [
   { id: "clara", name: "Candidate Clara", elo: 1500 },
   { id: "eric", name: "Expert Eric", elo: 1800 },
   { id: "maya", name: "Master Maya", elo: 2000 },
-  { id: "forge", name: "GM Atelier", elo: 2250 },
+  { id: "forge", name: "IM Atelier", elo: 2250 },
+  { id: "gm", name: "Stockfish 19 GM", elo: 2400 },
 ];
 
 export default function PlayBotsPage() {

@@ -4,6 +4,7 @@ import { ALL_OPENING_COURSES } from "@/data/openings";
 import { STARTER_PUZZLES } from "@/data/puzzles/starter-puzzles";
 import { getAllEcoOpenings, detectOpeningFromMoves } from "@/lib/eco";
 import { getCatalogEnhancements, loadEnrichedCourse } from "@/lib/courses/loader";
+import { loadGmBrilliancies } from "@/lib/puzzles/gm-brilliancies";
 
 describe("Chess Content Integrity Validation (chess.js)", () => {
   it("validates every single move in all Complete-Game Masterclasses & Opening Courses", () => {
@@ -140,5 +141,27 @@ describe("Chess Content Integrity Validation (chess.js)", () => {
     expect(totalChapters).toBeGreaterThanOrEqual(600);
     expect(totalModelGames).toBeGreaterThanOrEqual(90);
     expect(totalOpeningPuzzles).toBeGreaterThanOrEqual(1600);
+  });
+
+  it("validates all Stockfish 19-mined GM Brilliancies & Horizon Tactics have 100% legal moves", () => {
+    const gmPuzzles = loadGmBrilliancies(true);
+    expect(gmPuzzles.length).toBeGreaterThanOrEqual(20);
+    const brilliantCount = gmPuzzles.filter((p) => p.badge === "brilliant").length;
+    expect(brilliantCount).toBeGreaterThanOrEqual(10);
+
+    for (const p of gmPuzzles) {
+      expect(p.horizonNoteHu.length).toBeGreaterThan(20);
+      expect(p.horizonNoteEn.length).toBeGreaterThan(20);
+      const c = new Chess(p.fen);
+      expect(p.moves.length).toBeGreaterThanOrEqual(2);
+      for (const uci of p.moves) {
+        const applied = c.move({
+          from: uci.slice(0, 2),
+          to: uci.slice(2, 4),
+          promotion: uci.length > 4 ? uci[4] : undefined,
+        });
+        expect(applied, `Illegal GM brilliancy move ${uci} in ${p.id}`).toBeTruthy();
+      }
+    }
   });
 });
