@@ -449,13 +449,16 @@ class StockfishEngineManager {
         }
         evaluations.push({ fen: fens[i], whiteCp, mateWhite, bestMoveUci: "" });
       } else {
-        const res = await this.evaluatePosition(fens[i], { depth, multiPv: 1 });
+        const res = await this.evaluatePosition(fens[i], { depth, multiPv: 2 });
+        const secondLine = res.lines.find((l) => l.multipv === 2);
         evaluations.push({
           fen: fens[i],
           whiteCp: res.whiteCp,
           mateWhite: res.mateWhite,
           bestMoveUci: res.bestMoveUci,
           bestLineUci: res.lines[0]?.pvUci?.slice(0, 6) ?? (res.bestMoveUci ? [res.bestMoveUci] : []),
+          secondBestWhiteCp: secondLine ? secondLine.whiteCp : null,
+          secondBestMateWhite: secondLine ? secondLine.mateWhite : null,
         });
       }
     }

@@ -538,12 +538,21 @@ export function SparringWorkbench({
         const pSide = playerSideRef.current;
         void (async () => {
           try {
-            const evBefore = await getStockfish().evaluatePosition(fenBefore, { depth: 10 });
+            const evBefore = await getStockfish().evaluatePosition(fenBefore, { depth: 11, multiPv: 2 });
             if (matchTokenRef.current !== token) return;
-            const evAfter = await getStockfish().evaluatePosition(afterUserFen, { depth: 10 });
+            const evAfter = await getStockfish().evaluatePosition(afterUserFen, { depth: 11, multiPv: 1 });
             if (matchTokenRef.current !== token) return;
 
             setEvalCp(evAfter.whiteCp);
+
+            const sign = pSide === "white" ? 1 : -1;
+            const evalBeforeForSide = evBefore.whiteCp * sign;
+            const evalAfterForSide = evAfter.whiteCp * sign;
+            const cpLoss = Math.max(0, evalBeforeForSide - evalAfterForSide);
+            const secondLine = evBefore.lines.find((l) => l.multipv === 2);
+            const secondBestGapCp = secondLine
+              ? Math.max(0, evalBeforeForSide - secondLine.whiteCp * sign)
+              : null;
 
             const winBefore = cpToWinPct(evBefore.whiteCp, pSide);
             const winAfter = cpToWinPct(evAfter.whiteCp, pSide);
@@ -555,6 +564,12 @@ export function SparringWorkbench({
               winPctLoss: loss,
               winPctBefore: winBefore,
               winPctAfter: winAfter,
+              evalBeforeForSide,
+              evalAfterForSide,
+              mateBeforeForSide: evBefore.mateWhite !== null ? evBefore.mateWhite * sign : null,
+              mateAfterForSide: evAfter.mateWhite !== null ? evAfter.mateWhite * sign : null,
+              secondBestGapCp,
+              ply: allSansRef.current.length,
             });
 
             setMistakeCounts((prev) => {
@@ -609,8 +624,16 @@ export function SparringWorkbench({
                 movePill: playedFig,
                 message: isBad
                   ? isHu
-                    ? `A ${playedFig} lépés −${loss.toFixed(1)}% nyerési esélyt adott el. Stockfish a ${bestFig} lépést javasolta — nézd meg lent a folytatást!`
-                    : `${playedFig} dropped ${loss.toFixed(1)}% win chance. Stockfish preferred ${bestFig} — inspect the line below!`
+                    ? `A ${playedFig} lépés ${
+                        cpLoss >= 120
+                          ? `−${(cpLoss / 100).toFixed(1)} gyalognyi előnyt vesztett`
+                          : `−${loss.toFixed(1)}% nyerési esélyt adott el`
+                      }. Stockfish a ${bestFig} lépést javasolta — nézd meg lent a folytatást!`
+                    : `${playedFig} lost ${
+                        cpLoss >= 120
+                          ? `−${(cpLoss / 100).toFixed(1)} eval`
+                          : `${loss.toFixed(1)}% win chance`
+                      }. Stockfish preferred ${bestFig} — inspect the line below!`
                   : isHu
                   ? `Pontos lépés (${playedFig}), tartod a tervet a ${lockedEloRef.current} Elo-s motor ellen.`
                   : `Solid move (${playedFig}), staying in control against Stockfish ${lockedEloRef.current}.`,
@@ -825,7 +848,7 @@ export function SparringWorkbench({
   return (
     <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
       {/* LEFT: BOARD + EVAL BAR + CHESS.COM-STYLE CAPTURED PIECES BARS */}
-      <div className="mx-auto w-full max-w-[680px] lg:col-span-7">
+      <div className="mx-auto w-full max-w-[780px] lg:col-span-6">
         {(() => {
           const topSide: ColorSide = activePlayerSide === "white" ? "black" : "white";
           const turnSide: ColorSide = displayFen.split(" ")[1] === "b" ? "black" : "white";
@@ -887,7 +910,7 @@ export function SparringWorkbench({
       </div>
 
       {/* RIGHT: STRUCTURED 3-PHASE SPARRING & ENDGAME PANEL (Fixed 680px height = zero jump) */}
-      <div className="panel flex flex-col overflow-hidden lg:col-span-5 lg:h-[680px]">
+      <div className="panel flex flex-col overflow-hidden lg:col-span-6 lg:h-[780px]">
         {/* ================= PHASE 1: CLEAR SETUP & ELO SELECTION ================= */}
         {phase === "setup" && (
           <>

@@ -199,22 +199,37 @@ export default function PlayBotsPage() {
     try {
       if (coachMode) {
         const [evBefore, evAfter] = await Promise.all([
-          getStockfish().evaluatePosition(fenBefore, { depth: 11 }),
-          getStockfish().evaluatePosition(next.fen(), { depth: 11 }),
+          getStockfish().evaluatePosition(fenBefore, { depth: 11, multiPv: 2 }),
+          getStockfish().evaluatePosition(next.fen(), { depth: 11, multiPv: 1 }),
         ]);
         setEvalCp(evAfter.whiteCp);
         setMateWhite(evAfter.mateWhite);
+
+        const sign = userSide === "white" ? 1 : -1;
+        const evalBeforeForSide = evBefore.whiteCp * sign;
+        const evalAfterForSide = evAfter.whiteCp * sign;
+        const cpLoss = Math.max(0, evalBeforeForSide - evalAfterForSide);
+        const secondLine = evBefore.lines.find((l) => l.multipv === 2);
+        const secondBestGapCp = secondLine
+          ? Math.max(0, evalBeforeForSide - secondLine.whiteCp * sign)
+          : null;
 
         const winBefore = cpToWinPct(evBefore.whiteCp, userSide);
         const winAfter = cpToWinPct(evAfter.whiteCp, userSide);
         const loss = Math.max(0, winBefore - winAfter);
         const cls = classifyMove({
-          isBook: next.history().length <= 4 && loss < 6,
+          isBook: next.history().length <= 4 && loss < 5 && cpLoss < 60,
           playedUci: move.uci,
           bestUci: evBefore.bestMoveUci,
           winPctLoss: loss,
           winPctBefore: winBefore,
           winPctAfter: winAfter,
+          evalBeforeForSide,
+          evalAfterForSide,
+          mateBeforeForSide: evBefore.mateWhite !== null ? evBefore.mateWhite * sign : null,
+          mateAfterForSide: evAfter.mateWhite !== null ? evAfter.mateWhite * sign : null,
+          secondBestGapCp,
+          ply: next.history().length,
         });
         if (cls === "blunder") mistakeCountsRef.current.blunder += 1;
         else if (cls === "mistake") mistakeCountsRef.current.mistake += 1;

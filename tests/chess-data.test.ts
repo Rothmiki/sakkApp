@@ -143,7 +143,7 @@ describe("Chess Content Integrity Validation (chess.js)", () => {
     expect(totalOpeningPuzzles).toBeGreaterThanOrEqual(1600);
   });
 
-  it("validates all Stockfish 19-mined GM Brilliancies & Horizon Tactics have 100% legal moves", () => {
+  it("validates all Stockfish 19-mined multi-move GM Brilliancies & Horizon Tactics have 100% legal moves", () => {
     const gmPuzzles = loadGmBrilliancies(true);
     expect(gmPuzzles.length).toBeGreaterThanOrEqual(20);
     const brilliantCount = gmPuzzles.filter((p) => p.badge === "brilliant").length;
@@ -153,7 +153,8 @@ describe("Chess Content Integrity Validation (chess.js)", () => {
       expect(p.horizonNoteHu.length).toBeGreaterThan(20);
       expect(p.horizonNoteEn.length).toBeGreaterThan(20);
       const c = new Chess(p.fen);
-      expect(p.moves.length).toBeGreaterThanOrEqual(2);
+      // Every GM Brilliancy MUST require at least 2 full player moves (setup + hero1 + opp1 + hero2 => >= 4 entries!)
+      expect(p.moves.length, `GM puzzle ${p.id} must be multi-move`).toBeGreaterThanOrEqual(4);
       for (const uci of p.moves) {
         const applied = c.move({
           from: uci.slice(0, 2),

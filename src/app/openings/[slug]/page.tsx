@@ -129,6 +129,8 @@ export default function OpeningCourseStudioPage({
   // Drill mode
   const [drillPly, setDrillPly] = useState(0);
   const [drillMistakes, setDrillMistakes] = useState(0);
+  const [drillHintLevel, setDrillHintLevel] = useState<0 | 1 | 2>(0);
+  const [drillHintHighlight, setDrillHintHighlight] = useState<Array<{ square: string; brush: "yellow" | "green" | "red" | "blue" }>>([]);
   const [drillHintArrow, setDrillHintArrow] = useState<BoardArrow[]>([]);
   const [drillFlash, setDrillFlash] = useState<"correct" | "wrong" | null>(null);
   const [drillFeedback, setDrillFeedback] = useState<{ mood: CoachMood; movePill?: string; text: string } | null>(null);
@@ -291,6 +293,8 @@ export default function OpeningCourseStudioPage({
   const startDrill = useCallback(() => {
     setDrillPly(0);
     setDrillMistakes(0);
+    setDrillHintLevel(0);
+    setDrillHintHighlight([]);
     setDrillHintArrow([]);
     setDrillFeedback(null);
     setDrillAttemptsOnCurrent(0);
@@ -618,8 +622,8 @@ export default function OpeningCourseStudioPage({
       {/* UNIFIED BOARD + DOCKED STUDIO WORKBENCH FOR LEARN & DRILL */}
       {(mode === "learn" || mode === "drill") && (
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-          {/* LEFT: HUGE BOARD */}
-          <div className="mx-auto w-full max-w-[680px] lg:col-span-7">
+          {/* LEFT: SPACIOUS CHESSBOARD */}
+          <div className="mx-auto w-full max-w-[780px] lg:col-span-6">
             <div className="flex gap-2">
               <div className="flex-1">
                 {mode === "learn" && (
@@ -641,17 +645,22 @@ export default function OpeningCourseStudioPage({
                     allowedColor={course.side}
                     lastMove={drillLastMove}
                     arrows={drillHintArrow}
+                    highlights={drillHintHighlight}
                     flashState={drillFlash}
                     boardTheme={boardTheme}
-                    onMove={handleDrillMove}
+                    onMove={(mv) => {
+                      setDrillHintLevel(0);
+                      setDrillHintHighlight([]);
+                      handleDrillMove(mv);
+                    }}
                   />
                 )}
               </div>
             </div>
           </div>
 
-          {/* RIGHT: SINGLE UNIFIED DOCKED PANEL (Fixed 680px height on desktop = ZERO jump!) */}
-          <div className="panel flex flex-col overflow-hidden lg:col-span-5 lg:h-[680px]">
+          {/* RIGHT: SPACIOUS DOCKED STUDIO PANEL (Wide-screen balanced 6/6 split!) */}
+          <div className="panel flex flex-col overflow-hidden lg:col-span-6 lg:h-[780px]">
             {/* 1. Fixed-Height Progressive Coach Editorial Block */}
             {mode === "learn" && (
               <CoachBubble
@@ -1072,13 +1081,32 @@ export default function OpeningCourseStudioPage({
                         type="button"
                         onClick={() => {
                           const exp = lineSteps[drillPly];
-                          setDrillHintArrow([{ orig: exp.from, dest: exp.to, brush: "yellow" }]);
-                          setDrillAttemptsOnCurrent((a) => a + 1);
+                          if (drillHintLevel === 0) {
+                            setDrillHintLevel(1);
+                            setDrillHintHighlight([{ square: exp.from, brush: "yellow" }]);
+                            setDrillHintArrow([]);
+                            setDrillFeedback({
+                              mood: "warning",
+                              text:
+                                locale === "hu"
+                                  ? `1. tipp: A(z) ${exp.from.toUpperCase()} mezőn álló bábuval lépj! (Nyomj még egyszer a pontos lépéshez.)`
+                                  : `Hint 1: Move the piece on ${exp.from.toUpperCase()}! (Click again for the exact move.)`,
+                            });
+                          } else {
+                            setDrillHintLevel(2);
+                            setDrillHintHighlight([{ square: exp.from, brush: "yellow" }]);
+                            setDrillHintArrow([{ orig: exp.from, dest: exp.to, brush: "yellow" }]);
+                            setDrillAttemptsOnCurrent((a) => a + 1);
+                          }
                         }}
                         className="inline-flex items-center gap-1 rounded-[4px] border border-[var(--brass)] bg-[var(--brass-soft)] px-3 py-1.5 text-xs font-bold text-[var(--brass)]"
                       >
                         <HelpCircle className="h-3.5 w-3.5" />
-                        {t.common.hint}
+                        {drillHintLevel === 0
+                          ? t.common.hint
+                          : locale === "hu"
+                          ? "Lépés mutatása"
+                          : "Show Move"}
                       </button>
                     )}
                     <button

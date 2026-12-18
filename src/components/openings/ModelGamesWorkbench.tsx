@@ -169,7 +169,7 @@ export function ModelGamesWorkbench({
 
   return (
     <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-      <div className="mx-auto w-full max-w-[680px] lg:col-span-7">
+      <div className="mx-auto w-full max-w-[780px] lg:col-span-6">
         <InteractiveBoard
           fen={boardFen}
           orientation={game.orientation}
@@ -184,7 +184,7 @@ export function ModelGamesWorkbench({
         />
       </div>
 
-      <div className="panel flex flex-col overflow-hidden lg:col-span-5 lg:h-[680px]">
+      <div className="panel flex flex-col overflow-hidden lg:col-span-6 lg:h-[780px]">
         {/* Game Meta Header */}
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] bg-[var(--surface-2)] px-4 py-2.5">
           <div className="min-w-0">

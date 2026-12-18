@@ -228,8 +228,6 @@ export function AppShell({
     { href: "/chesscom", label: t.nav.chesscom },
     { href: "/stats", label: t.nav.stats },
     { href: "/vision", label: t.nav.vision },
-    { href: "/play", label: t.nav.bots },
-    { href: "/analysis", label: t.nav.analysis },
   ];
 
   const publicNavItems = [
@@ -257,7 +255,7 @@ export function AppShell({
       <div className="flex min-h-dvh flex-col bg-[var(--bg)] text-[var(--ink)]">
         {/* HANDCRAFTED EDITORIAL MASTHEAD */}
         <header className="sticky top-0 z-40 border-b border-[var(--line)] bg-[var(--surface)]">
-          <div className="mx-auto flex h-14 max-w-[1580px] items-center justify-between gap-4 px-4 sm:px-6">
+          <div className="mx-auto flex h-14 max-w-[1840px] items-center justify-between gap-4 px-4 sm:px-6 xl:px-10">
             {/* Brand Left */}
             <div className="flex items-center gap-6">
               <Link href="/" className="flex items-center gap-2.5 text-[var(--ink)]">
@@ -453,7 +451,7 @@ export function AppShell({
         </header>
 
         {/* Main Content Canvas */}
-        <main className="mx-auto w-full max-w-[1580px] flex-1 px-4 py-6 sm:px-6 lg:py-8">
+        <main className="mx-auto w-full max-w-[1840px] flex-1 px-4 py-5 sm:px-6 xl:px-10 lg:py-7">
           {blockedByAuthGate ? (
             <div className="mx-auto my-20 max-w-md text-center font-mono text-xs text-[var(--ink-muted)]">
               {locale === "hu"
@@ -467,14 +465,14 @@ export function AppShell({
 
         {/* Subtle Editorial Colophon Footer */}
         <footer className="border-t border-[var(--line)] bg-[var(--surface)]">
-          <div className="mx-auto flex max-w-[1580px] flex-wrap items-center justify-between gap-2 px-4 py-3 font-mono text-[11px] text-[var(--ink-faint)] sm:px-6">
+          <div className="mx-auto flex max-w-[1840px] flex-wrap items-center justify-between gap-2 px-4 py-3 font-mono text-[11px] text-[var(--ink-faint)] sm:px-6 xl:px-10">
             <span>
               {t.brand} • {t.brandSub}
             </span>
             <span>
               {locale === "hu"
-                ? "45 arany mesterkurzus • 2 081 Lichess taktika • Stockfish 19 WASM"
-                : "45 Golden masterclasses • 2,081 Lichess tactics • Stockfish 19 WASM"}
+                ? "47 arany mesterkurzus • 2 150+ taktika • Nagymesteri Briliánsok • Stockfish 19 WASM"
+                : "47 Golden masterclasses • 2,150+ tactics • GM Brilliancies • Stockfish 19 WASM"}
             </span>
           </div>
         </footer>

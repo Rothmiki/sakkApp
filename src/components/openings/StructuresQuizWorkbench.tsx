@@ -117,7 +117,7 @@ export function StructuresQuizWorkbench({
 
   return (
     <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-      <div className="mx-auto w-full max-w-[680px] lg:col-span-7">
+      <div className="mx-auto w-full max-w-[780px] lg:col-span-6">
         {subTab === "structures" && activeStruct && (
           <InteractiveBoard
             fen={activeStruct.fen}
@@ -143,7 +143,7 @@ export function StructuresQuizWorkbench({
         )}
       </div>
 
-      <div className="panel flex flex-col overflow-hidden lg:col-span-5 lg:h-[680px]">
+      <div className="panel flex flex-col overflow-hidden lg:col-span-6 lg:h-[780px]">
         {/* Sub-tab switch */}
         <div className="grid shrink-0 grid-cols-2 border-b border-[var(--line)] bg-[var(--surface-2)] text-xs font-bold">
           <button

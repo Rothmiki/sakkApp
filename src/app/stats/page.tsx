@@ -2,8 +2,9 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { AlertTriangle, ArrowRight, BarChart3, Cpu, Shield, Swords, Trophy } from "lucide-react";
+import { AlertTriangle, ArrowRight, BarChart3, Cpu, RefreshCw, Shield, Swords, Trophy } from "lucide-react";
 import { useAppContext } from "@/components/layout/AppShell";
+import { markAutoSyncedChessCom, shouldAutoSyncChessCom } from "@/lib/chesscom-autosync";
 import {
   rotationBadgeClasses,
   rotationStatusLabel,
@@ -160,11 +161,13 @@ function WdlBar({ wins, draws, losses }: { wins: number; draws: number; losses: 
 }
 
 export default function StockfishStatsPage() {
-  const { locale, t } = useAppContext();
+  const { profile, locale, t } = useAppContext();
   const isHu = locale === "hu";
 
   const [data, setData] = useState<StockfishStatsPayload | null>(null);
   const [loading, setLoading] = useState(true);
+  const [autoSyncing, setAutoSyncing] = useState(false);
+  const [autoSyncNote, setAutoSyncNote] = useState("");
   const [section, setSection] = useState<"sparring" | "chesscom">("sparring");
   const [sideFilter, setSideFilter] = useState<"all" | ColorSide>("all");
   const [ccTimeClass, setCcTimeClass] = useState<string>("live");
@@ -193,6 +196,40 @@ export default function StockfishStatsPage() {
   useEffect(() => {
     loadStats("live", true);
   }, []);
+
+  // Automatically background-sync linked Chess.com games when opening Stats / Analytics
+  useEffect(() => {
+    const handle = profile?.chesscom_username?.trim() || "";
+    if (!handle || !shouldAutoSyncChessCom(handle)) return;
+    let cancelled = false;
+    markAutoSyncedChessCom(handle);
+    setAutoSyncing(true);
+    fetch("/api/chesscom/sync", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ username: handle, maxGames: 250, timeClass: "live" }),
+    })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((res) => {
+        if (cancelled || !res) return;
+        if (res.importedCount > 0) {
+          setAutoSyncNote(
+            isHu
+              ? `+${res.importedCount} új Chess.com parti automatikusan szinkronizálva.`
+              : `+${res.importedCount} new Chess.com games auto-synced.`
+          );
+        }
+        loadStats(ccTimeClass, false);
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setAutoSyncing(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [profile?.chesscom_username]);
 
   if (loading) {
     return <div className="py-20 text-center font-mono text-xs text-[var(--ink-muted)]">{t.common.loading}</div>;
@@ -224,6 +261,18 @@ export default function StockfishStatsPage() {
               ? "Összesített W/D/L mérleg, Világos vs. Fekete teljesítmény, Stockfish Elo-sávok, baki-mutatók és megnyitásokra bontott elemzés."
               : "Overall W/D/L record, White vs. Black splits, Stockfish Elo brackets, blunder rates, and per-opening performance."}
           </p>
+          {(autoSyncing || autoSyncNote) && (
+            <div className="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold text-[var(--accent)]">
+              {autoSyncing && <RefreshCw className="h-3 w-3 animate-spin" />}
+              <span>
+                {autoSyncing
+                  ? isHu
+                    ? "Chess.com partik automatikus frissítése..."
+                    : "Auto-syncing latest Chess.com games..."
+                  : autoSyncNote}
+              </span>
+            </div>
+          )}
         </div>
 
         <div className="flex overflow-hidden rounded-[4px] border border-[var(--line-strong)] bg-[var(--surface)] text-xs font-bold">

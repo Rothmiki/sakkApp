@@ -28,6 +28,7 @@ import { CoachBubble, type CoachMood } from "@/components/chess/CoachBubble";
 import { SequencePlayer } from "@/components/chess/SequencePlayer";
 import { useAppContext } from "@/components/layout/AppShell";
 import { getStockfish } from "@/lib/stockfish/engine";
+import { markAutoSyncedChessCom, shouldAutoSyncChessCom } from "@/lib/chesscom-autosync";
 import { formatFigurine, type SequenceStep } from "@/lib/notation";
 
 interface StoredGame {
@@ -77,7 +78,7 @@ export default function ChessComPage() {
 
   const [username, setUsername] = useState("");
   const [activeFilterUser, setActiveFilterUser] = useState<string>("");
-  const [maxGames, setMaxGames] = useState<number>(100);
+  const [maxGames, setMaxGames] = useState<number>(250);
   const [timeFilter, setTimeFilter] = useState<string>("live");
   const [timeClassCounts, setTimeClassCounts] = useState<{
     live: number;
@@ -160,9 +161,14 @@ export default function ChessComPage() {
     if (savedHandle) {
       setUsername(savedHandle);
       loadGames(savedHandle).then((loaded) => {
-        if (loaded.length === 0 && autoSyncedHandleRef.current !== savedHandle.toLowerCase()) {
-          autoSyncedHandleRef.current = savedHandle.toLowerCase();
-          void handleSync(savedHandle);
+        const lower = savedHandle.toLowerCase();
+        if (
+          autoSyncedHandleRef.current !== lower &&
+          shouldAutoSyncChessCom(savedHandle, loaded.length === 0)
+        ) {
+          autoSyncedHandleRef.current = lower;
+          markAutoSyncedChessCom(savedHandle);
+          void handleSync(savedHandle, { silent: loaded.length > 0 });
         }
       });
     } else {
@@ -194,13 +200,13 @@ export default function ChessComPage() {
     setView("review");
   };
 
-  const handleSync = async (targetUser?: string) => {
+  const handleSync = async (targetUser?: string, opts?: { silent?: boolean }) => {
     const userToSync = (targetUser ?? username).trim();
     if (!userToSync) return;
     setUsername(userToSync);
     setSyncing(true);
     setSyncError("");
-    setSyncMessage("");
+    if (!opts?.silent) setSyncMessage("");
     try {
       const res = await fetch("/api/chesscom/sync", {
         method: "POST",
@@ -208,15 +214,25 @@ export default function ChessComPage() {
         body: JSON.stringify({ username: userToSync, maxGames, timeClass: timeFilter }),
       });
       const data = await res.json();
-      if (!res.ok) setSyncError(data.error || "Sync failed.");
-      else {
+      if (!res.ok) {
+        if (!opts?.silent) setSyncError(data.error || "Sync failed.");
+      } else {
+        markAutoSyncedChessCom(userToSync);
         setRatings({
           rapid: data.profile.rapid,
           blitz: data.profile.blitz,
           bullet: data.profile.bullet,
         });
         setSyncMessage(
-          locale === "hu"
+          opts?.silent
+            ? locale === "hu"
+              ? data.importedCount > 0
+                ? `Automatikusan frissítve (+${data.importedCount} új online parti — ${data.profile.username}).`
+                : `Naprakész (${data.totalStored ?? data.totalFetched} online parti — ${data.profile.username}).`
+              : data.importedCount > 0
+              ? `Auto-synced (+${data.importedCount} new online games for ${data.profile.username}).`
+              : `Up to date (${data.totalStored ?? data.totalFetched} online games for ${data.profile.username}).`
+            : locale === "hu"
             ? `${data.totalFetched} parti lekérve (+${data.importedCount} új, összesen ${data.totalStored ?? data.totalFetched} mentve — ${data.profile.username}).`
             : `Fetched ${data.totalFetched} games (+${data.importedCount} new, ${data.totalStored ?? data.totalFetched} stored for ${data.profile.username}).`
         );
@@ -224,7 +240,7 @@ export default function ChessComPage() {
         refreshProfile();
       }
     } catch {
-      setSyncError("Network error reaching Chess.com API.");
+      if (!opts?.silent) setSyncError("Network error reaching Chess.com API.");
     } finally {
       setSyncing(false);
     }
@@ -420,7 +436,7 @@ export default function ChessComPage() {
           <div className="panel flex flex-wrap items-center justify-between gap-3 border-[var(--accent)] px-4 py-2.5 text-sm">
             <span>{savedBlundersMsg}</span>
             <Link
-              href="/tactics"
+              href="/tactics?mode=personal"
               className="font-mono text-xs font-bold text-[var(--accent)] underline"
             >
               {t.chesscom.drillBlunders} →
@@ -429,7 +445,7 @@ export default function ChessComPage() {
         )}
 
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-          <div className="mx-auto w-full max-w-[680px] lg:col-span-7">
+          <div className="mx-auto w-full max-w-[780px] lg:col-span-6">
             <div className="flex gap-2">
               <EvalBar
                 whiteCp={currentEvalMove?.evalAfterCp ?? 0}
@@ -457,7 +473,7 @@ export default function ChessComPage() {
             </div>
           </div>
 
-          <div className="panel flex flex-col overflow-hidden lg:col-span-5 lg:h-[680px]">
+          <div className="panel flex flex-col overflow-hidden lg:col-span-6 lg:h-[780px]">
             {review ? (
               <>
                 <div className="grid shrink-0 grid-cols-2 divide-x divide-[var(--line)] border-b border-[var(--line)] bg-[var(--surface-2)] font-mono">

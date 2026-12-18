@@ -1,17 +1,12 @@
 /**
- * Stockfish 19 GM Brilliancy & Horizon Tactic Miner
+ * Stockfish 19 STRICT Multi-Move GM Brilliancy & Knockout Miner (v2)
  *
- * Fetches recent public online games from top Chess.com Grandmasters,
- * scans decisive games with our local Stockfish 19 Lite WASM engine using
- * Two-Depth Horizon & Sacrifice Detection:
- *   1) Shallow search (depth 5) vs Deep search (depth 14, MultiPV=2)
- *   2) Detects genuine Sacrifices (material offered en prise / down in PV),
- *      Horizon Brilliancies (shallow depth missed or undervalued the GM's move),
- *      Quiet Killer moves (non-capture, non-check unique winners),
- *      and Mating Nets / Deep Forcing Tactics (uniqueness gap >= 180 cp).
- *   3) Verifies every setup move + multi-move forcing PV with chess.js.
- *
- * Outputs: src/data/puzzles/gm-brilliancies.json
+ * Enforces:
+ *   - ZERO 1-move puzzles: EVERY puzzle requires 2 to 4 full user moves (4, 6, or 8 UCI entries incl. setup)!
+ *   - User plays EVERY SINGLE MOVE of the combination all the way through (no random unplayed PV tail).
+ *   - Real tactical payoff ONLY: forced checkmate (M2-M4), genuine sacrifice (Queen/Rook/Exchange/Piece),
+ *     horizon-effect quiet killer, or decisive material/tactical knockout (>= +3 net material or >= +420 cp!).
+ *   - Strict MultiPV=2 uniqueness on EVERY required user move so there are no frustrating ambiguities.
  */
 
 import fs from "node:fs";
@@ -30,13 +25,17 @@ const TOP_GMS = [
   { handle: "MagnusCarlsen", display: "Magnus Carlsen" },
   { handle: "Hikaru", display: "Hikaru Nakamura" },
   { handle: "Firouzja2003", display: "Alireza Firouzja" },
-  { handle: "DanielNaroditsky", display: "Daniel Naroditsky" },
-  { handle: "FabianoCaruana", display: "Fabiano Caruana" },
   { handle: "Duhless", display: "Daniil Dubov" },
+  { handle: "FabianoCaruana", display: "Fabiano Caruana" },
+  { handle: "DanielNaroditsky", display: "Daniel Naroditsky" },
   { handle: "Jospem", display: "José Martínez (Jospem)" },
   { handle: "Oleksandr_Bortnyk", display: "Oleksandr Bortnyk" },
-  { handle: "HansOnTwitch", display: "Hans Niemann" },
   { handle: "LyonBeast", display: "Maxime Vachier-Lagrave" },
+  { handle: "AnishGiri", display: "Anish Giri" },
+  { handle: "HansOnTwitch", display: "Hans Niemann" },
+  { handle: "GMWSO", display: "Wesley So" },
+  { handle: "NihalSarin", display: "Nihal Sarin" },
+  { handle: "lachesisQ", display: "Ian Nepomniachtchi" },
 ];
 
 const PIECE_VAL = { p: 1, n: 3, b: 3, r: 5, q: 9, k: 0 };
@@ -127,7 +126,7 @@ class LocalStockfish {
     await this.waitFor("readyok");
     this.send(`position fen ${fen}`);
     this.send(`go depth ${depth}`);
-    const out = await this.waitFor("bestmove", 12000);
+    const out = await this.waitFor("bestmove", 10000);
     const lines = new Map();
     for (const l of out) {
       if (l.startsWith("info ") && l.includes(" score ") && l.includes(" pv ")) {
@@ -146,7 +145,7 @@ class LocalStockfish {
         }
         lines.set(mpv, {
           multipv: mpv,
-          cp, // side-to-move perspective!
+          cp,
           mate,
           pv: pvM[1].trim().split(/\s+/),
         });
@@ -165,85 +164,102 @@ class LocalStockfish {
   }
 }
 
-function classifyBrilliancy(fenBeforeMove, firstMoveUci, pvUci, shallowTop, deepTop, deepSecond) {
+function classifyCombination(fenBeforeMove, solutionMovesWithoutSetup, shallowTop, deepTop, deepSecond) {
   const c = new Chess(fenBeforeMove);
   const heroColor = c.turn();
   const matStart = materialDiffFor(c, heroColor);
+  const firstUci = solutionMovesWithoutSetup[0];
   const m1 = c.move({
-    from: firstMoveUci.slice(0, 2),
-    to: firstMoveUci.slice(2, 4),
-    promotion: firstMoveUci.length > 4 ? firstMoveUci[4] : undefined,
+    from: firstUci.slice(0, 2),
+    to: firstUci.slice(2, 4),
+    promotion: firstUci.length > 4 ? firstUci[4] : undefined,
   });
   if (!m1) return null;
 
   const isCapture = Boolean(m1.captured);
   const isCheck = c.inCheck();
-  const matAfterMove1 = materialDiffFor(c, heroColor);
 
-  // Check if the moved piece is left en prise / sacrificed on the next opponent capture!
-  let maxMaterialDip = 0;
+  // Replay the full user combination to measure sacrifice dip AND net material gained at the climax!
   const sim = new Chess(fenBeforeMove);
-  for (let i = 0; i < Math.min(pvUci.length, 6); i++) {
-    const u = pvUci[i];
+  let maxMaterialDip = 0;
+  let endsInCheckmate = false;
+  let hasQueenSac = false;
+  let hasRookSac = false;
+  let hasMinorSac = false;
+
+  for (let i = 0; i < solutionMovesWithoutSetup.length; i++) {
+    const u = solutionMovesWithoutSetup[i];
+    const oppColor = sim.turn() === "w" ? "b" : "w";
     const mv = sim.move({
       from: u.slice(0, 2),
       to: u.slice(2, 4),
       promotion: u.length > 4 ? u[4] : undefined,
     });
     if (!mv) break;
-    if (i === 1) {
-      // Right after opponent's best reply (e.g. capturing our sacrificed piece!)
+
+    if (i % 2 === 0) {
+      // Hero's move: check if piece offered en prise
+      const pVal = PIECE_VAL[mv.piece] || 0;
+      const cVal = mv.captured ? PIECE_VAL[mv.captured] || 0 : 0;
+      const attackers = sim.attackers(mv.to, oppColor).length;
+      if (attackers > 0 && pVal - cVal >= 2) {
+        if (mv.piece === "q") hasQueenSac = true;
+        else if (mv.piece === "r") hasRookSac = true;
+        else if (mv.piece === "b" || mv.piece === "n") hasMinorSac = true;
+      }
+    } else {
       const dip = matStart - materialDiffFor(sim, heroColor);
       if (dip > maxMaterialDip) maxMaterialDip = dip;
     }
+    if (sim.isCheckmate()) endsInCheckmate = true;
   }
 
-  // Also check if moving piece onto attacked square worth more than captured piece
-  const oppColor = heroColor === "w" ? "b" : "w";
-  const pieceMovedVal = PIECE_VAL[m1.piece] || 0;
-  const capturedVal = m1.captured ? PIECE_VAL[m1.captured] || 0 : 0;
-  const attackersToDest = c.attackers(m1.to, oppColor).length;
-  const isPieceOffered = pieceMovedVal >= 3 && attackersToDest > 0 && pieceMovedVal - capturedVal >= 2;
-
-  const shallowMissedBest = !shallowTop || shallowTop.pv[0] !== firstMoveUci;
+  const netMaterialGain = materialDiffFor(sim, heroColor) - matStart;
+  const shallowMissedBest = !shallowTop || shallowTop.pv[0] !== firstUci;
   const shallowUndervaluedCp = shallowTop ? deepTop.cp - shallowTop.cp : 0;
   const isHorizonEffect = shallowMissedBest || shallowUndervaluedCp >= 110;
-  const isMate = deepTop.mate !== null && deepTop.mate > 0 && deepTop.mate <= 6;
+  const isForcedMate = endsInCheckmate || (deepTop.mate !== null && deepTop.mate > 0 && deepTop.mate <= 5);
+
+  // STRICT QUALITY BAR: Must have genuine knockout payoff (Mate, >= +3 material won, OR >= +420 cp sacrifice/horizon!)
+  const hasRealPayoff =
+    isForcedMate ||
+    netMaterialGain >= 3 ||
+    (deepTop.cp >= 420 && (hasQueenSac || hasRookSac || hasMinorSac || maxMaterialDip >= 2 || isHorizonEffect || (!isCapture && !isCheck)));
+
+  if (!hasRealPayoff) return null;
 
   let brilliancyType = "deep_tactic";
   let badge = "great";
   const themes = [];
 
-  if (m1.piece === "q" && (maxMaterialDip >= 5 || isPieceOffered)) {
+  if (hasQueenSac || (m1.piece === "q" && maxMaterialDip >= 5)) {
     brilliancyType = "queen_sac";
     badge = "brilliant";
     themes.push("sacrifice", "queenSacrifice");
-  } else if (m1.piece === "r" && (maxMaterialDip >= 2 || isPieceOffered)) {
+  } else if (hasRookSac || (m1.piece === "r" && maxMaterialDip >= 2)) {
     brilliancyType = maxMaterialDip >= 4 ? "rook_sac" : "exchange_sac";
     badge = "brilliant";
     themes.push("sacrifice", "exchangeSacrifice");
-  } else if ((m1.piece === "b" || m1.piece === "n") && (maxMaterialDip >= 2 || isPieceOffered)) {
+  } else if (hasMinorSac || ((m1.piece === "b" || m1.piece === "n") && maxMaterialDip >= 2)) {
     brilliancyType = "piece_sac";
     badge = "brilliant";
     themes.push("sacrifice");
-  } else if (!isCapture && !isCheck && (isHorizonEffect || (deepSecond && deepTop.cp - deepSecond.cp >= 250))) {
+  } else if (isForcedMate) {
+    brilliancyType = "mating_net";
+    badge = isHorizonEffect || maxMaterialDip >= 2 || (!isCapture && !isCheck) ? "brilliant" : "great";
+    themes.push(deepTop.mate === 2 ? "mateIn2" : "mateIn3");
+  } else if (!isCapture && !isCheck) {
     brilliancyType = "quiet_killer";
     badge = "brilliant";
     themes.push("quietMove");
-  } else if (isMate) {
-    brilliancyType = "mating_net";
-    badge = isHorizonEffect || maxMaterialDip >= 2 ? "brilliant" : "great";
-    themes.push(deepTop.mate === 1 ? "mateIn1" : deepTop.mate === 2 ? "mateIn2" : "mateIn3");
   } else {
     brilliancyType = "deep_tactic";
     badge = isHorizonEffect ? "brilliant" : "great";
   }
 
   if (isHorizonEffect) themes.push("horizonEffect");
-  if (isCheck) themes.push("check");
-  if (isCapture) themes.push("tactics");
-  if (matAfterMove1 < matStart) themes.push("sacrifice");
-  if (themes.length === 0) themes.push("middlegame");
+  if (isForcedMate) themes.push("mate");
+  if (netMaterialGain >= 3) themes.push("tactics");
 
   return {
     brilliancyType,
@@ -254,97 +270,86 @@ function classifyBrilliancy(fenBeforeMove, firstMoveUci, pvUci, shallowTop, deep
     deepEvalCp: deepTop.cp,
     deepMate: deepTop.mate,
     gapCp: deepSecond ? deepTop.cp - deepSecond.cp : 500,
-    maxMaterialDip,
+    netMaterialGain,
+    endsInCheckmate,
     san: m1.san,
     isQuiet: !isCapture && !isCheck,
     themes: Array.from(new Set(themes)),
   };
 }
 
-function buildHorizonNotes(meta, heroName, heroSan, pvSan) {
-  const seq = pvSan.slice(0, 5).join(" ");
-  const shallowTextHu = meta.shallowMissedBest
-    ? "Egy sekély (depth 5) számolás elsőre nem is ezt a lépést választotta volna"
-    : meta.deepEvalCp - meta.shallowEvalCp >= 110
-    ? `A felszínes számolás elsőre csak ${(meta.shallowEvalCp / 100).toFixed(1)}-re értékelte, mélyen viszont már +${(Math.min(1500, meta.deepEvalCp) / 100).toFixed(1)}`
-    : "A kényszerítő több lépéses folytatás miatt csak ez az egyetlen nyerő út létezik";
+function buildComboNotes(meta, heroName, heroSan, pvSan, playerMovesCount) {
+  const seq = pvSan.join(" ");
+  const payoffHu = meta.endsInCheckmate || (meta.deepMate && meta.deepMate > 0)
+    ? "kényszerített sakk-mattal zárul"
+    : meta.netMaterialGain >= 3
+    ? `tiszta +${meta.netMaterialGain} gyalognyi anyagi előnyt nyer`
+    : `döntő (+${(Math.min(1500, meta.deepEvalCp) / 100).toFixed(1)}) pozíciós/taktikai csapást mér`;
 
-  const shallowTextEn = meta.shallowMissedBest
-    ? "A shallow (depth 5) search actually missed this move on first glance"
-    : meta.deepEvalCp - meta.shallowEvalCp >= 110
-    ? `Shallow search only scored this ${(meta.shallowEvalCp / 100).toFixed(1)}, while deeper calculation reveals +${(Math.min(1500, meta.deepEvalCp) / 100).toFixed(1)}`
-    : "Only this single forcing sequence wins — every alternative lets the opponent escape";
+  const payoffEn = meta.endsInCheckmate || (meta.deepMate && meta.deepMate > 0)
+    ? "culminates in forced checkmate"
+    : meta.netMaterialGain >= 3
+    ? `wins a decisive +${meta.netMaterialGain} points of material`
+    : `creates a crushing (+${(Math.min(1500, meta.deepEvalCp) / 100).toFixed(1)}) tactical knockout`;
 
-  if (meta.brilliancyType === "queen_sac") {
-    return {
-      hu: `VEZÉRÁLDOZAT (!!): ${heroName} a(z) ${heroSan} lépéssel felkínálja a vezért! ${shallowTextHu} — a kényszerítő folytatás (${seq}) teljesen szétveri a védelmet.`,
-      en: `QUEEN SACRIFICE (!!): ${heroName} offers the queen with ${heroSan}! ${shallowTextEn} — the forcing line (${seq}) shatters the defense.`,
-    };
-  }
-  if (meta.brilliancyType === "rook_sac" || meta.brilliancyType === "exchange_sac") {
-    return {
-      hu: `BÁSTYA / MINŐSÉGÁLDOZAT (!!): ${heroName} a(z) ${heroSan} lépéssel áldoz anyagot a döntő áttörésért. ${shallowTextHu}. Fővonal: ${seq}.`,
-      en: `ROOK / EXCHANGE SACRIFICE (!!): ${heroName} sacrifices material with ${heroSan} to break through. ${shallowTextEn}. Main line: ${seq}.`,
-    };
-  }
-  if (meta.brilliancyType === "piece_sac") {
-    return {
-      hu: `TISZTÁLDOZAT (!!): ${heroName} a(z) ${heroSan} áldozattal tépi szét az ellenfél védelmét! ${shallowTextHu}. Folytatás: ${seq}.`,
-      en: `PIECE SACRIFICE (!!): ${heroName} rips the defense apart with ${heroSan}! ${shallowTextEn}. Line: ${seq}.`,
-    };
-  }
-  if (meta.brilliancyType === "quiet_killer") {
-    return {
-      hu: `CSENDES GYILKOS LÉPÉS (!!): Sem nem sakk, sem nem ütés — ${heroName} a(z) ${heroSan} csendes lépéssel megállíthatatlan kettős fenyegetést teremt. ${shallowTextHu}. Folytatás: ${seq}.`,
-      en: `QUIET KILLER MOVE (!!): Neither check nor capture — ${heroName}'s quiet ${heroSan} creates an unstoppable threat. ${shallowTextEn}. Line: ${seq}.`,
-    };
-  }
-  if (meta.brilliancyType === "mating_net") {
-    return {
-      hu: `MATTKOMBINÁCIÓ (${meta.badge === "brilliant" ? "!!" : "!"}): ${heroName} a(z) ${heroSan} lépéssel kényszerített matthálóba zárja a királyt (${seq}). ${shallowTextHu}.`,
-      en: `MATING NET (${meta.badge === "brilliant" ? "!!" : "!"}): ${heroName} locks the king in a forced mating net with ${heroSan} (${seq}). ${shallowTextEn}.`,
-    };
-  }
+  const horizonHu = meta.shallowMissedBest
+    ? " A felszínes (depth 5) motor elsőre észre sem vette ezt az ötletet!"
+    : meta.deepEvalCp - meta.shallowEvalCp >= 110
+    ? ` A sekély keresés elsőre alulértékelte (${(meta.shallowEvalCp / 100).toFixed(1)} → +${(Math.min(1500, meta.deepEvalCp) / 100).toFixed(1)}).`
+    : "";
+
+  const horizonEn = meta.shallowMissedBest
+    ? " Shallow (depth 5) search missed this idea completely on first glance!"
+    : meta.deepEvalCp - meta.shallowEvalCp >= 110
+    ? ` Shallow search initially undervalued it (${(meta.shallowEvalCp / 100).toFixed(1)} → +${(Math.min(1500, meta.deepEvalCp) / 100).toFixed(1)}).`
+    : "";
+
+  const prefixMap = {
+    queen_sac: { hu: "VEZÉRÁLDOZAT (!!)", en: "QUEEN SACRIFICE (!!)" },
+    rook_sac: { hu: "BÁSTYAÁLDOZAT (!!)", en: "ROOK SACRIFICE (!!)" },
+    exchange_sac: { hu: "MINŐSÉGÁLDOZAT (!!)", en: "EXCHANGE SACRIFICE (!!)" },
+    piece_sac: { hu: "TISZTÁLDOZAT (!!)", en: "PIECE SACRIFICE (!!)" },
+    quiet_killer: { hu: "CSENDES GYILKOS (!!)", en: "QUIET KILLER (!!)" },
+    mating_net: { hu: "MATTKOMBINÁCIÓ", en: "MATING COMBINATION" },
+    deep_tactic: { hu: "MÉLY KOMBINÁCIÓ", en: "DEEP COMBINATION" },
+  };
+  const pr = prefixMap[meta.brilliancyType] || prefixMap.deep_tactic;
+
   return {
-    hu: `NAGYMESTERI MÉLY TAKTIKA (${meta.badge === "brilliant" ? "!!" : "!"}): ${heroName} pontos ${heroSan} lépése az egyetlen nyerő folytatás (${seq}). ${shallowTextHu}.`,
-    en: `GRANDMASTER DEEP TACTIC (${meta.badge === "brilliant" ? "!!" : "!"}): ${heroName}'s precise ${heroSan} is the unique winning blow (${seq}). ${shallowTextEn}.`,
+    hu: `${pr.hu}: ${heroName} ${playerMovesCount}-lépéses kombinációja (${seq}) a(z) ${heroSan} lépéssel indul és ${payoffHu}.${horizonHu}`,
+    en: `${pr.en}: ${heroName}'s ${playerMovesCount}-move combination (${seq}) starts with ${heroSan} and ${payoffEn}.${horizonEn}`,
   };
 }
 
 function estimateRating(meta, playerMovesCount) {
-  let r = 1150 + Math.max(0, playerMovesCount - 1) * 230;
-  if (meta.isHorizonEffect) r += 220;
-  if (meta.isQuiet) r += 240;
-  if (meta.brilliancyType === "queen_sac" || meta.brilliancyType === "rook_sac" || meta.brilliancyType === "piece_sac") {
-    r += 160;
-  }
-  if (meta.deepMate === 1) r -= 250;
-  return Math.max(1050, Math.min(2450, Math.round(r / 10) * 10));
+  let r = 1250 + Math.max(0, playerMovesCount - 2) * 240;
+  if (meta.isHorizonEffect) r += 200;
+  if (meta.isQuiet) r += 220;
+  if (["queen_sac", "rook_sac", "exchange_sac", "piece_sac"].includes(meta.brilliancyType)) r += 160;
+  return Math.max(1200, Math.min(2450, Math.round(r / 10) * 10));
 }
 
-async function fetchGmGames(handle, maxGames = 14) {
+async function fetchGmGames(handle, maxGames = 24) {
   const res = await fetch(`https://api.chess.com/pub/player/${handle.toLowerCase()}/games/archives`, {
     headers: { "User-Agent": "SakkMuhely/1.0" },
   });
   if (!res.ok) return [];
   const data = await res.json();
-  const archives = (data.archives || []).slice(-3).reverse();
+  const archives = (data.archives || []).slice(-4).reverse();
   const picked = [];
   for (const url of archives) {
     if (picked.length >= maxGames) break;
     const r = await fetch(url, { headers: { "User-Agent": "SakkMuhely/1.0" } });
     if (!r.ok) continue;
     const d = await r.json();
-    const games = (d.games || []).reverse();
-    for (const g of games) {
+    for (const g of (d.games || []).reverse()) {
       if (g.rules !== "chess" || !g.pgn) continue;
       if (!["blitz", "rapid"].includes((g.time_class || "").toLowerCase())) continue;
-      // Only decisive games won by the GM with meaningful length
       const isW = (g.white?.username || "").toLowerCase() === handle.toLowerCase();
       const gmWon = isW ? g.white?.result === "win" : g.black?.result === "win";
       if (!gmWon) continue;
       const oppElo = isW ? Number(g.black?.rating || 0) : Number(g.white?.rating || 0);
-      if (oppElo < 2500) continue; // Only GM-level opposition!
+      if (oppElo < 2500) continue;
       picked.push({ game: g, isWhite: isW });
       if (picked.length >= maxGames) break;
     }
@@ -374,22 +379,23 @@ async function mine() {
 
   const results = [];
   const seenFens = new Set();
+  const TARGET_TOTAL = 36;
 
   for (const gm of TOP_GMS) {
-    if (results.length >= 48) break;
-    console.log(`\nFetching recent 2500+ decisive games for ${gm.display} (${gm.handle})...`);
+    if (results.length >= TARGET_TOTAL) break;
+    console.log(`\nScanning 2500+ decisive games for ${gm.display} (${gm.handle})...`);
     let games = [];
     try {
-      games = await fetchGmGames(gm.handle, 12);
+      games = await fetchGmGames(gm.handle, 24);
     } catch (e) {
       console.warn(`Failed fetching ${gm.handle}:`, e.message);
       continue;
     }
-    console.log(`  Found ${games.length} high-Elo decisive games.`);
+    console.log(`  Fetched ${games.length} high-Elo games.`);
 
     let gmFound = 0;
     for (const { game, isWhite } of games) {
-      if (gmFound >= 6 || results.length >= 48) break;
+      if (gmFound >= 4 || results.length >= TARGET_TOTAL) break;
       const chess = new Chess();
       try {
         chess.loadPgn(game.pgn);
@@ -397,7 +403,7 @@ async function mine() {
         continue;
       }
       const hist = chess.history({ verbose: true });
-      if (hist.length < 24 || hist.length > 130) continue;
+      if (hist.length < 24 || hist.length > 120) continue;
 
       const heroColor = isWhite ? "w" : "b";
       const replay = new Chess();
@@ -407,10 +413,8 @@ async function mine() {
         fens.push(replay.fen());
       }
 
-      // Scan candidate hero turns (ply 16 .. end-2)
-      // Pre-filter: check tactical moves (captures, checks, promotions, or pieces moved into enemy half)
-      for (let i = 16; i < hist.length - 1; i++) {
-        if (gmFound >= 6) break;
+      for (let i = 16; i < hist.length - 3; i++) {
+        if (gmFound >= 4) break;
         const heroMove = hist[i];
         if (heroMove.color !== heroColor) continue;
         const fenBeforeHero = fens[i];
@@ -420,20 +424,18 @@ async function mine() {
 
         const heroUci = heroMove.from + heroMove.to + (heroMove.promotion || "");
 
-        // Quick depth-5 check first (fast!)
+        // Fast shallow depth-5 pre-filter
         const shallowLines = await sf.evalMultiPv(fenBeforeHero, 5, 2);
         const sTop = shallowLines[0];
         if (!sTop) continue;
-        // Skip already trivially crushing positions at depth 5 unless hero played a different (horizon!) move
-        if (sTop.cp > 550 && sTop.pv[0] === heroUci && !sTop.mate) continue;
+        // Skip already dead-won (+6.0) positions unless hero played a different horizon move
+        if (sTop.cp > 580 && sTop.pv[0] === heroUci && !sTop.mate) continue;
+        if (sTop.mate === 1) continue; // NEVER 1-move mates!
 
-        // Heuristic: inspect deeply if:
-        //  (a) shallow top differs from GM's move (potential horizon brilliancy!!), OR
-        //  (b) hero moves a major/minor piece into attack (potential sacrifice!!), OR
-        //  (c) shallow shows sharp edge (150..550cp) or mate
         const tmpAfter = new Chess(fenBeforeHero);
         const applied = tmpAfter.move({ from: heroMove.from, to: heroMove.to, promotion: heroMove.promotion });
-        if (!applied) continue;
+        if (!applied || tmpAfter.isCheckmate()) continue; // NEVER 1-move mates!
+
         const oppColor = heroColor === "w" ? "b" : "w";
         const pieceVal = PIECE_VAL[applied.piece] || 0;
         const capVal = applied.captured ? PIECE_VAL[applied.captured] || 0 : 0;
@@ -441,61 +443,61 @@ async function mine() {
         const interesting =
           sTop.pv[0] !== heroUci ||
           enPriseSac ||
-          (sTop.cp >= 180 && sTop.cp <= 550 && shallowLines[1] && sTop.cp - shallowLines[1].cp >= 150) ||
-          (sTop.mate !== null && sTop.mate > 0 && sTop.mate <= 4);
+          (sTop.cp >= 200 && sTop.cp <= 580 && shallowLines[1] && sTop.cp - shallowLines[1].cp >= 160) ||
+          (sTop.mate !== null && sTop.mate >= 2 && sTop.mate <= 4);
 
         if (!interesting) continue;
 
-        // Deep MultiPV=2 verification (depth 13)!
+        // Deep MultiPV=2 verification (depth 13)
         const deepLines = await sf.evalMultiPv(fenBeforeHero, 13, 2);
         const dTop = deepLines[0];
         const dSec = deepLines[1];
-        if (!dTop || dTop.pv[0] !== heroUci) continue; // GM MUST have played the true #1 deep move!
+        if (!dTop || dTop.pv[0] !== heroUci) continue;
+        if (dTop.mate === 1) continue; // Skip 1-move mates!
 
-        // Must be clearly winning (+220 cp or forced mate) AND unique (gap >= 190 cp, second move not already winning > +180 cp)
-        const isDeepWin = (dTop.mate !== null && dTop.mate > 0 && dTop.mate <= 6) || dTop.cp >= 230;
+        const isDeepWin = (dTop.mate !== null && dTop.mate >= 2 && dTop.mate <= 5) || dTop.cp >= 300;
         if (!isDeepWin) continue;
         if (dSec) {
-          if (dSec.mate !== null && dSec.mate > 0) continue; // two different forced mates -> skip
-          if (dSec.cp > 170) continue; // position was already winning many ways -> skip
-          if (dTop.cp - dSec.cp < 190) continue; // not unique enough -> skip
+          if (dSec.mate !== null && dSec.mate > 0) continue;
+          if (dSec.cp > 150) continue;
+          if (dTop.cp - dSec.cp < 210) continue;
         }
 
-        // Verify legal moves count >= 5 (not a trivial forced recapture!)
         const posCheck = new Chess(fenBeforeHero);
         if (posCheck.moves().length < 5) continue;
 
-        const meta = classifyBrilliancy(fenBeforeHero, heroUci, dTop.pv, sTop, dTop, dSec);
-        if (!meta) continue;
-
-        // Prioritize real Brilliancies (sacrifices, horizon-effect moves, quiet killers, mates)!
-        // Keep at least 75% brilliant moves (badge === "brilliant")
-        if (meta.badge !== "brilliant" && meta.gapCp < 300) continue;
-
-        // Build forcing multi-move solution sequence (setupMove + 1..3 hero moves verified with uniqueness!)
+        // Build STRICT MULTI-MOVE forcing sequence (MINIMUM 2 full user moves = 3 plies after setup, up to 4 user moves = 7 plies!)
         const setupUci = setupMove.from + setupMove.to + (setupMove.promotion || "");
         const solutionUci = [setupUci, heroUci];
         const sim = new Chess(fenBeforeHero);
         sim.move({ from: heroMove.from, to: heroMove.to, promotion: heroMove.promotion });
 
-        // Extend PV up to 2 more hero moves if forced & unique
-        for (let step = 1; step < Math.min(dTop.pv.length, 5); step += 2) {
-          const oppUci = dTop.pv[step];
-          const nextHeroUci = dTop.pv[step + 1];
-          if (!oppUci || !nextHeroUci || sim.isGameOver()) break;
+        for (let step = 1; step <= 5; step += 2) {
+          if (sim.isGameOver()) break;
+          // Ask Stockfish for opponent's best defense at depth 11 (ensures real best reply!)
+          const oppEval = await sf.evalMultiPv(sim.fen(), 10, 1);
+          const oppBest = oppEval[0]?.pv[0];
+          if (!oppBest) break;
           const om = sim.move({
-            from: oppUci.slice(0, 2),
-            to: oppUci.slice(2, 4),
-            promotion: oppUci.length > 4 ? oppUci[4] : undefined,
+            from: oppBest.slice(0, 2),
+            to: oppBest.slice(2, 4),
+            promotion: oppBest.length > 4 ? oppBest[4] : undefined,
           });
           if (!om || sim.isGameOver()) break;
 
-          // Verify nextHeroUci is unique at depth 11 before requiring the user to play it!
-          const followLines = await sf.evalMultiPv(sim.fen(), 11, 2);
+          // Verify user's follow-up move is strictly unique & winning at depth 12!
+          const followLines = await sf.evalMultiPv(sim.fen(), 12, 2);
           const f1 = followLines[0];
           const f2 = followLines[1];
-          if (!f1 || f1.pv[0] !== nextHeroUci) break;
-          if (f2 && f1.cp - f2.cp < 160 && !(f1.mate && f1.mate > 0 && !f2.mate)) break;
+          if (!f1 || !f1.pv[0]) break;
+          const nextHeroUci = f1.pv[0];
+
+          const followIsMate = f1.mate !== null && f1.mate > 0;
+          const followIsUnique =
+            !f2 ||
+            (followIsMate && !(f2.mate !== null && f2.mate > 0)) ||
+            f1.cp - f2.cp >= 140;
+          if (!followIsUnique) break;
 
           const hm = sim.move({
             from: nextHeroUci.slice(0, 2),
@@ -503,29 +505,33 @@ async function mine() {
             promotion: nextHeroUci.length > 4 ? nextHeroUci[4] : undefined,
           });
           if (!hm) break;
-          solutionUci.push(oppUci, nextHeroUci);
+          solutionUci.push(oppBest, nextHeroUci);
+          if (sim.isCheckmate()) break;
         }
 
-        // Convert PV to SAN for explanation
+        // MANDATORY: At least 2 full user moves (setup + hero1 + opp1 + hero2 = length >= 4!)
+        if (solutionUci.length < 4) continue;
+
+        const comboOnly = solutionUci.slice(1);
+        const meta = classifyCombination(fenBeforeHero, comboOnly, sTop, dTop, dSec);
+        if (!meta) continue;
+
+        // Convert exact played combination to SAN
         const pvSan = [];
         const sanSim = new Chess(fenBeforeHero);
-        for (const u of dTop.pv.slice(0, 6)) {
-          try {
-            const sm = sanSim.move({
-              from: u.slice(0, 2),
-              to: u.slice(2, 4),
-              promotion: u.length > 4 ? u[4] : undefined,
-            });
-            if (sm) pvSan.push(sm.san);
-            else break;
-          } catch {
-            break;
-          }
+        for (const u of comboOnly) {
+          const sm = sanSim.move({
+            from: u.slice(0, 2),
+            to: u.slice(2, 4),
+            promotion: u.length > 4 ? u[4] : undefined,
+          });
+          if (!sm) break;
+          pvSan.push(sm.san);
         }
 
+        const playerMovesCount = Math.ceil(comboOnly.length / 2);
         const pgnMeta = parseOpeningFromPgn(game.pgn);
-        const notes = buildHorizonNotes(meta, gm.display, meta.san, pvSan);
-        const playerMovesCount = Math.ceil((solutionUci.length - 1) / 2);
+        const notes = buildComboNotes(meta, gm.display, meta.san, pvSan, playerMovesCount);
         const rating = estimateRating(meta, playerMovesCount);
         const heroSide = isWhite ? "white" : "black";
 
@@ -545,7 +551,7 @@ async function mine() {
           sourceUrl: game.url || "",
           fen: fenBeforeSetup,
           moves: solutionUci,
-          fullPvUci: dTop.pv.slice(0, 6),
+          fullPvUci: comboOnly, // Exact combination the user solves all the way through!
           rating,
           brilliancyType: meta.brilliancyType,
           badge: meta.badge,
@@ -557,7 +563,7 @@ async function mine() {
           horizonNoteEn: notes.en,
         };
 
-        // Final strict chess.js verification
+        // Final chess.js legality check
         const verify = new Chess(puzzle.fen);
         let ok = true;
         for (const u of puzzle.moves) {
@@ -572,25 +578,31 @@ async function mine() {
         results.push(puzzle);
         gmFound++;
         console.log(
-          `  ★ [${results.length}] ${gm.display} | ${puzzle.badge === "brilliant" ? "!!" : "!"} ${puzzle.brilliancyType} | ${meta.san} | horizon=${meta.isHorizonEffect} | Elo ${rating} | plies=${puzzle.moves.length - 1}`
+          `  ★ [${results.length}] ${gm.display} | ${puzzle.badge === "brilliant" ? "!!" : "!"} ${puzzle.brilliancyType} | ${pvSan.join(" ")} | +${meta.netMaterialGain}mat mate=${meta.endsInCheckmate} horizon=${meta.isHorizonEffect} | ${playerMovesCount} moves | Elo ${rating}`
         );
-        break; // At most 1 signature brilliancy per game!
+        break; // max 1 signature knockout per game
       }
     }
   }
 
   sf.close();
 
-  // Sort: brilliants & horizon effects first, then by rating variety
+  // Sort: brilliancies, sacrifices, mates & multi-move combos first
   results.sort((a, b) => {
-    const scoreA = (a.badge === "brilliant" ? 2 : 0) + (a.isHorizonEffect ? 1 : 0);
-    const scoreB = (b.badge === "brilliant" ? 2 : 0) + (b.isHorizonEffect ? 1 : 0);
-    return scoreB - scoreA || a.rating - b.rating;
+    const scoreA =
+      (a.badge === "brilliant" ? 4 : 0) +
+      (a.isHorizonEffect ? 2 : 0) +
+      (a.moves.length >= 6 ? 2 : 0);
+    const scoreB =
+      (b.badge === "brilliant" ? 4 : 0) +
+      (b.isHorizonEffect ? 2 : 0) +
+      (b.moves.length >= 6 ? 2 : 0);
+    return scoreB - scoreA || b.rating - a.rating;
   });
 
   fs.mkdirSync(path.dirname(OUT_PATH), { recursive: true });
   fs.writeFileSync(OUT_PATH, JSON.stringify(results, null, 2), "utf8");
-  console.log(`\nDONE! Saved ${results.length} Stockfish 19-verified GM Brilliancies -> ${OUT_PATH}`);
+  console.log(`\nDONE! Saved ${results.length} STRICT multi-move GM Brilliancies -> ${OUT_PATH}`);
 }
 
 mine().catch((err) => {

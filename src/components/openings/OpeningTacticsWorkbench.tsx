@@ -50,6 +50,8 @@ export function OpeningTacticsWorkbench({
   const [moveIdx, setMoveIdx] = useState(1);
   const [orientation, setOrientation] = useState<ColorSide>("white");
   const [lastMove, setLastMove] = useState<[string, string] | null>(null);
+  const [hintLevel, setHintLevel] = useState<0 | 1 | 2>(0);
+  const [hintHighlight, setHintHighlight] = useState<Array<{ square: string; brush: "yellow" | "green" | "red" | "blue" }>>([]);
   const [hintArrow, setHintArrow] = useState<BoardArrow[]>([]);
   const [flash, setFlash] = useState<"correct" | "wrong" | null>(null);
   const [status, setStatus] = useState<"playing" | "solved" | "failed">("playing");
@@ -61,6 +63,8 @@ export function OpeningTacticsWorkbench({
   const loadPuzzle = (p: ChessPuzzle | null) => {
     setSeqStep(null);
     setSeqIdx(-1);
+    setHintLevel(0);
+    setHintHighlight([]);
     setHintArrow([]);
     setFlash(null);
     if (!p) return;
@@ -188,7 +192,24 @@ export function OpeningTacticsWorkbench({
   const handleHint = () => {
     const exp = puzzle.moves[moveIdx];
     if (!exp || exp.length < 4) return;
-    setHintArrow([{ orig: exp.slice(0, 2), dest: exp.slice(2, 4), brush: "yellow" }]);
+    const fromSq = exp.slice(0, 2);
+    const toSq = exp.slice(2, 4);
+    if (hintLevel === 0) {
+      setHintLevel(1);
+      setHintHighlight([{ square: fromSq, brush: "yellow" }]);
+      setHintArrow([]);
+      setCoachMsg({
+        mood: "warning",
+        text:
+          locale === "hu"
+            ? `1. tipp: A(z) ${fromSq.toUpperCase()} mezőn álló bábuval lépj! (Kattints még egyszer a pontos lépéshez.)`
+            : `Hint 1: Move the piece on ${fromSq.toUpperCase()}! (Click again to reveal the move.)`,
+      });
+    } else {
+      setHintLevel(2);
+      setHintHighlight([{ square: fromSq, brush: "yellow" }]);
+      setHintArrow([{ orig: fromSq, dest: toSq, brush: "yellow" }]);
+    }
   };
 
   const handleReveal = () => {
@@ -212,7 +233,7 @@ export function OpeningTacticsWorkbench({
 
   return (
     <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-      <div className="mx-auto w-full max-w-[680px] lg:col-span-7">
+      <div className="mx-auto w-full max-w-[780px] lg:col-span-6">
         <InteractiveBoard
           fen={seqStep ? seqStep.fenAfter : fen}
           orientation={orientation}
@@ -220,13 +241,18 @@ export function OpeningTacticsWorkbench({
           allowedColor={orientation}
           lastMove={seqStep ? [seqStep.from, seqStep.to] : lastMove}
           arrows={seqStep ? [] : hintArrow}
+          highlights={seqStep ? [] : hintHighlight}
           flashState={flash}
           boardTheme={boardTheme}
-          onMove={handleMove}
+          onMove={(mv) => {
+            setHintLevel(0);
+            setHintHighlight([]);
+            handleMove(mv);
+          }}
         />
       </div>
 
-      <div className="panel flex flex-col overflow-hidden lg:col-span-5 lg:h-[680px]">
+      <div className="panel flex flex-col overflow-hidden lg:col-span-6 lg:h-[780px]">
         <CoachBubble
           fixedHeight="standard"
           mood={coachMsg?.mood ?? "coach"}
@@ -359,7 +385,13 @@ export function OpeningTacticsWorkbench({
                   className="inline-flex items-center gap-1 rounded-[4px] border border-[var(--brass)] bg-[var(--brass-soft)] px-3 py-1.5 text-xs font-bold text-[var(--brass)]"
                 >
                   <HelpCircle className="h-3.5 w-3.5" />
-                  {locale === "hu" ? "Tipp" : "Hint"}
+                  {hintLevel === 0
+                    ? locale === "hu"
+                      ? "Tipp"
+                      : "Hint"
+                    : locale === "hu"
+                    ? "Lépés mutatása"
+                    : "Show Move"}
                 </button>
                 <button
                   type="button"

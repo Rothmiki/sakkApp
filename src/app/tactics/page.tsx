@@ -156,6 +156,8 @@ export default function TacticsDojoPage() {
   const [orientation, setOrientation] = useState<ColorSide>("white");
   const [moveIdx, setMoveIdx] = useState(1);
   const [lastMove, setLastMove] = useState<[string, string] | null>(null);
+  const [hintLevel, setHintLevel] = useState<0 | 1 | 2>(0);
+  const [hintHighlights, setHintHighlights] = useState<Array<{ square: string; brush: "yellow" | "green" | "red" | "blue" }>>([]);
   const [hintArrows, setHintArrows] = useState<BoardArrow[]>([]);
   const [status, setStatus] = useState<"solving" | "solved">("solving");
   const [hadWrongAttempt, setHadWrongAttempt] = useState(false);
@@ -208,6 +210,8 @@ export default function TacticsDojoPage() {
       setOrientation(turnSide);
       setMoveIdx(1);
       setLastMove(setupLast);
+      setHintLevel(0);
+      setHintHighlights([]);
       setHintArrows([]);
       setStatus("solving");
       setHadWrongAttempt(false);
@@ -264,6 +268,8 @@ export default function TacticsDojoPage() {
       setOrientation(turnSide);
       setMoveIdx(1);
       setLastMove(setupLast);
+      setHintLevel(0);
+      setHintHighlights([]);
       setHintArrows([]);
       setStatus("solving");
       setHadWrongAttempt(false);
@@ -311,6 +317,8 @@ export default function TacticsDojoPage() {
       setOrientation(side);
       setMoveIdx(1);
       setLastMove(null);
+      setHintLevel(0);
+      setHintHighlights([]);
       setHintArrows([]);
       setStatus("solving");
       setHadWrongAttempt(false);
@@ -687,6 +695,8 @@ export default function TacticsDojoPage() {
       triggerFlash("correct");
       setFen(c.fen());
       setLastMove([move.from, move.to]);
+      setHintLevel(0);
+      setHintHighlights([]);
       setHintArrows([]);
 
       const nextOppIdx = moveIdx + 1;
@@ -779,13 +789,29 @@ export default function TacticsDojoPage() {
   const showHint = () => {
     if (!currentPuzzle) return;
     const expected = currentPuzzle.moves[moveIdx];
-    if (expected && expected.length >= 4) {
-      setHintArrows([{ orig: expected.slice(0, 2), dest: expected.slice(2, 4), brush: "yellow" }]);
+    if (!expected || expected.length < 4) return;
+    const fromSq = expected.slice(0, 2);
+    const toSq = expected.slice(2, 4);
+
+    if (hintLevel === 0) {
+      setHintLevel(1);
+      setHintHighlights([{ square: fromSq, brush: "yellow" }]);
+      setHintArrows([]);
       setCoachMood("warning");
       setCoachMessage(
         isHu
-          ? `Tipp: Figyeld a ${expected.slice(0, 2).toUpperCase()} mezőn álló bábut!`
-          : `Hint: Focus on the piece on ${expected.slice(0, 2).toUpperCase()}.`
+          ? `1. tipp: A(z) ${fromSq.toUpperCase()} mezőn álló bábuval keress nyerő lépést! (Kattints még egyszer a pontos lépéshez.)`
+          : `Hint 1: Move the piece on ${fromSq.toUpperCase()}! (Click again to reveal the exact move.)`
+      );
+    } else {
+      setHintLevel(2);
+      setHintHighlights([{ square: fromSq, brush: "yellow" }]);
+      setHintArrows([{ orig: fromSq, dest: toSq, brush: "yellow" }]);
+      setCoachMood("warning");
+      setCoachMessage(
+        isHu
+          ? `2. tipp: Húzd a ${fromSq.toUpperCase()} → ${toSq.toUpperCase()} lépést!`
+          : `Hint 2: Play ${fromSq.toUpperCase()} → ${toSq.toUpperCase()}!`
       );
     }
   };
@@ -1230,7 +1256,7 @@ export default function TacticsDojoPage() {
         </div>
       ) : (
         <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-          <div className="mx-auto w-full max-w-[680px] lg:col-span-7">
+          <div className="mx-auto w-full max-w-[780px] lg:col-span-6">
             <InteractiveBoard
               fen={seqStep ? seqStep.fenAfter : fen}
               orientation={orientation}
@@ -1238,6 +1264,7 @@ export default function TacticsDojoPage() {
               allowedColor={orientation}
               lastMove={seqStep ? [seqStep.from, seqStep.to] : lastMove}
               arrows={seqStep ? [] : hintArrows}
+              highlights={seqStep ? [] : hintHighlights}
               moveBadge={activeMoveBadge}
               flashState={flashState}
               boardTheme={boardTheme}
@@ -1245,12 +1272,24 @@ export default function TacticsDojoPage() {
             />
           </div>
 
-          <div className="panel flex flex-col overflow-hidden lg:col-span-5 lg:h-[680px]">
+          <div className="panel flex flex-col overflow-hidden lg:col-span-6 lg:h-[780px]">
             {/* Turn & Rating Header */}
             <div className="flex shrink-0 items-center justify-between border-b border-[var(--line)] bg-[var(--surface-2)] px-4 py-3 font-mono text-xs">
-              <span className="font-bold text-[var(--ink)]">
-                {orientation === "white" ? `♔ ${t.common.whiteToMove}` : `♚ ${t.common.blackToMove}`}
-              </span>
+              <div className="flex items-center gap-2">
+                <span className="font-bold text-[var(--ink)]">
+                  {orientation === "white" ? `♔ ${t.common.whiteToMove}` : `♚ ${t.common.blackToMove}`}
+                </span>
+                {currentPuzzle && currentPuzzle.moves.length >= 4 && (
+                  <span className="rounded-[2px] border border-[var(--line-strong)] bg-[var(--surface)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--accent)]">
+                    {isHu ? "Lépés" : "Move"}{" "}
+                    {Math.min(
+                      Math.ceil((currentPuzzle.moves.length - 1) / 2),
+                      Math.floor((moveIdx - 1) / 2) + 1
+                    )}{" "}
+                    / {Math.ceil((currentPuzzle.moves.length - 1) / 2)}
+                  </span>
+                )}
+              </div>
               {currentPuzzle && (
                 <span className="font-bold text-[var(--brass)]">
                   {dailyLoading
@@ -1348,7 +1387,11 @@ export default function TacticsDojoPage() {
                         className="inline-flex items-center gap-1.5 rounded-[4px] border border-[var(--brass)] bg-[var(--brass-soft)] px-3.5 py-2 text-xs font-bold text-[var(--brass)]"
                       >
                         <HelpCircle className="h-3.5 w-3.5" />
-                        {t.common.hint}
+                        {hintLevel === 0
+                          ? t.common.hint
+                          : isHu
+                          ? "Lépés mutatása"
+                          : "Show Move"}
                       </button>
                       <button
                         type="button"

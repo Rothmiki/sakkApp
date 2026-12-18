@@ -58,13 +58,13 @@ export function EloBracketStatsBar({
 
       <div className="divide-y divide-[var(--line)] border border-[var(--line)] bg-[var(--bg)]">
         {rows.map((row) => (
-          <div key={row.uci} className="px-2.5 py-1.5 text-xs">
-            <div className="flex items-center justify-between gap-2">
-              <div className="flex items-center gap-2 min-w-0">
-                <span className="w-11 shrink-0 font-mono font-bold text-[var(--ink)]">
+          <div key={row.uci} className="px-3 py-1.5 text-xs">
+            <div className="flex items-center justify-between gap-2.5">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <span className="inline-block min-w-[58px] shrink-0 whitespace-nowrap font-mono font-bold text-[var(--ink)]">
                   {formatFigurine(row.san, sideToMove)}
                 </span>
-                <span className="shrink-0 font-mono text-[11px] font-bold text-[var(--brass)]">
+                <span className="w-9 shrink-0 font-mono text-[11px] font-bold text-[var(--brass)]">
                   {row.pct}%
                 </span>
                 {row.note && (

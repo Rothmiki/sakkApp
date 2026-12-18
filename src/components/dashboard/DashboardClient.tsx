@@ -123,16 +123,6 @@ export function DashboardClient() {
       href: "/chesscom",
       cta: t.dashboard.q3Cta,
     },
-    {
-      num: "05",
-      title: t.dashboard.q4Title,
-      meta:
-        locale === "hu"
-          ? "600–2400 Elo újrakalibrált Stockfish 19 botok élő edzővel"
-          : "600–2400 Elo recalibrated Stockfish 19 bots with live coach",
-      href: "/play",
-      cta: t.dashboard.q4Cta,
-    },
   ];
 
   return (
